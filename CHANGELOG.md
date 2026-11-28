@@ -79,6 +79,12 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.03 — build 20261129.0150 (29 Nov 2026)
+- Level 1 complete: lessons 8–20 (autofocus areas, RAW and JPEG, cards and batteries, phones, seeing, framing, getting closer, window light, daylight, common mistakes, reviewing, backup, the Level 1 photo walk).
+- 36 of the author's photographs added across Level 1, with notes from the author.
+- Lesson 6: table of shooting-mode names by camera brand.
+- New plates: bit depth (8-bit vs 14-bit), common mistakes, horizontal and vertical frames.
+
 ### 1.02 — build 20261128.2351 (28 Nov 2026)
 - Lessons 2–7: cameras and sensor sizes, focal length from 16 to 800 mm, holding the camera steady, the essential settings, shooting modes, focusing.
 - New plates: focal-length frames with an angle-of-view diagram, and a camera setup checklist.
