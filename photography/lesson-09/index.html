@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. RAW and JPEG · Photography 0→100</title>
+<meta name="description" content="Lesson 9 of Photography 0→100: what RAW and JPEG files are, bit depth, dynamic range, colour and white balance, and when to use each.">
+<link rel="icon" href="/photography/logo.svg"><link rel="apple-touch-icon" href="/photography/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/photography/course.css?b=20261129.0150">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/photography/"><img src="/photography/logo.svg" alt="" width="32" height="32">Photography 0→100</a>
+  <span class="ver">v1.03 · build 20261129.0150</span>
+</header>
+<div class="shell">
+  <nav class="toc" id="toc" aria-label="Course contents"></nav>
+  <main id="main"><div class="col"><div class="mnav"><select id="mn" aria-label="Go to lesson"></select></div>
+<p class="crumb"><a href="/photography/">Photography 0→100</a> › <a href="/photography/#level-1">Level 1 · Foundations</a></p>
+<p class="kicker">Lesson 9 of 100</p>
+<h1>RAW and JPEG</h1>
+<div class="goals"><b>In this lesson you will</b><ul><li>Understand what a RAW file really contains</li><li>See why bit depth matters for image quality</li><li>Know what a JPEG does for you, and what it throws away</li><li>Choose RAW, JPEG or both for each kind of shoot</li></ul></div>
+<p class="lede">The choice between RAW and JPEG is not about safety; it is about quality. It decides how much of what the sensor saw actually reaches your finished photograph.</p>
+<h2>What the camera records</h2>
+<p>The sensor measures light at every pixel. A <b>RAW</b> file keeps those measurements almost as they came off the sensor: no colour balance applied, no sharpening, no contrast curve, no compression that loses detail. It is not yet a picture; it is the material for one, which you “develop” on a computer. A <b>JPEG</b> is a finished picture: the camera develops the RAW data itself, makes all the decisions about colour, contrast, sharpness and noise reduction, and then throws away whatever it considers unnecessary to make a small file.</p>
+<h2>Bits: how many steps of tone</h2>
+<p>A JPEG stores <b>8 bits</b> per colour: 256 levels from black to white for each of red, green and blue. A RAW file usually stores <b>12 or 14 bits</b>: 4,096 or 16,384 levels. On a straight, finished photo you may not see the difference. But the moment you edit, brighten a shadow, deepen a sky, lift a face out of the dark, the JPEG has far fewer steps to stretch, and smooth areas break into visible bands. Try it on the plate.</p>
+<div class="plate" data-plate="bitdepth"></div>
+<h2>Dynamic range and colour</h2>
+<p>A RAW file holds the full <b>dynamic range</b> of the sensor: often two or three stops more detail in the brightest highlights and the deepest shadows than the JPEG keeps. A sky that looks white in the JPEG may still have its clouds in the RAW. <b>White balance</b> in RAW is just a note in the file, so you can change it later with no loss; in a JPEG the colour is baked in. And the RAW keeps a wider range of colours than a standard JPEG can show, which matters for prints and for subtle skin tones.</p>
+<figure><img src="/photography/img/storm-port-wide.jpg" alt="A storm over the port of Thessaloniki at dusk, bright breaks in dark clouds, city lights below" loading="lazy"><figcaption>A scene like this, with bright sky and dark streets in one frame, needs every stop of dynamic range the sensor can give. That is RAW territory. Photo © Lambros Kazan</figcaption></figure>
+<div class="plate" data-plate="rawjpeg"></div>
+<h2>So why use JPEG at all?</h2>
+<p>JPEGs are ready immediately, look good straight out of the camera, are a fraction of the size and can be shared from the camera to the phone in seconds. For events where hundreds of photos must be delivered the same evening, for family snapshots, or when the card is nearly full, JPEG is a sensible choice. Modern cameras make excellent JPEGs, and their colour profiles (film simulations, picture styles) are a style in their own right.</p>
+<div class="note"><b>A good default</b>Shoot <b>RAW + JPEG</b> while you learn. Use the JPEG to share and to see the camera’s intent; keep the RAW for the photos that matter. Level 5 teaches you how to develop them.</div>
+<div class="try"><h3>Try it yourself</h3><ol><li>Set your camera to RAW + JPEG.</li><li>Photograph a scene with a bright sky and dark shadows: a street at sunset, a window from inside a room.</li><li>On a computer, open both files in an editor. Lower the highlights and lift the shadows as far as you can in each. Compare the sky, the shadows and the smooth gradients.</li><li>Change the white balance of both files to something extreme and back. What happens to the JPEG?</li></ol></div>
+<section class="quiz" id="quiz"></section>
+<nav class="pager" id="pager" aria-label="Lessons"></nav>
+  </div></main>
+</div>
+<footer>Photography 0→100 · v1.03 (build 20261129.0150) · Course text and all photographs © Lambros Kazan, <a href="https://www.lambroskazan.com">lambroskazan.com</a>. All rights reserved. · <a href="/photography/help.html">Help</a> · <a href="/">All apps</a></footer>
+<a href="/" class="morelink">More free apps →</a>
+<script>window.COURSE_READY=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];window.LESSON={"n": 9, "quiz": [["How many tone levels per colour does an 8-bit JPEG store?", ["256", "4,096", "16,384"], 0, "8 bits give 2⁸ = 256 levels per colour channel."], ["Why do heavily edited JPEGs show banding in skies?", ["The lens was dirty", "There are too few tone levels to stretch", "The ISO was too low"], 1, "With only 256 levels, stretching the tones leaves gaps that appear as bands."], ["Which statement about white balance is true?", ["In RAW it can be changed later without loss", "In JPEG it can be changed later without loss", "It cannot be changed in either"], 0, "In a RAW file white balance is only a setting attached to the data."]]};</script>
+<script src="/photography/course.js?b=20261129.0150"></script>
+</body>
+</html>

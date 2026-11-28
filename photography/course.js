@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const ROOT='/photography/';
-const IMG={colosseum:'/photography/img/colosseum.jpg',water:'/photography/img/thessaloniki-waterfront.jpg',edinburgh:'/photography/img/edinburgh-wide.jpg',model:'/dof-lab/subj/model-1.webp',model2:'/dof-lab/subj/model-2.webp',books:'/dof-lab/bg/sofia-book-stairs.jpg',dream:'/dof-lab/bg/singapore-dream.jpg',terrace:'/dof-lab/bg/terrace-hills.jpg'};
+const IMG={colosseum:'/photography/img/colosseum.jpg',water:'/photography/img/thessaloniki-waterfront.jpg',edinburgh:'/photography/img/edinburgh-wide.jpg',model:'/dof-lab/subj/model-1.webp',model2:'/dof-lab/subj/model-2.webp',books:'/dof-lab/bg/sofia-book-stairs.jpg',dream:'/dof-lab/bg/singapore-dream.jpg',terrace:'/photography/img/terrace-hills.jpg'};
 const LEVELS=[
  {n:1,t:'Foundations',d:'How a camera works, holding it, the modes, focusing, files and your first photo walk.',ls:['How a camera makes a picture','Cameras and sensor sizes','Lenses: focal length and angle of view','Holding the camera steady','Camera settings: the essentials','Shooting modes: Auto, P, A, S, M','Focusing','Autofocus areas and tracking','RAW and JPEG','Memory cards, batteries and file care','Your phone as a serious camera','Seeing before shooting','Framing: horizontal or vertical','Getting closer','Simple light: shooting by a window','Shooting outdoors in daylight','Avoiding the most common mistakes','Reviewing your photos on the camera','Transferring, backing up and organising','Level 1 project: your first photo walk']},
  {n:2,t:'Exposure',d:'Aperture, shutter speed and ISO, reading light and getting the brightness right every time.',ls:['What exposure is','The exposure triangle','Aperture and f-numbers','Aperture and depth of field','Shutter speed','Freezing motion','Showing motion: blur and panning','ISO','Noise and how to manage it','Metering modes','Reading the histogram','Highlights, shadows and dynamic range','Exposure compensation','Exposure lock and spot metering','Bracketing and HDR','Manual exposure step by step','Auto ISO done right','Backlight and silhouettes','Exposure in snow, on the beach and at night','Level 2 project: one scene, ten exposures']},
@@ -164,9 +164,26 @@ PL.cards=el=>{
  $('rCs').oninput=upd;$('rCm').oninput=upd;segOn('sCf',v=>{fm=v;upd()});upd()};
 
 PL.orient=el=>{
- el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:end"><div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="${IMG.dream}" alt="Horizontal crop of the DREAM letters in Singapore" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Horizontal: space, calm, the place</p></div>
- <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="${IMG.dream}" alt="Vertical crop of the same scene" style="width:100%;height:100%;object-fit:cover;object-position:78% 50%"></div><p class="cap">Vertical: height, a person, energy</p></div></div>
- <p class="cap"><b>Plate</b> · The same scene in both orientations. The vertical frame keeps only the tower and part of the word. Photo © Lambros Kazan</p>`};
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:end"><div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="/photography/img/singapore-dream-hires.jpg" alt="The DREAM letters in Singapore, horizontal" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Horizontal: space, calm, the place</p></div>
+ <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="/photography/img/st-peters-vertical-pano.jpg" alt="St Peter's Basilica, a vertical panorama" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Vertical: height, depth, a person</p></div></div>
+ <p class="cap"><b>Plate</b> · Left, a horizontal frame that reads across, from the letters to the skyline. Right, a vertical panorama that pulls the eye from the floor to the vault. Photos © Lambros Kazan</p>`};
+
+PL.bitdepth=el=>{
+ el.innerHTML=`<canvas id="cvB" width="900" height="300" style="width:100%;display:block;border-radius:6px"></canvas>
+ <div class="ctl"><div><label>Edit strength (contrast and brightening) <output id="oB"></output></label><input type="range" id="rB" min="0" max="10" step="1" value="6"></div></div>
+ <p class="cap"><b>Plate</b> · A dark evening sky, edited hard. Top: an 8-bit JPEG has 256 levels per colour and breaks into bands. Bottom: a 14-bit RAW has 16,384 levels and stays smooth. Simulation.</p>`;
+ const cv=$('cvB'),c=cv.getContext('2d');
+ const draw=()=>{const k=+$('rB').value;$('oB').textContent=k?`×${(1+k*.5).toFixed(1)}`:'none';const W=900,H=300,o=c.createImageData(W,H),d=o.data;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=x/W,orig=[.02+.10*t,.03+.07*t,.10+.10*t];const bits=y<H/2?256:16384;const g=1+k*.5;
+   for(let ch=0;ch<3;ch++){let v=Math.round(orig[ch]*(bits-1))/(bits-1);v=Math.min(1,Math.pow(v*g*1.6,0.8));d[(y*W+x)*4+ch]=v*255}d[(y*W+x)*4+3]=255}
+  c.putImageData(o,0,0);c.fillStyle='#fff';c.fillRect(0,H/2-1,W,2);c.font='600 20px "Source Sans 3",sans-serif';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(10,10,140,30);c.fillRect(10,H/2+10,150,30);c.fillStyle='#fff';c.fillText('8-bit JPEG',20,32);c.fillText('14-bit RAW',20,H/2+32)};
+ $('rB').oninput=draw;draw()};
+
+PL.mistakes=el=>{
+ const M=[['none','The photo','Level horizon, correct exposure, sharp focus, nothing cut.','none'],['tilt','Crooked horizon','Water, sea and buildings make a tilt obvious. Turn on the grid and level the camera, or straighten it later.','rotate(3.5deg) scale(1.12)'],['burn','Burnt highlights','The sky is pure white with no detail left. Use exposure compensation (−) and check the highlight alert.','brightness(1.9) contrast(.85)'],['dark','Too dark','The camera was fooled by a bright scene, or the ISO was too low. Use exposure compensation (+).','brightness(.38)'],['soft','Missed focus','The focus point was on the wrong thing. Choose the point yourself (lessons 7 and 8).','blur(3px)'],['shake','Camera shake','The shutter was too slow for the lens. Use 1/focal length or faster, or support the camera (lesson 4).','url(#shk)']];
+ el.innerHTML=`<svg width="0" height="0" style="position:absolute"><filter id="shk"><feGaussianBlur stdDeviation="5 0"/></filter></svg><div style="aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;background:#000"><img id="mI" src="/photography/img/white-tower-long-exposure.jpg" alt="The White Tower of Thessaloniki from the sea wall" style="width:100%;height:100%;object-fit:cover;transition:filter .3s,transform .3s"></div>
+ <div style="margin-top:12px;text-align:center">${seg('sM',M.map(m=>[m[0],m[1]]),'none')}</div><p class="cap" id="cM" style="text-align:center"></p><p class="cap"><b>Plate</b> · Five common mistakes, simulated on one photo. Photo © Lambros Kazan</p>`;
+ const set=v=>{const m=M.find(x=>x[0]===v),i=$('mI');i.style.transform=m[3].startsWith('rotate')?m[3]:'none';i.style.filter=m[3].startsWith('rotate')||m[3]==='none'?'none':m[3];$('cM').textContent=m[2]};segOn('sM',set);set('none')};
 
 PL.closer=el=>{
  el.innerHTML=`<div style="aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;position:relative;background:url('${IMG.books}') center/cover"><img id="zC" src="${IMG.model}" alt="A model in front of book stairs" style="position:absolute;left:50%;bottom:-2%;height:60%;transform:translateX(-50%);transform-origin:50% 8%;transition:transform .3s"></div>
