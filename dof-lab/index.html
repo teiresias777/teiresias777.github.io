@@ -93,7 +93,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.11 · build 20261128.2325</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.12 · build 20261128.2348</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -210,7 +210,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.11 (build 20261128.2325) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.12 (build 20261128.2348) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -230,7 +230,7 @@ $('nR').max=STOPS.length-1;
 const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
 const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:80,fgOn:false,fg:0.9,scene:'colosseum',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
-try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j)S=Object.assign(S,j)}catch(e){}
+try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}}}catch(e){}
 S.lang='en';if(!['colosseum','books','dream','terrace','sofia'].includes(S.scene)){S.scene='colosseum';S.b=80}if(!['m1','m2'].includes(S.subj))S.subj='m1';S.fgOn=false;
 
 const lg=(a,b)=>({to:v=>a*Math.pow(b/a,v/1000),from:x=>1000*Math.log(x/a)/Math.log(b/a)});
@@ -431,7 +431,7 @@ function subjectDepth(sub,g,W,H,hx,hy,P,sc){const px=d=>g.blur(S.s+d*sc)/g.w*W/3
 let pend=0;const cv=$('cv'),ctx=cv.getContext('2d');
 function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(70vh * ${ar.toFixed(4)}))`;
  const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))),H=Math.round(W/ar);cv.width=W;cv.height=H;
- const ppm=m=>W/(g.w*(m*1000-g.fe)/g.fe/1000),sc=subjScale(),Hf=g.h*(g.X-g.fe)/g.fe/1000,hc=1.64*sc-Hf/6,cy=H/2;
+ const ppm=m=>W/(g.w*(m*1000-g.fe)/g.fe/1000),sc=subjScale(),Hf=g.h*(g.X-g.fe)/g.fe/1000,hcEye=1.64*sc-Hf/6,cy=H/2,hc=Math.max(hcEye,0.43*H/ppm(S.s));
  const bg=mk(W,H),hl=[],pb=ppm(S.b);const D=g.blur(S.b)/g.w*W;scene(bg.getContext('2d'),W,H,pb,cy+hc*pb,hl,D);
 ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
  if(IMG.sub){const im=IMG.sub,[a,b]={full:[0,1],waist:[.55,1.02],shoulders:[.76,1.02]}[S.subCut],ps=ppm(S.s),fy=cy+hc*ps,ph=(b-a)*S.subH*ps,pw=ph*im.width/im.height;
