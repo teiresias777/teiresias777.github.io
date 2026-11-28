@@ -91,6 +91,8 @@ ol.plan li .fg{float:right;width:112px;height:90px;margin:-4px -6px 4px 8px}
 .done .num{font-size:clamp(56px,14vw,96px);color:var(--blue);font-weight:800;line-height:1}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 @media(prefers-reduced-motion:reduce){#run,.bar i{transition:none}}
+.morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
+#run:not(.hidden)~.morelink,body.running .morelink{display:none}
 </style>
 </head>
 <body>
@@ -1084,5 +1086,6 @@ document.querySelectorAll('.lic').forEach(x=>x.innerHTML=EQI[x.dataset.ic]);
 load();renderSetup();renderPresets();
 }
 </script>
+<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
 </body>
 </html>

@@ -77,6 +77,8 @@ footer{color:var(--mut);font-size:13px}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.big b{font-size:28px}th,td{font-size:13px;padding:7px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
+#run:not(.hidden)~.morelink,body.running .morelink{display:none}
 </style>
 </head>
 <body>
@@ -425,5 +427,6 @@ if(!localStorage.getItem||!(()=>{try{return localStorage.getItem('doflab.state')
 update();
 }
 </script>
+<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
 </body>
 </html>
