@@ -87,7 +87,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.06 · build 20261128.2216</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.06 · build 20261128.2217</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -146,7 +146,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 
   <fieldset><legend data-t="look">Scene and bokeh</legend>
     <label for="scene" data-t="scene">Scene</label>
-    <select id="scene"><option value="park" data-t="park">Park</option><option value="city" data-t="city">City at night</option><option value="wall" data-t="wall">Brick wall and lights</option><option value="photo" data-t="photoO">My background photo</option></select>
+    <select id="scene"><option value="park" data-t="park">Park</option><option value="city" data-t="city">City at night</option><option value="wall" data-t="wall">Brick wall and lights</option></select>
     <label for="subj" data-t="subj">Subject</label>
     <select id="subj"><option value="adult" data-t="adult">Woman (1.68 m)</option><option value="child" data-t="child">Child (1.20 m)</option></select>
     <label for="shape" data-t="shape">Aperture shape</label>
@@ -157,7 +157,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <select id="coc"><option value="3000" data-t="cocS">Strict · 4K / large print</option><option value="1500" data-t="cocN">Standard</option><option value="1000" data-t="cocW">Web / phone</option></select>
   </fieldset>
 
-  <fieldset><legend data-t="photosT">Your own photos</legend>
+  <fieldset hidden><legend data-t="photosT">Your own photos</legend>
     <label for="bgFile" data-t="bgFile">Background photo</label><input type="file" id="bgFile" accept="image/*" class="file">
     <label for="bgW" data-t="bgW">Real width the background photo covers</label>
     <div class="row"><input type="number" id="bgW" step="1" min="0.5"><span class="u du">m</span></div>
@@ -192,7 +192,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The scene and figure are drawn, not photographed.</span> · DoF Lab v1.06 (build 20261128.2216) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The scene and figure are drawn, not photographed.</span> · DoF Lab v1.06 (build 20261128.2217) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -213,7 +213,7 @@ const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6
 const DEF={si:4,crop:'native',orient:'l',conv:1,f:85,n:1.8,s:2.6,b:14,fgOn:false,fg:0.9,scene:'park',subj:'adult',shape:9,rim:'soft',coc:1500,lock:false,units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j)S=Object.assign(S,j)}catch(e){}
-S.lang='en';
+S.lang='en';if(S.scene==='photo')S.scene='park';
 
 const lg=(a,b)=>({to:v=>a*Math.pow(b/a,v/1000),from:x=>1000*Math.log(x/a)/Math.log(b/a)});
 const FL=lg(6,1200),SD=lg(0.12,300),BD=lg(0.2,3000),GD=lg(0.05,60);

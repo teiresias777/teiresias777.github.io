@@ -27,9 +27,10 @@ First public release.
 
 ## DoF Lab
 
-### 1.06 — build 20261128.2216 (28 Nov 2026)
+### 1.06 — build 20261128.2217 (28 Nov 2026)
 - Explanations on hover for every control, result and table heading (tap the label on phones).
 - New, more realistic subject figure with a soft, calm smile.
+- The “Your own photos” option is hidden for now.
 
 ### 1.05 — build 20261128.2210 (28 Nov 2026)
 - English only: removed the Greek language option, since much of the photography terminology reads better untranslated.
@@ -41,5 +42,4 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Live simulated frame with a drag-able distance scale; depth of field, background and foreground blur, hyperfocal, field of view, diffraction.
 - Cameras from phone sensors to large format, crops, adapters, framing presets and lock framing.
 - Aperture table, focus stacking planner, saved setups and shareable settings codes.
-- Your own background photo and person cut-out.
 - Metres and feet.
