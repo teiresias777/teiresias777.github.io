@@ -27,10 +27,11 @@ First public release.
 
 ## DoF Lab
 
-### 1.11 — build 20261128.2323 (28 Nov 2026)
+### 1.11 — build 20261128.2325 (28 Nov 2026)
 - Sensor size icon: the chosen sensor drawn to scale against full frame.
 - Closest focus: 25 cm under 50 mm, 50 cm from 50 to 199 mm, 1 m from 200 mm, or the lens model’s own value.
 - Lens list with indicative models from Canon, Nikon, Sony, Fujifilm (X and GFX), Panasonic/Leica, OM System, Sigma, Tamron, Samyang, Zeiss and Viltrox. A lens sets its focal range, widest aperture and format.
+- Five backgrounds: the sunset, waterfront and door photos are removed. The Colosseum is cropped at the base of the building, and photos sit on the bottom edge of the frame so the subject stands on the ground.
 
 ### 1.10 — build 20261128.2314 (28 Nov 2026)
 - All background photos are now vertical, cropped by hand to keep the best part of each scene, with taller thumbnails.
