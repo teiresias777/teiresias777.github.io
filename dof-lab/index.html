@@ -87,12 +87,13 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 .scn button img,.scn button i{display:block;width:100%;height:132px;object-fit:cover}
 .scn button span{display:block;padding:4px 6px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scn button[aria-pressed=true]{border-color:var(--acc)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.10 · build 20261128.2314</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.11 · build 20261128.2323</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -132,6 +133,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <div class="grid">
   <fieldset><legend data-t="camera">Camera</legend>
     <label for="sensor" data-t="sensor">Sensor or camera</label><select id="sensor"></select>
+    <div id="sensIc" style="display:flex;gap:12px;align-items:center;margin-top:10px"></div>
     <span class="lab" data-t="frameF">Frame format</span>
     <div class="seg" id="crop"><button data-v="native" data-t="native">Native</button><button data-v="169">16:9</button><button data-v="239">2.39:1</button></div>
     <span class="lab" data-t="orient">Orientation</span>
@@ -141,6 +143,8 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
   </fieldset>
 
   <fieldset><legend data-t="lens">Lens</legend>
+    <label for="lensSel" data-t="lensSel">Lens (indicative models)</label><select id="lensSel"></select>
+    <p class="small" id="lensInfo"></p>
     <label for="fR" data-t="focal">Focal length</label>
     <div class="row"><input type="range" id="fR" min="0" max="1000"><input type="number" id="fN" min="4" max="2000" step="1"><span class="u">mm</span></div>
     <label for="nR" data-t="aperture">Aperture</label>
@@ -209,7 +213,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.10 (build 20261128.2314) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.11 (build 20261128.2323) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -227,7 +231,7 @@ const SL=[];$('sensor').innerHTML=GROUPS.map(([g,a])=>`<optgroup label="${g}">`+
 const STOPS=[0.95,1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,32,45,64];
 $('nR').max=STOPS.length-1;
 const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
-const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:80,fgOn:false,fg:0.9,scene:'colosseum',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
+const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:80,fgOn:false,fg:0.9,scene:'colosseum',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j)S=Object.assign(S,j)}catch(e){}
 S.lang='en';if(!['colosseum','books','dream','terrace','door','cranes','sofia','water'].includes(S.scene)){S.scene='colosseum';S.b=80}if(!['m1','m2'].includes(S.subj))S.subj='m1';S.fgOn=false;
@@ -245,8 +249,35 @@ function geom(st){st=st||S;const sn=SL[st.si]||SL[4];let w=sn.w,h=sn.h;const ar=
  const blur=xm=>!isFinite(xm)?fe*fe/(Ne*(X-fe)):fe*fe*Math.abs(xm*1000-X)/(Ne*xm*1000*(X-fe));
  return {w,h,dg,c,fe,Ne,X,H,near:near/1000,far:far/1000,blur,crop:43.27/dg,name:sn.n}}
 
-function clamp(){const g=geom();const mn=Math.max(0.12,g.fe*1.25/1000);let w='';
- if(S.s<mn){S.s=mn;w=t('wMin')}if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
+
+// Indicative lens specs: [name, focal or [wide,tele], max aperture or [wide,tele], closest focus m, format]
+const LENSES=[
+['Canon RF',[['RF 15-35mm f/2.8L IS',[15,35],2.8,.28,'FF'],['RF 24-70mm f/2.8L IS',[24,70],2.8,.38,'FF'],['RF 70-200mm f/2.8L IS',[70,200],2.8,.7,'FF'],['RF 100-500mm f/4.5-7.1L',[100,500],[4.5,7.1],.9,'FF'],['RF 50mm f/1.2L',50,1.2,.4,'FF'],['RF 50mm f/1.8 STM',50,1.8,.3,'FF'],['RF 85mm f/1.2L',85,1.2,.85,'FF'],['RF 100mm f/2.8L Macro',100,2.8,.26,'FF']]],
+['Nikon Z',[['Z 14-24mm f/2.8 S',[14,24],2.8,.28,'FF'],['Z 24-70mm f/2.8 S',[24,70],2.8,.38,'FF'],['Z 70-200mm f/2.8 VR S',[70,200],2.8,.5,'FF'],['Z 50mm f/1.8 S',50,1.8,.4,'FF'],['Z 85mm f/1.8 S',85,1.8,.8,'FF'],['Z 135mm f/1.8 S Plena',135,1.8,.82,'FF'],['Z 400mm f/4.5 VR S',400,4.5,2.5,'FF']]],
+['Sony FE',[['FE 16-35mm f/2.8 GM II',[16,35],2.8,.22,'FF'],['FE 24-70mm f/2.8 GM II',[24,70],2.8,.21,'FF'],['FE 70-200mm f/2.8 GM OSS II',[70,200],2.8,.4,'FF'],['FE 200-600mm f/5.6-6.3 G',[200,600],[5.6,6.3],2.4,'FF'],['FE 35mm f/1.4 GM',35,1.4,.25,'FF'],['FE 50mm f/1.2 GM',50,1.2,.4,'FF'],['FE 85mm f/1.4 GM II',85,1.4,.8,'FF'],['FE 135mm f/1.8 GM',135,1.8,.7,'FF'],['FE 90mm f/2.8 Macro G',90,2.8,.28,'FF']]],
+['Fujifilm X (APS-C)',[['XF 16mm f/1.4 R WR',16,1.4,.15,'APSC'],['XF 23mm f/1.4 R LM WR',23,1.4,.19,'APSC'],['XF 33mm f/1.4 R LM WR',33,1.4,.3,'APSC'],['XF 56mm f/1.2 R WR',56,1.2,.5,'APSC'],['XF 16-55mm f/2.8 R LM WR',[16,55],2.8,.3,'APSC'],['XF 50-140mm f/2.8 R LM OIS WR',[50,140],2.8,1,'APSC']]],
+['Fujifilm GFX',[['GF 80mm f/1.7 R WR',80,1.7,.7,'GFX'],['GF 110mm f/2 R LM WR',110,2,.9,'GFX']]],
+['Panasonic / Leica / OM (MFT)',[['Leica DG 12-60mm f/2.8-4',[12,60],[2.8,4],.2,'MFT'],['Leica DG Nocticron 42.5mm f/1.2',42.5,1.2,.5,'MFT'],['Lumix G 25mm f/1.7',25,1.7,.25,'MFT'],['M.Zuiko 45mm f/1.2 PRO',45,1.2,.5,'MFT']]],
+['Sigma',[['14mm f/1.4 DG DN Art',14,1.4,.3,'FF'],['24-70mm f/2.8 DG DN II Art',[24,70],2.8,.17,'FF'],['35mm f/1.4 DG DN Art',35,1.4,.3,'FF'],['85mm f/1.4 DG DN Art',85,1.4,.85,'FF'],['105mm f/1.4 DG HSM Art',105,1.4,1,'FF']]],
+['Tamron',[['28-75mm f/2.8 Di III VXD G2',[28,75],2.8,.18,'FF'],['70-180mm f/2.8 Di III VXD G2',[70,180],2.8,.3,'FF'],['150-500mm f/5-6.7 Di III VC VXD',[150,500],[5,6.7],.6,'FF']]],
+['Samyang / Zeiss / Viltrox',[['Samyang AF 35mm f/1.4 FE II',35,1.4,.29,'FF'],['Samyang AF 85mm f/1.4 FE II',85,1.4,.85,'FF'],['Zeiss Batis 85mm f/1.8',85,1.8,.78,'FF'],['Viltrox AF 75mm f/1.2 XF',75,1.2,.88,'APSC']]]];
+const LX={};LENSES.forEach(([g,a],gi)=>a.forEach((l,li)=>{LX[gi+'.'+li]={g,n:l[0],f:l[1],a:l[2],mfd:l[3],fmt:l[4]}}));
+$('lensSel').innerHTML='<option value="">Any lens (set focal length and aperture freely)</option>'+LENSES.map(([g,a],gi)=>`<optgroup label="${g}">${a.map((l,li)=>`<option value="${gi}.${li}">${l[0]}</option>`).join('')}</optgroup>`).join('');
+const LN=()=>LX[S.lens]||null;
+function lensMaxAp(L,f){if(!Array.isArray(L.a))return L.a;if(!Array.isArray(L.f))return L.a[0];const k=(Math.log(f)-Math.log(L.f[0]))/(Math.log(L.f[1])-Math.log(L.f[0]));return L.a[0]+(L.a[1]-L.a[0])*Math.max(0,Math.min(1,k))}
+function mfdFor(){const L=LN();if(L)return L.mfd;return S.f<50?.25:S.f<200?.5:1}
+function lensClamp(){const L=LN();if(!L)return;if(Array.isArray(L.f))S.f=Math.min(L.f[1],Math.max(L.f[0],S.f));else S.f=L.f;const m=lensMaxAp(L,S.f);if(S.n<m-1e-9)S.n=Math.round(m*10)/10}
+const FMT_SI={FF:4,APSC:11,MFT:14,GFX:3};
+function applyLens(){const L=LN();if(!L)return;const want=FMT_SI[L.fmt],cr=43.27/Math.hypot(SL[S.si].w,SL[S.si].h),wantCr=43.27/Math.hypot(SL[want].w,SL[want].h);
+ if(L.fmt!=='FF'||cr<0.95){if(Math.abs(cr-wantCr)>0.12)S.si=want}
+ S.f=Array.isArray(L.f)?Math.min(L.f[1],Math.max(L.f[0],S.f)):L.f;S.n=lensMaxAp(L,S.f);S.conv=1}
+$('lensSel').onchange=e=>{S.lens=e.target.value;keepFrame(()=>applyLens());update()};
+function sensIcon(){const sn=SL[S.si],k=2.6,FFw=36*k,FFh=24*k,w=sn.w*k,h=sn.h*k,big=Math.max(FFw,w),bigH=Math.max(FFh,h),W=Math.min(big,140),sc=W/big;
+ const cr=43.27/Math.hypot(sn.w,sn.h);
+ $('sensIc').innerHTML=`<svg width="${(big*sc+4).toFixed(0)}" height="${(bigH*sc+4).toFixed(0)}" viewBox="-2 -2 ${big+4} ${bigH+4}" aria-hidden="true"><rect x="${(big-FFw)/2}" y="${(bigH-FFh)/2}" width="${FFw}" height="${FFh}" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity=".55"/><rect x="${(big-w)/2}" y="${(bigH-h)/2}" width="${w}" height="${h}" rx="2" fill="#ff4f00" opacity=".85"/></svg><p class="small" style="margin:0">${sn.w} × ${sn.h} mm${Math.abs(cr-1)<.03?' · full frame':` · crop ×${cr.toFixed(cr<1?2:1)}`}<br><span style="opacity:.75">Dashed: full frame 36 × 24 mm</span></p>`}
+
+function clamp(){lensClamp();const g=geom();const mf=mfdFor(),mn=Math.max(0.12,g.fe*1.25/1000,mf);let w='';
+ if(S.s<mn-1e-9){S.s=mn;w=mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')}if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
 
 function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.frm=''}}
 function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale();S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;if(S.b<S.s*1.3)S.b=Math.max(S.s*4,S.s+5)}
@@ -496,7 +527,8 @@ $('applyB').onclick=()=>{try{const o=JSON.parse(atob($('codeIn').value.trim()));
 function persist(){try{localStorage.setItem('doflab.state',JSON.stringify(S));localStorage.setItem('doflab.saves',JSON.stringify(saves))}catch(e){}}
 
 
-const TIP={sensor:'Sensor size sets the crop factor. Smaller sensors give more depth of field at the same framing and f-number.',
+const TIP={lensSel:'Pick a real lens to use its focal range, widest aperture and closest focusing distance. The values are indicative, taken from typical manufacturer specs.',
+sensor:'Sensor size sets the crop factor. Smaller sensors give more depth of field at the same framing and f-number.',
 frameF:'Crop the frame to a video aspect ratio. The sharpness standard follows the cropped frame.',
 orient:'Turn the frame for vertical shots.',
 conv:'A teleconverter multiplies focal length and f-number. A speed booster shrinks both and makes the lens brighter.',
@@ -567,7 +599,7 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
  segSet('units',S.units);segSet('scn',S.scene);segSet('crop',S.crop);segSet('orient',S.orient);segSet('rim',S.rim);segSet('frm',S.frm);
- $('sensor').value=S.si;$('conv').value=S.conv;$('scene').value=S.scene;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
+ $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('scene').value=S.scene;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
  $('fR').value=FL.from(S.f);$('fN').value=Math.round(S.f*10)/10;let ni=0;STOPS.forEach((v,i)=>{if(Math.abs(v-S.n)<Math.abs(STOPS[ni]-S.n))ni=i});$('nR').value=ni;$('nN').value=S.n;
  const dv=m=>{const v=uv(m);return v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v)};
  $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
