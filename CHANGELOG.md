@@ -27,10 +27,12 @@ First public release.
 
 ## DoF Lab
 
-### 1.09 — build 20261128.2302 (28 Nov 2026)
+### 1.09 — build 20261128.2311 (28 Nov 2026)
 - Photos only: the drawn scenes, the drawn figures and the drawn foreground leaves are removed.
 - The models are now named Anna and Maria, with new high-resolution studio photos.
 - Background photos always fill the whole frame instead of showing a magnified crop.
+- Four new backgrounds: book stairs in Sofia, DREAM in Singapore, a terrace with hills and the old Party House in Sofia.
+- The frame now starts in portrait orientation.
 
 ### 1.08 — build 20261128.2250 (28 Nov 2026)
 - Scene picker with thumbnails right under the frame, so the photo backgrounds are easy to find.
