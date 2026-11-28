@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.10 — build 20261128.2314 (28 Nov 2026)
+- All background photos are now vertical, cropped by hand to keep the best part of each scene, with taller thumbnails.
+
 ### 1.09 — build 20261128.2311 (28 Nov 2026)
 - Photos only: the drawn scenes, the drawn figures and the drawn foreground leaves are removed.
 - The models are now named Anna and Maria, with new high-resolution studio photos.
