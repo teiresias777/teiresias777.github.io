@@ -9,8 +9,8 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | App | Version | What it does | Link |
 |---|---|---|---|
 | Pocket Coach | 1.02 (build 20261128.2144) | Voice coach for strength training: builds a workout from your equipment, counts reps and times rests | [Open](https://teiresias777.github.io/pocket-coach/) · [Help](https://teiresias777.github.io/pocket-coach/help.html) |
-| Photography 0→100 | 1.01 (build 20261128.2341) | Free photography course in 100 lessons with interactive plates (lesson 1 online, more added level by level) | [Open](https://teiresias777.github.io/photography/) · [Help](https://teiresias777.github.io/photography/help.html) |
-| DoF Lab | 1.11 (build 20261128.2325) | Depth-of-field simulator: sharp zone, background blur, focus stacking for any camera and lens | [Open](https://teiresias777.github.io/dof-lab/) · [Help](https://teiresias777.github.io/dof-lab/help.html) |
+| Photography 0→100 | 1.02 (build 20261128.2351) | Free photography course in 100 lessons with interactive plates (lessons 1–7 online, more added level by level) | [Open](https://teiresias777.github.io/photography/) · [Help](https://teiresias777.github.io/photography/help.html) |
+| DoF Lab | 1.12 (build 20261128.2348) | Depth-of-field simulator: sharp zone, background blur, focus stacking for any camera and lens | [Open](https://teiresias777.github.io/dof-lab/) · [Help](https://teiresias777.github.io/dof-lab/help.html) |
 
 ## Structure
 

@@ -27,6 +27,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.12 — build 20261128.2348 (28 Nov 2026)
+- Full-body framing: the model's feet now stay just above the bottom of the frame as she moves further away, instead of rising up the picture. Close framings keep the eyes on the upper third.
+- The vertical (portrait) frame is now the default on computers too; older saved settings switch to vertical once.
+
 ### 1.11 — build 20261128.2325 (28 Nov 2026)
 - Sensor size icon: the chosen sensor drawn to scale against full frame.
 - Closest focus: 25 cm under 50 mm, 50 cm from 50 to 199 mm, 1 m from 200 mm, or the lens model’s own value.
@@ -70,6 +74,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.02 — build 20261128.2351 (28 Nov 2026)
+- Lessons 2–7: cameras and sensor sizes, focal length from 16 to 800 mm, holding the camera steady, the essential settings, shooting modes, focusing.
+- New plates: focal-length frames with an angle-of-view diagram, and a camera setup checklist.
 
 ### 1.01 — build 20261128.2341 (28 Nov 2026)
 - First release: course home with all 100 lesson titles in five levels, progress saved on the device.
