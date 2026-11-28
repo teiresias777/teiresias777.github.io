@@ -1,4 +1,4 @@
-# Apps by Lambros
+# Free Apps by Lambros
 
 Free web apps that run in the browser, on phone or computer. No install, no account.
 
