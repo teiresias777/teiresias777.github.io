@@ -6,7 +6,7 @@ Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (d
 
 ### 1.02 — build 20261128.2144 (28 Nov 2026)
 - **Pick exercises yourself:** choose by muscle group and equipment from drop-down lists, set sets, reps and kg (also per set), and add as many as you like.
-- **Bigger library:** more than 180 exercises, 24 to 35 for each muscle group, including cable and gym machine exercises.
+- **Bigger library:** 180 exercises, 24 to 35 for each muscle group, including cable and gym machine exercises.
 - **11 ready-made programs:** Arnold-style chest & back, shoulders & arms and legs, push day, pull day, leg day, 5×5 strength, full body with dumbbells, no equipment, core finisher and Lambros’ program.
 - **Icons:** equipment icons on the equipment buttons and next to the weight fields, and body icons with the trained muscles in orange on the muscle-group buttons.
 - New equipment options: cable machine and gym machines.
