@@ -92,7 +92,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.08 · build 20261128.2240</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.08 · build 20261128.2250</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -113,7 +113,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
       <button data-v="city"><i style="background:linear-gradient(#0a0f24,#2b2350 60%,#17171d 61%);box-shadow:inset 0 0 0 30px transparent"></i><span>City night</span></button>
       <button data-v="wall"><i style="background:linear-gradient(#cfd9df,#a8b8a0 30%,#9a5844 31%)"></i><span>Brick wall</span></button>
     </div>
-    <p class="small" style="margin:4px 2px 0">Background photos © Lambros Kazan</p>
+    <p class="small" style="margin:4px 2px 0">Background and model photos © Lambros Kazan</p>
     <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject, background or leaves along the scale. The orange zone is what's sharp.</p>
   </div>
   <aside>
@@ -163,7 +163,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <label for="scene" data-t="scene">Scene</label>
     <select id="scene"><option value="park" data-t="park">Park</option><option value="city" data-t="city">City at night</option><option value="wall" data-t="wall">Brick wall and lights</option><optgroup label="Photos by Lambros Kazan"><option value="colosseum">Colosseum, Rome</option><option value="door">Santorini door (flat wall)</option><option value="cranes">Thessaloniki port at sunset</option><option value="water">Thessaloniki waterfront</option></optgroup></select>
     <label for="subj" data-t="subj">Subject</label>
-    <select id="subj"><option value="adult" data-t="adult">Woman (1.68 m)</option><option value="child" data-t="child">Child (1.20 m)</option></select>
+    <select id="subj"><optgroup label="Photos by Lambros Kazan"><option value="m1">Model 1 · black dress (1.65 m)</option><option value="m2">Model 2 · casual (1.68 m)</option></optgroup><optgroup label="Drawn"><option value="adult" data-t="adult">Woman (1.68 m)</option><option value="child" data-t="child">Child (1.20 m)</option></optgroup></select>
     <label for="shape" data-t="shape">Aperture shape</label>
     <select id="shape"><option value="0" data-t="round">Perfectly round</option><option value="5" data-t="b5">5 blades</option><option value="6" data-t="b6">6 blades</option><option value="7" data-t="b7">7 blades</option><option value="9" data-t="b9">9 blades</option><option value="1" data-t="ring">Mirror lens (ring)</option></select>
     <span class="lab" data-t="rim">Bokeh character</span>
@@ -208,7 +208,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The figure and the first three scenes are drawn.</span> · Background photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.08 (build 20261128.2240) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The drawn figures and the park, city and wall scenes are illustrations.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.08 (build 20261128.2250) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -226,7 +226,7 @@ const SL=[];$('sensor').innerHTML=GROUPS.map(([g,a])=>`<optgroup label="${g}">`+
 const STOPS=[0.95,1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,32,45,64];
 $('nR').max=STOPS.length-1;
 const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
-const DEF={si:4,crop:'native',orient:'l',conv:1,f:85,n:1.8,s:2.6,b:80,fgOn:false,fg:0.9,scene:'colosseum',subj:'adult',shape:9,rim:'soft',coc:1500,lock:false,units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
+const DEF={si:4,crop:'native',orient:'l',conv:1,f:85,n:1.8,s:2.6,b:80,fgOn:false,fg:0.9,scene:'colosseum',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j)S=Object.assign(S,j)}catch(e){}
 S.lang='en';if(S.scene==='photo')S.scene='park';
@@ -407,6 +407,9 @@ function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspect
 ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
  if(IMG.sub){const im=IMG.sub,[a,b]={full:[0,1],waist:[.55,1.02],shoulders:[.76,1.02]}[S.subCut],ps=ppm(S.s),fy=cy+hc*ps,ph=(b-a)*S.subH*ps,pw=ph*im.width/im.height;
   if(S.subCut==='full'){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(W/2,fy,pw*.45,pw*.06,0,0,7);ctx.fill()}ctx.drawImage(im,W/2-pw/2,fy-b*S.subH*ps,pw,ph)}
+ else if(SUBJ[S.subj]){const sj=SUBJ[S.subj],im=subjImg(S.subj);if(im){const ps=ppm(S.s),fyS=cy+hc*ps,ph=sj.h*ps,pw=ph*im.naturalWidth/im.naturalHeight,x0=W/2-sj.fx*pw,y0=fyS-ph;
+   const sub=mk(W,H),sx=sub.getContext('2d');sx.fillStyle='rgba(0,0,0,.22)';sx.beginPath();sx.ellipse(W/2,fyS,pw*.42,pw*.05,0,0,7);sx.fill();sx.imageSmoothingQuality='high';sx.drawImage(im,x0,y0,pw,ph);
+   ctx.drawImage(S.sdep===false?sub:subjectDepth(sub,g,W,H,W/2,y0+sj.fy*ph,ps,1),0,0)}}
  else{const P=ppm(S.s)*sc,fyS=cy+hc*ppm(S.s);
   if(S.sdep===false){person(ctx,W/2,fyS,P)}
   else{const sub=mk(W,H);person(sub.getContext('2d'),W/2,fyS,P);ctx.drawImage(subjectDepth(sub,g,W,H,W/2,fyS-1.635*P,P,sc),0,0)}}
@@ -435,7 +438,9 @@ sv.addEventListener('pointermove',e=>{if(!drag)return;const m=sv._xp,d=m.dmin*Ma
 const end=()=>{if(drag){drag=null;frozen=null;update()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
 
 const IMG={bg:null,sub:null};
-function subjScale(){return IMG.sub?S.subH/1.75:S.subj==='child'?1.2/1.75:1.68/1.75}
+const SUBJ={m1:{f:'subj/model-1.png',h:1.65,fx:.498,fy:.057},m2:{f:'subj/model-2.png',h:1.68,fx:.373,fy:.05}},SIMG={};
+function subjImg(k){if(SIMG[k])return SIMG[k].complete&&SIMG[k].naturalWidth?SIMG[k]:null;const im=new Image();im.onload=()=>schedule();im.src=SUBJ[k].f;SIMG[k]=im;return null}
+function subjScale(){return IMG.sub?S.subH/1.75:SUBJ[S.subj]?SUBJ[S.subj].h/1.75:S.subj==='child'?1.2/1.75:1.68/1.75}
 function loadImg(f,cb){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u}
 // ---------- UI ----------
 function seg(id,key,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn?fn(b.dataset.v):(S[key]=b.dataset.v);update()})}
@@ -503,7 +508,7 @@ fgOn:'Adds leaves close to the lens to show how the foreground blurs.',
 framing:'Sets the subject distance for a standard shot size with the current lens.',
 face:'A tight shot of the face.',portr:'Head and shoulders.',med:'From the waist up.',amer:'From mid-thigh up, the classic western framing.',full:'Head to toe.',
 scene:'The background behind the subject: three drawn scenes and four photos by Lambros Kazan. Picking a photo sets a matching background distance. Night and sunset scenes show bokeh most clearly.',
-subj:'Subject size, used by the framing buttons.',
+subj:'Who stands in front of the camera: two models photographed by Lambros Kazan, or a drawn figure. Their real height is used for framing and scale.',
 shape:'Shape of out-of-focus highlights. Fewer blades give polygons, a mirror lens gives rings.',
 rim:'How out-of-focus highlights look: even, with a smooth fall-off, or with bright edges like a soap bubble.',
 sdep:'Real faces have depth: the ears sit about 8 to 10 cm behind the eyes, the hair and shoulders further back. With the focus on the eyes, a close distance and a wide aperture, they start to blur, just like with a real lens.',

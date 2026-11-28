@@ -27,9 +27,10 @@ First public release.
 
 ## DoF Lab
 
-### 1.08 — build 20261128.2240 (28 Nov 2026)
+### 1.08 — build 20261128.2250 (28 Nov 2026)
 - Scene picker with thumbnails right under the frame, so the photo backgrounds are easy to find.
 - The Colosseum photo is now the default scene.
+- Two real models photographed by Lambros Kazan as subjects (the drawn woman and child are still available). Depth on the subject works on them too.
 
 ### 1.07 — build 20261128.2229 (28 Nov 2026)
 - Depth on the subject: with focus on the eyes, the ears, hair and shoulders blur realistically at close range and wide apertures. Can be turned off.
