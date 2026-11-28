@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.05 — build 20261128.2210 (28 Nov 2026)
+- English only: removed the Greek language option, since much of the photography terminology reads better untranslated.
+
 ### 1.04 — build 20261128.2201 (28 Nov 2026)
 First release on the site (same features as v1.3, now numbered 1.04).
 
@@ -35,4 +38,4 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Cameras from phone sensors to large format, crops, adapters, framing presets and lock framing.
 - Aperture table, focus stacking planner, saved setups and shareable settings codes.
 - Your own background photo and person cut-out.
-- English and Greek, metres and feet.
+- Metres and feet.
