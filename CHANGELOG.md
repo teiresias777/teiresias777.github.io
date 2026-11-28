@@ -27,10 +27,11 @@ First public release.
 
 ## DoF Lab
 
-### 1.06 — build 20261128.2217 (28 Nov 2026)
+### 1.06 — build 20261128.2224 (28 Nov 2026)
 - Explanations on hover for every control, result and table heading (tap the label on phones).
 - New, more realistic subject figure with a soft, calm smile.
 - The “Your own photos” option is hidden for now.
+- Four new photo backgrounds by Lambros Kazan: Colosseum, Santorini door, Thessaloniki port at sunset and Thessaloniki waterfront. Each sets a matching background distance.
 
 ### 1.05 — build 20261128.2210 (28 Nov 2026)
 - English only: removed the Greek language option, since much of the photography terminology reads better untranslated.
