@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps by Lambros</title>
+<meta name="description" content="Free web apps by Lambros: tools for training, photography and music that run in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f26);--ink:light-dark(#10142e,#eef0ff);--mut:light-dark(#555b78,#a7acd0);--line:light-dark(#e1e4f0,#252c5a);--soft:light-dark(#f3f5ff,#141a3d);--blue:#1d34d8;--red:#ff4b2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit}
+header{background:var(--blue);color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+.wrap{max-width:960px;margin:0 auto}
+h1{font:800 clamp(34px,7vw,52px)/1.05 Commissioner,Inter,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+header p{margin:0;max-width:34em;opacity:.92;font-size:17px}
+main{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--blue);outline:none}
+.card h2{font:800 22px/1.15 Commissioner,sans-serif;margin:0}
+.card p{margin:0;color:var(--mut)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;font-size:13px}
+.tag{background:var(--soft);border-radius:999px;padding:3px 10px;font-weight:600}
+.open{font-weight:600;color:var(--blue)}
+.links{display:flex;gap:14px;font-size:14px}
+.support{margin-top:40px;background:var(--soft);border-radius:18px;padding:22px}
+.support h2{font:800 20px Commissioner,sans-serif;margin:0 0 6px}
+.btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 18px;min-height:44px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Apps by Lambros</h1>
+  <p>Free tools that run in your browser, on phone or computer. Nothing to install and no account needed.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>Pocket Coach</h2>
+      <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
+      <div class="meta"><span class="tag">v2.0</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
+      <div class="links"><a class="open" href="pocket-coach/">Open app →</a><a href="pocket-coach/help.html">Help</a></div>
+    </div>
+  </div>
+  <section class="support">
+    <h2>Like these apps?</h2>
+    <p style="margin:0">They are free. If one saves you time, you can buy me a coffee.</p>
+    <a class="btn" href="https://buymeacoffee.com/lambroskazan">☕ Buy me a coffee</a>
+  </section>
+</div></main>
+<footer>© 2026 Lambros · <a href="https://github.com/teiresias777">GitHub</a></footer>
+</body>
+</html>
