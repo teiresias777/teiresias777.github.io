@@ -31,6 +31,15 @@ header p{margin-top:12px}
 section.card{border-bottom:1px solid var(--line);padding:22px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip .ic{width:22px;height:22px;flex:none}.chip .bi{width:24px;height:38px;flex:none;margin:-6px 0}
+label.f.wi{display:flex;align-items:center;gap:10px}.lic .ic{width:26px;height:26px;color:var(--blue);display:block}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-top:4px}
+.pz{text-align:left;font:600 15px Inter,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px}
+.pz small{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.pz.me{border-color:var(--blue)}
+#pick .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 12px}
+#pick .pv{display:flex;gap:12px;align-items:center;margin-top:10px}#pick .pv .fg{width:120px;height:96px;flex:none}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .note{font-size:14px;color:var(--mut);margin:10px 0 0}
@@ -89,21 +98,25 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 <!-- SETUP -->
 <div id="vSetup">
 <header class="band"><div class="wrap">
-  <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%231d34d8%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%227%22%20height%3D%2220%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2237%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4b2b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M46%2025a9%209%200%200%201%200%2014%22/%3E%3Cpath%20d%3D%22M51%2020a16%2016%200%200%201%200%2024%22/%3E%3C/g%3E%3C/svg%3E" alt="" width="56" height="56"><div><span class="ver">v1.01 · build 20261128.2125</span>
+  <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%231d34d8%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%227%22%20height%3D%2220%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2237%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4b2b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M46%2025a9%209%200%200%201%200%2014%22/%3E%3Cpath%20d%3D%22M51%2020a16%2016%200%200%201%200%2024%22/%3E%3C/g%3E%3C/svg%3E" alt="" width="56" height="56"><div><span class="ver">v1.02 · build 20261128.2144</span>
   <h1>Pocket Coach</h1></div></div>
   <p>Pick the equipment you have and what you want to train. The voice calls each exercise, counts your reps and times your rests.</p>
 </div></header>
 <main class="band" style="padding-top:4px"><div class="wrap">
   <div id="ttsWarn" class="warn hidden"></div>
-  <div class="btns" style="margin-top:18px"><button id="bPreset" class="ghost" style="background:var(--blue);color:#fff;border-color:var(--blue)">Lambros’ program: 10 exercises, 3 rounds</button><button id="bLast" class="ghost hidden">Repeat last workout</button></div>
+  <section class="card">
+    <h2>Ready-made programs</h2>
+    <div class="presets" id="presetList"></div>
+    <div class="btns"><button id="bPickOwn" class="ghost" style="background:var(--blue);color:#fff;border-color:var(--blue)">Pick exercises myself</button><button id="bLast" class="ghost hidden">Repeat last workout</button></div>
+  </section>
 
   <section class="card">
     <h2>What equipment do you have?</h2>
     <div class="chips" id="eqChips"></div>
-    <p class="note">Bodyweight exercises are always included.</p>
-    <div id="fDb"><label class="f" for="iDb">Dumbbell weights you have, in kg (comma separated)</label><input type="text" id="iDb" inputmode="decimal" value="4, 6, 8, 10"></div>
-    <div id="fBb"><label class="f" for="iBb">Heaviest barbell load with plates (kg)</label><input type="number" id="iBb" inputmode="decimal" value="40"></div>
-    <div id="fKb"><label class="f" for="iKb">Kettlebell weights in kg (comma separated)</label><input type="text" id="iKb" inputmode="decimal" value="12"></div>
+    <p class="note">Or let the app build one for you: bodyweight exercises are always included.</p>
+    <div id="fDb"><label class="f wi" for="iDb"><span class="lic" data-ic="db"></span>Dumbbell weights you have, in kg (comma separated)</label><input type="text" id="iDb" inputmode="decimal" value="4, 6, 8, 10"></div>
+    <div id="fBb"><label class="f wi" for="iBb"><span class="lic" data-ic="bb"></span>Heaviest barbell load with plates (kg)</label><input type="number" id="iBb" inputmode="decimal" value="40"></div>
+    <div id="fKb"><label class="f wi" for="iKb"><span class="lic" data-ic="kb"></span>Kettlebell weights in kg (comma separated)</label><input type="text" id="iKb" inputmode="decimal" value="12"></div>
   </section>
 
   <section class="card">
@@ -147,15 +160,33 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 </div>
 
 <!-- PLAN -->
+<button id="bPreset_lam" class="hidden"></button>
 <div id="vPlan" class="hidden">
 <main class="band"><div class="wrap">
-  <span class="ver" style="background:var(--soft)">v1.01 · build 20261128.2125</span>
+  <span class="ver" style="background:var(--soft)">v1.02 · build 20261128.2144</span>
   <h1>Your workout</h1>
   <p class="meta" id="planMeta"></p>
   <p class="note" style="margin:0">Tap “Adjust” for sets, reps and weight, or “Swap” for a different exercise.</p>
   <div class="row"><input type="checkbox" id="cCirc"><label for="cCirc">Circuit: one set of every exercise per round</label></div>
   <ol class="plan" id="planList"></ol>
-  <div class="btns"><button class="ghost" id="bBack">← Options</button><button class="ghost" id="bNew">New suggestion</button><button class="ghost" id="bAddC">+ My own exercise</button></div>
+  <div class="btns"><button class="ghost" id="bBack">← Options</button><button class="ghost" id="bNew">New suggestion</button><button class="ghost" id="bPick" style="background:var(--blue);color:#fff;border-color:var(--blue)">+ Add exercise</button><button class="ghost" id="bAddC">+ My own exercise</button></div>
+  <div id="pick" class="warn hidden" style="padding:16px">
+    <h2>Add an exercise</h2>
+    <div class="pg">
+      <div><label class="f" for="pG" style="margin-top:0">Muscle group</label><select id="pG"></select></div>
+      <div><label class="f" for="pQ" style="margin-top:0">Equipment</label><select id="pQ"></select></div>
+    </div>
+    <label class="f" for="pE">Exercise</label><select id="pE"></select>
+    <div class="pv"><svg class="fg" id="pFig" viewBox="0 -26 200 160" aria-hidden="true"></svg><p class="note" id="pCue" style="margin:0"></p></div>
+    <div class="pe">
+      <label>Sets<input type="number" id="pS" min="1" max="10" value="3"></label>
+      <label id="pNL">Reps<input type="number" id="pN" min="1" max="300" value="10"></label>
+      <label id="pKL">Kg (or 10 / 12 / 14)<input type="text" id="pK" inputmode="decimal" style="width:130px" placeholder="—"></label>
+      <label>Rest ″<input type="number" id="pR" min="10" max="600" placeholder="default"></label>
+    </div>
+    <div class="btns"><button class="ghost" id="pAdd" style="background:var(--red);color:#fff;border-color:var(--red)">Add to workout</button><button class="ghost" id="pClose">Done</button></div>
+    <p class="note" id="pMsg" aria-live="polite"></p>
+  </div>
   <div id="cForm" class="warn hidden" style="padding:16px">
     <h2>My own exercise</h2>
     <div id="cSaved"></div>
@@ -208,14 +239,32 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
   </div>
 </div>
 
-<footer>Pocket Coach · v1.01 (build 20261128.2125) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a> · The voice is your device’s built-in voice.</footer>
+<footer>Pocket Coach · v1.02 (build 20261128.2144) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a> · The voice is your device’s built-in voice.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const VERSION='1.01',BUILD='20261128.2125';
-const EQ=[['db','Dumbbells'],['bb','Barbell'],['bench','Bench'],['band','Bands'],['bar','Pull-up bar'],['kb','Kettlebell']];
+const VERSION='1.02',BUILD='20261128.2144';
+const EQ=[['db','Dumbbells'],['bb','Barbell'],['bench','Bench'],['band','Bands'],['bar','Pull-up bar'],['kb','Kettlebell'],['cable','Cable machine'],['machine','Gym machines']];
 const GR=[['legs','Legs & glutes'],['chest','Chest'],['back','Back'],['shoulders','Shoulders'],['arms','Arms'],['core','Abs & core'],['full','Full body']];
+
+const IC=(d)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const EQI={db:IC('<path d="M2.5 9.5v5M5.5 7v10M18.5 7v10M21.5 9.5v5M5.5 12h13"/>'),bb:IC('<path d="M1.5 12h21M5 6.5v11M8 8v8M16 8v8M19 6.5v11"/>'),
+bench:IC('<path d="M3 10.5h18M6 10.5v8M18 10.5v8M3 14h3M18 14h3"/>'),band:IC('<path d="M4 18C6 6 18 6 20 18"/><path d="M2.5 18h3M18.5 18h3"/>'),
+bar:IC('<path d="M2 5h20M6 5v15M18 5v15"/>'),kb:IC('<circle cx="12" cy="15" r="6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>'),
+cable:IC('<path d="M5 3v18M5 4h11l3 3v6"/><rect x="16" y="13" width="6" height="5" rx="1"/>'),machine:IC('<rect x="3" y="3" width="7" height="18" rx="1"/><path d="M10 8h9M10 14h9M19 8v6"/>')};
+function bodyIc(g){
+  const on=k=>g==='full'||k===g?'#ff8a00':'currentColor',op=k=>g==='full'||k===g?1:.32;
+  const P=(k,el)=>`<${el} fill="${on(k)}" opacity="${op(k)}"/>`;
+  const R=(k,x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${on(k)}" opacity="${op(k)}"/>`;
+  const back=g==='back';
+  return `<svg class="bi" viewBox="0 0 30 48" aria-hidden="true"><circle cx="15" cy="5" r="4" fill="currentColor" opacity=".32"/>`+
+   R('neck',13.5,8.5,3,2.5,1)+`<circle cx="8.2" cy="13" r="3.2" fill="${on('shoulders')}" opacity="${op('shoulders')}"/><circle cx="21.8" cy="13" r="3.2" fill="${on('shoulders')}" opacity="${op('shoulders')}"/>`+
+   (back?R('back',9.5,10.5,11,16,3):R('chest',9.5,10.5,11,7.5,2.5)+R('core',10.5,18.6,9,9,2.5))+
+   R('arms',4,15,4,9,2)+R('arms',22,15,4,9,2)+R('arms',3.2,24.6,3.6,8.5,1.8)+R('arms',23.2,24.6,3.6,8.5,1.8)+
+   R('legs',10,28.2,10,4,2)+R('legs',10,31,4.6,10.5,2.2)+R('legs',15.4,31,4.6,10.5,2.2)+R('legs',10.4,42,3.8,6,1.6)+R('legs',15.8,42,3.8,6,1.6)+
+   (back?`<path d="M15 12v13" stroke="currentColor" stroke-width="1" opacity=".5"/>`:'')+`</svg>`;
+}
 const MINS=[20,30,45,60];
 const LV=['Beginner','Intermediate','Advanced'];
 const ORDER=['legs','chest','back','shoulders','arms','core'];
@@ -458,22 +507,22 @@ function figLoop(ts){
     paint(svg,figRun.p,figRun.o,k);return;
   }
   const H=innerHeight;
-  document.querySelectorAll('#planList svg.fg').forEach(svg=>{const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)return;paint(svg,svg.dataset.p,svg.dataset.o,kLoop)});
+  document.querySelectorAll('#planList svg.fg,#pFig[data-p]').forEach(svg=>{const r=svg.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)return;paint(svg,svg.dataset.p,svg.dataset.o,kLoop)});
 }
 requestAnimationFrame(figLoop);
 
 // ---- state ----
 const st={eq:new Set(['db']),gr:new Set(['chest']),min:30,lv:1};
-let plan=[],circuit=false;
+let plan=[],circuit=false,autoBuilt=false;
 const store={get(){try{return JSON.parse(localStorage.getItem('coach-v1')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('coach-v1',JSON.stringify(v))}catch(e){}}};
 
 function chips(el,items,isOn,onTap){
-  el.innerHTML=items.map(([v,l])=>`<button class="chip" data-v="${v}" aria-pressed="${isOn(v)}">${l}</button>`).join('');
+  el.innerHTML=items.map(([v,l,ic])=>`<button class="chip" data-v="${v}" aria-pressed="${isOn(v)}">${ic||''}${l}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;onTap(b.dataset.v);renderSetup();save()};
 }
 function renderSetup(){
-  chips($('eqChips'),EQ,v=>st.eq.has(v),v=>st.eq.has(v)?st.eq.delete(v):st.eq.add(v));
-  chips($('grChips'),GR,v=>st.gr.has(v),v=>{
+  chips($('eqChips'),EQ.map(([v,l])=>[v,l,EQI[v]]),v=>st.eq.has(v),v=>st.eq.has(v)?st.eq.delete(v):st.eq.add(v));
+  chips($('grChips'),GR.map(([v,l])=>[v,l,bodyIc(v)]),v=>st.gr.has(v),v=>{
     if(v==='full'){st.gr.clear();st.gr.add('full')}else{st.gr.delete('full');st.gr.has(v)?st.gr.delete(v):st.gr.add(v)}
   });
   chips($('minChips'),MINS.map(m=>[m,m+' min']),v=>+v===st.min,v=>st.min=+v);
@@ -506,7 +555,7 @@ $('sTempo').value='3';$('sRestSet').value='90';$('sRestEx').value='90';
 const kgList=s=>String(s||'').split(/[,;\s]+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>0).sort((a,b)=>a-b);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function pickKg(e){
-  if(!e.w)return null;
+  if(!e.w||e.q.includes('cable')||e.q.includes('machine'))return null;
   const f=clamp({l:.3,m:.55,h:.85}[e.w]+[-.2,0,.1][st.lv],0,1);
   if(e.q.includes('bb')){const m=parseFloat($('iBb').value)||20;return Math.max(10,Math.round(m*clamp(f,.35,1)/2.5)*2.5)}
   const L=kgList(e.q.includes('kb')?$('iKb').value:$('iDb').value);
@@ -558,7 +607,8 @@ const mm=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 function renderPlan(){
   $('cCirc').checked=circuit;
   const m=Math.round(planSec()/60);
-  $('planMeta').textContent=`${plan.length} exercises${circuit?' · '+rounds()+' rounds':''} · about ${m} min`+(m<st.min*.7?` · Only a few exercises match this equipment. Add a muscle group or equipment, or raise the sets.`:'');
+  if(!plan.length){$('planMeta').textContent='No exercises yet. Tap “+ Add exercise” to choose from the library.'}else
+  $('planMeta').textContent=`${plan.length} exercises${circuit?' · '+rounds()+' rounds':''} · about ${m} min`+(autoBuilt&&m<st.min*.7?` · Only a few exercises match this equipment. Add a muscle group or equipment, or raise the sets.`:'');
   $('planList').innerHTML=plan.map((it,i)=>`<li>${figSvg(it)}
     <div class="pn">${esc(it.n)}</div><div class="pm">${scheme(it)}</div>
     <div class="pe hidden" id="pe${i}">
@@ -585,12 +635,12 @@ $('planList').addEventListener('change',e=>{
   $('planMeta').textContent=`${plan.length} exercises · about ${Math.round(planSec()/60)} min`;
 });
 function show(v){['vSetup','vPlan','vDone'].forEach(x=>$(x).classList.toggle('hidden',x!==v));$('run').classList.add('hidden');document.querySelector('footer').classList.remove('hidden');scrollTo(0,0)}
-$('bBuild').onclick=()=>{save();circuit=false;build();if(!plan.length){return}renderPlan();show('vPlan')};
+$('bBuild').onclick=()=>{save();circuit=false;build();autoBuilt=true;if(!plan.length){return}renderPlan();show('vPlan')};
 $('bNew').onclick=()=>{build();renderPlan()};
 $('bBack').onclick=()=>show('vSetup');
 $('bLast').onclick=()=>{const s=store.get();if(s&&s.last){plan=s.last;circuit=!!s.lastCirc;renderPlan();show('vPlan')}};
 $('cCirc').onchange=()=>{circuit=$('cCirc').checked;renderPlan()};
-$('bPreset').onclick=()=>{plan=PRESET.map(x=>({side:false,reps:0,hold:0,kg:null,...JSON.parse(JSON.stringify(x))}));circuit=true;renderPlan();show('vPlan')};
+$('bPreset_lam').onclick=()=>{plan=PRESET.map(x=>({side:false,reps:0,hold:0,kg:null,...JSON.parse(JSON.stringify(x))}));circuit=true;renderPlan();show('vPlan')};
 $('bHome').onclick=()=>show('vSetup');
 $('bAgain').onclick=()=>{renderPlan();show('vPlan')};
 
@@ -785,6 +835,7 @@ function go(i){
 function tick(){$('rClock').textContent=mm((Date.now()-startT)/1000)}
 function stopClock(){clearInterval(clockT);clockT=null}
 $('bStart').onclick=()=>{
+  if(!plan.length){openPick();return}
   if(TTS){speechSynthesis.cancel();speechSynthesis.speak(utter(' '))}
   o=opt();save({last:plan,lastCirc:circuit});buildSteps();
   $('vPlan').classList.add('hidden');document.querySelector('footer').classList.add('hidden');$('run').classList.remove('hidden');
@@ -804,6 +855,204 @@ $('bPrev').onclick=()=>{
 };
 $('bPlus').onclick=()=>{restLeft+=15};
 $('bEnd').onclick=()=>{gen++;paused=false;if(TTS)speechSynthesis.cancel();stopClock();wakeOff();show('vPlan')};
+
+// [name, group, equipment(+), compound, load, reps, holdSec, perSide, sketch, cue]
+const NEWEX=[
+['Front squat','legs','bb',1,'h',8,0,0,'squat','Bar resting on the front of your shoulders, elbows high, squat down with an upright chest.'],
+['Barbell hip thrust','legs','bb+bench',1,'h',10,0,0,'thrust','Upper back on the bench, bar over your hips, drive up and squeeze your glutes.'],
+['Walking lunge','legs','db',1,'m',10,0,1,'lunge','Step forward into a lunge, then bring the back foot through into the next step.'],
+['Dumbbell step-up','legs','db+bench',1,'m',10,0,1,'lunge','Step up onto the bench with one foot, stand tall, then step down with control.'],
+['Barbell sumo deadlift','legs','bb',1,'h',6,0,0,'sumo','Wide stance, hands inside your knees, flat back, stand up by pushing the floor away.'],
+['Barbell deadlift','legs','bb',1,'h',5,0,0,'hinge','Bar over mid-foot, flat back, push through your legs and stand tall. Lower with control.'],
+['Dumbbell sumo squat','legs','db',1,'h',12,0,0,'sumo','Wide stance, toes out, hold one dumbbell between your legs and squat straight down.'],
+['Jump squat','legs','',1,'',10,0,0,'squat','Squat down, then jump as high as you can and land softly into the next rep.'],
+['Side lunge','legs','',1,'',10,0,1,'lunge','Step wide to one side, sit back into that hip with the other leg straight.'],
+['Single-leg Romanian deadlift','legs','db',0,'m',10,0,1,'hinge','Balance on one leg, hinge forward as the other leg lifts behind you, keep your back flat.'],
+['Leg press','legs','machine',1,'h',12,0,0,'squat','Feet shoulder-width on the plate, lower until your knees reach 90 degrees, press without locking out.'],
+['Leg extension','legs','machine',0,'m',12,0,0,'','Sit tall, straighten your knees fully, squeeze, then lower slowly.'],
+['Lying leg curl','legs','machine',0,'m',12,0,0,'','Curl your heels toward your glutes, pause, then lower slowly.'],
+['Cable pull-through','legs','cable',0,'m',12,0,0,'hinge','Rope between your legs, hinge back, then snap your hips forward to stand.'],
+['Barbell good morning','legs','bb',0,'l',10,0,0,'hinge','Bar on your upper back, soft knees, hinge forward with a flat back and stand up.'],
+['Kettlebell deadlift','legs','kb',1,'h',12,0,0,'hinge','Kettlebell between your feet, hinge down with a flat back and stand up tall.'],
+['Donkey kick','legs','',0,'',15,0,1,'','On hands and knees, kick one heel up toward the ceiling and squeeze your glute.'],
+['Incline dumbbell press','chest','db+bench',1,'h',10,0,0,'bench','Bench at about 30 degrees, lower the dumbbells to your upper chest and press up.'],
+['Incline barbell press','chest','bb+bench',1,'h',8,0,0,'bench','Bench inclined, lower the bar to your upper chest and press it back up.'],
+['Decline push-up','chest','',1,'',10,0,0,'pushup','Feet up on a bench or chair, hands on the floor, lower your chest and push up.'],
+['Incline push-up','chest','',1,'',12,0,0,'pushup','Hands on a bench or table, body straight, lower your chest to the edge and push up.'],
+['Wide push-up','chest','',1,'',10,0,0,'pushup','Hands wider than your shoulders, lower your chest between them and push up.'],
+['Incline dumbbell fly','chest','db+bench',0,'l',12,0,0,'fly','On an incline bench, open your arms wide with soft elbows, then bring them together.'],
+['Dumbbell squeeze press','chest','db+bench',1,'m',12,0,0,'bench','Press the dumbbells together over your chest the whole time as you press up and down.'],
+['Single-arm dumbbell bench press','chest','db+bench',1,'h',10,0,1,'bench','One dumbbell, brace your core so you stay flat, press up and lower slowly.'],
+['Cable crossover','chest','cable',0,'m',12,0,0,'front','Step forward, soft elbows, bring the handles together in front of your chest.'],
+['Cable chest press','chest','cable',1,'m',12,0,0,'front','Handles at chest height, press forward until your arms are straight, return slowly.'],
+['Machine chest press','chest','machine',1,'m',12,0,0,'front','Back against the pad, press the handles forward, then let them come back slowly.'],
+['Pec deck','chest','machine',0,'m',12,0,0,'','Elbows slightly bent, bring the pads together in front of you and squeeze your chest.'],
+['Band chest fly','chest','band',0,'',15,0,0,'front','Band behind your back, arms wide, bring your hands together in front of your chest.'],
+['Close-grip bench press','chest','bb+bench',1,'h',8,0,0,'bench','Hands shoulder-width, elbows close to your body, lower to your lower chest and press.'],
+['Svend press','chest','db',0,'l',12,0,0,'front','Press a dumbbell between your palms and push it straight out from your chest.'],
+['Kettlebell floor press','chest','kb',1,'m',10,0,1,'floor','Lying on the floor, press the kettlebell up and lower until your elbow touches.'],
+['Clap push-up','chest','',1,'',6,0,0,'pushup','Push up explosively so your hands leave the floor, clap, and land softly.'],
+['Archer push-up','chest','',1,'',6,0,1,'pushup','Hands wide, shift your weight to one arm as you lower, keeping the other arm straight.'],
+['Chin-up','back','bar',1,'',8,0,0,'pullup','Palms facing you, pull until your chin clears the bar, lower all the way down.'],
+['Inverted row','back','bar',1,'',10,0,0,'','Hang under a low bar or sturdy table, body straight, pull your chest up to it.'],
+['Renegade row','back','db',1,'m',8,0,1,'pushup','In a push-up position on dumbbells, row one dumbbell to your hip without twisting.'],
+['Chest-supported dumbbell row','back','db+bench',1,'m',10,0,0,'','Lie face down on an incline bench and row both dumbbells to your sides.'],
+['Pendlay row','back','bb',1,'h',6,0,0,'row','Back flat and parallel to the floor, pull the bar from the floor to your belly each rep.'],
+['T-bar row','back','bb',1,'h',8,0,0,'row','Straddle the bar, hinge forward and pull the handle to your chest.'],
+['Kettlebell row','back','kb',1,'m',10,0,1,'row1','Support yourself with one hand, row the kettlebell to your hip.'],
+['Dumbbell shrug','back','db',0,'h',15,0,0,'','Arms straight, lift your shoulders toward your ears, pause, lower slowly.'],
+['Barbell shrug','back','bb',0,'h',12,0,0,'','Hold the bar in front of your thighs and shrug your shoulders straight up.'],
+['Lat pulldown','back','cable',1,'m',10,0,0,'pullup','Pull the bar to your upper chest, elbows down and back, then let it rise slowly.'],
+['Seated cable row','back','cable',1,'m',12,0,0,'','Sit tall, pull the handle to your belly and squeeze your shoulder blades.'],
+['Straight-arm pulldown','back','cable',0,'l',12,0,0,'','Arms straight, sweep the bar down to your thighs using your back.'],
+['Face pull','back','cable',0,'l',15,0,0,'revfly','Pull the rope toward your face, elbows high, hands apart at the end.'],
+['Band face pull','back','band',0,'',15,0,0,'revfly','Band anchored at face height, pull toward your face with your elbows high.'],
+['Band pull-apart','back','band',0,'',15,0,0,'lateral','Arms straight in front, pull the band apart until it touches your chest.'],
+['Bodyweight good morning','back','',0,'',15,0,0,'hinge','Hands behind your head, hinge forward with a flat back and stand up.'],
+['Bird dog','back','',0,'',10,0,1,'','On hands and knees, reach one arm forward and the opposite leg back, hold, switch.'],
+['Dumbbell deadlift','back','db',1,'h',10,0,0,'hinge','Dumbbells at your sides, hinge and bend your knees to lower them, then stand tall.'],
+['Rack pull','back','bb',1,'h',6,0,0,'hinge','Bar on blocks or a rack at knee height, pull it up by driving your hips forward.'],
+['Prone Y-raise','back','',0,'',12,0,0,'superman','Lying face down, lift your arms in a Y shape with thumbs up, pause, lower.'],
+['Bench-supported dumbbell row','back','db+bench',1,'h',10,0,1,'row1','Hand and knee on the bench, pull the dumbbell toward your hip, elbow close to your body.'],
+['Assisted pull-up','back','bar',1,'',8,0,0,'pullup','With help from a chair or band, pull with your back and lower slowly.'],
+['Seated dumbbell shoulder press','shoulders','db+bench',1,'m',10,0,0,'press','Sit tall against the bench, press the dumbbells from ear height to overhead.'],
+['Push press','shoulders','bb',1,'h',6,0,0,'press','Dip your knees slightly, then drive the bar overhead using your legs.'],
+['Landmine press','shoulders','bb',1,'m',10,0,1,'press','One end of the bar in a corner, press the other end up and forward with one arm.'],
+['Barbell upright row','shoulders','bb',0,'l',10,0,0,'','Pull the bar up along your body to chest height, elbows leading.'],
+['Dumbbell upright row','shoulders','db',0,'l',12,0,0,'','Pull the dumbbells up along your body to chest height, elbows leading.'],
+['Cable lateral raise','shoulders','cable',0,'l',12,0,1,'lateral','Handle in the far hand, raise your arm out to the side to shoulder height.'],
+['Seated rear delt fly','shoulders','db+bench',0,'l',12,0,0,'revfly','Sit at the end of the bench, lean forward and raise the dumbbells out to the sides.'],
+['Kettlebell press','shoulders','kb',1,'m',8,0,1,'press','Kettlebell at your shoulder, press it straight overhead, lower with control.'],
+['Bottoms-up kettlebell press','shoulders','kb',1,'l',6,0,1,'press','Hold the kettlebell upside down by the handle and press it overhead slowly.'],
+['Band overhead press','shoulders','band',1,'',12,0,0,'press','Stand on the band, press the handles from your shoulders to overhead.'],
+['Band front raise','shoulders','band',0,'',12,0,0,'front','Stand on the band, raise your straight arms in front to shoulder height.'],
+['Lu raise','shoulders','db',0,'l',10,0,0,'lateral','Light dumbbells, raise your arms out to the sides and all the way overhead.'],
+['Machine shoulder press','shoulders','machine',1,'m',10,0,0,'press','Sit tall, press the handles overhead, lower slowly.'],
+['Reverse pec deck','shoulders','machine',0,'l',12,0,0,'','Face the pad, open your arms back until they are in line with your body.'],
+['Wall handstand hold','shoulders','',0,'',0,20,0,'','Kick up into a handstand against the wall, arms straight, hold.'],
+['Plank shoulder tap','shoulders','',0,'',20,0,0,'pushup','In a high plank, tap each shoulder with the opposite hand without rocking your hips.'],
+['Z press','shoulders','bb',1,'m',6,0,0,'press','Sit on the floor with legs straight and press the bar overhead without leaning back.'],
+['EZ-bar biceps curl','arms','bb',0,'m',10,0,0,'curl','Elbows pinned to your sides, curl the EZ bar without leaning back.'],
+['Incline dumbbell curl','arms','db+bench',0,'l',10,0,0,'curl','Lie back on an incline bench, arms hanging, curl the dumbbells up slowly.'],
+['Zottman curl','arms','db',0,'l',10,0,0,'curl','Curl up with palms up, turn your palms down at the top and lower slowly.'],
+['Spider curl','arms','db+bench',0,'l',12,0,0,'curl','Lie face down on an incline bench, arms hanging, curl the dumbbells up.'],
+['Preacher curl','arms','bb+bench',0,'l',10,0,0,'curl','Upper arms on a pad or bench back, curl the bar up and lower all the way.'],
+['Reverse curl','arms','bb',0,'l',12,0,0,'curl','Palms down, curl the bar up keeping your elbows still.'],
+['Cross-body hammer curl','arms','db',0,'m',10,0,1,'curl','Curl the dumbbell across your body toward the opposite shoulder.'],
+['Cable curl','arms','cable',0,'m',12,0,0,'curl','Face the cable, elbows at your sides, curl the bar up and squeeze.'],
+['Drag curl','arms','bb',0,'l',10,0,0,'curl','Drag the bar up along your body, elbows moving back.'],
+['Kettlebell curl','arms','kb',0,'m',12,0,0,'curl','Hold the kettlebell by the horns and curl it up to your chest.'],
+['EZ-bar skull crusher','arms','bb+bench',0,'l',10,0,0,'bench','Lying on the bench, lower the bar toward your forehead by bending your elbows, then extend.'],
+['Dumbbell skull crusher','arms','db+bench',0,'l',12,0,0,'bench','Lying on the bench, lower the dumbbells beside your head by bending your elbows, then extend.'],
+['Diamond push-up','arms','',1,'',8,0,0,'pushup','Hands together under your chest in a diamond shape, lower and push up.'],
+['Bench dip','arms','bench',1,'',12,0,0,'dips','Hands on the bench behind you, lower by bending your elbows, then push up.'],
+['Cable triceps pushdown','arms','cable',0,'m',12,0,0,'','Elbows at your sides, push the bar down until your arms are straight.'],
+['Cable overhead triceps extension','arms','cable',0,'m',12,0,0,'ohtri','Facing away from the cable, extend the rope overhead until your arms are straight.'],
+['Band triceps pushdown','arms','band',0,'',15,0,0,'','Band anchored high, elbows at your sides, push down until your arms are straight.'],
+['Tate press','arms','db+bench',0,'l',12,0,0,'bench','Lying with dumbbells over your chest, bend your elbows out so the dumbbells touch your chest, then extend.'],
+['Wrist curl','arms','db',0,'l',15,0,0,'','Forearms on your thighs, palms up, curl the dumbbells with your wrists only.'],
+['Reverse wrist curl','arms','db',0,'l',15,0,0,'','Forearms on your thighs, palms down, lift the dumbbells with your wrists only.'],
+['Farmer carry','arms','db',0,'h',0,40,0,'','Heavy dumbbells at your sides, stand tall and walk with short steps.'],
+['Bicycle crunch','core','',0,'',20,0,0,'crunch','On your back, bring each elbow toward the opposite knee in turn.'],
+['Reverse crunch','core','',0,'',15,0,0,'legraise','On your back, knees bent, curl your hips off the floor toward your chest.'],
+['Hollow body hold','core','',0,'',0,30,0,'legraise','On your back, lift your shoulders and legs off the floor, lower back pressed down, hold.'],
+['V-up','core','',0,'',10,0,0,'crunch','Lift your legs and upper body together to touch your toes, lower with control.'],
+['Sit-up','core','',0,'',15,0,0,'crunch','Knees bent, feet down, sit all the way up and lower slowly.'],
+['Flutter kicks','core','',0,'',0,30,0,'legraise','On your back, legs straight and low, kick them up and down in small fast moves.'],
+['Toe touches','core','',0,'',15,0,0,'legraise','Legs straight up, reach your hands toward your toes by lifting your shoulders.'],
+['Plank up-down','core','',0,'',10,0,0,'pushup','Go from forearm plank to high plank one arm at a time, and back down.'],
+['Hanging leg raise','core','bar',0,'',8,0,0,'kneeraise','Hang from the bar and raise your straight legs as high as you can without swinging.'],
+['Weighted crunch','core','db',0,'l',15,0,0,'crunch','Hold a dumbbell on your chest and crunch up.'],
+['Dumbbell side bend','core','db',0,'m',12,0,1,'','Dumbbell in one hand, bend sideways toward it, then come back up using your obliques.'],
+['Cable woodchop','core','cable',0,'m',12,0,1,'','Pull the handle diagonally across your body from high to low, turning your torso.'],
+['Pallof press','core','band',0,'',10,0,1,'front','Band anchored at your side, press it straight out and resist the twist.'],
+['Heel taps','core','',0,'',20,0,0,'crunch','Shoulders lifted, reach side to side to tap your heels.'],
+['Plank shoulder taps','core','',0,'',20,0,0,'plankF','In a plank, tap one shoulder at a time while keeping your hips still.'],
+['Bear crawl hold','core','',0,'',0,30,0,'','On hands and toes with knees just off the floor, back flat, hold.'],
+['Windshield wipers','core','',0,'',10,0,0,'legraise','On your back, legs up, lower them to one side and then the other.'],
+['Kettlebell windmill','core','kb',0,'l',6,0,1,'','Kettlebell overhead, push your hip out and reach down to your foot, eyes on the bell.'],
+['Glute bridge march','core','',0,'',16,0,0,'bridge','Hold a glute bridge and lift one knee at a time.'],
+['Cable crunch','core','cable',0,'m',15,0,0,'','Kneel facing the cable, rope by your head, crunch down using your abs.']
+];
+
+NEWEX.forEach(([n,g,q,k,w,r,sec,side,pp,c])=>{if(DB.some(e=>e.n===n))return;const qq=q?q.split('+'):[];
+  DB.push({n,g,q:qq,k,w:w||undefined,r:r||undefined,s:sec||undefined,side:side?1:undefined,p:pp||undefined,o:qq.includes('db')?'db':qq.includes('bb')?'bb':qq.includes('kb')?'kb':'',c})});
+const byName=n=>DB.find(e=>e.n===n);
+// [name, sets, reps or hold seconds, kg (optional, number or array)]
+const PRESETS=[
+ {id:'lambros',t:'Lambros’ program',d:'10 exercises · 3 rounds · circuit',circ:1,lam:1},
+ {id:'arn1',t:'Arnold-style chest & back',d:'Classic golden-era split, day 1',items:[['Barbell bench press',4,10],['Pull-up',4,8],['Incline dumbbell press',4,10],['Bent-over barbell row',4,10],['Dumbbell chest fly',3,12],['Dumbbell pullover',3,12]]},
+ {id:'arn2',t:'Arnold-style shoulders & arms',d:'Classic golden-era split, day 2',items:[['Barbell overhead press',4,10],['Lateral raise',4,12],['Bent-over reverse fly',3,12],['Barbell biceps curl',4,10],['EZ-bar skull crusher',4,10],['Incline dumbbell curl',3,10],['Overhead triceps extension',3,12]]},
+ {id:'arn3',t:'Arnold-style legs',d:'Classic golden-era split, day 3',items:[['Barbell back squat',5,10],['Front squat',3,8],['Barbell Romanian deadlift',4,10],['Walking lunge',3,12],['Calf raise',5,15]]},
+ {id:'push',t:'Push day',d:'Chest, shoulders, triceps',items:[['Dumbbell bench press',4,10],['Incline dumbbell press',3,10],['Dumbbell shoulder press',3,10],['Lateral raise',3,12],['Overhead triceps extension',3,12],['Push-up',2,12]]},
+ {id:'pull',t:'Pull day',d:'Back, rear shoulders, biceps',items:[['Pull-up',4,8],['One-arm dumbbell row',3,10],['Bent-over dumbbell row',3,10],['Bent-over reverse fly',3,12],['Hammer curl',3,10],['Dumbbell biceps curl',3,10]]},
+ {id:'legs',t:'Leg day',d:'Quads, hamstrings, glutes, calves',items:[['Dumbbell goblet squat',4,10],['Dumbbell Romanian deadlift',4,10],['Bulgarian split squat',3,10],['Dumbbell hip thrust',3,12],['Single-leg calf raise',3,15],['Wall sit',2,45]]},
+ {id:'5x5',t:'5×5 strength',d:'Three big lifts, heavy and simple',items:[['Barbell back squat',5,5],['Barbell bench press',5,5],['Bent-over barbell row',5,5]]},
+ {id:'dbfull',t:'Full body with dumbbells',d:'Home workout · 3 rounds · circuit',circ:1,items:[['Dumbbell goblet squat',3,12],['Dumbbell floor press',3,10],['Bent-over dumbbell row',3,10],['Dumbbell shoulder press',3,10],['Dumbbell Romanian deadlift',3,10],['Dumbbell biceps curl',3,10],['Plank',3,30]]},
+ {id:'bw',t:'No equipment',d:'Bodyweight only · 3 rounds · circuit',circ:1,items:[['Squat',3,15],['Push-up',3,10],['Reverse lunge',3,10],['Superman',3,12],['Pike push-up',3,8],['Chair dip',3,10],['Glute bridge',3,15],['Mountain climber',3,30]]},
+ {id:'core',t:'Core finisher',d:'Abs and core · 3 rounds · short rests',circ:1,rest:30,items:[['Crunch',3,15],['Bicycle crunch',3,20],['Lying leg raise',3,12],['Side plank',3,30],['Dead bug',3,10],['Plank',3,40]]}
+];
+function renderPresets(){
+  $('presetList').innerHTML=PRESETS.map(x=>`<button class="pz${x.lam?' me':''}" data-pz="${x.id}">${x.t}<small>${x.d}</small></button>`).join('');
+}
+$('presetList').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;loadPreset(b.dataset.pz)});
+function loadPreset(id){
+  autoBuilt=false;
+  const x=PRESETS.find(p=>p.id===id);if(!x)return;
+  if(x.lam){$('bPreset_lam').click();return}
+  plan=[];
+  x.items.forEach(([n,sets,num,kg])=>{const e=byName(n);if(!e)return;const it=mk(e);it.sets=sets;
+    if(e.s){it.hold=num;it.reps=0}else{it.reps=num;it.hold=0}
+    if(Array.isArray(kg))it.kgs=kg;else if(kg!=null)it.kg=kg;
+    if(x.rest)it.rest=x.rest;plan.push(it)});
+  circuit=!!x.circ;renderPlan();show('vPlan');
+}
+// ---- picker ----
+const GRN=Object.fromEntries(GR);
+function pickList(){
+  const g=$('pG').value,q=$('pQ').value;
+  return DB.filter(e=>(g==='all'||e.g===g)&&(q==='all'||(q==='mine'?e.q.every(x=>st.eq.has(x)):q==='bw'?!e.q.length:e.q.includes(q))))
+    .sort((a,b)=>ORDER.indexOf(a.g)-ORDER.indexOf(b.g)||a.n.localeCompare(b.n));
+}
+function fillPick(){
+  const L=pickList(),g=$('pG').value,keep=$('pE').value;
+  if(!L.length){$('pE').innerHTML='<option value="">No exercises match</option>';pickSel();return}
+  if(g==='all'){$('pE').innerHTML=ORDER.map(gg=>{const xs=L.filter(e=>e.g===gg);return xs.length?`<optgroup label="${GRN[gg]}">${xs.map(e=>`<option>${esc(e.n)}</option>`).join('')}</optgroup>`:''}).join('')}
+  else $('pE').innerHTML=L.map(e=>`<option>${esc(e.n)}</option>`).join('');
+  if(L.some(e=>e.n===keep))$('pE').value=keep;
+  pickSel();
+}
+function pickSel(){
+  const e=byName($('pE').value);const f=$('pFig');
+  if(!e){f.style.display='none';$('pCue').textContent='';return}
+  const it=mk(e);
+  $('pS').value=it.sets;$('pN').value=it.hold||it.reps;$('pNL').firstChild.textContent=it.hold?'Seconds':(e.side?'Reps per side':'Reps');
+  $('pK').value=it.kg!=null?it.kg:'';$('pKL').style.display=e.w||e.q.some(x=>['db','bb','kb','cable','machine'].includes(x))?'':'none';
+  $('pCue').textContent=e.c||'';
+  if(e.p&&FIG.T[e.p]){f.style.display='';f.dataset.p=e.p;f.dataset.o=e.o||''}else{f.style.display='none';f.removeAttribute('data-p')}
+}
+function openPick(){
+  if(!$('pG').options.length){
+    $('pG').innerHTML='<option value="all">All muscle groups</option>'+GR.filter(x=>x[0]!=='full').map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+    $('pQ').innerHTML='<option value="all">All equipment</option><option value="mine">Only what I ticked</option><option value="bw">Bodyweight only</option>'+EQ.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  }
+  $('pick').classList.remove('hidden');$('cForm').classList.add('hidden');$('pMsg').textContent='';fillPick();
+  $('pick').scrollIntoView({block:'nearest'});
+}
+$('pG').onchange=fillPick;$('pQ').onchange=fillPick;$('pE').onchange=pickSel;
+$('bPick').onclick=()=>$('pick').classList.contains('hidden')?openPick():$('pick').classList.add('hidden');
+$('pClose').onclick=()=>$('pick').classList.add('hidden');
+$('pAdd').onclick=()=>{
+  const e=byName($('pE').value);if(!e)return;const it=mk(e);
+  it.sets=Math.max(1,Math.round(+$('pS').value||it.sets));const n=Math.max(1,Math.round(+$('pN').value||1));
+  if(e.s){it.hold=n;it.reps=0}else{it.reps=n;it.hold=0}
+  const kv=$('pK').value.trim();
+  if(kv.includes('/')){const L=kv.split('/').map(x=>parseFloat(x.replace(',','.'))).filter(x=>x>=0);if(L.length){it.kgs=L;it.kg=null}}
+  else if(kv!==''){const v=parseFloat(kv.replace(',','.'));if(v>=0)it.kg=v}else it.kg=null;
+  const r=$('pR').value;if(r!=='')it.rest=Math.max(10,Math.round(+r));
+  plan.push(it);renderPlan();$('pMsg').textContent=`Added: ${e.n}. Pick another or tap Done.`;
+};
+$('bPickOwn').onclick=()=>{autoBuilt=false;plan=[];circuit=false;renderPlan();show('vPlan');openPick()};
 
 // ---- custom exercises ----
 const customs=()=>((store.get()||{}).custom)||[];
@@ -831,7 +1080,8 @@ $('cOk').onclick=()=>{
   $('cForm').classList.add('hidden');
 };
 
-load();renderSetup();
+document.querySelectorAll('.lic').forEach(x=>x.innerHTML=EQI[x.dataset.ic]);
+load();renderSetup();renderPresets();
 }
 </script>
 </body>

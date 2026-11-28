@@ -8,7 +8,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 
 | App | Version | What it does | Link |
 |---|---|---|---|
-| Pocket Coach | 1.01 (build 20261128.2125) | Voice coach for strength training: builds a workout from your equipment, counts reps and times rests | [Open](https://teiresias777.github.io/pocket-coach/) · [Help](https://teiresias777.github.io/pocket-coach/help.html) |
+| Pocket Coach | 1.02 (build 20261128.2144) | Voice coach for strength training: builds a workout from your equipment, counts reps and times rests | [Open](https://teiresias777.github.io/pocket-coach/) · [Help](https://teiresias777.github.io/pocket-coach/help.html) |
 
 ## Structure
 
