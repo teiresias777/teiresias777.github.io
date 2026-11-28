@@ -77,12 +77,25 @@ PL.sensors=el=>{
   $('c12').textContent=`${S[i][0]} · ${S[i][1]} · crop ×${S[i][4]} · a 35 mm lens looks like ${Math.round(35*S[i][4])} mm on full frame`};segOn('s12',v=>set(+v));set(1)};
 
 PL.focal=el=>{
- const F=[[16,'16 mm'],[24,'24 mm'],[35,'35 mm'],[50,'50 mm'],[85,'85 mm'],[135,'135 mm'],[200,'200 mm'],[400,'400 mm'],[800,'800 mm']];
- el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#000"><img src="${IMG.books}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.35"><div id="fF" style="position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px rgba(0,0,0,.3);background:url('${IMG.books}') center/100% 100%;transition:all .25s"></div></div>
- <div style="margin-top:12px">${seg('sF',F,16)}</div><p class="cap" id="cF"></p>
- <p class="cap"><b>Plate</b> · From the same spot, each focal length shows a smaller part of the scene. The full picture is a 16 mm view. Photo © Lambros Kazan</p>`;
- const set=f=>{const k=16/f,e=$('fF');e.style.width=k*100+'%';e.style.height=k*100+'%';e.style.left=(1-k)*50+'%';e.style.top=(1-k)*50+'%';e.style.backgroundSize=`${100/k}% ${100/k}%`;
-  const ang=2*Math.atan(18/f)*180/Math.PI;$('cF').textContent=`${f} mm on full frame · horizontal angle of view ${ang.toFixed(0)}° · ${f<35?'wide-angle':f<=60?'normal':f<=135?'short telephoto':f<=300?'telephoto':'super-telephoto'}`};segOn('sF',v=>set(+v));set(16)};
+ const F=[16,24,35,50,85,135,200,400,800];
+ el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#000"><img src="${IMG.colosseum}" alt="The Colosseum photographed at 16 mm" style="width:100%;height:100%;object-fit:cover;display:block"><svg id="fR" viewBox="0 0 300 200" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+ <div style="margin-top:12px">${seg('sF',F.map(f=>[f,f+' mm']),35)}</div>
+ <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Angle of view from above" style="margin-top:10px"><g id="fFan"></g><rect x="10" y="78" width="26" height="16" rx="3" fill="#16161a"/><text x="24" y="112" text-anchor="middle" font-size="12" fill="#5c5f66">camera</text></svg>
+ <p class="cap" id="cF"></p>
+ <p class="cap"><b>Plate</b> · The photo is a 16 mm view. Each frame shows what a longer lens records from the same spot; below, the angle of view seen from above. Photo © Lambros Kazan</p>`;
+ const ang=f=>2*Math.atan(18/f),set=f=>{f=+f;let r='';for(const x of F){const k=16/x,w=300*k,h=200*k,on=x===f;if(x===16)continue;r+=`<rect x="${150-w/2}" y="${100-h/2}" width="${Math.max(w,on?3:1.5)}" height="${Math.max(h,on?2:1)}" fill="none" stroke="${on?'#fff':'rgba(255,255,255,.45)'}" stroke-width="${on?2:.8}" vector-effect="non-scaling-stroke"/>`}
+  if(f>16){const k=16/f,x0=150-150*k,y0=100-100*k,x1=150+150*k,y1=100+100*k,d='rgba(0,0,0,.5)';r=`<rect x="0" y="0" width="300" height="${y0}" fill="${d}"/><rect x="0" y="${y1}" width="300" height="${200-y1}" fill="${d}"/><rect x="0" y="${y0}" width="${x0}" height="${y1-y0}" fill="${d}"/><rect x="${x1}" y="${y0}" width="${300-x1}" height="${y1-y0}" fill="${d}"/>`+r}
+  $('fR').innerHTML=r;let fan='';for(const x of F){const a=ang(x)/2,L=600,on=x===f;fan+=`<path d="M36 86 L${36+L} ${86-Math.tan(a)*L} L${36+L} ${86+Math.tan(a)*L} Z" fill="${on?'rgba(138,28,43,.25)':'none'}" stroke="${on?'#8a1c2b':'#d6d6da'}" stroke-width="${on?2:1}"/>`}$('fFan').innerHTML=fan;
+  const d=ang(f)*180/Math.PI;$('cF').textContent=`${f} mm on full frame · horizontal angle of view ${d<10?d.toFixed(1):d.toFixed(0)}° · ${(f/16).toFixed(f<160?1:0)}× the magnification of 16 mm · ${f<=35?'wide-angle':f<=60?'normal':f<=135?'short telephoto':f<=300?'telephoto':'super-telephoto'}`};
+ segOn('sF',set);set(35)};
+
+PL.settings=el=>{
+ const S=[['Image quality','RAW (or RAW + JPEG). The most information, the most freedom later. Lesson 9 explains why.'],['Image size','Largest. You can always make a photo smaller, never bigger.'],['Date, time and time zone','Set them correctly. Your archive will be sorted by them for the rest of your life.'],['Copyright and artist name','Type your name once. It is written into every file the camera makes.'],['Beep and focus sound','Off. Quieter for you, for the people you photograph and for the room.'],['Image review','2 seconds, or off. Look at the scene, not at the screen.'],['Grid display','On (3×3). It helps keep horizons level and the frame tidy.'],['Highlight alert (“blinkies”)','On. Areas burnt to pure white flash on playback.'],['Release without card','Off. The camera refuses to “shoot” with no card in it.'],['Auto power off','1 to 2 minutes. It saves the battery without interrupting you.'],['Back-button focus','Optional for now. Lesson 8 shows why many professionals use it.']];
+ el.innerHTML=`<div style="display:grid;gap:8px">${S.map(([t,d],i)=>`<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer"><input type="checkbox" data-i="${i}" style="margin-top:4px;width:18px;height:18px;accent-color:#8a1c2b"><span><b>${t}</b><br><span style="color:var(--mut)">${d}</span></span></label>`).join('')}</div>
+ <p style="font-weight:600;margin:12px 0 0" id="setP"></p><p class="cap"><b>Plate</b> · A setup checklist for a new camera. Tick each item as you set it; your ticks are saved on this device.</p>`;
+ const k='p0100.set';let v={};try{v=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
+ const upd=()=>{const n=Object.values(v).filter(Boolean).length;$('setP').textContent=n===S.length?'All set. Your camera is ready.':`${n} of ${S.length} set`};
+ el.querySelectorAll('input').forEach(c=>{c.checked=!!v[c.dataset.i];c.onchange=()=>{v[c.dataset.i]=c.checked;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}upd()}});upd()};
 
 PL.shake=el=>{
  el.innerHTML=`<canvas id="cv13" style="width:100%;aspect-ratio:3/2;display:block;border-radius:6px;background:#ddd"></canvas>
