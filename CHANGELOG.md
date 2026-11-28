@@ -27,6 +27,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.13 — build 20261129.0143 (29 Nov 2026)
+- Three background photos: the book stairs in Sofia (now the default), the DREAM letters in Singapore and the old Party House in Sofia, the last two in higher resolution.
+- Removed the Colosseum and terrace backgrounds.
+
 ### 1.12 — build 20261128.2348 (28 Nov 2026)
 - Full-body framing: the model's feet now stay just above the bottom of the frame as she moves further away, instead of rising up the picture. Close framings keep the eyes on the upper third.
 - The vertical (portrait) frame is now the default on computers too; older saved settings switch to vertical once.
