@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pocket Coach</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%231d34d8%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%227%22%20height%3D%2220%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2237%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4b2b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M46%2025a9%209%200%200%201%200%2014%22/%3E%3Cpath%20d%3D%22M51%2020a16%2016%200%200%201%200%2024%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%231d34d8%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%227%22%20height%3D%2220%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2237%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4b2b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M46%2025a9%209%200%200%201%200%2014%22/%3E%3Cpath%20d%3D%22M51%2020a16%2016%200%200%201%200%2024%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +25,8 @@ h2{font-size:21px;margin:0 0 12px;font-weight:800}
 .wrap{max-width:720px;margin:0 auto}
 header.band{background:var(--blue);color:#fff}
 header p{margin:0;max-width:34em;opacity:.92}
+.brand{display:flex;align-items:center;gap:14px}.brand .logo{flex:none;border-radius:13px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}.brand h1{margin-bottom:0}
+header p{margin-top:12px}
 .ver{display:inline-block;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;margin-bottom:12px}
 section.card{border-bottom:1px solid var(--line);padding:22px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -85,8 +89,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 <!-- SETUP -->
 <div id="vSetup">
 <header class="band"><div class="wrap">
-  <span class="ver">v2.0</span>
-  <h1>Pocket Coach</h1>
+  <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%231d34d8%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%227%22%20height%3D%2220%22%20rx%3D%222.5%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2230%22%20width%3D%2216%22%20height%3D%224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2237%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3C/g%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4b2b%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M46%2025a9%209%200%200%201%200%2014%22/%3E%3Cpath%20d%3D%22M51%2020a16%2016%200%200%201%200%2024%22/%3E%3C/g%3E%3C/svg%3E" alt="" width="56" height="56"><div><span class="ver">v1.01 · build 20261128.2125</span>
+  <h1>Pocket Coach</h1></div></div>
   <p>Pick the equipment you have and what you want to train. The voice calls each exercise, counts your reps and times your rests.</p>
 </div></header>
 <main class="band" style="padding-top:4px"><div class="wrap">
@@ -145,7 +149,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
 <!-- PLAN -->
 <div id="vPlan" class="hidden">
 <main class="band"><div class="wrap">
-  <span class="ver" style="background:var(--soft)">v2.0</span>
+  <span class="ver" style="background:var(--soft)">v1.01 · build 20261128.2125</span>
   <h1>Your workout</h1>
   <p class="meta" id="planMeta"></p>
   <p class="note" style="margin:0">Tap “Adjust” for sets, reps and weight, or “Swap” for a different exercise.</p>
@@ -204,12 +208,12 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
   </div>
 </div>
 
-<footer>Pocket Coach · v2.0 · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a> · The voice is your device’s built-in voice.</footer>
+<footer>Pocket Coach · v1.01 (build 20261128.2125) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a> · The voice is your device’s built-in voice.</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const VERSION='2.0';
+const VERSION='1.01',BUILD='20261128.2125';
 const EQ=[['db','Dumbbells'],['bb','Barbell'],['bench','Bench'],['band','Bands'],['bar','Pull-up bar'],['kb','Kettlebell']];
 const GR=[['legs','Legs & glutes'],['chest','Chest'],['back','Back'],['shoulders','Shoulders'],['arms','Arms'],['core','Abs & core'],['full','Full body']];
 const MINS=[20,30,45,60];
