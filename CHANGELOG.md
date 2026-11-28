@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.07 — build 20261128.2229 (28 Nov 2026)
+- Depth on the subject: with focus on the eyes, the ears, hair and shoulders blur realistically at close range and wide apertures. Can be turned off.
+
 ### 1.06 — build 20261128.2224 (28 Nov 2026)
 - Explanations on hover for every control, result and table heading (tap the label on phones).
 - New, more realistic subject figure with a soft, calm smile.

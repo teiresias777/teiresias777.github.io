@@ -87,7 +87,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.06 · build 20261128.2224</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.07 · build 20261128.2229</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -153,6 +153,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <select id="shape"><option value="0" data-t="round">Perfectly round</option><option value="5" data-t="b5">5 blades</option><option value="6" data-t="b6">6 blades</option><option value="7" data-t="b7">7 blades</option><option value="9" data-t="b9">9 blades</option><option value="1" data-t="ring">Mirror lens (ring)</option></select>
     <span class="lab" data-t="rim">Bokeh character</span>
     <div class="seg" id="rim"><button data-v="flat" data-t="flat">Neutral</button><button data-v="soft" data-t="soft">Smooth</button><button data-v="bubble" data-t="bubble">Soap bubble</button></div>
+    <label class="chk"><input type="checkbox" id="sdep" checked><span data-t="sdep">Depth on the subject (ears, hair, shoulders)</span></label>
     <label for="coc" data-t="coc">Sharpness standard (circle of confusion)</label>
     <select id="coc"><option value="3000" data-t="cocS">Strict · 4K / large print</option><option value="1500" data-t="cocN">Standard</option><option value="1000" data-t="cocW">Web / phone</option></select>
   </fieldset>
@@ -192,7 +193,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The figure and the first three scenes are drawn.</span> · Background photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.06 (build 20261128.2224) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The figure and the first three scenes are drawn.</span> · Background photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.07 (build 20261128.2229) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -362,6 +363,27 @@ function person(c,cx,fy,p){c.save();c.translate(cx,fy);c.scale(p,-p);
 function leaves(c,W,H,p){const G=['#2e5a2a','#3f7334','#24481f','#4f8a3c'];for(let k=0;k<34;k++){const sd=k%2,fx=sd?W*(.86+hs(k,1)*.2):W*(-.06+hs(k,1)*.2),fy=H*(.05+hs(k,2)*.95),
  L=Math.min(H*.22,Math.max(5,.11*p*(.7+hs(k,3)*.6)));c.save();c.translate(fx,fy);c.rotate(hs(k,4)*6.3);c.fillStyle=G[k%4];c.beginPath();c.ellipse(0,0,L,L*.42,0,0,7);c.fill();c.restore()}}
 
+
+// ---------- depth across the subject: ears, hair and shoulders sit behind the eyes ----------
+function blurPM(src,sig){if(sig<0.5)return src;const W=src.width,H=src.height,k=sig>3?Math.min(10,sig/2.2):1,w=Math.max(2,Math.round(W/k)),h=Math.max(2,Math.round(H/k));
+ const c=mk(w,h),x=c.getContext('2d');x.drawImage(src,0,0,w,h);const id=x.getImageData(0,0,w,h),a=id.data;
+ for(let i=0;i<a.length;i+=4){const al=a[i+3]/255;a[i]*=al;a[i+1]*=al;a[i+2]*=al}
+ const s=sig/k,r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),tmp=new Float32Array(a.length),f=new Float32Array(a);
+ for(let p=0;p<3;p++){bl(f,tmp,w,h,r,true);bl(tmp,f,w,h,r,false)}
+ for(let i=0;i<a.length;i+=4){const al=f[i+3];a[i+3]=al;const m=al>0.5?255/al:0;a[i]=f[i]*m;a[i+1]=f[i+1]*m;a[i+2]=f[i+2]*m}
+ x.putImageData(id,0,0);const o=mk(W,H);o.getContext('2d').drawImage(c,0,0,W,H);return o}
+const DL=[0,.02,.045,.08,.13,.2];
+function depthAt(dx,dy){if(dy>-.125){const h=Math.hypot(dx/.085,dy/.118);return h<=1?.12*h*h:Math.min(.2,.12+.07*(h-1))}return Math.min(.2,.05+.6*dx*dx)}
+function subjectDepth(sub,g,W,H,hx,hy,P,sc){const px=d=>g.blur(S.s+d*sc)/g.w*W/3.6;
+ if(px(DL[DL.length-1])<0.6)return sub;
+ const L=DL.map(d=>{const c=blurPM(sub,px(d));return c.getContext('2d').getImageData(0,0,W,H).data});
+ const out=new ImageData(W,H),o=out.data,n=DL.length;
+ const x0=Math.max(0,Math.floor(hx-.45*P)),x1=Math.min(W,Math.ceil(hx+.45*P)),y0=Math.max(0,Math.floor(hy-.25*P)),y1=H;
+ for(let y=y0;y<y1;y++){const dy=(hy-y)/P;for(let x=x0;x<x1;x++){const i=(y*W+x)*4;let d=depthAt((x-hx)/P,dy),j=0;while(j<n-2&&d>DL[j+1])j++;
+  const t=Math.min(1,Math.max(0,(d-DL[j])/(DL[j+1]-DL[j]))),A=L[j],B=L[j+1],aa=A[i+3]*(1-t),ab=B[i+3]*t,al=aa+ab;if(al<0.5)continue;
+  o[i]=(A[i]*aa+B[i]*ab)/al;o[i+1]=(A[i+1]*aa+B[i+1]*ab)/al;o[i+2]=(A[i+2]*aa+B[i+2]*ab)/al;o[i+3]=al}}
+ const c=mk(W,H);c.getContext('2d').putImageData(out,0,0);return c}
+
 let pend=0;const cv=$('cv'),ctx=cv.getContext('2d');
 function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(70vh * ${ar.toFixed(4)}))`;
  const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))),H=Math.round(W/ar);cv.width=W;cv.height=H;
@@ -370,7 +392,9 @@ function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspect
 ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
  if(IMG.sub){const im=IMG.sub,[a,b]={full:[0,1],waist:[.55,1.02],shoulders:[.76,1.02]}[S.subCut],ps=ppm(S.s),fy=cy+hc*ps,ph=(b-a)*S.subH*ps,pw=ph*im.width/im.height;
   if(S.subCut==='full'){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(W/2,fy,pw*.45,pw*.06,0,0,7);ctx.fill()}ctx.drawImage(im,W/2-pw/2,fy-b*S.subH*ps,pw,ph)}
- else person(ctx,W/2,cy+hc*ppm(S.s),ppm(S.s)*sc);
+ else{const P=ppm(S.s)*sc,fyS=cy+hc*ppm(S.s);
+  if(S.sdep===false){person(ctx,W/2,fyS,P)}
+  else{const sub=mk(W,H);person(sub.getContext('2d'),W/2,fyS,P);ctx.drawImage(subjectDepth(sub,g,W,H,W/2,fyS-1.635*P,P,sc),0,0)}}
  if(S.fgOn){const fc=mk(W,H);leaves(fc.getContext('2d'),W,H,ppm(S.fg));ctx.drawImage(blurCanvas(fc,g.blur(S.fg)/g.w*W/3.6,true),0,0,W,H)}
  $('busy').classList.remove('on')}
 const schedule=()=>{if(pend)return;pend=1;$('busy').classList.add('on');setTimeout(()=>requestAnimationFrame(render),30)};
@@ -404,7 +428,7 @@ const segSet=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed
 seg('units','units');seg('crop',0,v=>keepFrame(()=>S.crop=v));seg('orient',0,v=>keepFrame(()=>S.orient=v));seg('rim','rim');seg('frm',0,applyFrm);
 $('sensor').onchange=e=>{keepFrame(()=>S.si=+e.target.value);update()};$('conv').onchange=e=>{keepFrame(()=>S.conv=+e.target.value);update()};
 for(const k of['scene','subj','shape','coc'])$(k).onchange=e=>{S[k]=k==='scene'||k==='subj'?e.target.value:+e.target.value;if(k==='scene'&&PH[S.scene])S.b=PH[S.scene].b;if(k==='subj'&&S.frm)applyFrm(S.frm);update()};
-$('lock').onchange=e=>{S.lock=e.target.checked;update()};$('fgOn').onchange=e=>{S.fgOn=e.target.checked;update()};
+$('lock').onchange=e=>{S.lock=e.target.checked;update()};$('sdep').onchange=e=>{S.sdep=e.target.checked;update()};$('fgOn').onchange=e=>{S.fgOn=e.target.checked;update()};
 $('fR').oninput=e=>{keepFrame(()=>S.f=Math.round(FL.to(+e.target.value)));if(!S.lock&&S.frm)S.frm='';update()};
 $('fN').onchange=e=>{const v=+e.target.value;if(v>0)keepFrame(()=>S.f=v);update()};
 $('nR').oninput=e=>{S.n=STOPS[+e.target.value];update()};$('nN').onchange=e=>{const v=+e.target.value;if(v>=.7)S.n=v;update()};
@@ -466,6 +490,7 @@ scene:'The background behind the subject: three drawn scenes and four photos by 
 subj:'Subject size, used by the framing buttons.',
 shape:'Shape of out-of-focus highlights. Fewer blades give polygons, a mirror lens gives rings.',
 rim:'How out-of-focus highlights look: even, with a smooth fall-off, or with bright edges like a soap bubble.',
+sdep:'Real faces have depth: the ears sit about 8 to 10 cm behind the eyes, the hair and shoulders further back. With the focus on the eyes, a close distance and a wide aperture, they start to blur, just like with a real lens.',
 coc:'How much blur still counts as sharp. Strict for 4K video and large prints, looser for phones and the web.',
 bgFile:'Use your own photo as the background. It stays on your device.',
 bgW:'How wide the scene in your photo is in real life, so it is scaled correctly.',
@@ -520,7 +545,7 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
  segSet('units',S.units);segSet('crop',S.crop);segSet('orient',S.orient);segSet('rim',S.rim);segSet('frm',S.frm);
- $('sensor').value=S.si;$('conv').value=S.conv;$('scene').value=S.scene;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('fgOn').checked=S.fgOn;
+ $('sensor').value=S.si;$('conv').value=S.conv;$('scene').value=S.scene;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
  $('fR').value=FL.from(S.f);$('fN').value=Math.round(S.f*10)/10;let ni=0;STOPS.forEach((v,i)=>{if(Math.abs(v-S.n)<Math.abs(STOPS[ni]-S.n))ni=i});$('nR').value=ni;$('nN').value=S.n;
  const dv=m=>{const v=uv(m);return v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v)};
  $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
