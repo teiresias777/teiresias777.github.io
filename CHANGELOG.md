@@ -24,3 +24,15 @@ First public release.
 - Add and save your own exercises.
 - Built-in program: Lambros' 10-exercise, 3-round routine.
 - Remembers your settings and last workout on each device.
+
+## DoF Lab
+
+### 1.04 — build 20261128.2201 (28 Nov 2026)
+First release on the site (same features as v1.3, now numbered 1.04).
+
+- App logo, browser and home-screen icon, links to help and to all apps.
+- Live simulated frame with a drag-able distance scale; depth of field, background and foreground blur, hyperfocal, field of view, diffraction.
+- Cameras from phone sensors to large format, crops, adapters, framing presets and lock framing.
+- Aperture table, focus stacking planner, saved setups and shareable settings codes.
+- Your own background photo and person cut-out.
+- English and Greek, metres and feet.
