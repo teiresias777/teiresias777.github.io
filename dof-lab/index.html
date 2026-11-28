@@ -79,12 +79,15 @@ footer{color:var(--mut);font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
 #run:not(.hidden)~.morelink,body.running .morelink{display:none}
+#tip{position:fixed;z-index:30;max-width:290px;background:#141517;color:#f4f4f5;font:13px/1.45 Geist,system-ui,sans-serif;padding:8px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px -10px #000a}
+#tip.on{opacity:1}
+label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[data-tip],.big span[data-tip]{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 </style>
 </head>
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.05 · build 20261128.2210</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.06 · build 20261128.2216</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -96,7 +99,7 @@ footer{color:var(--mut);font-size:13px}
   <div>
     <div class="frame" id="frame"><canvas id="cv" aria-label="Simulated photo"></canvas><span class="busy" id="busy">…</span></div>
     <div class="fig" id="sidefig"><svg id="side" role="img" aria-label="Side view of distances"></svg></div>
-    <p class="hint" data-t="drag">Drag the subject, background or leaves along the scale. The orange zone is what's sharp.</p>
+    <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject, background or leaves along the scale. The orange zone is what's sharp.</p>
   </div>
   <aside>
     <div class="big">
@@ -189,7 +192,7 @@ footer{color:var(--mut);font-size:13px}
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The scene and figure are drawn, not photographed.</span> · DoF Lab v1.05 (build 20261128.2210) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model. The scene and figure are drawn, not photographed.</span> · DoF Lab v1.06 (build 20261128.2216) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -280,46 +283,73 @@ function bokeh(c,hl,D,W,H){const d=Math.max(D,2),r=d/2;c.save();c.globalComposit
   bokehPath(c,x,y,r);c.fill('evenodd')}c.restore()}
 
 function person(c,cx,fy,p){c.save();c.translate(cx,fy);c.scale(p,-p);
- const SK='#e8b896',SKD='#c98f6d',HR='#4a2a1a',HRL='#6b3d24',TOP='#d4546e',SKT='#2c3b63';
- const poly=(pts,col)=>{c.fillStyle=col;c.beginPath();for(const[x,y]of pts)c.lineTo(x,y);c.closePath();c.fill()},el=(x,y,rx,ry,col,a0=0,a1=7)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,a0,a1);c.fill()};
- const lw=w=>Math.max(w,0.8/p),ln=(pts,col,w)=>{c.strokeStyle=col;c.lineWidth=lw(w);c.lineCap='round';c.beginPath();c.moveTo(...pts[0]);if(pts.length===3)c.quadraticCurveTo(...pts[1],...pts[2]);else c.lineTo(...pts[1]);c.stroke()};
- el(0,0,.4,.045,'rgba(0,0,0,.28)');
- // long hair behind
- c.fillStyle=HR;c.beginPath();c.moveTo(-.115,1.68);c.quadraticCurveTo(-.17,1.5,-.15,1.3);c.quadraticCurveTo(0,1.27,.15,1.3);c.quadraticCurveTo(.17,1.5,.115,1.68);c.closePath();c.fill();
- // legs + shoes
- for(const s of[-1,1]){poly([[s*.105,.06],[s*.04,.06],[s*.045,.55],[s*.115,.55]],'#d9a585');poly([[s*.12,0],[s*.03,0],[s*.035,.075],[s*.11,.075]],'#7a2236')}
- // skirt
- c.fillStyle=SKT;c.beginPath();c.moveTo(-.15,.99);c.lineTo(.15,.99);c.quadraticCurveTo(.25,.7,.27,.5);c.quadraticCurveTo(0,.47,-.27,.5);c.quadraticCurveTo(-.25,.7,-.15,.99);c.fill();
- for(const k of[-.12,-.04,.05,.13])ln([[k*.6,.97],[k,.5]],'rgba(0,0,0,.18)',.004);
- // arms
- for(const s of[-1,1]){poly([[s*.2,1.385],[s*.14,1.36],[s*.2,1.0],[s*.25,1.02]],SKD);poly([[s*.205,1.39],[s*.13,1.37],[s*.155,1.2],[s*.235,1.22]],TOP);el(s*.225,.96,.033,.05,SK)}
- // blouse
- c.fillStyle=TOP;c.beginPath();c.moveTo(-.15,.97);c.lineTo(.15,.97);c.quadraticCurveTo(.12,1.1,.15,1.2);c.quadraticCurveTo(.2,1.33,.2,1.39);c.lineTo(.09,1.445);c.lineTo(-.09,1.445);c.lineTo(-.2,1.39);c.quadraticCurveTo(-.2,1.33,-.15,1.2);c.quadraticCurveTo(-.12,1.1,-.15,.97);c.fill();
- poly([[-.16,.97],[.16,.97],[.16,1],[-.16,1]],'#9e3550');
- // neck + V neckline
- poly([[-.034,1.43],[.034,1.43],[.036,1.53],[-.036,1.53]],SK);poly([[-.06,1.445],[.06,1.445],[0,1.37]],SK);
- poly([[-.034,1.5],[.034,1.5],[.036,1.53],[-.036,1.53]],'rgba(150,90,60,.35)');
- // ears + earrings
- for(const s of[-1,1]){el(s*.086,1.62,.016,.028,SKD);c.fillStyle='#f1c84b';c.beginPath();c.arc(s*.088,1.583,.007,0,7);c.fill()}
- // face
- c.fillStyle=SK;c.beginPath();c.moveTo(-.084,1.66);c.quadraticCurveTo(-.088,1.57,-.045,1.535);c.quadraticCurveTo(0,1.51,.045,1.535);c.quadraticCurveTo(.088,1.57,.084,1.66);c.quadraticCurveTo(.08,1.735,0,1.738);c.quadraticCurveTo(-.08,1.735,-.084,1.66);c.fill();
- // blush
- for(const s of[-1,1]){const g=c.createRadialGradient(s*.05,1.595,0,s*.05,1.595,.024);g.addColorStop(0,'rgba(235,110,110,.45)');g.addColorStop(1,'rgba(235,110,110,0)');c.fillStyle=g;c.fillRect(s*.05-.03,1.565,.06,.06)}
- // eyes (smiling)
- for(const s of[-1,1]){const x=s*.033,y=1.64;c.save();c.beginPath();c.moveTo(x-.018,y);c.quadraticCurveTo(x,y+.017,x+.018,y);c.quadraticCurveTo(x,y-.006,x-.018,y);c.clip();
-  el(x,y+.003,.02,.012,'#fff');el(x,y+.003,.0085,.0085,'#5b3a1e');el(x,y+.003,.0042,.0042,'#140c08');el(x+.003,y+.007,.0022,.0022,'#fff');c.restore();
-  ln([[x-.019,y+.001],[x,y+.019],[x+.019,y+.001]],'#2a1610',.0035);ln([[x+s*.017,y+.004],[x+s*.024,y+.009]],'#2a1610',.0025);
-  ln([[x-s*.016,1.668],[x+s*.002,1.684],[x+s*.02,1.672]],'#4a2a1a',.0055)}
- // nose
- ln([[.004,1.632],[.011,1.6],[.002,1.593]],'rgba(170,105,75,.75)',.003);el(-.009,1.594,.004,.0025,'rgba(140,80,55,.6)');el(.011,1.594,.004,.0025,'rgba(140,80,55,.6)');
- // happy open smile
- c.fillStyle='#7c2430';c.beginPath();c.moveTo(-.031,1.572);c.quadraticCurveTo(0,1.578,.031,1.572);c.quadraticCurveTo(0,1.522,-.031,1.572);c.fill();
- c.save();c.clip();c.fillStyle='#fff';c.fillRect(-.03,1.561,.06,.013);el(0,1.54,.016,.01,'#d9606e');c.restore();
- ln([[-.033,1.573],[0,1.581],[.033,1.573]],'#c0505f',.004);ln([[-.014,1.543],[0,1.539],[.014,1.543]],'rgba(200,110,110,.35)',.003);
- for(const s of[-1,1])ln([[s*.031,1.572],[s*.036,1.578]],'rgba(160,90,65,.6)',.0025);
- // hair top + side-swept fringe
- c.fillStyle=HR;c.beginPath();c.moveTo(-.094,1.6);c.quadraticCurveTo(-.11,1.76,0,1.765);c.quadraticCurveTo(.11,1.76,.094,1.6);c.quadraticCurveTo(.085,1.69,.03,1.71);c.quadraticCurveTo(-.04,1.73,-.07,1.68);c.quadraticCurveTo(-.085,1.65,-.094,1.6);c.fill();
- ln([[-.02,1.752],[.04,1.738],[.07,1.695]],'rgba(140,85,50,.45)',.003);
+ const SK='#e2b394',SKL='#f0c9ad',SKD='#b98468',HR='#2f1d14',HRL='#5a3a26',DR='#3e4a5c',DRD='#2a3342',DRL='#566377';
+ const L=(x0,y0,x1,y1,stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach(([o,col])=>g.addColorStop(o,col));return g};
+ const Rg=(x,y,r,stops)=>{const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,col])=>g.addColorStop(o,col));return g};
+ const el=(x,y,rx,ry,col,rot=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,7);c.fill()};
+ const lw=w=>Math.max(w,0.7/p);
+ const stroke=(f,col,w)=>{c.strokeStyle=col;c.lineWidth=lw(w);c.lineCap='round';c.lineJoin='round';c.beginPath();f();c.stroke()};
+ const fill=(f,col)=>{c.fillStyle=col;c.beginPath();f();c.fill()};
+ // ground shadow
+ el(0,0,.34,.035,'rgba(0,0,0,.26)');
+ // hair behind shoulders
+ fill(()=>{c.moveTo(-.1,1.7);c.bezierCurveTo(-.165,1.62,-.15,1.5,-.17,1.4);c.bezierCurveTo(-.11,1.37,.11,1.37,.17,1.4);c.bezierCurveTo(.15,1.5,.165,1.62,.1,1.7);c.closePath()},L(0,1.75,0,1.33,[[0,HR],[1,'#24160f']]));
+ // legs
+ for(const s of[-1,1]){fill(()=>{c.moveTo(s*.035,.47);c.bezierCurveTo(s*.03,.3,s*.045,.2,s*.04,.075);c.lineTo(s*.075,.075);c.bezierCurveTo(s*.085,.22,s*.1,.32,s*.105,.47);c.closePath()},L(s*.03,0,s*.11,0,[[0,SKD],[.45,SK],[1,SKD]]));
+  fill(()=>{c.moveTo(s*.035,.085);c.lineTo(s*.085,.085);c.quadraticCurveTo(s*.1,.02,s*.115,0);c.lineTo(s*.03,0);c.closePath()},'#1d1a1c')}
+ // dress (midi, gently fitted)
+ fill(()=>{c.moveTo(-.135,1.0);c.bezierCurveTo(-.17,.9,-.2,.7,-.23,.46);c.quadraticCurveTo(0,.43,.23,.46);c.bezierCurveTo(.2,.7,.17,.9,.135,1.0);c.closePath()},L(-.23,0,.23,0,[[0,DRD],[.35,DR],[.6,DRL],[1,DRD]]));
+ for(const k of[-.09,.0,.1])stroke(()=>{c.moveTo(k*.5,.98);c.quadraticCurveTo(k*.9,.75,k*1.25,.46)},'rgba(0,0,0,.18)',.005);
+ // torso / bodice
+ fill(()=>{c.moveTo(-.135,1.0);c.bezierCurveTo(-.12,1.12,-.15,1.26,-.175,1.39);c.quadraticCurveTo(-.19,1.44,-.15,1.448);c.lineTo(-.058,1.462);c.quadraticCurveTo(0,1.415,.058,1.462);c.lineTo(.15,1.448);c.quadraticCurveTo(.19,1.44,.175,1.39);c.bezierCurveTo(.15,1.24,.12,1.12,.135,1.0);c.closePath()},L(-.18,0,.18,0,[[0,DRD],[.4,DR],[.62,DRL],[1,DRD]]));
+ fill(()=>{c.moveTo(-.14,.995);c.lineTo(.14,.995);c.lineTo(.138,1.02);c.lineTo(-.138,1.02);c.closePath()},'rgba(0,0,0,.25)');
+ // arms: 3/4 sleeves, relaxed
+ for(const s of[-1,1]){
+  fill(()=>{c.moveTo(s*.15,1.448);c.quadraticCurveTo(s*.218,1.444,s*.216,1.36);c.bezierCurveTo(s*.225,1.24,s*.23,1.12,s*.225,1.06);c.lineTo(s*.17,1.07);c.bezierCurveTo(s*.17,1.16,s*.16,1.28,s*.165,1.38);c.closePath()},L(s*.16,0,s*.23,0,[[0,DRD],[.5,DR],[1,DRD]]));
+  fill(()=>{c.moveTo(s*.225,1.065);c.bezierCurveTo(s*.228,.98,s*.222,.92,s*.212,.86);c.lineTo(s*.182,.86);c.bezierCurveTo(s*.178,.93,s*.172,1.0,s*.172,1.07);c.closePath()},L(s*.17,0,s*.23,0,[[0,SKD],[.5,SK],[1,SKD]]));
+  el(s*.199,.835,.024,.038,SK,s*.15)}
+ // neck with jaw shadow
+ fill(()=>{c.moveTo(-.033,1.45);c.lineTo(.033,1.45);c.lineTo(.035,1.545);c.lineTo(-.035,1.545);c.closePath()},L(-.035,0,.035,0,[[0,SKD],[.5,SK],[1,SKD]]));
+ fill(()=>{c.moveTo(-.058,1.462);c.quadraticCurveTo(0,1.415,.058,1.462);c.lineTo(.033,1.462);c.lineTo(-.033,1.462);c.closePath()},SK);
+ fill(()=>{c.moveTo(-.036,1.545);c.quadraticCurveTo(0,1.5,.036,1.545);c.closePath()},'rgba(120,70,45,.35)');
+ stroke(()=>{c.moveTo(-.02,1.455);c.quadraticCurveTo(0,1.443,.02,1.455)},'rgba(140,90,65,.3)',.0025);
+ // ears, small pearl earrings
+ for(const s of[-1,1]){el(s*.079,1.625,.013,.024,SKD);c.fillStyle=Rg(s*.08,1.592,.006,[[0,'#fff'],[1,'#cfc6bd']]);c.beginPath();c.arc(s*.08,1.592,.0055,0,7);c.fill()}
+ // face shape with soft shading
+ const face=()=>{c.moveTo(-.078,1.66);c.bezierCurveTo(-.08,1.6,-.066,1.556,-.036,1.53);c.quadraticCurveTo(0,1.508,.036,1.53);c.bezierCurveTo(.066,1.556,.08,1.6,.078,1.66);c.bezierCurveTo(.076,1.72,.04,1.748,0,1.748);c.bezierCurveTo(-.04,1.748,-.076,1.72,-.078,1.66)};
+ fill(face,Rg(.008,1.635,.1,[[0,SKL],[.55,SK],[1,SKD]]));
+ c.save();c.beginPath();face();c.clip();
+ for(const s of[-1,1]){c.fillStyle=Rg(s*.042,1.6,.03,[[0,'rgba(214,120,110,.28)'],[1,'rgba(214,120,110,0)']]);c.fillRect(s*.042-.03,1.57,.06,.06)}
+ c.fillStyle=L(0,1.53,0,1.56,[[0,'rgba(120,70,45,.25)'],[1,'rgba(120,70,45,0)']]);c.fillRect(-.08,1.5,.16,.06);
+ c.restore();
+ // eyebrows: soft natural arch
+ for(const s of[-1,1])fill(()=>{c.moveTo(s*.014,1.672);c.quadraticCurveTo(s*.034,1.684,s*.054,1.676);c.lineTo(s*.056,1.672);c.quadraticCurveTo(s*.034,1.677,s*.015,1.667);c.closePath()},'rgba(70,44,30,.6)');
+ // eyes: almond, heavy upper lid for a calm, knowing look
+ for(const s of[-1,1]){const x=s*.032,y=1.643;
+  const eye=()=>{c.moveTo(x-.017,y);c.quadraticCurveTo(x-.002,y+.012,x+.017,y+.002);c.quadraticCurveTo(x+.002,y-.008,x-.017,y)};
+  fill(()=>{c.moveTo(x-.019,y+.002);c.quadraticCurveTo(x,y+.02,x+.019,y+.004);c.quadraticCurveTo(x,y+.01,x-.019,y+.002)},'rgba(150,95,70,.35)');
+  c.save();c.beginPath();eye();c.clip();el(x,y+.001,.02,.012,'#f2ebe6');
+  c.fillStyle=Rg(x+s*.001,y,.0072,[[0,'#6b4a2e'],[.7,'#4a301c'],[1,'#2a1a10']]);c.beginPath();c.arc(x+s*.001,y,.0072,0,7);c.fill();
+  el(x+s*.001,y,.0034,.0034,'#120a06');el(x+s*.001+.0022,y+.0022,.0013,.0013,'rgba(255,255,255,.85)');
+  fill(()=>{c.moveTo(x-.02,y+.02);c.lineTo(x+.02,y+.02);c.lineTo(x+.02,y+.0045);c.quadraticCurveTo(x,y+.0085,x-.02,y+.002);c.closePath()},SK);c.restore();
+  stroke(()=>{c.moveTo(x-.018,y+.0005);c.quadraticCurveTo(x-.002,y+.0118,x+.018,y+.0025)},'rgba(42,24,16,.8)',.0022);
+  stroke(()=>{c.moveTo(x+s*.012,y+.006);c.lineTo(x+s*.019,y+.0075)},'rgba(42,24,16,.6)',.0015);
+  stroke(()=>{c.moveTo(x-.014,y-.004);c.quadraticCurveTo(x,y-.0085,x+.014,y-.0035)},'rgba(150,95,70,.45)',.0016)}
+ // nose: soft side shadow and tip
+ stroke(()=>{c.moveTo(-.008,1.64);c.bezierCurveTo(-.011,1.62,-.012,1.605,-.01,1.596)},'rgba(160,100,75,.22)',.0035);
+ el(.001,1.596,.009,.0065,'rgba(255,225,205,.35)');
+ for(const s of[-1,1])el(s*.0085,1.5905,.0042,.0022,'rgba(120,70,50,.5)');
+ // lips: closed, gentle upturned corners
+ fill(()=>{c.moveTo(-.024,1.567);c.quadraticCurveTo(-.012,1.576,-.004,1.574);c.quadraticCurveTo(0,1.572,.004,1.574);c.quadraticCurveTo(.012,1.576,.024,1.567);c.quadraticCurveTo(0,1.566,-.024,1.567)},'#a8575c');
+ fill(()=>{c.moveTo(-.022,1.5665);c.quadraticCurveTo(0,1.564,.022,1.5665);c.quadraticCurveTo(.012,1.553,0,1.552);c.quadraticCurveTo(-.012,1.553,-.022,1.5665)},L(0,1.552,0,1.567,[[0,'#a8575c'],[1,'#bd6c6f']]));
+ el(0,1.5585,.008,.0025,'rgba(255,220,215,.35)');
+ stroke(()=>{c.moveTo(-.025,1.5685);c.quadraticCurveTo(0,1.5655,.025,1.5685)},'#6e3236',.0022);
+ for(const s of[-1,1])stroke(()=>{c.moveTo(s*.0245,1.5685);c.quadraticCurveTo(s*.029,1.571,s*.031,1.574)},'rgba(120,65,50,.45)',.0018);
+ // hair on top: side part, soft waves framing the face
+ fill(()=>{c.moveTo(-.086,1.58);c.bezierCurveTo(-.1,1.7,-.07,1.775,.005,1.772);c.bezierCurveTo(.075,1.77,.1,1.71,.088,1.6);c.bezierCurveTo(.083,1.66,.065,1.705,.035,1.722);c.bezierCurveTo(-.01,1.712,-.05,1.69,-.07,1.64);c.quadraticCurveTo(-.078,1.61,-.086,1.58)},L(-.08,1.77,.08,1.6,[[0,HRL],[.4,HR],[1,'#20140d']]));
+ for(const s of[-1,1])fill(()=>{c.moveTo(s*.08,1.66);c.bezierCurveTo(s*.098,1.58,s*.092,1.5,s*.112,1.43);c.lineTo(s*.088,1.44);c.bezierCurveTo(s*.078,1.5,s*.083,1.56,s*.072,1.62);c.closePath()},HR);
+ stroke(()=>{c.moveTo(-.04,1.755);c.bezierCurveTo(.0,1.745,.04,1.73,.07,1.69)},'rgba(150,105,70,.45)',.003);
+ stroke(()=>{c.moveTo(-.06,1.73);c.bezierCurveTo(-.03,1.73,0,1.72,.03,1.722)},'rgba(150,105,70,.3)',.002);
  c.restore()}
 
 function leaves(c,W,H,p){const G=['#2e5a2a','#3f7334','#24481f','#4f8a3c'];for(let k=0;k<34;k++){const sd=k%2,fx=sd?W*(.86+hs(k,1)*.2):W*(-.06+hs(k,1)*.2),fy=H*(.05+hs(k,2)*.95),
@@ -387,20 +417,20 @@ function facts(g){const sp=g.far-g.near,fr=S.s-g.near,bh=g.far-S.s,fovH=2*Math.a
  ['hyp',`${fmtD(g.H/1000)} (${fmtD(g.H/2000)})`],['fov',`${fovH.toFixed(1)}° × ${fovV.toFixed(1)}°`],['frameAt',`${fmtD(Wf)} × ${fmtD(Hf)}`],
  ['equiv',`${Math.round(g.fe*g.crop)} mm · f/${r2(g.Ne*g.crop)}`],['diff',`${(airy*1000).toFixed(1)} µm`],['difl',`f/${r2(dl)}`],['cocU',`${(g.c*1000).toFixed(1)} µm`],['mag',`1:${r2(1/mag)}`]];
  if(S.fgOn){const fb=g.blur(S.fg);rows.push(['fgb',`${(fb/g.w*100).toFixed(1)}%`])}
- $('facts').innerHTML=rows.map(([k,v])=>`<dt>${t(k)}</dt><dd>${v}</dd>`).join('');
+ $('facts').innerHTML=rows.map(([k,v])=>`<dt data-tip="${TIP[k]||''}">${t(k)}</dt><dd>${v}</dd>`).join('');
  $('kDof').textContent=isFinite(sp)?fmtD(sp):'∞';const bb=g.blur(S.b);$('kBg').textContent=(bb/g.w*100).toFixed(bb/g.w*100<10?1:0)+'%';
  $('kBg2').textContent=` ${t('ofW')} · ${t('disc')} ${bb.toFixed(2)} mm`;
  $('eq').textContent=`${g.name} · ${t('equiv')}: ${Math.round(g.fe*g.crop)} mm f/${r2(g.Ne*g.crop)}${S.conv!==1?` · ${Math.round(g.fe)} mm f/${r2(g.Ne)}`:''}`}
 
 function apTable(){const list=[1.4,2,2.8,4,5.6,8,11,16,22];if(!list.includes(S.n))list.push(S.n);list.sort((a,b)=>a-b);
- $('apt').innerHTML=`<tr><th>f/</th><th>${t('colN')}</th><th>${t('colF')}</th><th>${t('dof')}</th><th>${t('colB')}</th></tr>`+list.map(n=>{const g=geom(Object.assign({},S,{n})),sp=g.far-g.near;
+ $('apt').innerHTML=`<tr><th data-tip="F-number">f/</th><th data-tip="${TIP.colN}">${t('colN')}</th><th data-tip="${TIP.colF}">${t('colF')}</th><th data-tip="${TIP.dof}">${t('dof')}</th><th data-tip="${TIP.colB}">${t('colB')}</th></tr>`+list.map(n=>{const g=geom(Object.assign({},S,{n})),sp=g.far-g.near;
  return `<tr class="${n===S.n?'cur':''}"><td>f/${n}</td><td>${fmtD(g.near)}</td><td>${fmtD(g.far)}</td><td>${isFinite(sp)?fmtD(sp):'∞'}</td><td>${(g.blur(S.b)/g.w*100).toFixed(1)}%</td></tr>`}).join('')}
 
 function stack(){const A=um(+$('stA').value),B=um(+$('stB').value),g=geom();if(!(A>0&&B>A)){$('stSum').textContent='';$('stT').innerHTML='';return}
  const f=g.fe,H=g.H,shots=[];let dn=A*1000;
  while(shots.length<300){const den=H-f-dn;let s=den<=0?H:dn*(H-2*f)/den;if(s<f*1.25)s=f*1.25;const near=s*(H-f)/(H+s-2*f),far=s<H?s*(H-f)/(H-s):Infinity;shots.push([s/1000,near/1000,far/1000]);if(far>=B*1000)break;dn=far}
  $('stSum').textContent=`${shots.length} ${t('shotsFor')} ${fmtD(A)} – ${fmtD(B)} · f/${r2(g.Ne)}`;
- $('stT').innerHTML=`<tr><th>${t('num')}</th><th>${t('focusAt')}</th><th>${t('covers')}</th></tr>`+shots.map((s,i)=>`<tr><td>${i+1}</td><td>${fmtD(s[0])}</td><td>${fmtD(s[1])} – ${fmtD(s[2])}</td></tr>`).join('')}
+ $('stT').innerHTML=`<tr><th>${t('num')}</th><th data-tip="${TIP.focusAt}">${t('focusAt')}</th><th data-tip="${TIP.covers}">${t('covers')}</th></tr>`+shots.map((s,i)=>`<tr><td>${i+1}</td><td>${fmtD(s[0])}</td><td>${fmtD(s[1])} – ${fmtD(s[2])}</td></tr>`).join('')}
 
 let saves=[];try{saves=JSON.parse(localStorage.getItem('doflab.saves')||'[]')}catch(e){}
 const label=st=>{const g=geom(st);return `${Math.round(st.f*st.conv)} mm f/${r2(st.n*st.conv)} · ${fmtD(st.s)} · ${g.name}`};
@@ -411,6 +441,74 @@ $('saveB').onclick=()=>{saves.unshift(pick(S));saves=saves.slice(0,8);persist();
 $('copyB').onclick=async()=>{const code=btoa(JSON.stringify(pick(S)));$('codeIn').value=code;try{await navigator.clipboard.writeText(code);$('codeMsg').textContent=t('copied')}catch(e){$('codeMsg').textContent=t('copyFail');$('codeIn').select()}};
 $('applyB').onclick=()=>{try{const o=JSON.parse(atob($('codeIn').value.trim()));if(typeof o.f!=='number')throw 0;S=Object.assign({},S,pick(Object.assign({},DEF,o)));$('codeMsg').textContent=t('ok');update()}catch(e){$('codeMsg').textContent=t('bad')}};
 function persist(){try{localStorage.setItem('doflab.state',JSON.stringify(S));localStorage.setItem('doflab.saves',JSON.stringify(saves))}catch(e){}}
+
+
+const TIP={sensor:'Sensor size sets the crop factor. Smaller sensors give more depth of field at the same framing and f-number.',
+frameF:'Crop the frame to a video aspect ratio. The sharpness standard follows the cropped frame.',
+orient:'Turn the frame for vertical shots.',
+conv:'A teleconverter multiplies focal length and f-number. A speed booster shrinks both and makes the lens brighter.',
+focal:'Longer lenses magnify the background, so it looks bigger and blurrier at the same framing.',
+aperture:'Lower f-numbers open the lens: less depth of field and more background blur. Higher numbers make more of the scene sharp.',
+lock:'Keeps the subject the same size when you change focal length by moving the camera, the way you would in real life.',
+subjD:'Distance from the camera sensor to the subject’s eyes, where focus is set.',
+bgD:'Distance from the camera to the background. The further it is behind the subject, the more it blurs.',
+fgOn:'Adds leaves close to the lens to show how the foreground blurs.',
+framing:'Sets the subject distance for a standard shot size with the current lens.',
+face:'A tight shot of the face.',portr:'Head and shoulders.',med:'From the waist up.',amer:'From mid-thigh up, the classic western framing.',full:'Head to toe.',
+scene:'The background drawn behind the subject. The night scenes show bokeh balls most clearly.',
+subj:'Subject size, used by the framing buttons.',
+shape:'Shape of out-of-focus highlights. Fewer blades give polygons, a mirror lens gives rings.',
+rim:'How out-of-focus highlights look: even, with a smooth fall-off, or with bright edges like a soap bubble.',
+coc:'How much blur still counts as sharp. Strict for 4K video and large prints, looser for phones and the web.',
+bgFile:'Use your own photo as the background. It stays on your device.',
+bgW:'How wide the scene in your photo is in real life, so it is scaled correctly.',
+subFile:'A PNG of a person with a transparent background, used instead of the drawn figure.',
+subCut:'Which part of the body your cut-out shows, so it is scaled correctly.',
+subH:'The real height of the person in the cut-out.',
+clr:'Removes your photos and goes back to the drawn scene.',
+dof:'The total range of distances that looks acceptably sharp.',
+bgb:'Size of the blur disc at the background distance, as a share of the frame width. Above about 2% the background looks clearly soft.',
+near:'The closest distance that still looks sharp.',far:'The farthest distance that still looks sharp.',
+split:'How the sharp zone divides in front of and behind the subject. Close up it is about 50:50, far away more of it lies behind.',
+hyp:'Focus here and everything from half this distance to infinity looks sharp.',
+fov:'Horizontal and vertical angle of view.',
+frameAt:'Real width and height of the area the frame covers at the subject’s distance.',
+equiv:'The full-frame focal length and f-number that give the same framing and the same depth of field.',
+diff:'Size of the blur spot that diffraction adds at this f-number.',
+difl:'Stopping down beyond this f-number, diffraction softens the image more than the sharpness standard allows.',
+cocU:'The largest blur spot on the sensor that still counts as sharp.',
+mag:'How big the subject is on the sensor compared with real life.',
+fgb:'Blur of the foreground leaves as a share of the frame width.',
+apT:'Near and far limits, depth of field and background blur for each common aperture at the current distance.',
+stackT:'For a zone that must be sharp from front to back, shows how many shots to take and where to focus each one.',
+saveT:'Keep up to 8 setups on this device to compare lenses.',
+save:'Store the current settings in the list below.',copy:'Copy a code that recreates these settings, to share or keep.',
+code:'Paste a settings code from someone else, or one you copied earlier.',apply:'Load the settings from the pasted code.',
+reset:'Back to the default settings.',units:'Switch between metres and feet.',
+colN:'Closest sharp distance.',colF:'Farthest sharp distance.',colB:'Background blur as a share of the frame width.',
+focusAt:'Where to set focus for this shot.',covers:'The sharp zone this shot covers.'};
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+function applyTips(){
+  for(const el of document.querySelectorAll('[data-t]')){const k=el.dataset.t;if(!TIP[k])continue;el.dataset.tip=TIP[k];
+    const f=el.closest('label')&&el.closest('label').htmlFor||el.htmlFor;if(f&&$(f))$(f).dataset.tip=TIP[k]}
+  $('units').dataset.tip=TIP.units;$('crop').dataset.tip=TIP.frameF;$('orient').dataset.tip=TIP.orient;$('rim').dataset.tip=TIP.rim;
+  for(const id of['fR','fN'])$(id).dataset.tip=TIP.focal;for(const id of['nR','nN'])$(id).dataset.tip=TIP.aperture;
+  for(const id of['sR','sN'])$(id).dataset.tip=TIP.subjD;for(const id of['bR','bN'])$(id).dataset.tip=TIP.bgD;for(const id of['gR','gN'])$(id).dataset.tip='Distance from the camera to the foreground leaves.';
+  $('sidefig').dataset.tip='Side view: drag the figure (subject), the tree (background) or the leaves. Orange is the sharp zone, H marks the hyperfocal distance.';
+  $('frame').dataset.tip='Simulated photo with the current camera, lens and distances.';
+  $('kDof').dataset.tip=TIP.dof;$('kBg').dataset.tip=TIP.bgb;
+}
+let tipT=null;
+function showTip(el,x,y){const t2=el.dataset.tip;if(!t2)return;tipEl.textContent=t2;tipEl.classList.add('on');
+  const r=tipEl.getBoundingClientRect(),W=innerWidth,H=innerHeight;let L=x+14,T=y+16;if(L+r.width>W-8)L=Math.max(8,x-r.width-10);if(T+r.height>H-8)T=Math.max(8,y-r.height-12);
+  tipEl.style.left=L+'px';tipEl.style.top=T+'px'}
+const hideTip=()=>tipEl.classList.remove('on');
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!drag)showTip(el,e.clientX,e.clientY);else hideTip()});
+document.addEventListener('pointerleave',hideTip);
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el){hideTip();return}const r=el.getBoundingClientRect();showTip(el,r.left,r.bottom)});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[data-tip],.big span[data-tip]');
+  if(!el||matchMedia('(hover:hover)').matches)return;showTip(el,e.clientX,e.clientY);clearTimeout(tipT);tipT=setTimeout(hideTip,4000)});
 
 function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
@@ -423,7 +521,7 @@ function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  $('warn').textContent=w||(S.scene==='photo'&&!IMG.bg?t('noBg'):'')||(g.fe/(g.X-g.fe)>.25?t('wMacro'):'');
  facts(g);side(g);apTable();stack();drawSaves();persist();schedule()}
 new ResizeObserver(()=>{side(geom());schedule()}).observe($('sidefig'));
-update();
+update();applyTips();
 }
 </script>
 <a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>

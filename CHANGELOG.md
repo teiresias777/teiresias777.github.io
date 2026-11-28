@@ -27,6 +27,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.06 — build 20261128.2216 (28 Nov 2026)
+- Explanations on hover for every control, result and table heading (tap the label on phones).
+- New, more realistic subject figure with a soft, calm smile.
+
 ### 1.05 — build 20261128.2210 (28 Nov 2026)
 - English only: removed the Greek language option, since much of the photography terminology reads better untranslated.
 
