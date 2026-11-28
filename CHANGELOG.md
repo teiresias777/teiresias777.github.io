@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.09 — build 20261128.2258 (28 Nov 2026)
+- Photos only: the drawn scenes, the drawn figures and the drawn foreground leaves are removed.
+
 ### 1.08 — build 20261128.2250 (28 Nov 2026)
 - Scene picker with thumbnails right under the frame, so the photo backgrounds are easy to find.
 - The Colosseum photo is now the default scene.
