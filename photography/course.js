@@ -1,0 +1,208 @@
+/* Photography 0→100 · shared course engine · © Lambros Kazan */
+(()=>{
+const $=id=>document.getElementById(id);
+const ROOT='/photography/';
+const IMG={colosseum:'/photography/img/colosseum.jpg',water:'/photography/img/thessaloniki-waterfront.jpg',edinburgh:'/photography/img/edinburgh-wide.jpg',model:'/dof-lab/subj/model-1.webp',model2:'/dof-lab/subj/model-2.webp',books:'/dof-lab/bg/sofia-book-stairs.jpg',dream:'/dof-lab/bg/singapore-dream.jpg',terrace:'/dof-lab/bg/terrace-hills.jpg'};
+const LEVELS=[
+ {n:1,t:'Foundations',d:'How a camera works, holding it, the modes, focusing, files and your first photo walk.',ls:['How a camera makes a picture','Cameras and sensor sizes','Lenses: focal length and angle of view','Holding the camera steady','Camera settings: the essentials','Shooting modes: Auto, P, A, S, M','Focusing','Autofocus areas and tracking','RAW and JPEG','Memory cards, batteries and file care','Your phone as a serious camera','Seeing before shooting','Framing: horizontal or vertical','Getting closer','Simple light: shooting by a window','Shooting outdoors in daylight','Avoiding the most common mistakes','Reviewing your photos on the camera','Transferring, backing up and organising','Level 1 project: your first photo walk']},
+ {n:2,t:'Exposure',d:'Aperture, shutter speed and ISO, reading light and getting the brightness right every time.',ls:['What exposure is','The exposure triangle','Aperture and f-numbers','Aperture and depth of field','Shutter speed','Freezing motion','Showing motion: blur and panning','ISO','Noise and how to manage it','Metering modes','Reading the histogram','Highlights, shadows and dynamic range','Exposure compensation','Exposure lock and spot metering','Bracketing and HDR','Manual exposure step by step','Auto ISO done right','Backlight and silhouettes','Exposure in snow, on the beach and at night','Level 2 project: one scene, ten exposures']},
+ {n:3,t:'Light and composition',d:'Seeing light, colour and the frame: what turns a correct photo into a strong one.',ls:['Seeing light','Hard and soft light','Direction of light','Golden hour and blue hour','Night and artificial light','White balance','Colour and mood','Reflectors and simple modifiers','Flash basics','Off-camera flash','Composition: the frame','The rule of thirds and when to break it','Leading lines and shapes','Balance, symmetry and patterns','Foreground, middle ground, background','Negative space and simplicity','Point of view and camera height','Lenses and perspective','Depth of field as a creative tool','Level 3 project: a light study']},
+ {n:4,t:'Genres',d:'Applying it all: people, places, the street, the night, events, products and food.',ls:['Portraits: connecting with people','Portrait lighting','Posing','Environmental portraits','Street photography','Travel photography','Landscapes','Seascapes and long exposure','The night sky and stars','Cityscapes and the blue hour','Architecture','Interiors','Events and weddings','Concerts and the stage','Sport and action','Wildlife and pets','Macro and close-up','Product photography','Food photography','Level 4 project: a photo story']},
+ {n:5,t:'Professional practice',d:'Selecting, editing, colour and print, your portfolio, the law and earning from your work.',ls:['Selecting your best photos','Lightroom: import and catalogue','Lightroom: the basic adjustments','Colour grading','Local adjustments and masks','Retouching portraits honestly','Black and white','Exporting for web, social media and print','Colour management and monitors','Printing','Building a portfolio','Your website and social media','Copyright and licensing','Model and property releases','Pricing your work','Working with clients','Selling stock photography','Gear for professional work','Developing your own style','Final project: your portfolio']}];
+const READY=window.COURSE_READY||[];
+const pad=n=>String(n).padStart(2,'0'),url=n=>`${ROOT}lesson-${pad(n)}/`;
+const title=n=>LEVELS[Math.floor((n-1)/20)].ls[(n-1)%20];
+const store={get(){try{return JSON.parse(localStorage.getItem('p0100')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('p0100',JSON.stringify(v))}catch(e){}}};
+const ST=Object.assign({done:{},quiz:{}},store.get());if(Array.isArray(ST.done))ST.done={};
+const save=()=>store.set(ST);
+const isReady=n=>READY.includes(n);
+
+function toc(cur){const el=$('toc');if(!el)return;
+ el.innerHTML=`<a href="${ROOT}" class="home" ${cur?'':'aria-current="page"'}>Course home</a>`+LEVELS.map(L=>`<h4>Level ${L.n} · ${L.t}</h4>`+L.ls.map((t,i)=>{const n=(L.n-1)*20+i+1;
+  return isReady(n)?`<a href="${url(n)}" class="${ST.done[n]?'done':''}" ${cur===n?'aria-current="page"':''}><span class="n">${n}</span><span>${t}</span></a>`:`<a class="soon"><span class="n">${n}</span><span>${t}</span></a>`}).join('')).join('');
+ const a=el.querySelector('[aria-current=page]');if(a)a.scrollIntoView({block:'center'});
+ const m=$('mn');if(m){m.innerHTML=`<option value="${ROOT}">Course home</option>`+LEVELS.map(L=>`<optgroup label="Level ${L.n} · ${L.t}">`+L.ls.map((t,i)=>{const n=(L.n-1)*20+i+1;return `<option value="${url(n)}" ${isReady(n)?'':'disabled'} ${cur===n?'selected':''}>${n}. ${t}${isReady(n)?'':' (soon)'}</option>`}).join('')+'</optgroup>').join('');m.onchange=()=>location.href=m.value}}
+
+function home(){const v=$('levels');if(!v)return;const done=Object.keys(ST.done).length;
+ $('prog').textContent=`${done} of 100 lessons completed`;$('progbar').style.width=done+'%';
+ const first=READY.find(n=>!ST.done[n])||READY[0];$('startbtn').href=url(first);$('startbtn').textContent=done?'Continue':'Start lesson 1';
+ v.innerHTML=LEVELS.map(L=>{const lo=(L.n-1)*20+1,k=L.ls.filter((t,i)=>ST.done[lo+i]).length;return `<h2 id="level-${L.n}">Level ${L.n} · ${L.t} <span style="font:400 16px 'Source Sans 3';color:var(--mut)">lessons ${lo}–${lo+19}${k?` · ${k} done`:''}</span></h2><p style="color:var(--mut)">${L.d}</p>
+ <div class="grid100">${L.ls.map((t,i)=>{const n=lo+i;return isReady(n)?`<a href="${url(n)}" class="${ST.done[n]?'done':''}"><span class="n">${n}</span>${t}</a>`:`<span><span class="n">${n}</span>${t} · soon</span>`}).join('')}</div>`}).join('');toc(0)}
+
+function lesson(){const L=window.LESSON;if(!L)return;const n=L.n;
+ toc(n);
+ document.querySelectorAll('[data-plate]').forEach(el=>{const f=PL[el.dataset.plate];if(f)try{f(el)}catch(e){console.error(e)}});
+ const q=$('quiz');if(q&&L.quiz){q.innerHTML=`<h2 style="margin-top:12px">Check yourself</h2>`+L.quiz.map((x,qi)=>`<div class="q" data-q="${qi}"><p>${qi+1}. ${x[0]}</p>${x[1].map((o,oi)=>`<button data-o="${oi}">${o}</button>`).join('')}<div class="why" hidden></div></div>`).join('')+`<p id="qres" style="font-weight:600"></p><button class="btn" id="mark">${ST.done[n]?'Completed ✓':'Mark lesson as completed'}</button>`;
+  const ans={};q.querySelectorAll('.q').forEach(qd=>qd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||qd.dataset.a)return;const qi=+qd.dataset.q,x=L.quiz[qi],oi=+b.dataset.o;qd.dataset.a=1;
+   b.classList.add(oi===x[2]?'right':'wrong');if(oi!==x[2])qd.querySelectorAll('button')[x[2]].classList.add('right');const w=qd.querySelector('.why');w.hidden=false;w.textContent=(oi===x[2]?'Correct. ':'Not quite. ')+x[3];
+   ans[qi]=oi===x[2];if(Object.keys(ans).length===L.quiz.length){const sc=Object.values(ans).filter(Boolean).length;ST.quiz[n]=sc;save();$('qres').textContent=`You scored ${sc} of ${L.quiz.length}.${sc===L.quiz.length?' Excellent.':' Review the lesson and try again later.'}`}}));
+  $('mark').onclick=()=>{ST.done[n]=1;save();$('mark').textContent='Completed ✓';toc(n)}}
+ const pg=$('pager');if(pg){const prev=[...READY].reverse().find(k=>k<n),next=READY.find(k=>k>n);
+  pg.innerHTML=(prev?`<a class="btn ghost" href="${url(prev)}">← ${prev}. ${title(prev)}</a>`:`<a class="btn ghost" href="${ROOT}">← Course home</a>`)+(next?`<a class="btn" href="${url(next)}">${next}. ${title(next)} →</a>`:`<a class="btn" href="${ROOT}">Course home →</a>`)}}
+
+// ---------------- plates ----------------
+const PL={};
+const seg=(id,items,cur)=>`<div class="seg" id="${id}">${items.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`;
+const segOn=(id,fn)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);fn(b.dataset.v)}};
+
+PL.camera=el=>{
+ el.innerHTML=`<svg viewBox="0 0 700 260" width="100%" role="img" aria-label="Cross-section of a camera">
+  <rect x="40" y="120" width="10" height="70" fill="#7a5a3a"/><circle cx="45" cy="105" r="34" fill="#4f8a3c"/><g id="rays"></g>
+  <ellipse cx="300" cy="130" rx="16" ry="70" fill="#d8e6f2" stroke="#7b8a99" stroke-width="2"/>
+  <rect x="318" y="58" width="6" height="0" fill="#16161a" id="apT"/><rect x="318" y="0" width="6" height="0" fill="#16161a" id="apB"/>
+  <rect x="330" y="50" width="250" height="160" rx="10" fill="none" stroke="#16161a" stroke-width="3"/>
+  <rect x="520" y="70" width="6" height="120" fill="#8a1c2b" id="shut"/><rect x="560" y="70" width="10" height="120" fill="#5c5f66"/>
+  <g transform="translate(588 168) scale(.42 -.42)"><rect x="40" y="120" width="10" height="70" fill="#7a5a3a"/><circle cx="45" cy="105" r="34" fill="#4f8a3c"/></g>
+  <text x="300" y="232" text-anchor="middle" font-size="14" fill="#5c5f66">lens</text><text x="321" y="248" text-anchor="middle" font-size="14" fill="#5c5f66">aperture</text>
+  <text x="523" y="232" text-anchor="middle" font-size="14" fill="#5c5f66">shutter</text><text x="565" y="248" text-anchor="middle" font-size="14" fill="#5c5f66">sensor</text><text x="45" y="225" text-anchor="middle" font-size="14" fill="#5c5f66">scene</text></svg>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:16px;align-items:center;margin-top:8px">
+  <div class="ctl" style="margin:0"><div><label>Aperture <output id="o11a"></output></label><input type="range" id="r11a" min="0" max="6" step="1" value="3"></div>
+  <div><label>Shutter time <output id="o11s"></output></label><input type="range" id="r11s" min="0" max="6" step="1" value="3"></div><div><button class="btn ghost" id="b11">Take the photo</button></div></div>
+  <div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#000"><img id="i11" src="${IMG.colosseum}" alt="Resulting photo" style="width:100%;height:100%;object-fit:cover;display:block"></div><p class="cap" id="c11" style="margin-top:6px"></p></div></div>
+ <p class="cap"><b>Plate</b> · Light from the scene passes the lens and the aperture, and reaches the sensor when the shutter opens. Change the aperture or the time and watch the brightness.</p>`;
+ const AP=[2,2.8,4,5.6,8,11,16],SH=[1/1000,1/500,1/250,1/125,1/60,1/30,1/15],SHT=['1/1000 s','1/500 s','1/250 s','1/125 s','1/60 s','1/30 s','1/15 s'];
+ const upd=()=>{const ai=+$('r11a').value,si=+$('r11s').value,N=AP[6-ai],t=SH[si];$('o11a').textContent='f/'+N;$('o11s').textContent=SHT[si];
+  const h=8+ai*9;$('apT').setAttribute('y',58);$('apT').setAttribute('height',Math.max(0,72-h));$('apB').setAttribute('y',130+h);$('apB').setAttribute('height',Math.max(0,72-h));
+  let r='';for(const y of[-1,0,1]){const yy=130+y*h*.8;r+=`<path d="M45 105 L300 ${yy} L560 ${130-(yy-130)*.5}" stroke="#f0b429" stroke-width="2" opacity=".8" fill="none"/>`}$('rays').innerHTML=r;
+  const stops=Math.log2((t/(1/125))*Math.pow(5.6/N,2));$('i11').style.filter=`brightness(${Math.pow(2,stops*.8).toFixed(3)})`;
+  $('c11').textContent=Math.abs(stops)<.3?'Correct exposure':stops>0?`${stops.toFixed(1)} stops too bright`:`${(-stops).toFixed(1)} stops too dark`};
+ $('r11a').oninput=upd;$('r11s').oninput=upd;$('b11').onclick=()=>{const s=$('shut');s.style.transition='opacity .1s';s.style.opacity=0;setTimeout(()=>s.style.opacity=1,Math.max(120,SH[+$('r11s').value]*4000))};upd()};
+
+PL.sensors=el=>{
+ const S=[['Full frame','36 × 24 mm',36,24,1],['APS-C','23.5 × 15.6 mm',23.5,15.6,1.53],['Micro Four Thirds','17.3 × 13 mm',17.3,13,2],['1″ type','13.2 × 8.8 mm',13.2,8.8,2.7],['Phone main camera','9.7 × 7.3 mm',9.7,7.3,3.7]];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px"><svg viewBox="0 0 340 230" width="100%" role="img" aria-label="Sensor sizes to scale">${S.map(([n,,w,h],i)=>`<rect x="10" y="10" width="${w*9}" height="${h*9}" fill="${['#16161a','#8a1c2b','#c4573f','#e0a13d','#7b8a99'][i]}" opacity="${.9-i*.08}"/>`).join('')}${S.slice(0,3).map(([n,,w,h])=>`<text x="${10+w*9-6}" y="${10+h*9-8}" text-anchor="end" font-size="12" fill="#fff">${n}</text>`).join('')}</svg>
+ <div>${seg('s12',S.map((s,i)=>[i,s[0]]),1)}<div style="position:relative;margin-top:12px;aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="${IMG.colosseum}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.4"><div id="f12" style="position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px rgba(0,0,0,.35);background:url('${IMG.colosseum}') center/100% 100%"></div></div><p class="cap" id="c12"></p></div></div>
+ <p class="cap"><b>Plate</b> · Left: sensor sizes to scale. Right: what each sensor records with the same 35 mm lens from the same spot. Photo © Lambros Kazan</p>`;
+ const set=i=>{const k=1/S[i][4],f=$('f12');f.style.width=k*100+'%';f.style.height=k*100+'%';f.style.left=(1-k)*50+'%';f.style.top=(1-k)*50+'%';f.style.backgroundSize=`${100/k}% ${100/k}%`;
+  $('c12').textContent=`${S[i][0]} · ${S[i][1]} · crop ×${S[i][4]} · a 35 mm lens looks like ${Math.round(35*S[i][4])} mm on full frame`};segOn('s12',v=>set(+v));set(1)};
+
+PL.focal=el=>{
+ const F=[[16,'16 mm'],[24,'24 mm'],[35,'35 mm'],[50,'50 mm'],[85,'85 mm'],[135,'135 mm'],[200,'200 mm'],[400,'400 mm'],[800,'800 mm']];
+ el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#000"><img src="${IMG.books}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.35"><div id="fF" style="position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px rgba(0,0,0,.3);background:url('${IMG.books}') center/100% 100%;transition:all .25s"></div></div>
+ <div style="margin-top:12px">${seg('sF',F,16)}</div><p class="cap" id="cF"></p>
+ <p class="cap"><b>Plate</b> · From the same spot, each focal length shows a smaller part of the scene. The full picture is a 16 mm view. Photo © Lambros Kazan</p>`;
+ const set=f=>{const k=16/f,e=$('fF');e.style.width=k*100+'%';e.style.height=k*100+'%';e.style.left=(1-k)*50+'%';e.style.top=(1-k)*50+'%';e.style.backgroundSize=`${100/k}% ${100/k}%`;
+  const ang=2*Math.atan(18/f)*180/Math.PI;$('cF').textContent=`${f} mm on full frame · horizontal angle of view ${ang.toFixed(0)}° · ${f<35?'wide-angle':f<=60?'normal':f<=135?'short telephoto':f<=300?'telephoto':'super-telephoto'}`};segOn('sF',v=>set(+v));set(16)};
+
+PL.shake=el=>{
+ el.innerHTML=`<canvas id="cv13" style="width:100%;aspect-ratio:3/2;display:block;border-radius:6px;background:#ddd"></canvas>
+ <div class="ctl"><div><label>Focal length <output id="o13f"></output></label><input type="range" id="r13f" min="0" max="5" step="1" value="2"></div>
+ <div><label>Shutter speed <output id="o13s"></output></label><input type="range" id="r13s" min="0" max="8" step="1" value="5"></div>
+ <div><label>Help</label>${seg('s13',[[0,'Hand-held'],[4,'+ 4-stop IS'],[99,'Tripod']],0)}</div></div>
+ <p class="cap" id="c13"></p><p class="cap"><b>Plate</b> · A simulation of hand shake. The longer the lens and the slower the shutter, the more the picture smears. Photo © Lambros Kazan</p>`;
+ const F=[16,24,50,100,200,400],T=[1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/8,1/2],TT=['1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/8','1/2'];let help=0;
+ const im=new Image();im.src=IMG.colosseum;const cv=$('cv13'),c=cv.getContext('2d');
+ const draw=()=>{const f=F[+$('r13f').value],t=T[+$('r13s').value];$('o13f').textContent=f+' mm';$('o13s').textContent=TT[+$('r13s').value]+' s';
+  const W=cv.width=Math.min(1200,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5);if(!im.complete||!im.naturalWidth)return;
+  const ratio=t*f/Math.pow(2,help),amp=help>50?0:W*0.0035*ratio,n=amp<0.6?1:18;c.clearRect(0,0,W,H);c.globalAlpha=1/n;
+  for(let k=0;k<n;k++){const u=n>1?k/(n-1)-.5:0;c.drawImage(im,Math.cos(.7)*u*amp+Math.sin(u*6)*amp*.15,Math.sin(.7)*u*amp*.6+Math.cos(u*5)*amp*.2,W,H)}c.globalAlpha=1;
+  $('c13').textContent=help>50?'On a tripod: sharp at any speed, as long as the subject stays still.':ratio<=1?`Sharp. The safe speed for ${f} mm is about 1/${f} s${help?', and stabilization gives you more room':''}.`:`Shake visible: ${ratio.toFixed(1)}× slower than safe. Use 1/${Math.round(f/Math.pow(2,help))} s or faster.`};
+ im.onload=draw;$('r13f').oninput=draw;$('r13s').oninput=draw;segOn('s13',v=>{help=+v;draw()});new ResizeObserver(draw).observe(cv)};
+
+PL.modes=el=>{
+ const M=[['Auto','camera','camera','camera','Quick snaps when you have no time to think.'],['P','camera (you can shift)','camera (you can shift)','you or auto','Like Auto, but you keep control of ISO, flash and colour.'],['A / Av','you','camera','you or auto','Portraits and landscapes: you control background blur and depth.'],['S / Tv','camera','you','you or auto','Sport, children, water, anything where motion matters.'],['M','you','you','you or auto','Studio, panoramas, night, any steady light.']];
+ el.innerHTML=`${seg('s14',M.map((m,i)=>[i,m[0]]),2)}<div id="t14" style="margin-top:14px"></div><p class="cap"><b>Plate</b> · Who sets each value in each mode.</p>`;
+ const set=i=>{const m=M[i],cell=v=>`<td style="color:${v.startsWith('you')?'var(--acc)':'var(--mut)'};font-weight:${v.startsWith('you')?700:400}">${v}</td>`;
+  $('t14').innerHTML=`<table><tr><th>Aperture</th><th>Shutter speed</th><th>ISO</th></tr><tr>${cell(m[1])}${cell(m[2])}${cell(m[3])}</tr></table><p style="margin:6px 0 0"><b>${m[0]}:</b> ${m[4]}</p>`};segOn('s14',v=>set(+v));set(2)};
+
+PL.focus=el=>{
+ el.innerHTML=`<div id="w15" style="position:relative;aspect-ratio:2/3;max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden;background:#333;cursor:pointer;user-select:none">
+  <img id="z3" src="${IMG.books}" alt="Book stairs in the background" style="position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transition:filter .35s">
+  <img id="z2" src="${IMG.model}" alt="A model in a black dress" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-3%;height:86%;transition:filter .35s">
+  <svg id="z1" viewBox="0 0 200 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;transition:filter .35s">${Array.from({length:14},(_,i)=>{const x=i%2?188+Math.sin(i)*14:12+Math.cos(i)*14,y=20+i*20;return `<ellipse cx="${x}" cy="${y}" rx="24" ry="9" transform="rotate(${i*37} ${x} ${y})" fill="${['#2e5a2a','#3f7334','#24481f'][i%3]}"/>`}).join('')}</svg></div>
+ <div style="margin-top:12px;text-align:center">${seg('s15',[[1,'Leaves (0.5 m)'],[2,'Model (3 m)'],[3,'Stairs (10 m)']],2)}</div>
+ <p class="cap"><b>Plate</b> · Tap a layer or a button to focus on it, at f/1.8. Simulation with photos © Lambros Kazan.</p>`;
+ const D={1:.5,2:3,3:10},set=v=>{for(const b of $('s15').children)b.setAttribute('aria-pressed',+b.dataset.v===v);const s=D[v];for(const k of[1,2,3]){const bl=Math.min(14,Math.abs(1/s-1/D[k])*s*4.5);$('z'+k).style.filter=`blur(${bl.toFixed(1)}px)`}};
+ segOn('s15',v=>set(+v));$('w15').onclick=e=>{const r=$('w15').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;set(x<.16||x>.84?1:x>.3&&x<.7&&y>.12?2:3)};set(2)};
+
+PL.afareas=el=>{
+ const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']];
+ el.innerHTML=`<div style="position:relative;aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;background:url('${IMG.terrace}') center/cover"><img src="${IMG.model2}" alt="A model in a leopard-print shirt" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-2%;height:88%"><svg id="afo" viewBox="0 0 200 300" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+ <div style="margin-top:12px;text-align:center">${seg('sAF',A,'single')}</div><p class="cap" id="cAF"></p><p class="cap"><b>Plate</b> · What each autofocus area mode looks at. Photos © Lambros Kazan.</p>`;
+ const grid=()=>{let o='';for(let y=0;y<9;y++)for(let x=0;x<6;x++)o+=`<rect x="${20+x*28}" y="${30+y*28}" width="20" height="20" fill="none" stroke="#fff" stroke-opacity=".35"/>`;return o};
+ const T={single:[`${grid()}<rect x="${20+2*28+14}" y="${30+1*28}" width="20" height="20" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'One point you move yourself, for example with a joystick. Precise; ideal for still subjects.'],
+  zone:[`${grid()}<rect x="${20+28}" y="${30}" width="76" height="76" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'A group of points. The camera picks the nearest subject inside the zone; good for action that moves a little.'],
+  wide:[`${grid()}<rect x="18" y="28" width="166" height="252" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'The camera decides where to focus anywhere in the frame. Fast, but it may choose the wrong thing.'],
+  eye:[`<rect x="90" y="40" width="24" height="16" rx="3" fill="none" stroke="#34c759" stroke-width="3"/><rect x="74" y="26" width="56" height="62" rx="6" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".7"/>`,'The camera finds the face (white) and the eye (green) and follows them. Use it for people and animals.']};
+ segOn('sAF',v=>{$('afo').innerHTML=T[v][0];$('cAF').textContent=T[v][1]});$('afo').innerHTML=T.single[0];$('cAF').textContent=T.single[1]};
+
+PL.rawjpeg=el=>{
+ el.innerHTML=`<canvas id="cv16" style="width:100%;display:block;border-radius:6px;background:#111"></canvas>
+ <div class="ctl"><div><label>Brighten in editing <output id="o16"></output></label><input type="range" id="r16" min="0" max="3" step="0.1" value="0"></div></div>
+ <p class="cap"><b>Plate</b> · Left half: the JPEG. Right half: the RAW. Both were shot 3 stops too dark. Simulation using a photo © Lambros Kazan.</p>`;
+ const im=new Image();im.src=IMG.water;const cv=$('cv16'),c=cv.getContext('2d');let base=null,noise=null;
+ const prep=()=>{const W=900,ih=W*im.naturalHeight/im.naturalWidth,H=Math.round(ih*.55);cv.width=W;cv.height=H;c.drawImage(im,0,-(ih-H)*.35,W,ih);base=c.getImageData(0,0,W,H);noise=new Float32Array(W*H);for(let i=0;i<noise.length;i++)noise[i]=Math.random()+Math.random()+Math.random()-1.5};
+ const draw=()=>{if(!base)return;const s=+$('r16').value;$('o16').textContent='+'+s.toFixed(1)+' stops';const W=cv.width,H=cv.height,o=c.createImageData(W,H),a=base.data,d=o.data,g=Math.pow(2,s),half=W/2;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,n=noise[y*W+x];for(let k=0;k<3;k++){const lin=Math.pow(a[i+k]/255,2.2)/8;let v;
+   if(x<half){const enc=Math.round(Math.pow(Math.min(1,lin),1/2.2)*255*.55+n*1.6)/(255*.55);v=Math.pow(Math.max(0,enc),2.2)*g}else v=(lin+n*.0006)*g;d[i+k]=Math.max(0,Math.min(255,Math.pow(Math.max(0,v),1/2.2)*255))}d[i+3]=255}
+  c.putImageData(o,0,0);c.fillStyle='#fff';c.fillRect(half-1,0,2,H);c.font='600 22px "Source Sans 3",sans-serif';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(10,10,80,32);c.fillRect(half+10,10,74,32);c.fillStyle='#fff';c.fillText('JPEG',22,34);c.fillText('RAW',half+22,34)};
+ im.onload=()=>{prep();draw()};$('r16').oninput=draw};
+
+PL.cards=el=>{
+ el.innerHTML=`<div class="ctl"><div><label>Card size <output id="oCs"></output></label><input type="range" id="rCs" min="0" max="5" value="2"></div>
+ <div><label>Camera resolution <output id="oCm"></output></label><input type="range" id="rCm" min="0" max="5" value="2"></div>
+ <div><label>Format</label>${seg('sCf',[['jpg','JPEG'],['raw','RAW'],['both','RAW + JPEG']],'raw')}</div></div>
+ <p style="font:700 30px 'Source Serif 4',serif;margin:14px 0 2px" id="oCn"></p><p class="cap" id="oCt"></p>
+ <p class="cap"><b>Plate</b> · About how many photos fit on a card. Real sizes vary with the scene and the camera.</p>`;
+ const CS=[32,64,128,256,512,1024],MP=[12,20,24,33,45,61];let fm='raw';
+ const upd=()=>{const g=CS[+$('rCs').value],mp=MP[+$('rCm').value];$('oCs').textContent=g>=1024?'1 TB':g+' GB';$('oCm').textContent=mp+' MP';
+  const raw=mp*1.15,jpg=mp*.45,per=fm==='jpg'?jpg:fm==='raw'?raw:raw+jpg,n=Math.floor(g*1000/per);$('oCn').textContent=`≈ ${n.toLocaleString('en')} photos`;
+  $('oCt').textContent=`About ${per.toFixed(0)} MB per photo · enough for ${Math.max(1,Math.round(n/300))} days of shooting 300 photos a day`};
+ $('rCs').oninput=upd;$('rCm').oninput=upd;segOn('sCf',v=>{fm=v;upd()});upd()};
+
+PL.orient=el=>{
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:end"><div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="${IMG.dream}" alt="Horizontal crop of the DREAM letters in Singapore" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Horizontal: space, calm, the place</p></div>
+ <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="${IMG.dream}" alt="Vertical crop of the same scene" style="width:100%;height:100%;object-fit:cover;object-position:78% 50%"></div><p class="cap">Vertical: height, a person, energy</p></div></div>
+ <p class="cap"><b>Plate</b> · The same scene in both orientations. The vertical frame keeps only the tower and part of the word. Photo © Lambros Kazan</p>`};
+
+PL.closer=el=>{
+ el.innerHTML=`<div style="aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;position:relative;background:url('${IMG.books}') center/cover"><img id="zC" src="${IMG.model}" alt="A model in front of book stairs" style="position:absolute;left:50%;bottom:-2%;height:60%;transform:translateX(-50%);transform-origin:50% 8%;transition:transform .3s"></div>
+ <div class="ctl" style="max-width:420px;margin:12px auto 0"><div><label>Step closer <output id="oC"></output></label><input type="range" id="rC" min="0" max="4" value="0"></div></div>
+ <p class="cap" style="text-align:center" id="cC"></p><p class="cap"><b>Plate</b> · Fill the frame and the photo becomes about the person, not the place. Photos © Lambros Kazan.</p>`;
+ const L=[['Full body','Lots of place, a small person: the eye wanders.',1],['American (mid-thigh)','The person starts to dominate.',1.5],['Medium (waist up)','Body language and face together.',2.1],['Head and shoulders','The face leads; the background becomes texture.',3.2],['Close-up','Only expression. Nothing else competes.',5]];
+ const upd=()=>{const i=+$('rC').value,l=L[i];$('oC').textContent=l[0];$('cC').textContent=l[1];$('zC').style.transform=`translateX(-50%) scale(${l[2]})`};$('rC').oninput=upd;upd()};
+
+PL.window=el=>{
+ el.innerHTML=`<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Plan of a room with a window and a subject"><rect x="20" y="20" width="600" height="260" fill="#faf9f7" stroke="#16161a" stroke-width="2"/><rect x="18" y="80" width="6" height="140" fill="#9cc7e8"/><text x="34" y="74" font-size="14" fill="#5c5f66">window</text>
+ <g id="wLight"></g><circle id="wSub" cx="200" cy="150" r="16" fill="#8a1c2b"/><text id="wT" x="200" y="190" text-anchor="middle" font-size="13" fill="#16161a">subject</text><g id="wCam"></g></svg>
+ <div style="margin-top:8px">${seg('sW',[['side','Side light'],['front','Facing the window'],['back','Back to the window']],'side')}</div><p class="cap" id="cW"></p>
+ <p class="cap"><b>Plate</b> · Seen from above. Where you place the subject and the camera changes the whole mood.</p>`;
+ const P={side:[200,150,'M200 150 L200 260','Side light: half the face lit, half in soft shadow. Shape, depth, drama. Add a white card on the dark side to soften it.',[200,250]],
+  front:[150,150,'','Facing the window: soft, even, flattering light with bright eyes. Stand with your back near the window, slightly to one side.',[90,150]],
+  back:[90,150,'','Back to the window: a glowing outline and a soft, airy look. Expose for the face (it will be darker) and let the window go bright.',[300,150]]};
+ const set=v=>{const p=P[v];$('wSub').setAttribute('cx',p[0]);$('wSub').setAttribute('cy',p[1]);$('wT').setAttribute('x',p[0]);$('wT').setAttribute('y',p[1]+36);
+  $('wLight').innerHTML=`<path d="M24 80 L${p[0]} ${p[1]-14} L${p[0]} ${p[1]+14} L24 220 Z" fill="#f0b429" opacity=".22"/>`;
+  $('wCam').innerHTML=`<rect x="${p[4][0]-14}" y="${p[4][1]-9}" width="28" height="18" rx="3" fill="#16161a"/><line x1="${p[4][0]}" y1="${p[4][1]}" x2="${p[0]}" y2="${p[1]}" stroke="#16161a" stroke-dasharray="4 4"/><text x="${p[4][0]}" y="${p[4][1]+30}" text-anchor="middle" font-size="13">camera</text>`;$('cW').textContent=p[3]};
+ segOn('sW',set);set('side')};
+
+PL.sun=el=>{
+ el.innerHTML=`<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="The sun's path through a day"><defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#26305e"/><stop offset=".12" stop-color="#f19a3e"/><stop offset=".3" stop-color="#9cc7e8"/><stop offset=".7" stop-color="#9cc7e8"/><stop offset=".88" stop-color="#f19a3e"/><stop offset="1" stop-color="#26305e"/></linearGradient></defs>
+ <rect x="0" y="0" width="640" height="200" fill="url(#sky)" opacity=".35"/><path d="M20 200 Q320 -40 620 200" fill="none" stroke="#e0a13d" stroke-width="2" stroke-dasharray="5 5"/><line x1="0" y1="200" x2="640" y2="200" stroke="#16161a"/><circle id="sunD" r="14" fill="#f0b429"/><g font-size="13" fill="#16161a"><text x="40" y="225">sunrise</text><text x="320" y="225" text-anchor="middle">midday</text><text x="600" y="225" text-anchor="end">sunset</text></g></svg>
+ <div class="ctl"><div><label>Time of day <output id="oSun"></output></label><input type="range" id="rSun" min="0" max="100" value="12"></div></div><p class="cap" id="cSun"></p>
+ <p class="cap"><b>Plate</b> · How daylight changes from sunrise to sunset.</p>`;
+ const upd=()=>{const t=+$('rSun').value/100,x=20+600*t,y=200-(4*t*(1-t))*240*.82;$('sunD').setAttribute('cx',x);$('sunD').setAttribute('cy',y);const h=6+t*14;$('oSun').textContent=`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
+  $('cSun').textContent=t<.06||t>.94?'Blue hour: soft, cool, even light. City lights start to glow.':t<.18||t>.82?'Golden hour: warm, low, soft light and long shadows. The favourite time for portraits and landscapes.':t<.35||t>.65?'Mid-morning or afternoon: clear light with some direction. Good for architecture and travel.':'Midday: hard light from above, short dark shadows under eyes and noses. Find open shade for people.'};$('rSun').oninput=upd;upd()};
+
+PL.hist=el=>{
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:center"><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img id="hImg" src="${IMG.dream}" alt="" style="width:100%;height:100%;object-fit:cover"></div>
+ <div><canvas id="hCv" width="256" height="120" style="width:100%;height:120px;background:#f6f5f3;border-radius:6px;display:block"></canvas><p class="cap" id="hCap"></p></div></div>
+ <div class="ctl"><div><label>Exposure <output id="oH"></output></label><input type="range" id="rH" min="-3" max="3" step=".5" value="0"></div></div>
+ <p class="cap"><b>Plate</b> · The histogram counts how many pixels have each brightness, from black (left) to white (right). Photo © Lambros Kazan</p>`;
+ const im=new Image();im.src=IMG.dream;const tmp=document.createElement('canvas'),tc=tmp.getContext('2d'),hc=$('hCv').getContext('2d');let base=null;
+ const upd=()=>{const ev=+$('rH').value;$('oH').textContent=(ev>0?'+':'')+ev+' EV';$('hImg').style.filter=`brightness(${Math.pow(2,ev*.8).toFixed(3)})`;if(!base)return;
+  const g=Math.pow(2,ev),hist=new Array(256).fill(0),a=base.data;for(let i=0;i<a.length;i+=16){const l=(.3*a[i]+.59*a[i+1]+.11*a[i+2])/255,v=Math.min(255,Math.round(Math.pow(Math.min(1,Math.pow(l,2.2)*g),1/2.2)*255));hist[v]++}
+  const mx=Math.max(...hist.slice(1,255))||1;hc.clearRect(0,0,256,120);hc.fillStyle='#16161a';for(let x=0;x<256;x++){const h=Math.min(120,hist[x]/mx*110);hc.fillRect(x,120-h,1,h)}
+  const clipH=hist[255]/(a.length/16),clipS=hist[0]/(a.length/16);hc.fillStyle='#8a1c2b';if(clipH>.005)hc.fillRect(250,0,6,120);if(clipS>.005)hc.fillRect(0,0,6,120);
+  $('hCap').textContent=clipH>.01?'Highlights are clipping on the right: the sky turns pure white with no detail.':clipS>.01?'Shadows are clipping on the left: dark areas become pure black.':'All tones fit between black and white: a good exposure.'};
+ im.onload=()=>{tmp.width=320;tmp.height=213;tc.drawImage(im,0,0,320,213);base=tc.getImageData(0,0,320,213);upd()};$('rH').oninput=upd};
+
+PL.backup=el=>{
+ el.innerHTML=`<svg viewBox="0 0 640 200" width="100%" role="img" aria-label="The 3-2-1 backup rule"><g font-size="15" text-anchor="middle">
+ <rect x="20" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="105" y="70" font-size="34" font-weight="700" fill="#8a1c2b">3</text><text x="105" y="100">copies of every photo</text><text x="105" y="122" fill="#5c5f66" font-size="13">the original + two backups</text>
+ <rect x="235" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="320" y="70" font-size="34" font-weight="700" fill="#8a1c2b">2</text><text x="320" y="100">different media</text><text x="320" y="122" fill="#5c5f66" font-size="13">e.g. computer + external drive</text>
+ <rect x="450" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="535" y="70" font-size="34" font-weight="700" fill="#8a1c2b">1</text><text x="535" y="100">copy somewhere else</text><text x="535" y="122" fill="#5c5f66" font-size="13">cloud, or a drive at a friend’s</text></g></svg>
+ <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two.</p>`};
+
+window.COURSE={home,lesson,LEVELS};
+document.addEventListener('DOMContentLoaded',()=>{if(window.LESSON)lesson();else home()});
+})();

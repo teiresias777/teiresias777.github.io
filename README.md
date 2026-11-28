@@ -9,6 +9,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | App | Version | What it does | Link |
 |---|---|---|---|
 | Pocket Coach | 1.02 (build 20261128.2144) | Voice coach for strength training: builds a workout from your equipment, counts reps and times rests | [Open](https://teiresias777.github.io/pocket-coach/) · [Help](https://teiresias777.github.io/pocket-coach/help.html) |
+| Photography 0→100 | 1.01 (build 20261128.2341) | Free photography course in 100 lessons with interactive plates (lesson 1 online, more added level by level) | [Open](https://teiresias777.github.io/photography/) · [Help](https://teiresias777.github.io/photography/help.html) |
 | DoF Lab | 1.11 (build 20261128.2325) | Depth-of-field simulator: sharp zone, background blur, focus stacking for any camera and lens | [Open](https://teiresias777.github.io/dof-lab/) · [Help](https://teiresias777.github.io/dof-lab/help.html) |
 
 ## Structure
@@ -21,6 +22,12 @@ pocket-coach/
 dof-lab/
   index.html          the app
   help.html           user guide
+photography/
+  index.html          course home (all 100 lessons)
+  lesson-NN/          one page per lesson
+  course.js           shared engine and interactive plates
+  course.css          shared design
+  help.html           how to use the course
 CHANGELOG.md          release notes for every app
 ```
 
@@ -28,7 +35,7 @@ Each app is a single HTML file with no build step. GitHub Pages serves the `main
 
 ## Copyright
 
-The code of the apps is free to use. All photographs in this repository (for example in `dof-lab/bg/` and `dof-lab/subj/`) are © Lambros Kazan, [lambroskazan.com](https://www.lambroskazan.com). All rights reserved: they may not be copied, reused or redistributed without written permission.
+The code of the apps is free to use. All photographs in this repository (for example in `dof-lab/bg/` and `dof-lab/subj/` and `photography/img/`) and the text of the course are © Lambros Kazan, [lambroskazan.com](https://www.lambroskazan.com). All rights reserved: they may not be copied, reused or redistributed without written permission.
 
 ## Support
 

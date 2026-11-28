@@ -68,3 +68,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Cameras from phone sensors to large format, crops, adapters, framing presets and lock framing.
 - Aperture table, focus stacking planner, saved setups and shareable settings codes.
 - Metres and feet.
+
+## Photography 0→100
+
+### 1.01 — build 20261128.2341 (28 Nov 2026)
+- First release: course home with all 100 lesson titles in five levels, progress saved on the device.
+- Lesson 1, *How a camera makes a picture*, with an interactive camera plate, an exercise and a quiz.
+- Help page.
