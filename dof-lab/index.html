@@ -92,7 +92,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.09 · build 20261128.2300</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.09 · build 20261128.2302</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -205,7 +205,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.09 (build 20261128.2300) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.09 (build 20261128.2302) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -267,7 +267,7 @@ function photoFor(k){if(PIMG[k])return PIMG[k]==='loading'?null:PIMG[k];PIMG[k]=
 function scene(c,W,H,p,base,hl,D){const ph=PH[S.scene],pim=ph?photoFor(S.scene):null;
  if(ph&&!pim){c.fillStyle='#777b82';c.fillRect(0,0,W,H);return}
  if(pim||(S.scene==='photo'&&IMG.bg)){const im=pim||IMG.bg,iw=(ph?ph.w:S.bgW)*p,ih=iw*im.height/im.width,cv2=Math.max(W/im.width,H/im.height);
- c.drawImage(im,(W-im.width*cv2)/2,(H-im.height*cv2)/2,im.width*cv2,im.height*cv2);c.drawImage(im,W/2-iw/2,H/2-ih/2,iw,ih);
+ c.drawImage(im,(W-im.width*cv2)/2,(H-im.height*cv2)/2,im.width*cv2,im.height*cv2);
  if(D>4)try{const d=c.getImageData(0,0,W,H).data,st=Math.max(3,Math.round(D/4));for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){const i=(y*W+x)*4,l=.3*d[i]+.59*d[i+1]+.11*d[i+2];if(l>244&&hl.length<2500)hl.push([x,y,`${d[i]},${d[i+1]},${d[i+2]}`,.5])}}catch(e){}return}
 const X=m=>W/2+m*p,Y=m=>base-m*p,x0=-W/2/p,x1=W/2/p,dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,Math.max(r,0.6),0,7);c.fill()};
  if(S.scene==='park'||S.scene==='photo'){let g=c.createLinearGradient(0,0,0,Math.max(base,1));g.addColorStop(0,'#86afd8');g.addColorStop(1,'#e2ebee');c.fillStyle=g;c.fillRect(0,0,W,Math.max(base,0)+2);
@@ -435,7 +435,7 @@ sv.addEventListener('pointermove',e=>{if(!drag)return;const m=sv._xp,d=m.dmin*Ma
 const end=()=>{if(drag){drag=null;frozen=null;update()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
 
 const IMG={bg:null,sub:null};
-const SUBJ={m1:{f:'subj/model-1.png',h:1.65,fx:.498,fy:.057},m2:{f:'subj/model-2.png',h:1.68,fx:.373,fy:.05}},SIMG={};
+const SUBJ={m1:{f:'subj/model-1.webp',h:1.65,fx:.528,fy:.068},m2:{f:'subj/model-2.webp',h:1.68,fx:.53,fy:.068}},SIMG={};
 function subjImg(k){if(SIMG[k])return SIMG[k].complete&&SIMG[k].naturalWidth?SIMG[k]:null;const im=new Image();im.onload=()=>schedule();im.src=SUBJ[k].f;SIMG[k]=im;return null}
 function subjScale(){return IMG.sub?S.subH/1.75:SUBJ[S.subj]?SUBJ[S.subj].h/1.75:S.subj==='child'?1.2/1.75:1.68/1.75}
 function loadImg(f,cb){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u}
