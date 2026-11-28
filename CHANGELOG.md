@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.14 — build 20261129.0154 (29 Nov 2026)
+- The background follows the lens: a telephoto shows a narrow, magnified slice (compression), a wide-angle shows more of the scene; moving the background further away makes it smaller.
+
 ### 1.13 — build 20261129.0143 (29 Nov 2026)
 - Three background photos: the book stairs in Sofia (now the default), the DREAM letters in Singapore and the old Party House in Sofia, the last two in higher resolution.
 - Removed the Colosseum and terrace backgrounds.
@@ -78,6 +81,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.04 — build 20261129.0155 (29 Nov 2026)
+- Easier reading: lists of items (camera types, modes, AF areas, shot sizes, mistakes, the photo-walk assignment and more) now appear one under the other.
 
 ### 1.03 — build 20261129.0150 (29 Nov 2026)
 - Level 1 complete: lessons 8–20 (autofocus areas, RAW and JPEG, cards and batteries, phones, seeing, framing, getting closer, window light, daylight, common mistakes, reviewing, backup, the Level 1 photo walk).
