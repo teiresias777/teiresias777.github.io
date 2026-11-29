@@ -93,7 +93,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.17 · build 20261129.0208</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.18 · build 20261129.0344</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -208,7 +208,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.17 (build 20261129.0208) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.18 (build 20261129.0344) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -298,7 +298,7 @@ function photoFor(k){if(PIMG[k])return PIMG[k]==='loading'?null:PIMG[k];PIMG[k]=
 function scene(c,W,H,p,base,hl,D){const ph=PH[S.scene],pim=ph?photoFor(S.scene):null;
  if(ph&&!pim){c.fillStyle='#777b82';c.fillRect(0,0,W,H);return}
  if(pim||(S.scene==='photo'&&IMG.bg)){const im=pim||IMG.bg,iw=(ph?ph.w:S.bgW)*p,ih=iw*im.height/im.width,cv2=Math.max(W/im.width,H/im.height);
- const g0=geom(),fEq=g0.fe*g0.crop,k=ph?Math.max(1,(fEq/ph.fr)*(ph.b/Math.max(.3,S.b))):1,bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
+ const g0=geom(),fEq=g0.fe*g0.crop,k=1,bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
  if(k>=1){dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(H-dh,dy));c.drawImage(im,dx,dy,dw,dh)}
  else{dx=(W-dw)/2;dy=H-dh;c.drawImage(blurCanvas(im,40),bx,by,bw,bh);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,0,W,H);
   const t=mk(Math.ceil(dw),Math.ceil(dh)),tc=t.getContext('2d'),fw=dw*.12;tc.drawImage(im,0,0,dw,dh);tc.globalCompositeOperation='destination-in';

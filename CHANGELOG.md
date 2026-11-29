@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.18 — build 20261129.0344 (29 Nov 2026)
+- The background photo now stays fixed in size for every lens and distance, so the lab runs smoothly on phones; only its blur changes.
+
 ### 1.17 — build 20261129.0208 (29 Nov 2026)
 - The model can move away only until she is fully in the frame (full body); the limit follows the lens and sensor.
 
