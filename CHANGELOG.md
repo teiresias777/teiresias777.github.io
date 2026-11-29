@@ -109,6 +109,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.25 — build 20261129.1518 (29 Nov 2026)
+- Greek version: course home and all of Level 1 (lessons 1–20) at /photography/el/, technical terms kept in English. A language button on every page switches to the same lesson in the other language.
+- Greek headings use Noto Serif.
+
 ### 1.24 — build 20261129.0402 (29 Nov 2026)
 - All plates now show only real camera values: ISO in standard steps (Auto ISO 1600, not 1633), shutter speeds from the standard scale (ND filters, freezing motion, timelapse, hand shake), whole-second timelapse intervals and exact stops of light.
 - Lesson 76 renamed: Panoramas, vertical panoramas and 360° photos.
