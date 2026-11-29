@@ -27,6 +27,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.22 — build 20261129.1520 (29 Nov 2026)
+- One background only: the old Party House in Sofia, 20 m behind the model.
+- Compact layout: lens and distance controls next to the picture; on phones the picture stays at the top while you scroll the controls.
+
 ### 1.21 — build 20261129.1515 (29 Nov 2026)
 - In full-body and wider frames the model stands on the ground of the background photo.
 - The camera cannot come closer than a head-only frame (and never closer than 1 m).
