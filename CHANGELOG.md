@@ -91,6 +91,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.23 — build 20261129.0328 (29 Nov 2026)
+- Lesson 32: the merged result in the bracketing plate is now the final photograph itself; the 0 EV frame is simulated as a harsher single exposure.
+
 ### 1.22 — build 20261129.0324 (29 Nov 2026)
 - Lesson 32: the bracketing and HDR plate uses a new photograph (a street in Edinburgh under a stormy sky).
 
