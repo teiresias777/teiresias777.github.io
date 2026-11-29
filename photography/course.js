@@ -9,7 +9,7 @@ const LEVELS=[
  {n:3,t:"Light, lenses & composition",d:"Seeing and shaping light, colour, the frame, points of view, reflections and what each lens does to a scene.",ls:["Seeing light: hard, soft and direction", "Golden hour, blue hour and weather", "Night and artificial light", "White balance and colour", "Modifiers and flash", "The frame: thirds, centre and balance", "Lines, shapes, patterns and symmetry", "Foreground, layers and depth", "Point of view: low, high and through things", "Reflections", "Telephoto compression: the theory", "Telephoto compression: in practice", "Wide, ultra-wide and fisheye", "Level 3 project: a light and lens study"]},
  {n:4,t:"Portraits & people",d:"Trust first: the psychology of portraits, how emotion reaches the photo, directing, light and working with people.",ls:["Before the camera: trust", "Breaking the ice", "How emotions and thoughts reach the photo", "Directing without posing", "Eyes, gaze and the moment", "Faces and lenses", "Hands, bodies, couples and groups", "Natural-light portraits", "Studio light: low key and high key", "Environmental and professional portraits", "Conceptual and fine-art portraits", "Children, families and maternity", "Ethics, consent and releases", "Level 4 project: a portrait session"]},
  {n:5,t:"Genres",d:"The street, travel, landscapes, cities, the night sky, events, sport, wildlife, macro, drones and commercial work.",ls:["Street photography", "Travel photography", "Landscapes and seascapes", "Cities, architecture and monuments", "The night sky and the moon", "Events, weddings and concerts", "Sport, dance and action", "Wildlife, birds and pets", "Macro and close-up", "Drone photography", "Product, food and commercial", "Level 5 project: a photo story"]},
- {n:6,t:"Special techniques",d:"Focus stacking, panoramas, tilt-shift, underwater, light painting, multiple exposures, manual lenses and creative looks.",ls:["Focus stacking", "Panoramas and vertical panoramas", "Tilt-shift", "Underwater photography", "Light painting and light trails", "Multiple exposures and ghosts", "Through glass, rain and crystal balls", "Conceptual photography", "Black and white, retro and film looks", "Manual and vintage lenses", "One colour: selective colour", "Level 6 project: a creative series"]},
+ {n:6,t:"Special techniques",d:"Focus stacking, panoramas, tilt-shift, underwater, light painting, multiple exposures, manual lenses and creative looks.",ls:["Focus stacking", "Panoramas, vertical panoramas and 360° photos", "Tilt-shift", "Underwater photography", "Light painting and light trails", "Multiple exposures and ghosts", "Through glass, rain and crystal balls", "Conceptual photography", "Black and white, retro and film looks", "Manual and vintage lenses", "One colour: selective colour", "Level 6 project: a creative series"]},
  {n:7,t:"Editing & professional",d:"The workflow from RAW to print, Lightroom, colour, retouching, metadata, your portfolio, copyright and earning from your work.",ls:["The workflow: RAW, master, export", "Selecting your best photos", "Lightroom: import and catalogue", "The basic adjustments", "Colour grading", "Masks and AI tools", "Retouching portraits honestly", "Compositing and effects", "Metadata, keywords and Title Photo", "Export, print and colour management", "Portfolio, website and social media", "Copyright and licensing", "Pricing, clients and selling", "Your style and the final project"]}];
 let _o=1;for(const L of LEVELS){L.lo=_o;_o+=L.ls.length}
 
@@ -113,7 +113,7 @@ PL.shake=el=>{
   const W=cv.width=Math.min(1200,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5);if(!im.complete||!im.naturalWidth)return;
   const ratio=t*f/Math.pow(2,help),amp=help>50?0:W*0.0035*ratio,n=amp<0.6?1:18;c.clearRect(0,0,W,H);c.globalAlpha=1/n;
   for(let k=0;k<n;k++){const u=n>1?k/(n-1)-.5:0;c.drawImage(im,Math.cos(.7)*u*amp+Math.sin(u*6)*amp*.15,Math.sin(.7)*u*amp*.6+Math.cos(u*5)*amp*.2,W,H)}c.globalAlpha=1;
-  $('c13').textContent=help>50?'On a tripod: sharp at any speed, as long as the subject stays still.':ratio<=1?`Sharp. The safe speed for ${f} mm is about 1/${f} s${help?', and stabilization gives you more room':''}.`:`Shake visible: ${ratio.toFixed(1)}× slower than safe. Use 1/${Math.round(f/Math.pow(2,help))} s or faster.`};
+  $('c13').textContent=help>50?'On a tripod: sharp at any speed, as long as the subject stays still.':ratio<=1?`Sharp. The safe speed for ${f} mm is about ${fmtT(snapT(1/f))}${help?', and stabilization gives you more room':''}.`:`Shake visible: ${ratio.toFixed(1)}× slower than safe. Use ${fmtT(snapT(Math.pow(2,help)/f))} or faster.`};
  im.onload=draw;$('r13f').oninput=draw;$('r13s').oninput=draw;segOn('s13',v=>{help=+v;draw()});new ResizeObserver(draw).observe(cv)};
 
 PL.modes=el=>{
@@ -269,10 +269,14 @@ PL.backup=el=>{
  <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two, and at least one of them is far from the others.</p>`};
 
 // ---------- Level 2 plates ----------
-const fmtT=t=>t>=1?(t>=60?(t/60).toFixed(t%60?1:0)+' min':(+t.toFixed(1))+' s'):'1/'+Math.round(1/t)+' s';
+const fmtT=t=>t>=3600?(+(t/3600).toFixed(1))+' h':t>=60?Math.round(t/60)+' min':t>=1?Math.round(t)+' s':'1/'+Math.round(1/t)+' s';
 const SHL=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1];
 const FN=[1.4,2,2.8,4,5.6,8,11,16,22];
 const ISOL=[100,200,400,800,1600,3200,6400,12800,25600];
+const NOMT=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1,2,4,8,15,30,60,120,240,480,960,1920,3840,7680,15360,30720];
+const snapT=t=>NOMT.reduce((a,b)=>Math.abs(Math.log2(b/t))<Math.abs(Math.log2(a/t))?b:a);
+const ISO3=[100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12800,16000,20000,25600];
+const snapISO=v=>ISO3.reduce((a,b)=>Math.abs(Math.log2(b/v))<Math.abs(Math.log2(a/v))?b:a);
 const noiseOn=(cv,amt,chroma)=>{const W=cv.width,H=cv.height,c=cv.getContext('2d'),d=c.getImageData(0,0,W,H),a=d.data;
  for(let i=0;i<a.length;i+=4){const g=(Math.random()+Math.random()+Math.random()-1.5)*amt;const r=chroma?(Math.random()-.5)*amt*chroma:0,b=chroma?(Math.random()-.5)*amt*chroma:0;
   a[i]=Math.max(0,Math.min(255,a[i]+g+r));a[i+1]=Math.max(0,Math.min(255,a[i+1]+g));a[i+2]=Math.max(0,Math.min(255,a[i+2]+g+b))}c.putImageData(d,0,0)};
@@ -289,14 +293,14 @@ PL.triangle=el=>{
  const E=[[4,7,2],[2,9,2],[6,5,2],[7,6,4],[1,8,0],[8,4,5]];
  const draw=()=>{const a=+$('trA').value,s=+$('trS').value,i=+$('trI').value,N=FN[a],t=SHL[s],iso=ISOL[i];
   $('trOa').textContent='f/'+N;$('trOs').textContent=fmtT(t);$('trOi').textContent=iso;
-  const ev=Math.log2(iso/400)+Math.log2(t*60)-2*Math.log2(N/5.6),evr=Math.round(ev*3)/3;
+  const ev=i-2+(s-7)-(a-4),evr=ev;
   const W=cv.width=Math.min(1100,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5),c=cv.getContext('2d');
   if(im.complete&&im.naturalWidth){const r=im.naturalWidth/im.naturalHeight,sh=im.naturalWidth/1.5;c.filter=`brightness(${Math.pow(2,Math.max(-5,Math.min(4,ev))*.75).toFixed(3)})`;c.drawImage(im,0,(im.naturalHeight-sh)/2,im.naturalWidth,sh,0,0,W,H);c.filter='none';
    if(iso>800)noiseOn(cv,Math.min(70,6*Math.sqrt(iso/800)),iso>3200?.8:.3)}
   const dof=N<=2?'very shallow: only a thin slice is sharp':N<=4?'shallow':N<=8?'medium: most of the scene is sharp':'deep: near and far are sharp (but beyond f/11 diffraction softens detail)';
   const mo=t<=1/1000?'freezes almost any movement':t<=1/250?'freezes people walking':t<=1/60?'safe hand-held with a normal lens; fast motion blurs':t<=1/8?'risk of shake without stabilization; moving things blur':'a tripod is needed; water and people turn to blur';
   const no=iso<=400?'clean':iso<=1600?'fine grain, barely visible':iso<=6400?'visible noise, still usable':'heavy noise, colour blotches';
-  const ex=Math.abs(evr)<.2?'<b style="color:#1d6b3a">Correct exposure</b>':evr>0?`<b style="color:#8a1c2b">${evr.toFixed(1)} stops too bright</b>`:`<b style="color:#8a1c2b">${(-evr).toFixed(1)} stops too dark</b>`;
+  const ex=Math.abs(evr)<.2?'<b style="color:#1d6b3a">Correct exposure</b>':evr>0?`<b style="color:#8a1c2b">${evr} stop${evr>1?'s':''} too bright</b>`:`<b style="color:#8a1c2b">${-evr} stop${evr<-1?'s':''} too dark</b>`;
   $('trT').innerHTML=`<p style="margin:0 0 6px">${ex}</p><ul style="margin:0"><li><b>f/${N}</b> → depth of field ${dof}.</li><li><b>${fmtT(t)}</b> → ${mo}.</li><li><b>ISO ${iso}</b> → ${no}.</li></ul>`};
  im.onload=draw;['trA','trS','trI'].forEach(k=>$(k).oninput=draw);
  $('trEq').onclick=()=>{eq=(eq+1)%E.length;const [a,s,i]=E[eq];$('trA').value=a;$('trS').value=s;$('trI').value=i;draw()};new ResizeObserver(draw).observe(cv)};
@@ -311,9 +315,9 @@ PL.fstops=el=>{
  let tr=1;const draw=()=>{const k=+$('fsR').value,N=ST[k],r=86/N*1.0,area=1/(N*N);$('fsO').textContent='f/'+N;
   let s=`<circle cx="100" cy="100" r="96" fill="#16161a"/><circle cx="100" cy="100" r="${Math.max(2,r*(N<1.2?1:1))}" fill="#f4e7c7"/>`;
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;s+=`<line x1="${100+Math.cos(a)*r}" y1="${100+Math.sin(a)*r}" x2="${100+Math.cos(a+.9)*96}" y2="${100+Math.sin(a+.9)*96}" stroke="#2e2e35" stroke-width="2"/>`}
-  $('fsS').innerHTML=s;const T=N/Math.sqrt(tr),rel=Math.pow(N/2.8,2);
+  $('fsS').innerHTML=s;const T=N/Math.sqrt(tr),rel=Math.pow(2,Math.round(2*Math.log2(N/2.8)));
   $('fsT').innerHTML=`<p style="margin:0;font:600 30px 'Source Serif 4',serif">f/${N}${tr<1?` <span style="font-size:20px;color:var(--mut)">≈ T${T.toFixed(1)}</span>`:''}</p>
-  <ul style="margin:8px 0 0"><li>Opening diameter on a 50 mm lens: <b>${(50/N).toFixed(1)} mm</b></li><li>Light compared with f/2.8: <b>${rel>=1?(rel<1.05?'the same':'1/'+(+rel.toFixed(rel<10?1:0))+' as much'):(1/rel).toFixed(0)+'× more'}</b></li>
+  <ul style="margin:8px 0 0"><li>Opening diameter on a 50 mm lens: <b>${(50/N).toFixed(1)} mm</b></li><li>Light compared with f/2.8: <b>${rel===1?'the same':rel>1?'1/'+rel+' as much':(1/rel)+'× more'}</b></li>
   <li>${tr<1?`This lens loses about ${Math.round((1-tr)*100)}% of the light in its glass, so it behaves like ${'f/'+T.toFixed(1)} for exposure, while its depth of field stays that of f/${N}.`:'An ideal lens: every bit of light through the opening reaches the sensor.'}</li></ul>`};
  $('fsR').oninput=draw;segOn('fsL',v=>{tr=+v;draw()});draw()};
 
@@ -366,7 +370,7 @@ PL.movecalc=el=>{
  const draw=()=>{const t=SHL[+$('mcR').value],w=WS[+$('mcW').value];$('mcO').textContent=fmtT(t);$('mcOw').textContent=w+' m';
   const ms=v/3.6,d=ms*t,px=d/w*6000;
   $('mcT').innerHTML=`<p style="margin:0">At ${v} km/h the subject moves <b>${d<1?(d*100).toFixed(d<.1?1:0)+' cm':d.toFixed(1)+' m'}</b> during ${fmtT(t)}: that is <b>${px<10?px.toFixed(1):Math.round(px)} pixels</b>. ${px<=2?'<b style="color:#1d6b3a">Frozen.</b>':px<=8?'<b>Slight blur</b>, visible when you zoom in.':'<b style="color:#8a1c2b">Visible motion blur.</b>'}</p>
-  <p class="cap" style="margin-top:6px">Freezing needs about ${fmtT(Math.pow(2,Math.ceil(Math.log2(2*w/6000/ms))))} or faster. Moving towards you instead of across the frame? You can use a shutter speed about two to three times slower.</p>`};
+  <p class="cap" style="margin-top:6px">Freezing needs about ${fmtT(NOMT.filter(x=>x<=2*w/6000/ms).pop()||1/8000)} or faster. Moving towards you instead of across the frame? You can use a shutter speed about two to three times slower.</p>`};
  segOn('mcS',x=>{v=+x;draw()});$('mcR').oninput=draw;$('mcW').oninput=draw;draw()};
 
 PL.pan=el=>{
@@ -393,8 +397,8 @@ PL.nd=el=>{
  <div><label>ND filter</label>${seg('ndS',[[3,'ND8 · 3 stops'],[6,'ND64 · 6'],[10,'ND1000 · 10'],[15,'15 stops']],10)}</div></div>
  <div id="ndT" style="margin-top:12px;font-size:18px"></div>
  <p class="cap"><b>Plate</b> · Each stop of filter doubles the time. Above 30 s, most cameras need Bulb mode and a remote, or a built-in long-exposure timer.</p>`;
- let nd=10;const draw=()=>{const t=SHL[+$('ndR').value],r=t*Math.pow(2,nd);$('ndO').textContent=fmtT(t);
-  $('ndT').innerHTML=`${fmtT(t)} → with ${nd} stops: <b>${r<1?fmtT(r):r<60?(+r.toFixed(1))+' s':Math.floor(r/60)+' min '+Math.round(r%60)+' s'}</b>${r>30?' <span class="cap">(Bulb)</span>':''}<p class="cap" style="margin:6px 0 0">${r<1/30?'Still short: water stays textured.':r<1?'Water starts to soften.':r<15?'Waves become mist, moving people become ghosts.':'Water like glass, clouds stretched into streaks, crowds disappear.'}</p>`};
+ let nd=10;const draw=()=>{const t=SHL[+$('ndR').value],r=NOMT[Math.min(NOMT.length-1,NOMT.indexOf(snapT(t))+nd)];$('ndO').textContent=fmtT(t);
+  $('ndT').innerHTML=`${fmtT(t)} → with ${nd} stops: <b>${fmtT(r)}</b>${r>30?' <span class="cap">(Bulb)</span>':''}<p class="cap" style="margin:6px 0 0">${r<1/30?'Still short: water stays textured.':r<1?'Water starts to soften.':r<15?'Waves become mist, moving people become ghosts.':'Water like glass, clouds stretched into streaks, crowds disappear.'}</p>`};
  $('ndR').oninput=draw;segOn('ndS',v=>{nd=+v;draw()});draw()};
 
 PL.timelapse=el=>{
@@ -404,9 +408,9 @@ PL.timelapse=el=>{
  <div><label>Frame rate</label>${seg('tlF',[[24,'24'],[25,'25'],[30,'30']],25)}</div></div>
  <div id="tlT" style="margin-top:12px"></div>
  <p class="cap"><b>Plate</b> · A timelapse calculator. Storage uses about 30 MB per RAW and 10 MB per JPEG from a 24–33 MP camera.</p>`;
- let L=10,fps=25;const draw=()=>{const d=D[+$('tlD').value],fr=L*fps,iv=d*60/fr;$('tlOd').textContent=d<60?d+' min':(d/60)+' h';
-  $('tlT').innerHTML=`<ul style="margin:0"><li>Frames needed: <b>${fr}</b></li><li>Interval: one photo every <b>${iv<10?iv.toFixed(1):Math.round(iv)} s</b></li><li>Card space: <b>${(fr*30/1000).toFixed(1)} GB</b> in RAW, ${(fr*10/1000).toFixed(1)} GB in JPEG</li>
-  <li>Shutter speed for smooth motion: about <b>${iv>=2?fmtT(Math.pow(2,Math.round(Math.log2(iv/2)))):fmtT(iv/2)}</b> (half the interval, “the 180° rule”), with an ND filter in daylight</li></ul>`};
+ let L=10,fps=25;const draw=()=>{const d=D[+$('tlD').value],fr=L*fps,iv=Math.max(1,Math.round(d*60/fr));$('tlOd').textContent=d<60?d+' min':(d/60)+' h';
+  $('tlT').innerHTML=`<ul style="margin:0"><li>Frames needed: <b>${fr}</b></li><li>Interval: one photo every <b>${iv} s</b></li><li>Card space: <b>${(fr*30/1000).toFixed(1)} GB</b> in RAW, ${(fr*10/1000).toFixed(1)} GB in JPEG</li>
+  <li>Shutter speed for smooth motion: about <b>${fmtT(snapT(iv/2))}</b> (half the interval, “the 180° rule”), with an ND filter in daylight</li></ul>`};
  $('tlD').oninput=draw;segOn('tlL',v=>{L=+v;draw()});segOn('tlF',v=>{fps=+v;draw()});draw()};
 
 PL.noise=el=>{
@@ -461,12 +465,12 @@ PL.manual=el=>{
  <div><label>Light <output id="maOl"></output></label><input type="range" id="maL" min="-3" max="3" step="1" value="0"></div></div>
  <p class="cap" id="maT"></p><p class="cap"><b>Plate</b> · The exposure scale in the viewfinder. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light.</p>`;
  let au=0;const draw=()=>{const a=+$('maA').value,s=+$('maS2').value,L=+$('maL').value,N=FN[a],t=SHL[s];
-  let iso=ISOL[+$('maI').value];const need=800*Math.pow(2,-L)*Math.pow(N/2.8,2)*((1/500)/t);
-  if(au){iso=Math.max(100,Math.min(25600,need));$('maI').disabled=true}else $('maI').disabled=false;
-  const ev=Math.log2(iso/need);$('maOa').textContent='f/'+N;$('maOs').textContent=fmtT(t);$('maOi').textContent=au?'Auto '+Math.round(iso):iso;$('maOl').textContent=L>0?'+'+L+' (sun)':L<0?L+' (shade)':'0';
+  let iso=ISOL[+$('maI').value];const need=800*Math.pow(2,-L+(a-2)-(s-4));
+  if(au){iso=snapISO(Math.max(100,Math.min(25600,need)));$('maI').disabled=true}else $('maI').disabled=false;
+  const ev=Math.log2(iso/need);$('maOa').textContent='f/'+N;$('maOs').textContent=fmtT(t);$('maOi').textContent=au?'Auto '+iso:iso;$('maOl').textContent=L>0?'+'+L+' (sun)':L<0?L+' (shade)':'0';
   const x=320+Math.max(-3.3,Math.min(3.3,ev))*80;let g='';for(let k=-3;k<=3;k++){g+=`<rect x="${320+k*80-1}" y="20" width="2" height="${k?14:22}" fill="#fff"/><text x="${320+k*80}" y="60" fill="#fff" font-size="13" text-anchor="middle">${k>0?'+'+k:k}</text>`;if(k<3)for(let j=1;j<3;j++)g+=`<rect x="${320+k*80+j*26.7-1}" y="26" width="2" height="8" fill="#9a9a9a"/>`}
   g+=`<path d="M${x} 14 l-7 -10 h14 z" fill="${Math.abs(ev)<.17?'#7fd18b':'#ffb74a'}"/>`;$('maS').innerHTML=g;
-  $('maT').textContent=Math.abs(ev)<.17?'The needle is on 0: the camera thinks the exposure is correct.':ev>0?`Over by ${ev.toFixed(1)} stops: ${au?'Auto ISO has reached its limit.':'make the photo darker (smaller aperture, faster shutter or lower ISO).'}`:`Under by ${(-ev).toFixed(1)} stops: ${au?'Auto ISO has reached its limit.':'open the aperture, slow the shutter or raise the ISO.'}`};
+  $('maT').textContent=Math.abs(ev)<.17?'The needle is on 0: the camera thinks the exposure is correct.':ev>0?`Over by ${Math.round(ev)} stop${Math.round(ev)>1?'s':''}: ${au?'Auto ISO has reached its limit.':'make the photo darker (smaller aperture, faster shutter or lower ISO).'}`:`Under by ${Math.round(-ev)} stop${Math.round(-ev)>1?'s':''}: ${au?'Auto ISO has reached its limit.':'open the aperture, slow the shutter or raise the ISO.'}`};
  ['maA','maS2','maI','maL'].forEach(k=>$(k).oninput=draw);segOn('maX',v=>{au=+v;draw()});draw()};
 
 PL.bracket=el=>{

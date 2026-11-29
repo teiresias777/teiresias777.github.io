@@ -98,6 +98,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.24 — build 20261129.0402 (29 Nov 2026)
+- All plates now show only real camera values: ISO in standard steps (Auto ISO 1600, not 1633), shutter speeds from the standard scale (ND filters, freezing motion, timelapse, hand shake), whole-second timelapse intervals and exact stops of light.
+- Lesson 76 renamed: Panoramas, vertical panoramas and 360° photos.
+
 ### 1.23 — build 20261129.0328 (29 Nov 2026)
 - Lesson 32: the merged result in the bracketing plate is now the final photograph itself; the 0 EV frame is simulated as a harsher single exposure.
 
