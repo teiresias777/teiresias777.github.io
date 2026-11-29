@@ -93,7 +93,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.18 · build 20261129.0344</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.19 · build 20261129.0351</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -105,13 +105,8 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
   <div>
     <div class="frame" id="frame"><canvas id="cv" aria-label="Simulated photo"></canvas><span class="busy" id="busy">…</span></div>
     <div class="fig" id="sidefig"><svg id="side" role="img" aria-label="Side view of distances"></svg></div>
-    <div class="scn" id="scn" role="group" aria-label="Background scene">
-      <button data-v="books"><img src="bg/thumb-sofia-book-stairs.jpg" alt=""><span>Book stairs</span></button>
-      <button data-v="dream"><img src="bg/thumb-singapore-dream.jpg" alt=""><span>Singapore</span></button>
-      <button data-v="sofia"><img src="bg/thumb-sofia-building.jpg" alt=""><span>Sofia</span></button>
-    </div>
     <p class="small" style="margin:4px 2px 0">Background and model photos © Lambros Kazan</p>
-    <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject or the background along the scale. The orange zone is what's sharp.</p>
+    <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject along the scale; the background moves with it. The orange zone is what's sharp.</p>
   </div>
   <aside>
     <div class="big">
@@ -160,8 +155,12 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
   </fieldset>
 
   <fieldset><legend data-t="look">Scene and bokeh</legend>
-    <label for="scene" data-t="scene">Scene</label>
-    <select id="scene"><option value="books">Book stairs, Sofia</option><option value="dream">DREAM, Singapore</option><option value="sofia">Sofia, old Party House</option></select>
+    <span class="lab" data-t="scene">Scene</span>
+    <div class="scn" id="scn" role="group" aria-label="Background scene">
+      <button data-v="books"><img src="bg/thumb-sofia-book-stairs.jpg" alt=""><span>Book stairs</span></button>
+      <button data-v="sofia"><img src="bg/thumb-sofia-building.jpg" alt=""><span>Sofia</span></button>
+    </div>
+
     <label for="subj" data-t="subj">Subject</label>
     <select id="subj"><option value="m1">Anna · black dress (1.65 m)</option><option value="m2">Maria · casual (1.68 m)</option></select>
     <label for="shape" data-t="shape">Aperture shape</label>
@@ -208,7 +207,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.18 (build 20261129.0344) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.19 (build 20261129.0351) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -229,7 +228,7 @@ const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6
 const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:8,fgOn:false,fg:0.9,scene:'books',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}if(!j.v113){S.scene='books';S.b=8;S.v113=1}}}catch(e){}
-S.lang='en';if(!['books','dream','sofia'].includes(S.scene)){S.scene='books';S.b=8}if(!['m1','m2'].includes(S.subj))S.subj='m1';S.fgOn=false;
+S.lang='en';if(!['books','sofia'].includes(S.scene)){S.scene='books'}if(!['m1','m2'].includes(S.subj))S.subj='m1';S.fgOn=false;
 
 const lg=(a,b)=>({to:v=>a*Math.pow(b/a,v/1000),from:x=>1000*Math.log(x/a)/Math.log(b/a)});
 const FL=lg(6,1200),SD=lg(0.12,300),BD=lg(0.2,3000),GD=lg(0.05,60);
@@ -273,7 +272,7 @@ function sensIcon(){const sn=SL[S.si],k=2.6,FFw=36*k,FFh=24*k,w=sn.w*k,h=sn.h*k,
 
 function clamp(){lensClamp();const g=geom();const mf=mfdFor(),mn=Math.max(0.12,g.fe*1.25/1000,mf);let w='';
  const mx=(g.fe+FRM.full[0]*subjScale()*1000*g.fe/g.h)/1000;if(S.s>mx+1e-9){const gp=S.b-S.s;S.s=mx;S.b=S.s+Math.max(gp,.3);w='Full body: the model can’t go further away.'}
- if(S.s<mn-1e-9){S.s=mn;w=mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')}if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
+ if(S.s<mn-1e-9){S.s=mn;w=mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')}if(PH[S.scene])S.b=S.s+PH[S.scene].gap;else if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
 
 function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
 function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale(),gap=Math.max(S.b-S.s,1);S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;S.b=S.s+gap}
@@ -290,7 +289,7 @@ function blurCanvas(src,sig,fix){if(sig<0.5)return src;const k=sig>3?Math.min(12
  const s=sig/k,r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),tmp=new Uint8ClampedArray(a.length);
  for(let p=0;p<3;p++){bl(a,tmp,w,h,r,true);bl(tmp,a,w,h,r,false)}x.putImageData(id,0,0);return c}
 
-let BGK=1;const PH={books:{f:'bg/sofia-book-stairs.jpg',w:12,b:8,fr:35,ay:.62},dream:{f:'bg/singapore-dream.jpg',w:40,b:12,fr:24,ay:.5},sofia:{f:'bg/sofia-building.jpg',w:90,b:60,fr:35,ay:.5}};
+let BGK=1;const PH={books:{f:'bg/sofia-book-stairs.jpg',w:12,b:8,gap:10,fr:35,ay:.62},sofia:{f:'bg/sofia-building.jpg',w:90,b:60,gap:20,fr:35,ay:.5}};
 const PIMG={};
 function photoFor(k){if(PIMG[k])return PIMG[k]==='loading'?null:PIMG[k];PIMG[k]='loading';const im=new Image();
  im.onload=()=>{const q=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*q),Math.round(im.naturalHeight*q));c.getContext('2d').drawImage(im,0,0,c.width,c.height);PIMG[k]=c;schedule()};
@@ -467,7 +466,7 @@ function side(g){const W=sv.clientWidth,H=sv.clientHeight,L=50,R=W-18,dmin=0.1,d
  sv.innerHTML=o;sv._xp={L,R,dmin,dmax}}
 const pos=e=>{const r=sv.getBoundingClientRect();return e.clientX-r.left};
 sv.addEventListener('pointerdown',e=>{const x=pos(e),m=sv._xp,k=Math.log(m.dmax/m.dmin),xp=d=>m.L+Math.log(d/m.dmin)/k*(m.R-m.L);
- const c=[['s',xp(S.s)],['b',xp(S.b)]];if(S.fgOn)c.push(['fg',xp(S.fg)]);c.sort((a,b)=>Math.abs(a[1]-x)-Math.abs(b[1]-x));if(Math.abs(c[0][1]-x)<30){drag=c[0][0];frozen=m.dmax;sv.setPointerCapture(e.pointerId);e.preventDefault()}});
+ const c=[['s',xp(S.s)]];if(!PH[S.scene])c.push(['b',xp(S.b)]);if(S.fgOn)c.push(['fg',xp(S.fg)]);c.sort((a,b)=>Math.abs(a[1]-x)-Math.abs(b[1]-x));if(Math.abs(c[0][1]-x)<30){drag=c[0][0];frozen=m.dmax;sv.setPointerCapture(e.pointerId);e.preventDefault()}});
 sv.addEventListener('pointermove',e=>{if(!drag)return;const m=sv._xp,d=m.dmin*Math.exp((pos(e)-m.L)/(m.R-m.L)*Math.log(m.dmax/m.dmin));S[drag]=Math.min(m.dmax,Math.max(.05,d));if(drag==='s')S.frm='';update()});
 const end=()=>{if(drag){drag=null;frozen=null;update()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
 
@@ -481,7 +480,7 @@ function seg(id,key,fn){$(id).addEventListener('click',e=>{const b=e.target.clos
 const segSet=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===String(v))};
 seg('units','units');seg('crop',0,v=>keepFrame(()=>S.crop=v));seg('orient',0,v=>keepFrame(()=>S.orient=v));seg('rim','rim');seg('frm',0,applyFrm);
 $('sensor').onchange=e=>{keepFrame(()=>S.si=+e.target.value);update()};$('conv').onchange=e=>{keepFrame(()=>S.conv=+e.target.value);update()};
-for(const k of['scene','subj','shape','coc'])$(k).onchange=e=>{S[k]=k==='scene'||k==='subj'?e.target.value:+e.target.value;if(k==='scene'&&PH[S.scene])S.b=PH[S.scene].b;if(k==='subj'&&S.frm)applyFrm(S.frm);update()};
+for(const k of['subj','shape','coc'])$(k).onchange=e=>{S[k]=k==='scene'||k==='subj'?e.target.value:+e.target.value;if(k==='scene'&&PH[S.scene])S.b=PH[S.scene].b;if(k==='subj'&&S.frm)applyFrm(S.frm);update()};
 $('scn').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;S.scene=bt.dataset.v;if(PH[S.scene])S.b=PH[S.scene].b;update()});
 $('lock').onchange=e=>{S.lock=e.target.checked;update()};$('sdep').onchange=e=>{S.sdep=e.target.checked;update()};$('fgOn').onchange=e=>{S.fgOn=e.target.checked;update()};
 $('fR').oninput=e=>{keepFrame(()=>S.f=Math.round(FL.to(+e.target.value)));if(!S.lock&&S.frm)S.frm='';update()};
@@ -542,7 +541,7 @@ bgD:'Distance from the camera to the background. The further it is behind the su
 fgOn:'Adds leaves close to the lens to show how the foreground blurs.',
 framing:'Sets the subject distance for a standard shot size with the current lens.',
 face:'A tight shot of the face.',portr:'Head and shoulders.',med:'From the waist up.',amer:'From mid-thigh up, the classic western framing.',full:'Head to toe.',
-scene:'The background behind the subject: five photos by Lambros Kazan. Picking one sets a matching background distance. The bright arches and the book stairs show bokeh most clearly.',
+scene:'The background behind the subject: two photos by Lambros Kazan, each at a fixed distance behind the model: the book stairs 10 m, the Sofia building 20 m. The book stairs show bokeh most clearly.',
 subj:'Who stands in front of the camera: two models photographed by Lambros Kazan. Their real height is used for framing and scale.',
 shape:'Shape of out-of-focus highlights. Fewer blades give polygons, a mirror lens gives rings.',
 rim:'How out-of-focus highlights look: even, with a smooth fall-off, or with bright edges like a soap bubble.',
@@ -601,10 +600,10 @@ document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closes
 function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
  segSet('units',S.units);segSet('scn',S.scene);segSet('crop',S.crop);segSet('orient',S.orient);segSet('rim',S.rim);segSet('frm',S.frm);
- $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('scene').value=S.scene;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
+ $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
  $('fR').value=FL.from(S.f);$('fN').value=Math.round(S.f*10)/10;let ni=0;STOPS.forEach((v,i)=>{if(Math.abs(v-S.n)<Math.abs(STOPS[ni]-S.n))ni=i});$('nR').value=ni;$('nN').value=S.n;
  const dv=m=>{const v=uv(m);return v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v)};
- $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
+ $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('bR').disabled=$('bN').disabled=!!PH[S.scene];$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
  $('bgW').value=dv(S.bgW);$('subH').value=dv(S.subH);$('subCut').value=S.subCut;
  $('warn').textContent=w||(S.scene==='photo'&&!IMG.bg?t('noBg'):'')||(g.fe/(g.X-g.fe)>.25?t('wMacro'):'');
  facts(g);side(g);apTable();stack();drawSaves();persist();schedule()}

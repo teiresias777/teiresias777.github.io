@@ -27,6 +27,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.19 — build 20261129.0351 (29 Nov 2026)
+- Two backgrounds: the book stairs (always 10 m behind the model) and the Sofia building (always 20 m behind). The Singapore background is removed.
+- The background pictures are now under Scene and bokeh, next to the choice of model.
+
 ### 1.18 — build 20261129.0344 (29 Nov 2026)
 - The background photo now stays fixed in size for every lens and distance, so the lab runs smoothly on phones; only its blur changes.
 
