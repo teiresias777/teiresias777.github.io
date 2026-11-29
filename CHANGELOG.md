@@ -121,6 +121,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.34 — build 20261129.1634 (29 Nov 2026)
+- Lesson 41: the golden ratio and the golden spiral, with a new card in the composition simulation where the spiral follows the railing of the staircase.
+
 ### 1.33 — build 20261129.1631 (29 Nov 2026)
 - Composition simulation redesigned: small photographs, one for each guide (rule of thirds, phi grid, diagonals, centre and symmetry), each cropped so the guide fits it exactly, with a switch to hide the guides.
 - Lesson 40: new paragraph on copy space for designers, advertising and stock.
