@@ -91,6 +91,12 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.21 — build 20261129.0307 (29 Nov 2026)
+- Level 2 · Exposure & time is online: lessons 21–34, from what exposure is to the Level 2 project.
+- Lesson 22 explains f-stops and T-stops on cinema lenses; lesson 27 now covers long exposure, light trails and timelapse.
+- Fourteen new interactive plates: exposure triangle, aperture and T-stops, depth-of-field calculator, shutter, motion, panning, ND filters, timelapse calculator, ISO noise, metering modes, dynamic range, manual exposure with Auto ISO, bracketing and HDR, and the ten-exposure project checklist.
+- New photographs throughout Level 2, none repeated.
+
 ### 1.20 — build 20261129.0245 (29 Nov 2026)
 - No photograph is used twice in the course, except in the simulation plates.
 

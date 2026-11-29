@@ -5,7 +5,7 @@ const ROOT='/photography/';
 const IMG={colosseum:'/photography/img/colosseum.jpg',water:'/photography/img/thessaloniki-waterfront.jpg',edinburgh:'/photography/img/edinburgh-wide.jpg',model:'/dof-lab/subj/model-1.webp',model2:'/dof-lab/subj/model-2.webp',books:'/dof-lab/bg/sofia-book-stairs.jpg',dream:'/dof-lab/bg/singapore-dream.jpg',terrace:'/photography/img/terrace-hills.jpg'};
 const LEVELS=[
  {n:1,t:'Foundations',d:'How a camera works, holding it, the modes, focusing, files and your first photo walk.',ls:['How a camera makes a picture','Cameras and sensor sizes','Lenses: focal length and angle of view','Holding the camera steady','Camera settings: the essentials','Shooting modes: Auto, P, A, S, M','Focusing','Autofocus areas and tracking','RAW and JPEG','Memory cards, batteries and file care','Your phone as a serious camera','Seeing before shooting','Framing: horizontal or vertical','Getting closer','Simple light: shooting by a window','Shooting outdoors in daylight','Avoiding the most common mistakes','Reviewing your photos on the camera','Transferring, backing up and organising','Level 1 project: your first photo walk']},
- {n:2,t:"Exposure & time",d:"Aperture, shutter speed and ISO, reading light, freezing and showing motion, long exposures and difficult light.",ls:["What exposure is", "Aperture and f-numbers", "Aperture and depth of field", "Shutter speed", "Freezing time", "Showing motion: blur and panning", "Long exposure: water, clouds and light trails", "ISO and noise", "Metering, compensation and exposure lock", "The histogram and dynamic range", "Manual exposure and Auto ISO", "Bracketing and HDR", "Difficult light: backlight, snow, beach, night and stage", "Level 2 project: one scene, ten exposures"]},
+ {n:2,t:"Exposure & time",d:"Aperture, shutter speed and ISO, reading light, freezing and showing motion, long exposures and difficult light.",ls:["What exposure is", "Aperture and f-numbers", "Aperture and depth of field", "Shutter speed", "Freezing time", "Showing motion: blur and panning", "Long exposure, light trails and timelapse", "ISO and noise", "Metering, compensation and exposure lock", "The histogram and dynamic range", "Manual exposure and Auto ISO", "Bracketing and HDR", "Difficult light: backlight, snow, beach, night and stage", "Level 2 project: one scene, ten exposures"]},
  {n:3,t:"Light, lenses & composition",d:"Seeing and shaping light, colour, the frame, points of view, reflections and what each lens does to a scene.",ls:["Seeing light: hard, soft and direction", "Golden hour, blue hour and weather", "Night and artificial light", "White balance and colour", "Modifiers and flash", "The frame: thirds, centre and balance", "Lines, shapes, patterns and symmetry", "Foreground, layers and depth", "Point of view: low, high and through things", "Reflections", "Telephoto compression: the theory", "Telephoto compression: in practice", "Wide, ultra-wide and fisheye", "Level 3 project: a light and lens study"]},
  {n:4,t:"Portraits & people",d:"Trust first: the psychology of portraits, how emotion reaches the photo, directing, light and working with people.",ls:["Before the camera: trust", "Breaking the ice", "How emotions and thoughts reach the photo", "Directing without posing", "Eyes, gaze and the moment", "Faces and lenses", "Hands, bodies, couples and groups", "Natural-light portraits", "Studio light: low key and high key", "Environmental and professional portraits", "Conceptual and fine-art portraits", "Children, families and maternity", "Ethics, consent and releases", "Level 4 project: a portrait session"]},
  {n:5,t:"Genres",d:"The street, travel, landscapes, cities, the night sky, events, sport, wildlife, macro, drones and commercial work.",ls:["Street photography", "Travel photography", "Landscapes and seascapes", "Cities, architecture and monuments", "The night sky and the moon", "Events, weddings and concerts", "Sport, dance and action", "Wildlife, birds and pets", "Macro and close-up", "Drone photography", "Product, food and commercial", "Level 5 project: a photo story"]},
@@ -267,6 +267,232 @@ PL.backup=el=>{
  <circle cx="320" cy="290" r="20" fill="#8a1c2b"/><text x="320" y="296" fill="#fff" font-weight="700" font-size="20">2</text><text x="320" y="324" font-size="13">different kinds of storage</text>
  <circle cx="550" cy="290" r="20" fill="#8a1c2b"/><text x="550" y="296" fill="#fff" font-weight="700" font-size="20">1</text><text x="550" y="324" font-size="13">copy 3, in another place</text></g></svg>
  <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two, and at least one of them is far from the others.</p>`};
+
+// ---------- Level 2 plates ----------
+const fmtT=t=>t>=1?(t>=60?(t/60).toFixed(t%60?1:0)+' min':(+t.toFixed(1))+' s'):'1/'+Math.round(1/t)+' s';
+const SHL=[1/8000,1/4000,1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1];
+const FN=[1.4,2,2.8,4,5.6,8,11,16,22];
+const ISOL=[100,200,400,800,1600,3200,6400,12800,25600];
+const noiseOn=(cv,amt,chroma)=>{const W=cv.width,H=cv.height,c=cv.getContext('2d'),d=c.getImageData(0,0,W,H),a=d.data;
+ for(let i=0;i<a.length;i+=4){const g=(Math.random()+Math.random()+Math.random()-1.5)*amt;const r=chroma?(Math.random()-.5)*amt*chroma:0,b=chroma?(Math.random()-.5)*amt*chroma:0;
+  a[i]=Math.max(0,Math.min(255,a[i]+g+r));a[i+1]=Math.max(0,Math.min(255,a[i+1]+g));a[i+2]=Math.max(0,Math.min(255,a[i+2]+g+b))}c.putImageData(d,0,0)};
+
+PL.triangle=el=>{
+ el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#111"><canvas id="trC" style="width:100%;height:100%;display:block"></canvas></div>
+ <div class="ctl"><div><label>Aperture <output id="trOa"></output></label><input type="range" id="trA" min="0" max="8" step="1" value="4"></div>
+ <div><label>Shutter speed <output id="trOs"></output></label><input type="range" id="trS" min="0" max="13" step="1" value="7"></div>
+ <div><label>ISO <output id="trOi"></output></label><input type="range" id="trI" min="0" max="8" step="1" value="2"></div></div>
+ <p style="margin:12px 0 0"><button class="btn ghost" id="trEq" type="button">Same exposure, different look</button></p>
+ <div id="trT" style="margin-top:10px"></div>
+ <p class="cap"><b>Plate</b> · A simulation. Start at f/5.6, 1/60 s, ISO 400, the correct exposure for this dusk scene. Each click on a slider is one stop. Photo © Lambros Kazan</p>`;
+ const im=new Image();im.src='/photography/img/storm-port-wide.jpg';const cv=$('trC');let eq=0;
+ const E=[[4,7,2],[2,9,2],[6,5,2],[7,6,4],[1,8,0],[8,4,5]];
+ const draw=()=>{const a=+$('trA').value,s=+$('trS').value,i=+$('trI').value,N=FN[a],t=SHL[s],iso=ISOL[i];
+  $('trOa').textContent='f/'+N;$('trOs').textContent=fmtT(t);$('trOi').textContent=iso;
+  const ev=Math.log2(iso/400)+Math.log2(t*60)-2*Math.log2(N/5.6),evr=Math.round(ev*3)/3;
+  const W=cv.width=Math.min(1100,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5),c=cv.getContext('2d');
+  if(im.complete&&im.naturalWidth){const r=im.naturalWidth/im.naturalHeight,sh=im.naturalWidth/1.5;c.filter=`brightness(${Math.pow(2,Math.max(-5,Math.min(4,ev))*.75).toFixed(3)})`;c.drawImage(im,0,(im.naturalHeight-sh)/2,im.naturalWidth,sh,0,0,W,H);c.filter='none';
+   if(iso>800)noiseOn(cv,Math.min(70,6*Math.sqrt(iso/800)),iso>3200?.8:.3)}
+  const dof=N<=2?'very shallow: only a thin slice is sharp':N<=4?'shallow':N<=8?'medium: most of the scene is sharp':'deep: near and far are sharp (but beyond f/11 diffraction softens detail)';
+  const mo=t<=1/1000?'freezes almost any movement':t<=1/250?'freezes people walking':t<=1/60?'safe hand-held with a normal lens; fast motion blurs':t<=1/8?'risk of shake without stabilization; moving things blur':'a tripod is needed; water and people turn to blur';
+  const no=iso<=400?'clean':iso<=1600?'fine grain, barely visible':iso<=6400?'visible noise, still usable':'heavy noise, colour blotches';
+  const ex=Math.abs(evr)<.2?'<b style="color:#1d6b3a">Correct exposure</b>':evr>0?`<b style="color:#8a1c2b">${evr.toFixed(1)} stops too bright</b>`:`<b style="color:#8a1c2b">${(-evr).toFixed(1)} stops too dark</b>`;
+  $('trT').innerHTML=`<p style="margin:0 0 6px">${ex}</p><ul style="margin:0"><li><b>f/${N}</b> → depth of field ${dof}.</li><li><b>${fmtT(t)}</b> → ${mo}.</li><li><b>ISO ${iso}</b> → ${no}.</li></ul>`};
+ im.onload=draw;['trA','trS','trI'].forEach(k=>$(k).oninput=draw);
+ $('trEq').onclick=()=>{eq=(eq+1)%E.length;const [a,s,i]=E[eq];$('trA').value=a;$('trS').value=s;$('trI').value=i;draw()};new ResizeObserver(draw).observe(cv)};
+
+PL.fstops=el=>{
+ const ST=[1,1.4,2,2.8,4,5.6,8,11,16,22];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center">
+ <svg id="fsS" viewBox="0 0 200 200" style="width:100%;max-width:260px;display:block;margin:auto"></svg><div id="fsT"></div></div>
+ <div class="ctl"><div><label>Aperture <output id="fsO"></output></label><input type="range" id="fsR" min="0" max="9" step="1" value="3"></div>
+ <div><label>Lens</label>${seg('fsL',[[1,'Ideal (f-stop)'],[.8,'Real cine lens (T-stop)']],1)}</div></div>
+ <p class="cap"><b>Plate</b> · The opening drawn to scale. Each full stop halves the area, so half the light reaches the sensor.</p>`;
+ let tr=1;const draw=()=>{const k=+$('fsR').value,N=ST[k],r=86/N*1.0,area=1/(N*N);$('fsO').textContent='f/'+N;
+  let s=`<circle cx="100" cy="100" r="96" fill="#16161a"/><circle cx="100" cy="100" r="${Math.max(2,r*(N<1.2?1:1))}" fill="#f4e7c7"/>`;
+  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;s+=`<line x1="${100+Math.cos(a)*r}" y1="${100+Math.sin(a)*r}" x2="${100+Math.cos(a+.9)*96}" y2="${100+Math.sin(a+.9)*96}" stroke="#2e2e35" stroke-width="2"/>`}
+  $('fsS').innerHTML=s;const T=N/Math.sqrt(tr),rel=Math.pow(N/2.8,2);
+  $('fsT').innerHTML=`<p style="margin:0;font:600 30px 'Source Serif 4',serif">f/${N}${tr<1?` <span style="font-size:20px;color:var(--mut)">≈ T${T.toFixed(1)}</span>`:''}</p>
+  <ul style="margin:8px 0 0"><li>Opening diameter on a 50 mm lens: <b>${(50/N).toFixed(1)} mm</b></li><li>Light compared with f/2.8: <b>${rel>=1?(rel<1.05?'the same':'1/'+(+rel.toFixed(rel<10?1:0))+' as much'):(1/rel).toFixed(0)+'× more'}</b></li>
+  <li>${tr<1?`This lens loses about ${Math.round((1-tr)*100)}% of the light in its glass, so it behaves like ${'f/'+T.toFixed(1)} for exposure, while its depth of field stays that of f/${N}.`:'An ideal lens: every bit of light through the opening reaches the sensor.'}</li></ul>`};
+ $('fsR').oninput=draw;segOn('fsL',v=>{tr=+v;draw()});draw()};
+
+PL.dof=el=>{
+ const FL=[14,24,35,50,85,135,200,400];
+ el.innerHTML=`<canvas id="dfC" style="width:100%;height:120px;display:block;background:#f6f5f3;border-radius:6px"></canvas>
+ <div class="ctl"><div><label>Sensor</label>${seg('dfS',[['.03','Full frame'],['.02','APS-C'],['.015','Micro 4/3']],'.03')}</div>
+ <div><label>Focal length <output id="dfOf"></output></label><input type="range" id="dfF" min="0" max="7" step="1" value="3"></div>
+ <div><label>Aperture <output id="dfOa"></output></label><input type="range" id="dfA" min="0" max="8" step="1" value="4"></div>
+ <div><label>Focus distance <output id="dfOd"></output></label><input type="range" id="dfD" min="0" max="100" step="1" value="40"></div></div>
+ <div id="dfT" style="margin-top:10px"></div>
+ <p class="cap"><b>Plate</b> · A depth-of-field calculator. The green band is what looks sharp in a normal-size print. The scale is logarithmic, from 30 cm to 100 m. For pictures, try <a href="/dof-lab/">DoF Lab</a>.</p>`;
+ let coc=.03;const cv=$('dfC');
+ const draw=()=>{const f=FL[+$('dfF').value],N=FN[+$('dfA').value],s=0.3*Math.pow(10,+$('dfD').value/100*2.2)*1000;
+  $('dfOf').textContent=f+' mm';$('dfOa').textContent='f/'+N;$('dfOd').textContent=s<1000?Math.round(s/10)+' cm':(s/1000).toFixed(s<10000?1:0)+' m';
+  const Hh=f*f/(N*coc)+f,near=s*(Hh-f)/(Hh+s-2*f),far=s<Hh?s*(Hh-f)/(Hh-s):Infinity;
+  const W=cv.width=cv.clientWidth*(devicePixelRatio||1),H=cv.height=120*(devicePixelRatio||1),c=cv.getContext('2d'),k=H/120;
+  const X=m=>Math.max(0,Math.min(W,(Math.log10(m/300)/Math.log10(100000/300))*W));
+  c.fillStyle='#e3e1dc';c.fillRect(0,50*k,W,24*k);c.fillStyle='#2f7d4a';c.fillRect(X(near),50*k,(far===Infinity?W:X(far))-X(near),24*k);
+  c.fillStyle='#8a1c2b';c.fillRect(X(s)-1.5*k,40*k,3*k,44*k);c.fillStyle='#5c5f66';c.font=`${12*k}px "Source Sans 3",sans-serif`;
+  [[300,'30 cm'],[1000,'1 m'],[3000,'3 m'],[10000,'10 m'],[30000,'30 m'],[100000,'100 m']].forEach(([m,l])=>{c.fillRect(X(m),76*k,1,6*k);c.fillText(l,Math.min(W-40*k,X(m)+2*k),96*k)});
+  c.fillStyle='#16161a';c.fillText('focus',X(s)+4*k,36*k);
+  const fm=v=>v===Infinity?'infinity':v<1000?Math.round(v/10)+' cm':(v/1000).toFixed(v<10000?2:1)+' m';
+  $('dfT').innerHTML=`<ul style="margin:0"><li>Sharp from <b>${fm(near)}</b> to <b>${fm(far)}</b>${far===Infinity?'':` (total ${fm(far-near)})`}.</li><li>In front of the focus point: <b>${fm(s-near)}</b>; behind it: <b>${far===Infinity?'everything':fm(far-s)}</b>.</li><li>Hyperfocal distance: <b>${fm(Hh)}</b>. Focus there and everything from ${fm(Hh/2)} to infinity is sharp.</li></ul>`};
+ ['dfF','dfA','dfD'].forEach(id=>$(id).oninput=draw);segOn('dfS',v=>{coc=+v;draw()});new ResizeObserver(draw).observe(cv)};
+
+PL.shutter=el=>{
+ el.innerHTML=`<canvas id="shC" style="width:100%;aspect-ratio:2/1;display:block;border-radius:6px;background:#f6f5f3"></canvas>
+ <div class="ctl"><div><label>Shutter speed <output id="shO"></output></label><input type="range" id="shR" min="0" max="13" step="1" value="6"></div></div>
+ <p class="cap" id="shT"></p><p class="cap"><b>Plate</b> · A drawing, not a photo: a fan turning 10 times a second and a ball crossing the frame in one second. The shutter stays open for the time you choose; everything that moves during that time is recorded as a smear.</p>`;
+ const cv=$('shC');
+ const draw=()=>{const t=SHL[+$('shR').value];$('shO').textContent=fmtT(t);
+  const W=cv.width=Math.min(1100,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=W/2,c=cv.getContext('2d');c.clearRect(0,0,W,H);
+  const n=Math.min(60,Math.max(1,Math.round(t*600)));c.globalAlpha=Math.min(1,1.6/n);
+  for(let k=0;k<n;k++){const u=n>1?k/(n-1):0,tt=u*t;
+   const ang=tt*10*Math.PI*2;c.save();c.translate(W*.27,H*.5);c.rotate(ang);c.fillStyle='#8a1c2b';for(let b=0;b<3;b++){c.rotate(Math.PI*2/3);c.beginPath();c.ellipse(0,-H*.2,H*.06,H*.19,0,0,7);c.fill()}c.restore();
+   const x=W*.55+Math.min(W*.4,tt*W*.4);c.fillStyle='#1f4e79';c.beginPath();c.arc(x,H*.5,H*.08,0,7);c.fill()}
+  c.globalAlpha=1;c.fillStyle='#16161a';c.beginPath();c.arc(W*.27,H*.5,H*.03,0,7);c.fill();
+  $('shT').textContent=t<=1/2000?'Frozen: the fan blades and the ball are sharp.':t<=1/250?'The ball is almost sharp; the tips of the fan blades, the fastest part, already blur.':t<=1/30?'The blades smear into wide fans; the ball leaves a short trail.':t<=1/8?'The fan becomes a disc; the ball is a clear streak.':'Long exposure: the fan is a blurred circle and the ball a long streak. Only still things stay sharp.'};
+ $('shR').oninput=draw;new ResizeObserver(draw).observe(cv)};
+
+PL.movecalc=el=>{
+ const SP=[[5,'Walking'],[15,'Running'],[30,'Cyclist'],[50,'Bird in flight'],[100,'Car on the road'],[300,'Racing car']];
+ el.innerHTML=`<div class="ctl"><div><label>Subject</label>${seg('mcS',SP.map(([v,l])=>[v,l]),15)}</div></div>
+ <div class="ctl"><div><label>Shutter speed <output id="mcO"></output></label><input type="range" id="mcR" min="0" max="10" step="1" value="5"></div>
+ <div><label>Width of the scene in the frame <output id="mcOw"></output></label><input type="range" id="mcW" min="0" max="4" step="1" value="1"></div></div>
+ <div id="mcT" style="margin-top:10px"></div>
+ <p class="cap"><b>Plate</b> · How far the subject moves while the shutter is open, and how many pixels that is across a 6000-pixel-wide photo. Below about 2 pixels it looks frozen.</p>`;
+ let v=15;const WS=[2,5,10,30,100];
+ const draw=()=>{const t=SHL[+$('mcR').value],w=WS[+$('mcW').value];$('mcO').textContent=fmtT(t);$('mcOw').textContent=w+' m';
+  const ms=v/3.6,d=ms*t,px=d/w*6000;
+  $('mcT').innerHTML=`<p style="margin:0">At ${v} km/h the subject moves <b>${d<1?(d*100).toFixed(d<.1?1:0)+' cm':d.toFixed(1)+' m'}</b> during ${fmtT(t)}: that is <b>${px<10?px.toFixed(1):Math.round(px)} pixels</b>. ${px<=2?'<b style="color:#1d6b3a">Frozen.</b>':px<=8?'<b>Slight blur</b>, visible when you zoom in.':'<b style="color:#8a1c2b">Visible motion blur.</b>'}</p>
+  <p class="cap" style="margin-top:6px">Freezing needs about ${fmtT(Math.pow(2,Math.ceil(Math.log2(2*w/6000/ms))))} or faster. Moving towards you instead of across the frame? You can use a shutter speed about two to three times slower.</p>`};
+ segOn('mcS',x=>{v=+x;draw()});$('mcR').oninput=draw;$('mcW').oninput=draw;draw()};
+
+PL.pan=el=>{
+ el.innerHTML=`<canvas id="pnC" style="width:100%;aspect-ratio:2/1;display:block;border-radius:6px;background:#dfe6ec"></canvas>
+ <div class="ctl"><div><label>Camera</label>${seg('pnM',[['still','Still'],['pan','Panning with the subject']],'pan')}</div>
+ <div><label>Shutter speed <output id="pnO"></output></label><input type="range" id="pnR" min="0" max="6" step="1" value="3"></div></div>
+ <p class="cap" id="pnT"></p><p class="cap"><b>Plate</b> · A drawing: a cyclist passing at 25 km/h in front of a street.</p>`;
+ const T=[1/1000,1/250,1/125,1/60,1/30,1/15,1/8],cv=$('pnC');let mode='pan';
+ const bld=[...Array(14)].map((_,i)=>({x:i*0.09,w:.06+((i*37)%5)/100,h:.35+((i*53)%7)/14,c:['#9aa7b4','#c58b6b','#e0c88c','#7f8f86','#b9a3c4','#d7b49e'][i%6]}));
+ const draw=()=>{const t=T[+$('pnR').value];$('pnO').textContent=fmtT(t);
+  const W=cv.width=Math.min(1100,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=W/2,c=cv.getContext('2d');c.fillStyle='#dfe6ec';c.fillRect(0,0,W,H);
+  const shift=t*7*W*.45,n=Math.min(40,Math.max(1,Math.round(shift/(W*.004))));
+  const street=(dx)=>{bld.forEach(b=>{c.fillStyle=b.c;const x=((b.x*W+dx)%(W*1.26)+W*1.26)%(W*1.26)-W*.13;c.fillRect(x,H*.72-b.h*H*.6,b.w*W,b.h*H*.6);c.fillStyle='rgba(255,255,255,.55)';for(let y=H*.72-b.h*H*.6+8;y<H*.68;y+=H*.06)c.fillRect(x+b.w*W*.2,y,b.w*W*.6,H*.02)});c.fillStyle='#55585e';c.fillRect(0,H*.72,W,H*.28)};
+  const rider=(dx)=>{const x=W*.45+dx,y=H*.78;c.strokeStyle='#16161a';c.lineWidth=W*.006;[[-.07],[.07]].forEach(([o])=>{c.beginPath();c.arc(x+o*W,y,W*.05,0,7);c.stroke()});
+   c.beginPath();c.moveTo(x-.07*W,y);c.lineTo(x,y-.06*W);c.lineTo(x+.07*W,y);c.moveTo(x,y-.06*W);c.lineTo(x+.03*W,y-.17*W);c.stroke();c.fillStyle='#8a1c2b';c.fillRect(x-.01*W,y-.2*W,.045*W,.1*W);c.beginPath();c.arc(x+.03*W,y-.23*W,.025*W,0,7);c.fillStyle='#d9a07a';c.fill()};
+  c.globalAlpha=1;if(mode==='still'){street(0);c.globalAlpha=Math.min(1,1.5/n);for(let k=0;k<n;k++)rider(-shift/2+shift*k/Math.max(1,n-1));}
+  else{c.globalAlpha=Math.min(1,1.5/n);for(let k=0;k<n;k++)street(shift/2-shift*k/Math.max(1,n-1));c.globalAlpha=1;c.fillStyle='#55585e';rider(0)}
+  c.globalAlpha=1;
+  $('pnT').textContent=mode==='still'?(t<=1/500?'Camera still, fast shutter: everything frozen, the cyclist looks parked.':'Camera still: the street is sharp, the cyclist is a blur. Good for showing a crowd rushing past a still point.'):(t<=1/250?'Panning at a fast shutter speed: everything sharp, the movement is lost. Slow down.':t<=1/30?'Panning: the cyclist sharp, the street streaked. This is the classic panning shot.':'Panning very slowly: strong streaks, but the subject also starts to blur. Take many frames; a few will be sharp.')};
+ segOn('pnM',v=>{mode=v;draw()});$('pnR').oninput=draw;new ResizeObserver(draw).observe(cv)};
+
+PL.nd=el=>{
+ el.innerHTML=`<div class="ctl"><div><label>Correct shutter speed without filter <output id="ndO"></output></label><input type="range" id="ndR" min="0" max="13" step="1" value="6"></div>
+ <div><label>ND filter</label>${seg('ndS',[[3,'ND8 · 3 stops'],[6,'ND64 · 6'],[10,'ND1000 · 10'],[15,'15 stops']],10)}</div></div>
+ <div id="ndT" style="margin-top:12px;font-size:18px"></div>
+ <p class="cap"><b>Plate</b> · Each stop of filter doubles the time. Above 30 s, most cameras need Bulb mode and a remote, or a built-in long-exposure timer.</p>`;
+ let nd=10;const draw=()=>{const t=SHL[+$('ndR').value],r=t*Math.pow(2,nd);$('ndO').textContent=fmtT(t);
+  $('ndT').innerHTML=`${fmtT(t)} → with ${nd} stops: <b>${r<1?fmtT(r):r<60?(+r.toFixed(1))+' s':Math.floor(r/60)+' min '+Math.round(r%60)+' s'}</b>${r>30?' <span class="cap">(Bulb)</span>':''}<p class="cap" style="margin:6px 0 0">${r<1/30?'Still short: water stays textured.':r<1?'Water starts to soften.':r<15?'Waves become mist, moving people become ghosts.':'Water like glass, clouds stretched into streaks, crowds disappear.'}</p>`};
+ $('ndR').oninput=draw;segOn('ndS',v=>{nd=+v;draw()});draw()};
+
+PL.timelapse=el=>{
+ const D=[5,10,20,30,45,60,90,120,180,240,360,480];
+ el.innerHTML=`<div class="ctl"><div><label>Real time to record <output id="tlOd"></output></label><input type="range" id="tlD" min="0" max="11" step="1" value="5"></div>
+ <div><label>Length of the final clip</label>${seg('tlL',[[5,'5 s'],[10,'10 s'],[20,'20 s'],[30,'30 s']],10)}</div>
+ <div><label>Frame rate</label>${seg('tlF',[[24,'24'],[25,'25'],[30,'30']],25)}</div></div>
+ <div id="tlT" style="margin-top:12px"></div>
+ <p class="cap"><b>Plate</b> · A timelapse calculator. Storage uses about 30 MB per RAW and 10 MB per JPEG from a 24–33 MP camera.</p>`;
+ let L=10,fps=25;const draw=()=>{const d=D[+$('tlD').value],fr=L*fps,iv=d*60/fr;$('tlOd').textContent=d<60?d+' min':(d/60)+' h';
+  $('tlT').innerHTML=`<ul style="margin:0"><li>Frames needed: <b>${fr}</b></li><li>Interval: one photo every <b>${iv<10?iv.toFixed(1):Math.round(iv)} s</b></li><li>Card space: <b>${(fr*30/1000).toFixed(1)} GB</b> in RAW, ${(fr*10/1000).toFixed(1)} GB in JPEG</li>
+  <li>Shutter speed for smooth motion: about <b>${iv>=2?fmtT(Math.pow(2,Math.round(Math.log2(iv/2)))):fmtT(iv/2)}</b> (half the interval, “the 180° rule”), with an ND filter in daylight</li></ul>`};
+ $('tlD').oninput=draw;segOn('tlL',v=>{L=+v;draw()});segOn('tlF',v=>{fps=+v;draw()});draw()};
+
+PL.noise=el=>{
+ el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#111"><canvas id="nzC" style="width:100%;height:100%;display:block"></canvas></div>
+ <div class="ctl"><div><label>ISO <output id="nzO"></output></label><input type="range" id="nzR" min="0" max="8" step="1" value="0"></div>
+ <div><label>View</label>${seg('nzV',[[1,'Whole frame'],[3,'100% crop']],1)}</div></div>
+ <p class="cap" id="nzT"></p><p class="cap"><b>Plate</b> · A simulation of sensor noise in a night scene; the exposure stays the same, only the ISO and the light hitting the sensor change. Photo © Lambros Kazan</p>`;
+ const im=new Image();im.src='/photography/img/bench-night-bokeh.jpg';const cv=$('nzC');let z=1;
+ const draw=()=>{const iso=ISOL[+$('nzR').value];$('nzO').textContent=iso;if(!im.complete||!im.naturalWidth)return;
+  const W=cv.width=Math.min(900,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5),c=cv.getContext('2d');
+  const sw=im.naturalWidth/z,sh=sw/1.5;c.drawImage(im,(im.naturalWidth-sw)*.6,(im.naturalHeight-sh)*.5,sw,sh,0,0,W,H);
+  const amt=iso<=100?0:4*Math.sqrt(iso/100)*(z>1?1.3:.8);if(amt)noiseOn(cv,amt,iso>=3200?1:.4);
+  $('nzT').textContent=iso<=400?'Clean. On any modern camera, noise is invisible here.':iso<=1600?'A fine, even grain in the dark areas. Nobody will notice it in a print.':iso<=6400?'Noise is clear in the shadows at 100%, but the photo is sharp and usable. A blurred photo at ISO 400 is worse.':'Heavy grain and colour blotches. Use noise reduction in editing, or accept it as part of the night.'};
+ im.onload=draw;$('nzR').oninput=draw;segOn('nzV',v=>{z=+v;draw()});new ResizeObserver(draw).observe(cv)};
+
+PL.meter=el=>{
+ const M=[['matrix','Evaluative / Matrix',-.3,null,'Reads the whole frame in zones and compares it with thousands of scenes. Here it gives a sensible middle: some detail in the walls, the light at the end very bright.'],
+  ['centre','Centre-weighted',-1.6,[.5,.42,.28],'Gives most weight to the centre, which is the bright opening. The walls fall dark, the people become silhouettes.'],
+  ['spotw','Spot on the wall',1.8,[.2,.62,.04],'Measures only a tiny circle on the dark wall and makes it mid-grey: the walls show detail, the light at the end burns to white.'],
+  ['spotl','Spot on the light',-3.2,[.5,.4,.04],'Measures the bright opening and makes it mid-grey: everything else goes black. Perfect if you want pure silhouettes.'],
+  ['hl','Highlight-weighted',-1,null,'Protects the brightest parts from clipping (Nikon, some Sony and Fujifilm models). The opening keeps some detail; the walls go very dark, to be brightened in editing.']];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center"><div style="position:relative;border-radius:6px;overflow:hidden;aspect-ratio:2/3;max-height:460px;margin:auto;width:100%"><img id="mtI" src="/photography/img/tunnel-silhouettes-concept.jpg" alt="Tunnel with two silhouettes walking towards the light" style="width:100%;height:100%;object-fit:cover;transition:filter .25s"><div id="mtM" style="position:absolute;border:2px solid #ffd54a;border-radius:50%;pointer-events:none;display:none"></div></div>
+ <div>${seg('mtS',M.map(m=>[m[0],m[1]]),'matrix')}<p id="mtT" style="margin-top:10px"></p></div></div>
+ <p class="cap"><b>Plate</b> · A simulation of what each metering mode does with the same scene. The yellow circle shows where the camera measures. Photo © Lambros Kazan</p>`;
+ const set=k=>{const m=M.find(x=>x[0]===k);$('mtI').style.filter=`brightness(${Math.pow(2,m[2]*.7).toFixed(3)})${m[2]>1?' contrast(.9)':''}`;const mk=$('mtM');
+  if(m[3]){Object.assign(mk.style,{display:'block',left:m[3][0]*100+'%',top:m[3][1]*100+'%',width:m[3][2]*200+'%',aspectRatio:'1',transform:'translate(-50%,-50%)'})}else mk.style.display='none';
+  $('mtT').innerHTML=`<b>${m[1]}</b> · ${m[2]>0?'+':''}${m[2].toFixed(1)} stops compared with the photo as published.<br>${m[4]}`};
+ segOn('mtS',set);set('matrix')};
+
+PL.drange=el=>{
+ const SC=[[7,'Overcast day'],[11,'Sunny landscape'],[15,'Backlit at sunset'],[18,'Night street with lamps']],CA=[[10,'Phone, single frame'],[12,'APS-C camera'],[14,'Full-frame camera'],[17,'Bracketed / phone HDR']];
+ el.innerHTML=`<svg id="drS" viewBox="0 0 640 190" style="width:100%;display:block"></svg>
+ <div class="ctl"><div><label>Scene</label>${seg('drA',SC,11)}</div><div><label>Camera</label>${seg('drB',CA,14)}</div></div>
+ <p class="cap" id="drT"></p><p class="cap"><b>Plate</b> · Dynamic range in stops. The scene must fit inside what the sensor can record; the rest becomes pure black or pure white. Figures are typical, at base ISO.</p>`;
+ let s=11,cm=14;const draw=()=>{const u=30,x0=20,mid=x0+10*u;const sl=mid-s/2*u,cl=mid-cm/2*u-u*1;
+  let g=`<text x="${x0}" y="22" font-size="14" fill="#5c5f66">Scene: ${s} stops</text><rect x="${sl}" y="30" width="${s*u}" height="36" rx="4" fill="url(#gr)"/>
+  <text x="${x0}" y="100" font-size="14" fill="#5c5f66">Camera: ${cm} stops</text><rect x="${cl}" y="108" width="${cm*u}" height="36" rx="4" fill="none" stroke="#16161a" stroke-width="2"/>
+  <defs><linearGradient id="gr"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff" /></linearGradient></defs>`;
+  const lostS=Math.max(0,cl-sl),lostH=Math.max(0,(sl+s*u)-(cl+cm*u));
+  if(lostS)g+=`<rect x="${sl}" y="28" width="${lostS}" height="40" fill="none" stroke="#8a1c2b" stroke-width="3" stroke-dasharray="5 3"/><text x="${sl}" y="168" font-size="13" fill="#8a1c2b">${(lostS/u).toFixed(0)} stops → pure black</text>`;
+  if(lostH)g+=`<rect x="${cl+cm*u}" y="28" width="${lostH}" height="40" fill="none" stroke="#8a1c2b" stroke-width="3" stroke-dasharray="5 3"/><text x="${Math.min(470,cl+cm*u)}" y="185" font-size="13" fill="#8a1c2b">${(lostH/u).toFixed(0)} stops → pure white</text>`;
+  $('drS').innerHTML=g;
+  $('drT').textContent=!lostS&&!lostH?'Everything fits: you can keep detail from the deepest shadow to the brightest light in one frame.':lostH&&lostS?'The scene is wider than the sensor at both ends. Choose what to protect (usually the highlights), or bracket.':lostH?'The brightest part does not fit. Expose less to save it and brighten the shadows later, or bracket.':'The darkest part does not fit. Expose a little more, or accept black shadows.'};
+ segOn('drA',v=>{s=+v;draw()});segOn('drB',v=>{cm=+v;draw()});draw()};
+
+PL.manual=el=>{
+ el.innerHTML=`<svg id="maS" viewBox="0 0 640 80" style="width:100%;display:block;background:#16161a;border-radius:6px"></svg>
+ <div class="ctl"><div><label>Aperture <output id="maOa"></output></label><input type="range" id="maA" min="0" max="8" step="1" value="2"></div>
+ <div><label>Shutter speed <output id="maOs"></output></label><input type="range" id="maS2" min="0" max="13" step="1" value="4"></div>
+ <div><label>ISO <output id="maOi"></output></label><input type="range" id="maI" min="0" max="8" step="1" value="3"></div>
+ <div><label>Auto ISO</label>${seg('maX',[[0,'Off'],[1,'On']],0)}</div>
+ <div><label>Light <output id="maOl"></output></label><input type="range" id="maL" min="-3" max="3" step="1" value="0"></div></div>
+ <p class="cap" id="maT"></p><p class="cap"><b>Plate</b> · The exposure scale in the viewfinder. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light.</p>`;
+ let au=0;const draw=()=>{const a=+$('maA').value,s=+$('maS2').value,L=+$('maL').value,N=FN[a],t=SHL[s];
+  let iso=ISOL[+$('maI').value];const need=800*Math.pow(2,-L)*Math.pow(N/2.8,2)*((1/500)/t);
+  if(au){iso=Math.max(100,Math.min(25600,need));$('maI').disabled=true}else $('maI').disabled=false;
+  const ev=Math.log2(iso/need);$('maOa').textContent='f/'+N;$('maOs').textContent=fmtT(t);$('maOi').textContent=au?'Auto '+Math.round(iso):iso;$('maOl').textContent=L>0?'+'+L+' (sun)':L<0?L+' (shade)':'0';
+  const x=320+Math.max(-3.3,Math.min(3.3,ev))*80;let g='';for(let k=-3;k<=3;k++){g+=`<rect x="${320+k*80-1}" y="20" width="2" height="${k?14:22}" fill="#fff"/><text x="${320+k*80}" y="60" fill="#fff" font-size="13" text-anchor="middle">${k>0?'+'+k:k}</text>`;if(k<3)for(let j=1;j<3;j++)g+=`<rect x="${320+k*80+j*26.7-1}" y="26" width="2" height="8" fill="#9a9a9a"/>`}
+  g+=`<path d="M${x} 14 l-7 -10 h14 z" fill="${Math.abs(ev)<.17?'#7fd18b':'#ffb74a'}"/>`;$('maS').innerHTML=g;
+  $('maT').textContent=Math.abs(ev)<.17?'The needle is on 0: the camera thinks the exposure is correct.':ev>0?`Over by ${ev.toFixed(1)} stops: ${au?'Auto ISO has reached its limit.':'make the photo darker (smaller aperture, faster shutter or lower ISO).'}`:`Under by ${(-ev).toFixed(1)} stops: ${au?'Auto ISO has reached its limit.':'open the aperture, slow the shutter or raise the ISO.'}`};
+ ['maA','maS2','maI','maL'].forEach(k=>$(k).oninput=draw);segOn('maX',v=>{au=+v;draw()});draw()};
+
+PL.bracket=el=>{
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${['−2','0','+2'].map((l,i)=>`<figure style="margin:0"><canvas id="brC${i}" style="width:100%;aspect-ratio:3/2;display:block;border-radius:4px;background:#222"></canvas><figcaption style="text-align:center">${l} EV</figcaption></figure>`).join('')}</div>
+ <figure style="margin:10px 0 0"><canvas id="brM" style="width:100%;aspect-ratio:3/2;display:block;border-radius:6px;background:#222"></canvas><figcaption id="brT">Merged</figcaption></figure>
+ <div class="ctl"><div><label>Merge style</label>${seg('brX',[['nat','Natural'],['hdr','Overdone “HDR look”']],'nat')}</div></div>
+ <p class="cap"><b>Plate</b> · A simulation of a three-frame bracket merged into one. Photo © Lambros Kazan</p>`;
+ const im=new Image();im.src='/photography/img/storm-port-wide.jpg';let st='nat',L=null,w=840,h=560;
+ const lin=v=>Math.pow(v/255,2.2),enc=v=>255*Math.pow(Math.max(0,Math.min(1,v)),1/2.2);
+ const run=()=>{if(!L)return;const ex=[-2,0,2].map(e=>{const o=new Uint8ClampedArray(L.length);const g=Math.pow(2,e);for(let i=0;i<L.length;i+=4){for(let k=0;k<3;k++)o[i+k]=enc(lin(L[i+k])*g*1.3);o[i+3]=255}return o});
+  ex.forEach((o,i)=>{const cv=$('brC'+i);cv.width=w;cv.height=h;cv.getContext('2d').putImageData(new ImageData(o,w,h),0,0)});
+  const m=new Uint8ClampedArray(L.length),sg=st==='hdr'?.12:.22;
+  for(let i=0;i<L.length;i+=4){let ws=0,r=0,g=0,b=0;for(const o of ex){const l=(o[i]*.3+o[i+1]*.59+o[i+2]*.11)/255,wt=Math.exp(-Math.pow(l-.5,2)/(2*sg*sg))+1e-4;ws+=wt;r+=o[i]*wt;g+=o[i+1]*wt;b+=o[i+2]*wt}
+   r/=ws;g/=ws;b/=ws;if(st==='hdr'){const l=(r+g+b)/3,s=1.6;r=l+(r-l)*s;g=l+(g-l)*s;b=l+(b-l)*s}m[i]=r;m[i+1]=g;m[i+2]=b;m[i+3]=255}
+  const cv=$('brM');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.putImageData(new ImageData(m,w,h),0,0);
+  $('brT').textContent=st==='hdr'?'Overdone: grey highlights, glowing edges and colours like a cartoon. This is what gave HDR a bad name.':'Merged naturally: the sky keeps its clouds and the street keeps its lights, closer to what your eyes saw.'};
+ im.onload=()=>{const t=document.createElement('canvas');t.width=w;t.height=h;const c=t.getContext('2d'),sh=im.naturalWidth/1.5;c.drawImage(im,0,(im.naturalHeight-sh)/2,im.naturalWidth,sh,0,0,w,h);L=c.getImageData(0,0,w,h).data;run()};
+ segOn('brX',v=>{st=v;run()})};
+
+PL.project=el=>{
+ const K='p0100_l34',I=['The camera’s own exposure, in A or P mode','The same scene, −1 and −2 stops','The same scene, +1 and +2 stops','f/2.8 (or your widest) and f/16, same brightness','A fast shutter that freezes something moving','A slow shutter that blurs something moving','The highest ISO you dare, the same scene','A spot-metered frame on the brightest part','A spot-metered frame on the darkest part','A three-frame bracket, merged at home'];
+ let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ el.innerHTML=`<p style="margin:0 0 8px"><b>Your ten exposures</b> <span class="cap" id="pjN"></span></p>${I.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer"><input type="checkbox" data-i="${i}" ${S[i]?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px"><span><b>${i+1}.</b> ${t}</span></label>`).join('')}
+ <p class="cap"><b>Plate</b> · Tick each frame as you take it. Your ticks stay on this device.</p>`;
+ const n=()=>{$('pjN').textContent=`· ${Object.values(S).filter(Boolean).length} of 10 done`};n();
+ el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S[c.dataset.i]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};n()})};
 
 window.COURSE={home,lesson,LEVELS};
 document.addEventListener('DOMContentLoaded',()=>{if(window.LESSON)lesson();else home()});
