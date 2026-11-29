@@ -141,13 +141,23 @@ PL.afareas=el=>{
 
 PL.rawjpeg=el=>{
  el.innerHTML=`<canvas id="cv16" style="width:100%;display:block;border-radius:6px;background:#111"></canvas>
- <div class="ctl"><div><label>Brighten in editing <output id="o16"></output></label><input type="range" id="r16" min="0" max="3" step="0.1" value="0"></div></div>
- <p class="cap"><b>Plate</b> · Left half: the JPEG. Right half: the RAW. Both were shot 3 stops too dark. Simulation using a photo © Lambros Kazan.</p>`;
- const im=new Image();im.src=IMG.water;const cv=$('cv16'),c=cv.getContext('2d');let base=null,noise=null;
- const prep=()=>{const W=900,ih=W*im.naturalHeight/im.naturalWidth,H=Math.round(ih*.55);cv.width=W;cv.height=H;c.drawImage(im,0,-(ih-H)*.35,W,ih);base=c.getImageData(0,0,W,H);noise=new Float32Array(W*H);for(let i=0;i<noise.length;i++)noise[i]=Math.random()+Math.random()+Math.random()-1.5};
- const draw=()=>{if(!base)return;const s=+$('r16').value;$('o16').textContent='+'+s.toFixed(1)+' stops';const W=cv.width,H=cv.height,o=c.createImageData(W,H),a=base.data,d=o.data,g=Math.pow(2,s),half=W/2;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,n=noise[y*W+x];for(let k=0;k<3;k++){const lin=Math.pow(a[i+k]/255,2.2)/8;let v;
-   if(x<half){const enc=Math.round(Math.pow(Math.min(1,lin),1/2.2)*255*.55+n*1.6)/(255*.55);v=Math.pow(Math.max(0,enc),2.2)*g}else v=(lin+n*.0006)*g;d[i+k]=Math.max(0,Math.min(255,Math.pow(Math.max(0,v),1/2.2)*255))}d[i+3]=255}
+ <div class="ctl"><div><label>Brighten in editing <output id="o16"></output></label><input type="range" id="r16" min="0" max="3.5" step="0.1" value="3"></div></div>
+ <p class="cap"><b>Plate</b> · Left half: the JPEG. Right half: the RAW. Both were shot 3½ stops too dark, then brightened in editing. Drag the slider to 0 to see how they came out of the camera. Simulation using a photo © Lambros Kazan.</p>`;
+ const im=new Image();im.src='/photography/img/port-sunset-red.jpg';const cv=$('cv16'),c=cv.getContext('2d');let lin=null,W=0,H=0,nz=null,bn=null;
+ const prep=()=>{W=900;const ih=Math.round(W*im.naturalHeight/im.naturalWidth);H=Math.round(W*0.9);cv.width=W;cv.height=H;c.drawImage(im,0,-(ih-H)*.5,W,ih);const d=c.getImageData(0,0,W,H).data;
+  lin=new Float32Array(W*H*3);for(let i=0,j=0;i<d.length;i+=4,j+=3)for(let k=0;k<3;k++)lin[j+k]=Math.pow(d[i+k]/255,2.2);
+  nz=new Float32Array(W*H*3);for(let i=0;i<nz.length;i++)nz[i]=(Math.random()+Math.random()+Math.random()-1.5);
+  bn=new Float32Array(Math.ceil(W/8)*Math.ceil(H/8)*3);for(let i=0;i<bn.length;i++)bn[i]=(Math.random()-.5)};
+ const U=Math.pow(2,-3.5);
+ const draw=()=>{if(!lin)return;const s=+$('r16').value;$('o16').textContent='+'+s.toFixed(1)+' stops';const g=Math.pow(2,s),o=c.createImageData(W,H),d=o.data,half=W/2,bw=Math.ceil(W/8);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x,j=p*3,i=p*4;
+   for(let k=0;k<3;k++){let L=lin[j+k]*U,v;
+    if(x<half){// JPEG: camera curve, crushed blacks, 8-bit, blotchy chroma noise, then edited
+     const noise=nz[j+k]*0.004+bn[(Math.floor(y/8)*bw+Math.floor(x/8))*3+k]*0.012*(k===1?-1:1);
+     let e=Math.pow(Math.max(0,L+noise*0.25),1/2.2);e=Math.max(0,(e-0.05)/(1-0.05));e=Math.round(e*255)/255;
+     v=Math.pow(e,2.2)*g;if(k===2)v*=1.04;if(k===0)v*=0.97}
+    else{v=(L+nz[j+k]*0.0015*U)*g}
+    d[i+k]=Math.max(0,Math.min(255,Math.pow(Math.max(0,v),1/2.2)*255))}d[i+3]=255}
   c.putImageData(o,0,0);c.fillStyle='#fff';c.fillRect(half-1,0,2,H);c.font='600 22px "Source Sans 3",sans-serif';c.fillStyle='rgba(0,0,0,.55)';c.fillRect(10,10,80,32);c.fillRect(half+10,10,74,32);c.fillStyle='#fff';c.fillText('JPEG',22,34);c.fillText('RAW',half+22,34)};
  im.onload=()=>{prep();draw()};$('r16').oninput=draw};
 
