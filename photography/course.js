@@ -119,14 +119,17 @@ PL.modes=el=>{
   $('t14').innerHTML=`<table><tr><th>Aperture</th><th>Shutter speed</th><th>ISO</th></tr><tr>${cell(m[1])}${cell(m[2])}${cell(m[3])}</tr></table><p style="margin:6px 0 0"><b>${m[0]}:</b> ${m[4]}</p>`};segOn('s14',v=>set(+v));set(2)};
 
 PL.focus=el=>{
- el.innerHTML=`<div id="w15" style="position:relative;aspect-ratio:2/3;max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden;background:#333;cursor:pointer;user-select:none">
-  <img id="z3" src="${IMG.books}" alt="Book stairs in the background" style="position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transition:filter .35s">
-  <img id="z2" src="${IMG.model}" alt="A model in a black dress" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-3%;height:86%;transition:filter .35s">
-  <svg id="z1" viewBox="0 0 200 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;transition:filter .35s">${Array.from({length:14},(_,i)=>{const x=i%2?188+Math.sin(i)*14:12+Math.cos(i)*14,y=20+i*20;return `<ellipse cx="${x}" cy="${y}" rx="24" ry="9" transform="rotate(${i*37} ${x} ${y})" fill="${['#2e5a2a','#3f7334','#24481f'][i%3]}"/>`}).join('')}</svg></div>
- <div style="margin-top:12px;text-align:center">${seg('s15',[[1,'Leaves (0.5 m)'],[2,'Model (3 m)'],[3,'Stairs (10 m)']],2)}</div>
- <p class="cap"><b>Plate</b> · Tap a layer or a button to focus on it, at f/1.8. Simulation with photos © Lambros Kazan.</p>`;
- const D={1:.5,2:3,3:10},set=v=>{for(const b of $('s15').children)b.setAttribute('aria-pressed',+b.dataset.v===v);const s=D[v];for(const k of[1,2,3]){const bl=Math.min(14,Math.abs(1/s-1/D[k])*s*4.5);$('z'+k).style.filter=`blur(${bl.toFixed(1)}px)`}};
- segOn('s15',v=>set(+v));$('w15').onclick=e=>{const r=$('w15').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;set(x<.16||x>.84?1:x>.3&&x<.7&&y>.12?2:3)};set(2)};
+ el.innerHTML=`<canvas id="cvF7" style="width:100%;display:block;border-radius:6px;cursor:crosshair;background:#222"></canvas>
+ <div style="margin-top:12px;text-align:center">${seg('s15',[['1','Ground (1 m)'],['3','Ground (3 m)'],['15','Letters (15 m)'],['500','Skyline']],'15')}</div>
+ <p class="cap" style="text-align:center">Tap the photo, or a button, to choose where the lens focuses (wide aperture).</p>
+ <p class="cap"><b>Plate</b> · A sharp photo, with blur added according to the distance of each part of the scene: what is at the focus distance stays sharp, everything nearer or further softens. Simulation using a photo © Lambros Kazan.</p>`;
+ const im=new Image();im.src='/photography/img/singapore-dream-hires.jpg';const cv=$('cvF7'),c=cv.getContext('2d'),W=900,H=600;cv.width=W;cv.height=H;let lv=null,F=15;
+ const LV=[0,1.2,2.5,4,6,9,13];
+ const dist=y=>{const t=y/H,yh=.53;if(t<.435)return 500;if(t<yh)return 15;return Math.min(15,.8*(1-yh)/Math.max(.005,t-yh))};
+ const draw=()=>{if(!lv)return;for(let y=0;y<H;y++){const d=dist(y),bl=Math.min(13,Math.abs(1/d-1/F)*F*3.2*(F>100?1.4:1)+Math.abs(1/d-1/F)*9);let k=0;while(k<LV.length-1&&LV[k+1]<=bl)k++;c.drawImage(lv[k],0,y,W,1,0,y,W,1)}};
+ im.onload=()=>{lv=LV.map(r=>{const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.filter=r?`blur(${r}px)`:'none';const sw=im.naturalWidth,sh=sw*H/W,sy=(im.naturalHeight-sh)/2;x.drawImage(im,0,Math.max(0,sy),sw,Math.min(sh,im.naturalHeight),-r*2,-r*2,W+r*4,H+r*4);return o});draw()};
+ const set=v=>{F=+v;for(const b of $('s15').children)b.setAttribute('aria-pressed',b.dataset.v==String(v));draw()};
+ segOn('s15',v=>set(v));cv.onclick=e=>{const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*H,d=dist(y),opts=[1,3,15,500];set(opts.reduce((a,b)=>Math.abs(Math.log(b/d))<Math.abs(Math.log(a/d))?b:a))}};
 
 PL.afareas=el=>{
  const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']];
