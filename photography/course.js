@@ -250,11 +250,23 @@ PL.hist=el=>{
  im.onload=()=>{tmp.width=320;tmp.height=213;tc.drawImage(im,0,0,320,213);base=tc.getImageData(0,0,320,213);upd()};$('rH').oninput=upd};
 
 PL.backup=el=>{
- el.innerHTML=`<svg viewBox="0 0 640 200" width="100%" role="img" aria-label="The 3-2-1 backup rule"><g font-size="15" text-anchor="middle">
- <rect x="20" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="105" y="70" font-size="34" font-weight="700" fill="#8a1c2b">3</text><text x="105" y="100">copies of every photo</text><text x="105" y="122" fill="#5c5f66" font-size="13">the original + two backups</text>
- <rect x="235" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="320" y="70" font-size="34" font-weight="700" fill="#8a1c2b">2</text><text x="320" y="100">different media</text><text x="320" y="122" fill="#5c5f66" font-size="13">e.g. computer + external drive</text>
- <rect x="450" y="30" width="170" height="120" rx="10" fill="#f6e9eb"/><text x="535" y="70" font-size="34" font-weight="700" fill="#8a1c2b">1</text><text x="535" y="100">copy somewhere else</text><text x="535" y="122" fill="#5c5f66" font-size="13">cloud, or a drive at a friend’s</text></g></svg>
- <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two.</p>`};
+ const laptop=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-46" y="-34" width="92" height="60" rx="6" fill="#16161a"/><rect x="-40" y="-28" width="80" height="48" rx="2" fill="#9cc7e8"/><path d="M-40 14 L-18 -6 L-4 6 L10 -10 L40 14 Z" fill="#4f8a3c"/><circle cx="22" cy="-16" r="5" fill="#f0b429"/><path d="M-58 28 H58 L50 38 H-50 Z" fill="#5c5f66"/></g>`;
+ const hdd=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-30" y="-40" width="60" height="80" rx="8" fill="#5c5f66"/><rect x="-24" y="-34" width="48" height="56" rx="4" fill="#7b8a99"/><circle cx="0" cy="-6" r="18" fill="#c7ccd2"/><circle cx="0" cy="-6" r="4" fill="#5c5f66"/><circle cx="16" cy="32" r="3" fill="#34c759"/><path d="M-6 40 v14 h12 v-14" fill="none" stroke="#5c5f66" stroke-width="4"/></g>`;
+ const cloud=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-44 20 a20 20 0 0 1 4-39 a28 28 0 0 1 52-6 a22 22 0 0 1 32 22 a18 18 0 0 1-6 23 Z" fill="#dbe9f6" stroke="#7b8a99" stroke-width="2"/><path d="M0 12 v-22 m-9 9 l9-9 l9 9" fill="none" stroke="#8a1c2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+ const house=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-34 0 L0 -30 L34 0 Z" fill="#8a1c2b"/><rect x="-26" y="0" width="52" height="34" fill="#e8dcc8"/><rect x="-6" y="12" width="12" height="22" fill="#5c5f66"/></g>`;
+ el.innerHTML=`<svg viewBox="0 0 660 330" width="100%" role="img" aria-label="The 3-2-1 backup rule: three copies, two kinds of storage, one copy elsewhere">
+ <rect x="10" y="10" width="420" height="250" rx="14" fill="#f6f5f3" stroke="#e4e4e7"/><text x="220" y="34" text-anchor="middle" font-size="14" fill="#5c5f66">At home</text>
+ <rect x="450" y="10" width="200" height="250" rx="14" fill="#f6e9eb" stroke="#e8c9cf"/><text x="550" y="34" text-anchor="middle" font-size="14" fill="#8a1c2b">Somewhere else</text>
+ ${laptop(110,130)}${hdd(320,130)}${cloud(550,95)}${house(550,195)}
+ <text x="550" y="150" text-anchor="middle" font-size="12" fill="#5c5f66">cloud</text><text x="550" y="250" text-anchor="middle" font-size="12" fill="#5c5f66">or a drive at a friend’s</text>
+ <path d="M168 130 H280" stroke="#16161a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/><path d="M358 110 Q440 70 498 92" fill="none" stroke="#16161a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16161a"/></marker></defs>
+ <text x="110" y="200" text-anchor="middle" font-size="13" font-weight="600">Copy 1: computer</text><text x="110" y="218" text-anchor="middle" font-size="12" fill="#5c5f66">internal drive</text>
+ <text x="320" y="200" text-anchor="middle" font-size="13" font-weight="600">Copy 2: external drive</text><text x="320" y="218" text-anchor="middle" font-size="12" fill="#5c5f66">a different medium</text>
+ <g font-size="15" text-anchor="middle"><circle cx="110" cy="290" r="20" fill="#8a1c2b"/><text x="110" y="296" fill="#fff" font-weight="700" font-size="20">3</text><text x="110" y="324" font-size="13">copies of every photo</text>
+ <circle cx="320" cy="290" r="20" fill="#8a1c2b"/><text x="320" y="296" fill="#fff" font-weight="700" font-size="20">2</text><text x="320" y="324" font-size="13">different kinds of storage</text>
+ <circle cx="550" cy="290" r="20" fill="#8a1c2b"/><text x="550" y="296" fill="#fff" font-weight="700" font-size="20">1</text><text x="550" y="324" font-size="13">copy 3, in another place</text></g></svg>
+ <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two, and at least one of them is far from the others.</p>`};
 
 window.COURSE={home,lesson,LEVELS};
 document.addEventListener('DOMContentLoaded',()=>{if(window.LESSON)lesson();else home()});
