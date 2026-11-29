@@ -27,6 +27,11 @@ First public release.
 
 ## DoF Lab
 
+### 1.21 — build 20261129.1515 (29 Nov 2026)
+- In full-body and wider frames the model stands on the ground of the background photo.
+- The camera cannot come closer than a head-only frame (and never closer than 1 m).
+- Focal lengths up to 400 mm.
+
 ### 1.20 — build 20261129.1505 (29 Nov 2026)
 - Telephoto compression is back: the background grows with longer lenses at the same framing, with a “Maximum background scale” limit.
 - Faster on phones: a quick low-resolution preview while dragging, the sharp picture when you let go; smaller background files on phones.
