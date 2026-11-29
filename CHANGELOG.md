@@ -113,6 +113,11 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.26 — build 20261129.1532 (29 Nov 2026)
+- Greek version of Level 2 (lessons 21–34): all of the course written so far is now in both languages.
+- Glossary tooltips: bold technical terms show a short definition on mouse-over (tap on phones), in English or Greek. About 270 terms.
+- Greek texts reworked without the ano teleia (·) as a sentence divider.
+
 ### 1.25 — build 20261129.1518 (29 Nov 2026)
 - Greek version: course home and all of Level 1 (lessons 1–20) at /photography/el/, technical terms kept in English. A language button on every page switches to the same lesson in the other language.
 - Greek headings use Noto Serif.

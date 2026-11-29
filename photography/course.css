@@ -92,3 +92,9 @@ figure img{max-height:78vh;width:auto!important;max-width:100%;margin:0 auto;dis
 .note.plugin{border:1px solid var(--acc);background:#fff}.note.secrets ul{margin:6px 0 0;padding-left:20px}.note.secrets li{margin-bottom:6px}
 .langsw{margin-left:auto;font:600 13px 'Source Sans 3',sans-serif;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;white-space:nowrap}
 .langsw:hover{border-color:var(--acc);color:var(--acc)}
+/* glossary tooltips */
+b.gl{cursor:help;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(127,127,127,.7)}
+b.gl:focus{outline:none}b.gl.on{text-decoration-style:solid}
+.gltip{position:absolute;z-index:50;max-width:300px;background:#1d1c1a;color:#f3efe6;font:400 14px/1.45 Inter,system-ui,sans-serif;padding:10px 12px;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:none}
+.gltip b{display:block;font-weight:600;margin-bottom:3px;color:#fff}
+@media print{b.gl{text-decoration:none}.gltip{display:none}}
