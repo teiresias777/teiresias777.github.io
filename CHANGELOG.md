@@ -3,7 +3,7 @@
 ## Home page
 
 ### 29 Nov 2026
-- New, more formal design: serif headings, small blue “by Lambros”, warm off-white background, numbered list of apps, dark mode.
+- New, more formal design: serif headings, small orange “by Lambros”, Buy me a coffee button in its original yellow, warm off-white background, numbered list of apps, dark mode.
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
 ## Pocket Coach
