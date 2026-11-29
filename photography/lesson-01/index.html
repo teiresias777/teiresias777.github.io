@@ -7,12 +7,12 @@
 <meta name="description" content="Lesson 1 of Photography 0→100: the lens, the aperture, the shutter and the sensor, and why a photograph is an amount of light.">
 <link rel="icon" href="/photography/logo.svg"><link rel="apple-touch-icon" href="/photography/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/photography/course.css?b=20261129.0212">
+<link rel="stylesheet" href="/photography/course.css?b=20261129.0217">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="/photography/"><img src="/photography/logo.svg" alt="" width="32" height="32">Photography 0→100</a>
-  <span class="ver">v1.08 · build 20261129.0212</span>
+  <span class="ver">v1.09 · build 20261129.0217</span>
 </header>
 <div class="shell">
   <nav class="toc" id="toc" aria-label="Course contents"></nav>
@@ -36,14 +36,20 @@
 <h2>What the photographer adds</h2>
 <p>A camera records light; it does not choose it. Where you stand, when you press the shutter, what you leave out of the frame: none of that is in the manual. This course teaches the machine first, so that it stops getting in the way, and then spends most of its time on the part that is yours.</p>
 
+<h2>Inside the sensor</h2>
+<p>A sensor cannot see colour. Each of its millions of photosites only measures <em>how much</em> light arrives. To record colour, a mosaic of tiny red, green and blue filters sits on top, usually in a pattern called the <b>Bayer filter</b>: half of the sites are green (our eyes are most sensitive to green), a quarter red, a quarter blue. The camera then calculates the full colour of every pixel from its neighbours, a process called <b>demosaicing</b>. Every digital photograph you have ever seen is, in this sense, a very clever reconstruction.</p>
+<p>The light measured by each site becomes a tiny electrical charge, which an analogue-to-digital converter turns into a number. Those numbers, millions of them, are the RAW file (lesson 9).</p>
+<h2>Two kinds of shutter</h2>
+<p>A <b>mechanical shutter</b> is two physical curtains that travel across the sensor: one opens, the other follows and closes. An <b>electronic shutter</b> simply switches the sensor on and off, line by line. It is silent and allows extremely fast speeds, but because most sensors are read one line after another, fast movement can be distorted (propellers bend, golf clubs curve: the <b>rolling-shutter</b> effect), and flickering LED or fluorescent lights can leave dark bands across the frame. Some new cameras have a <b>global shutter</b> that reads the whole sensor at once and avoids both problems.</p>
+<div class="note secrets"><b>Secrets of the trade</b><ul><li><b>Memorise the stops.</b> The full-stop apertures are f/1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22. Each one multiplies the previous by about 1.4 (√2) and lets in half the light. Shutter speeds double and halve the same way: 1/1000, 1/500, 1/250, 1/125…</li><li><b>The “sunny 16” rule.</b> In bright sun, at f/16, the correct shutter speed is about 1 divided by the ISO: f/16, 1/100 s at ISO 100. It still works when the meter is fooled by snow or sand.</li><li><b>Same light, different photo.</b> f/2.8 at 1/500 s, f/5.6 at 1/125 s and f/11 at 1/30 s are the same exposure. Choosing among them is choosing between background blur, depth and motion: that is photography.</li><li><b>Silent is not always better.</b> Under LED lights at concerts or in offices, the electronic shutter can produce bands. If you see stripes, switch back to the mechanical shutter or choose a shutter speed that matches the mains frequency (1/50 or 1/100 s in Europe).</li><li><b>Turn the camera off</b> before changing lenses. Many cameras close the shutter or move the sensor to protect it, and dust is less attracted to a sensor that is not charged.</li></ul></div>
 <div class="try"><h3>Try it yourself</h3><ol><li>Find a room with one window and a bright view. Cover the window with card and cut a hole the size of a coin.</li><li>Hold a sheet of white paper about a metre from the hole. Wait a minute for your eyes to adjust: the view outside appears on the paper, upside down. You have built a camera obscura.</li><li>Make the hole twice as big. The image gets brighter but softer. Every lens exists to solve that trade-off: lots of light and a sharp image at the same time.</li><li>Now take your own camera or phone, and photograph the same window view three times: normally, then while covering half of the lens with your finger, then from a darker spot in the room. Compare what changed and what did not.</li></ol></div>
 <section class="quiz" id="quiz"></section>
 <nav class="pager" id="pager" aria-label="Lessons"></nav>
   </div></main>
 </div>
-<footer>Photography 0→100 · v1.08 (build 20261129.0212) · Course text and all photographs © Lambros Kazan, <a href="https://www.lambroskazan.com">lambroskazan.com</a>. All rights reserved. · <a href="/photography/help.html">Help</a> · <a href="/">All apps</a></footer>
+<footer>Photography 0→100 · v1.09 (build 20261129.0217) · Course text and all photographs © Lambros Kazan, <a href="https://www.lambroskazan.com">lambroskazan.com</a>. All rights reserved. · <a href="/photography/help.html">Help</a> · <a href="/">All apps</a></footer>
 <a href="/" class="morelink">More free apps →</a>
 <script>window.COURSE_READY=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];window.LESSON={"n": 1, "quiz": [["What does the aperture control?", ["How long light reaches the sensor", "How wide the stream of light through the lens is", "How many pixels the sensor has"], 1, "The aperture is the adjustable opening inside the lens. The shutter controls the time."], ["On the sensor, the image formed by the lens is…", ["The right way up", "Upside down", "Mirrored left to right only"], 1, "Like a camera obscura, a lens forms an inverted image. The camera shows it to you the right way round."], ["“One stop more light” means…", ["10% more light", "Twice as much light", "Half as much light"], 1, "A stop is a doubling of light (or, for one stop less, a halving)."]]};</script>
-<script src="/photography/course.js?b=20261129.0212"></script>
+<script src="/photography/course.js?b=20261129.0217"></script>
 </body>
 </html>

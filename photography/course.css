@@ -89,3 +89,4 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .grid100 span{color:#9a9ca3}.grid100 .n{font-variant-numeric:tabular-nums;color:var(--mut);min-width:30px}
 .grid100 a.done::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
 figure img{max-height:78vh;width:auto!important;max-width:100%;margin:0 auto;display:block}.note.fromauthor{border-left:3px solid var(--acc);background:var(--acc2)}
+.note.plugin{border:1px solid var(--acc);background:#fff}.note.secrets ul{margin:6px 0 0;padding-left:20px}.note.secrets li{margin-bottom:6px}
