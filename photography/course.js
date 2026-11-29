@@ -10,7 +10,7 @@ const LEVELS_EL=[
  {t:'Είδη φωτογραφίας',d:'Δρόμος, ταξίδι, τοπία, πόλεις, νυχτερινός ουρανός, εκδηλώσεις, αθλήματα, άγρια ζωή, macro, drones και εμπορική δουλειά.',ls:['Street photography','Ταξιδιωτική φωτογραφία','Τοπία και θαλασσινά τοπία','Πόλεις, αρχιτεκτονική και μνημεία','Ο νυχτερινός ουρανός και το φεγγάρι','Εκδηλώσεις, γάμοι και συναυλίες','Αθλήματα, χορός και δράση','Άγρια ζωή, πουλιά και κατοικίδια','Macro και close-up','Φωτογραφία με drone','Προϊόντα, φαγητό και εμπορική φωτογραφία','Project του Level 5: μια φωτογραφική ιστορία']},
  {t:'Ειδικές τεχνικές',d:'Focus stacking, πανοράματα, tilt-shift, υποβρύχια, light painting, multiple exposures, χειροκίνητοι φακοί και δημιουργικά looks.',ls:['Focus stacking','Πανοράματα, κάθετα πανοράματα και φωτογραφίες 360°','Tilt-shift','Υποβρύχια φωτογραφία','Light painting και light trails','Multiple exposures και φαντάσματα','Μέσα από γυαλί, βροχή και crystal balls','Conceptual φωτογραφία','Ασπρόμαυρο, retro και film looks','Χειροκίνητοι και vintage φακοί','Ένα χρώμα: selective colour','Project του Level 6: μια δημιουργική σειρά']},
  {t:'Editing και επαγγελματική δουλειά',d:'Το workflow από το RAW ως την εκτύπωση, Lightroom, χρώμα, retouching, metadata, portfolio, πνευματικά δικαιώματα και έσοδα από τη δουλειά σου.',ls:['Το workflow: RAW, master, export','Επιλέγοντας τις καλύτερές σου φωτογραφίες','Lightroom: import και catalogue','Οι βασικές ρυθμίσεις','Colour grading','Masks και εργαλεία AI','Retouching πορτραίτων με τιμιότητα','Compositing και εφέ','Metadata, keywords και Title Photo','Export, εκτύπωση και colour management','Portfolio, website και social media','Πνευματικά δικαιώματα και licensing','Τιμές, πελάτες και πωλήσεις','Το στυλ σου και το τελικό project']}];
-const U=LANG==='el'?{home:'Αρχική του μαθήματος',lv:'Level',soon:'σύντομα',lessons:'μαθήματα',done:'ολοκληρώθηκαν',of100:'από 100 μαθήματα ολοκληρώθηκαν',cont:'Συνέχεια',start:'Ξεκίνα το μάθημα 1',check:'Έλεγξε τον εαυτό σου',mark:'Σήμανση ως ολοκληρωμένο',completed:'Ολοκληρώθηκε ✓',right:'Σωστά. ',wrong:'Όχι ακριβώς. ',scored:(a,b)=>`Βρήκες ${a} από ${b}.`,exc:' Εξαιρετικά.',rev:' Ξαναδιάβασε το μάθημα και δοκίμασε πάλι αργότερα.'}:{home:'Course home',lv:'Level',soon:'soon',lessons:'lessons',done:'done',of100:'of 100 lessons completed',cont:'Continue',start:'Start lesson 1',check:'Check yourself',mark:'Mark lesson as completed',completed:'Completed ✓',right:'Correct. ',wrong:'Not quite. ',scored:(a,b)=>`You scored ${a} of ${b}.`,exc:' Excellent.',rev:' Review the lesson and try again later.'};
+const U=LANG==='el'?{sim:'Προσομοίωση',home:'Αρχική του μαθήματος',lv:'Level',soon:'σύντομα',lessons:'μαθήματα',done:'ολοκληρώθηκαν',of100:'από 100 μαθήματα ολοκληρώθηκαν',cont:'Συνέχεια',start:'Ξεκίνα το μάθημα 1',check:'Έλεγξε τον εαυτό σου',mark:'Σήμανση ως ολοκληρωμένο',completed:'Ολοκληρώθηκε ✓',right:'Σωστά. ',wrong:'Όχι ακριβώς. ',scored:(a,b)=>`Βρήκες ${a} από ${b}.`,exc:' Εξαιρετικά.',rev:' Ξαναδιάβασε το μάθημα και δοκίμασε πάλι αργότερα.'}:{sim:'Simulation',home:'Course home',lv:'Level',soon:'soon',lessons:'lessons',done:'done',of100:'of 100 lessons completed',cont:'Continue',start:'Start lesson 1',check:'Check yourself',mark:'Mark lesson as completed',completed:'Completed ✓',right:'Correct. ',wrong:'Not quite. ',scored:(a,b)=>`You scored ${a} of ${b}.`,exc:' Excellent.',rev:' Review the lesson and try again later.'};
 const ROOT=LANG==='el'?'/photography/el/':'/photography/';
 const IMG={colosseum:'/photography/img/colosseum.jpg',water:'/photography/img/thessaloniki-waterfront.jpg',edinburgh:'/photography/img/edinburgh-wide.jpg',model:'/dof-lab/subj/model-1.webp',model2:'/dof-lab/subj/model-2.webp',books:'/dof-lab/bg/sofia-book-stairs.jpg',dream:'/dof-lab/bg/singapore-dream.jpg',terrace:'/photography/img/terrace-hills.jpg'};
 const LEVELS=[
@@ -74,7 +74,7 @@ PL.camera=el=>{
   <div class="ctl" style="margin:0"><div><label>Aperture <output id="o11a"></output></label><input type="range" id="r11a" min="0" max="6" step="1" value="3"></div>
   <div><label>Shutter time <output id="o11s"></output></label><input type="range" id="r11s" min="0" max="6" step="1" value="3"></div><div><button class="btn ghost" id="b11">Take the photo</button></div></div>
   <div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#000"><img id="i11" src="${IMG.colosseum}" alt="Resulting photo" style="width:100%;height:100%;object-fit:cover;display:block"></div><p class="cap" id="c11" style="margin-top:6px"></p></div></div>
- <p class="cap"><b>Plate</b> · Light from the scene passes the lens and the aperture, and reaches the sensor when the shutter opens. Change the aperture or the time and watch the brightness.</p>`;
+ <p class="cap"><b>${U.sim}</b> · Light from the scene passes the lens and the aperture, and reaches the sensor when the shutter opens. Change the aperture or the time and watch the brightness.</p>`;
  const AP=[2,2.8,4,5.6,8,11,16],SH=[1/1000,1/500,1/250,1/125,1/60,1/30,1/15],SHT=['1/1000 s','1/500 s','1/250 s','1/125 s','1/60 s','1/30 s','1/15 s'];
  const upd=()=>{const ai=+$('r11a').value,si=+$('r11s').value,N=AP[6-ai],t=SH[si];$('o11a').textContent='f/'+N;$('o11s').textContent=SHT[si];
   const h=8+ai*9;$('apT').setAttribute('y',58);$('apT').setAttribute('height',Math.max(0,72-h));$('apB').setAttribute('y',130+h);$('apB').setAttribute('height',Math.max(0,72-h));
@@ -87,7 +87,7 @@ PL.sensors=el=>{
  const S=[['Full frame','36 × 24 mm',36,24,1],['APS-C','23.5 × 15.6 mm',23.5,15.6,1.53],['Micro Four Thirds','17.3 × 13 mm',17.3,13,2],['1″ type','13.2 × 8.8 mm',13.2,8.8,2.7],['Phone main camera','9.7 × 7.3 mm',9.7,7.3,3.7]];
  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px"><svg viewBox="0 0 340 230" width="100%" role="img" aria-label="Sensor sizes to scale">${S.map(([n,,w,h],i)=>`<rect x="10" y="10" width="${w*9}" height="${h*9}" fill="${['#16161a','#8a1c2b','#c4573f','#e0a13d','#7b8a99'][i]}" opacity="${.9-i*.08}"/>`).join('')}${S.slice(0,3).map(([n,,w,h])=>`<text x="${10+w*9-6}" y="${10+h*9-8}" text-anchor="end" font-size="12" fill="#fff">${n}</text>`).join('')}</svg>
  <div>${seg('s12',S.map((s,i)=>[i,s[0]]),1)}<div style="position:relative;margin-top:12px;aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="${IMG.colosseum}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.4"><div id="f12" style="position:absolute;border:2px solid #fff;box-shadow:0 0 0 999px rgba(0,0,0,.35);background:url('${IMG.colosseum}') center/100% 100%"></div></div><p class="cap" id="c12"></p></div></div>
- <p class="cap"><b>Plate</b> · Left: sensor sizes to scale. Right: what each sensor records with the same 35 mm lens from the same spot. Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · Left: sensor sizes to scale. Right: what each sensor records with the same 35 mm lens from the same spot. Photo © Lambros Kazan</p>`;
  const set=i=>{const k=1/S[i][4],f=$('f12');f.style.width=k*100+'%';f.style.height=k*100+'%';f.style.left=(1-k)*50+'%';f.style.top=(1-k)*50+'%';f.style.backgroundSize=`${100/k}% ${100/k}%`;
   $('c12').textContent=`${S[i][0]} · ${S[i][1]} · crop ×${S[i][4]} · a 35 mm lens looks like ${Math.round(35*S[i][4])} mm on full frame`};segOn('s12',v=>set(+v));set(1)};
 
@@ -97,7 +97,7 @@ PL.focal=el=>{
  <div style="margin-top:12px">${seg('sF',F.map(f=>[f,f+' mm']),35)}</div>
  <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Angle of view from above" style="margin-top:10px"><g id="fFan"></g><rect x="10" y="78" width="26" height="16" rx="3" fill="#16161a"/><text x="24" y="112" text-anchor="middle" font-size="12" fill="#5c5f66">camera</text></svg>
  <p class="cap" id="cF"></p>
- <p class="cap"><b>Plate</b> · The photo is a 16 mm view. Each frame shows what a longer lens records from the same spot; below, the angle of view seen from above. Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · The photo is a 16 mm view. Each frame shows what a longer lens records from the same spot; below, the angle of view seen from above. Photo © Lambros Kazan</p>`;
  const ang=f=>2*Math.atan(18/f),set=f=>{f=+f;let r='';for(const x of F){const k=16/x,w=300*k,h=200*k,on=x===f;if(x===16)continue;r+=`<rect x="${150-w/2}" y="${100-h/2}" width="${Math.max(w,on?3:1.5)}" height="${Math.max(h,on?2:1)}" fill="none" stroke="${on?'#fff':'rgba(255,255,255,.45)'}" stroke-width="${on?2:.8}" vector-effect="non-scaling-stroke"/>`}
   if(f>16){const k=16/f,x0=150-150*k,y0=100-100*k,x1=150+150*k,y1=100+100*k,d='rgba(0,0,0,.5)';r=`<rect x="0" y="0" width="300" height="${y0}" fill="${d}"/><rect x="0" y="${y1}" width="300" height="${200-y1}" fill="${d}"/><rect x="0" y="${y0}" width="${x0}" height="${y1-y0}" fill="${d}"/><rect x="${x1}" y="${y0}" width="${300-x1}" height="${y1-y0}" fill="${d}"/>`+r}
   $('fR').innerHTML=r;let fan='';for(const x of F){const a=ang(x)/2,L=600,on=x===f;fan+=`<path d="M36 86 L${36+L} ${86-Math.tan(a)*L} L${36+L} ${86+Math.tan(a)*L} Z" fill="${on?'rgba(138,28,43,.25)':'none'}" stroke="${on?'#8a1c2b':'#d6d6da'}" stroke-width="${on?2:1}"/>`}$('fFan').innerHTML=fan;
@@ -107,7 +107,7 @@ PL.focal=el=>{
 PL.settings=el=>{
  const S=[['Image quality','RAW (or RAW + JPEG). The most information, the most freedom later. Lesson 9 explains why.'],['Image size','Largest. You can always make a photo smaller, never bigger.'],['Date, time and time zone','Set them correctly. Your archive will be sorted by them for the rest of your life.'],['Copyright and artist name','Type your name once. It is written into every file the camera makes.'],['Beep and focus sound','Off. Quieter for you, for the people you photograph and for the room.'],['Image review','2 seconds, or off. Look at the scene, not at the screen.'],['Grid display','On (3×3). It helps keep horizons level and the frame tidy.'],['Highlight alert (“blinkies”)','On. Areas burnt to pure white flash on playback.'],['Release without card','Off. The camera refuses to “shoot” with no card in it.'],['Auto power off','1 to 2 minutes. It saves the battery without interrupting you.'],['Back-button focus','Optional for now. Lesson 8 shows why many professionals use it.']];
  el.innerHTML=`<div style="display:grid;gap:8px">${S.map(([t,d],i)=>`<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer"><input type="checkbox" data-i="${i}" style="margin-top:4px;width:18px;height:18px;accent-color:#8a1c2b"><span><b>${t}</b><br><span style="color:var(--mut)">${d}</span></span></label>`).join('')}</div>
- <p style="font-weight:600;margin:12px 0 0" id="setP"></p><p class="cap"><b>Plate</b> · A setup checklist for a new camera. Tick each item as you set it; your ticks are saved on this device.</p>`;
+ <p style="font-weight:600;margin:12px 0 0" id="setP"></p><p class="cap"><b>${U.sim}</b> · A setup checklist for a new camera. Tick each item as you set it; your ticks are saved on this device.</p>`;
  const k='p0100.set';let v={};try{v=JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}
  const upd=()=>{const n=Object.values(v).filter(Boolean).length;$('setP').textContent=n===S.length?'All set. Your camera is ready.':`${n} of ${S.length} set`};
  el.querySelectorAll('input').forEach(c=>{c.checked=!!v[c.dataset.i];c.onchange=()=>{v[c.dataset.i]=c.checked;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}upd()}});upd()};
@@ -117,7 +117,7 @@ PL.shake=el=>{
  <div class="ctl"><div><label>Focal length <output id="o13f"></output></label><input type="range" id="r13f" min="0" max="5" step="1" value="2"></div>
  <div><label>Shutter speed <output id="o13s"></output></label><input type="range" id="r13s" min="0" max="8" step="1" value="5"></div>
  <div><label>Help</label>${seg('s13',[[0,'Hand-held'],[4,'+ 4-stop IS'],[99,'Tripod']],0)}</div></div>
- <p class="cap" id="c13"></p><p class="cap"><b>Plate</b> · A simulation of hand shake. The longer the lens and the slower the shutter, the more the picture smears. Photo © Lambros Kazan</p>`;
+ <p class="cap" id="c13"></p><p class="cap"><b>${U.sim}</b> · A simulation of hand shake. The longer the lens and the slower the shutter, the more the picture smears. Photo © Lambros Kazan</p>`;
  const F=[16,24,50,100,200,400],T=[1/2000,1/1000,1/500,1/250,1/125,1/60,1/30,1/8,1/2],TT=['1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/8','1/2'];let help=0;
  const im=new Image();im.src=IMG.colosseum;const cv=$('cv13'),c=cv.getContext('2d');
  const draw=()=>{const f=F[+$('r13f').value],t=T[+$('r13s').value];$('o13f').textContent=f+' mm';$('o13s').textContent=TT[+$('r13s').value]+' s';
@@ -129,7 +129,7 @@ PL.shake=el=>{
 
 PL.modes=el=>{
  const M=[['Auto','camera','camera','camera','Quick snaps when you have no time to think.'],['P','camera (you can shift)','camera (you can shift)','you or auto','Like Auto, but you keep control of ISO, flash and colour.'],['A / Av','you','camera','you or auto','Portraits and landscapes: you control background blur and depth.'],['S / Tv','camera','you','you or auto','Sport, children, water, anything where motion matters.'],['M','you','you','you or auto','Studio, panoramas, night, any steady light.']];
- el.innerHTML=`${seg('s14',M.map((m,i)=>[i,m[0]]),2)}<div id="t14" style="margin-top:14px"></div><p class="cap"><b>Plate</b> · Who sets each value in each mode.</p>`;
+ el.innerHTML=`${seg('s14',M.map((m,i)=>[i,m[0]]),2)}<div id="t14" style="margin-top:14px"></div><p class="cap"><b>${U.sim}</b> · Who sets each value in each mode.</p>`;
  const set=i=>{const m=M[i],cell=v=>`<td style="color:${v.startsWith('you')?'var(--acc)':'var(--mut)'};font-weight:${v.startsWith('you')?700:400}">${v}</td>`;
   $('t14').innerHTML=`<table><tr><th>Aperture</th><th>Shutter speed</th><th>ISO</th></tr><tr>${cell(m[1])}${cell(m[2])}${cell(m[3])}</tr></table><p style="margin:6px 0 0"><b>${m[0]}:</b> ${m[4]}</p>`};segOn('s14',v=>set(+v));set(2)};
 
@@ -139,13 +139,13 @@ PL.focus=el=>{
   ['through','Through the foreground','roller-bird-dark','The leaves in front and the branches behind are soft; only the bird on its branch is sharp. Focusing through a blurred foreground isolates the subject and adds depth.']];
  el.innerHTML=`<div style="border-radius:6px;overflow:hidden;background:#111"><img id="fgI" src="/photography/img/${P[0][2]}.jpg" alt="" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto"></div>
  <div style="margin-top:12px;text-align:center">${seg('sFG',P.map(p=>[p[0],p[1]]),'near')}</div><p class="cap" id="fgC" style="text-align:center"></p>
- <p class="cap"><b>Plate</b> · Three photographs, three choices of where the focus goes. Photos © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · Three photographs, three choices of where the focus goes. Photos © Lambros Kazan</p>`;
  const set=v=>{const p=P.find(x=>x[0]===v);$('fgI').src=`/photography/img/${p[2]}.jpg`;$('fgI').alt=p[3];$('fgC').textContent=p[3]};segOn('sFG',set);set('near')};
 
 PL.afareas=el=>{
  const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']],IW=1637,IH=2048;
  el.innerHTML=`<div style="position:relative;aspect-ratio:${IW}/${IH};max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden"><img src="/photography/img/woman-in-sea.jpg" alt="A woman in the sea at golden hour, looking into the lens" style="position:absolute;inset:0;width:100%;height:100%"><svg id="afo" viewBox="0 0 ${IW} ${IH}" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
- <div style="margin-top:12px;text-align:center">${seg('sAF',A,'single')}</div><p class="cap" id="cAF"></p><p class="cap"><b>Plate</b> · What each autofocus area mode looks at. Photo © Lambros Kazan</p>`;
+ <div style="margin-top:12px;text-align:center">${seg('sAF',A,'single')}</div><p class="cap" id="cAF"></p><p class="cap"><b>${U.sim}</b> · What each autofocus area mode looks at. Photo © Lambros Kazan</p>`;
  const cols=7,rows=9,cw=IW*.84/cols,ch=IH*.88/rows,ex=.4127*IW,ey=.288*IH,gx=ex-2.5*cw,gy=ey-2.5*ch,sq=Math.min(cw,ch)*.62,sw=IW/300;
  const grid=()=>{let o='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)o+=`<rect x="${gx+x*cw+(cw-sq)/2}" y="${gy+y*ch+(ch-sq)/2}" width="${sq}" height="${sq}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${sw}"/>`;return o};
  const cell=(x,y)=>[gx+x*cw+(cw-sq)/2,gy+y*ch+(ch-sq)/2];
@@ -160,7 +160,7 @@ PL.afareas=el=>{
 PL.rawjpeg=el=>{
  el.innerHTML=`<canvas id="cv16" style="width:100%;display:block;border-radius:6px;background:#111"></canvas>
  <div class="ctl"><div><label>Brighten in editing <output id="o16"></output></label><input type="range" id="r16" min="0" max="3.5" step="0.1" value="3"></div></div>
- <p class="cap"><b>Plate</b> · Left half: the JPEG. Right half: the RAW. Both were shot 3½ stops too dark, then brightened in editing. Drag the slider to 0 to see how they came out of the camera. Simulation using a photo © Lambros Kazan.</p>`;
+ <p class="cap"><b>${U.sim}</b> · Left half: the JPEG. Right half: the RAW. Both were shot 3½ stops too dark, then brightened in editing. Drag the slider to 0 to see how they came out of the camera. Simulation using a photo © Lambros Kazan.</p>`;
  const im=new Image();im.src='/photography/img/port-sunset-red.jpg';const cv=$('cv16'),c=cv.getContext('2d');let lin=null,W=0,H=0,nz=null,bn=null;
  const prep=()=>{W=900;const ih=Math.round(W*im.naturalHeight/im.naturalWidth);H=Math.round(W*0.9);cv.width=W;cv.height=H;c.drawImage(im,0,-(ih-H)*.5,W,ih);const d=c.getImageData(0,0,W,H).data;
   lin=new Float32Array(W*H*3);for(let i=0,j=0;i<d.length;i+=4,j+=3)for(let k=0;k<3;k++)lin[j+k]=Math.pow(d[i+k]/255,2.2);
@@ -184,7 +184,7 @@ PL.cards=el=>{
  <div><label>Camera resolution <output id="oCm"></output></label><input type="range" id="rCm" min="0" max="5" value="2"></div>
  <div><label>Format</label>${seg('sCf',[['jpg','JPEG'],['raw','RAW'],['both','RAW + JPEG']],'raw')}</div></div>
  <p style="font:700 30px 'Source Serif 4',serif;margin:14px 0 2px" id="oCn"></p><p class="cap" id="oCt"></p>
- <p class="cap"><b>Plate</b> · About how many photos fit on a card. Real sizes vary with the scene and the camera.</p>`;
+ <p class="cap"><b>${U.sim}</b> · About how many photos fit on a card. Real sizes vary with the scene and the camera.</p>`;
  const CS=[32,64,128,256,512,1024],MP=[12,20,24,33,45,61];let fm='raw';
  const upd=()=>{const g=CS[+$('rCs').value],mp=MP[+$('rCm').value];$('oCs').textContent=g>=1024?'1 TB':g+' GB';$('oCm').textContent=mp+' MP';
   const raw=mp*1.15,jpg=mp*.45,per=fm==='jpg'?jpg:fm==='raw'?raw:raw+jpg,n=Math.floor(g*1000/per);$('oCn').textContent=`≈ ${n.toLocaleString('en')} photos`;
@@ -194,12 +194,12 @@ PL.cards=el=>{
 PL.orient=el=>{
  el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:end"><div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="/photography/img/singapore-dream-hires.jpg" alt="The DREAM letters in Singapore, horizontal" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Horizontal: space, calm, the place</p></div>
  <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="/photography/img/st-peters-vertical-pano.jpg" alt="St Peter's Basilica, a vertical panorama" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Vertical: height, depth, a person</p></div></div>
- <p class="cap"><b>Plate</b> · Left, a horizontal frame that reads across, from the letters to the skyline. Right, a vertical panorama that pulls the eye from the floor to the vault. Photos © Lambros Kazan</p>`};
+ <p class="cap"><b>${U.sim}</b> · Left, a horizontal frame that reads across, from the letters to the skyline. Right, a vertical panorama that pulls the eye from the floor to the vault. Photos © Lambros Kazan</p>`};
 
 PL.bitdepth=el=>{
  el.innerHTML=`<canvas id="cvB" width="900" height="300" style="width:100%;display:block;border-radius:6px"></canvas>
  <div class="ctl"><div><label>Edit strength (contrast and brightening) <output id="oB"></output></label><input type="range" id="rB" min="0" max="10" step="1" value="6"></div></div>
- <p class="cap"><b>Plate</b> · A dark evening sky, edited hard. Top: an 8-bit JPEG has 256 levels per colour and breaks into bands. Bottom: a 14-bit RAW has 16,384 levels and stays smooth. Simulation.</p>`;
+ <p class="cap"><b>${U.sim}</b> · A dark evening sky, edited hard. Top: an 8-bit JPEG has 256 levels per colour and breaks into bands. Bottom: a 14-bit RAW has 16,384 levels and stays smooth. Simulation.</p>`;
  const cv=$('cvB'),c=cv.getContext('2d');
  const draw=()=>{const k=+$('rB').value;$('oB').textContent=k?`×${(1+k*.5).toFixed(1)}`:'none';const W=900,H=300,o=c.createImageData(W,H),d=o.data;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const t=x/W,orig=[.02+.10*t,.03+.07*t,.10+.10*t];const bits=y<H/2?256:16384;const g=1+k*.5;
@@ -210,21 +210,21 @@ PL.bitdepth=el=>{
 PL.mistakes=el=>{
  const M=[['none','The photo','Level horizon, correct exposure, sharp focus, nothing cut.','none'],['tilt','Crooked horizon','Water, sea and buildings make a tilt obvious. Turn on the grid and level the camera, or straighten it later.','rotate(3.5deg) scale(1.12)'],['burn','Burnt highlights','The sky is pure white with no detail left. Use exposure compensation (−) and check the highlight alert.','brightness(1.9) contrast(.85)'],['dark','Too dark','The camera was fooled by a bright scene, or the ISO was too low. Use exposure compensation (+).','brightness(.38)'],['soft','Missed focus','The focus point was on the wrong thing. Choose the point yourself (lessons 7 and 8).','blur(3px)'],['shake','Camera shake','The shutter was too slow for the lens. Use 1/focal length or faster, or support the camera (lesson 4).','url(#shk)']];
  el.innerHTML=`<svg width="0" height="0" style="position:absolute"><filter id="shk"><feGaussianBlur stdDeviation="5 0"/></filter></svg><div style="aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;background:#000"><img id="mI" src="/photography/img/white-tower-long-exposure.jpg" alt="The White Tower of Thessaloniki from the sea wall" style="width:100%;height:100%;object-fit:cover;transition:filter .3s,transform .3s"></div>
- <div style="margin-top:12px;text-align:center">${seg('sM',M.map(m=>[m[0],m[1]]),'none')}</div><p class="cap" id="cM" style="text-align:center"></p><p class="cap"><b>Plate</b> · Five common mistakes, simulated on one photo. Photo © Lambros Kazan</p>`;
+ <div style="margin-top:12px;text-align:center">${seg('sM',M.map(m=>[m[0],m[1]]),'none')}</div><p class="cap" id="cM" style="text-align:center"></p><p class="cap"><b>${U.sim}</b> · Five common mistakes, simulated on one photo. Photo © Lambros Kazan</p>`;
  const set=v=>{const m=M.find(x=>x[0]===v),i=$('mI');i.style.transform=m[3].startsWith('rotate')?m[3]:'none';i.style.filter=m[3].startsWith('rotate')||m[3]==='none'?'none':m[3];$('cM').textContent=m[2]};segOn('sM',set);set('none')};
 
 PL.closer=el=>{
  const L=[['Full body','blue-dress-low-angle','The whole figure and the sky around her: the place and the gesture.'],['American (mid-thigh)','suit-purple-tie','Cut at mid-thigh: the person dominates, the space still breathes.'],['Medium (waist up)','vintage-camera-portrait','Waist up: body language, hands and face together.'],['Head and shoulders','lowkey-dark-hair','The face leads; the background becomes darkness and texture.'],['Close-up','closeup-split-bw','Only the face: expression, skin, eyes. Nothing else competes.']];
  el.innerHTML=`<div style="aspect-ratio:4/5;max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden;background:#111"><img id="zC" src="/photography/img/${L[0][1]}.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>
  <div class="ctl" style="max-width:440px;margin:12px auto 0"><div><label>Step closer <output id="oC"></output></label><input type="range" id="rC" min="0" max="4" value="0"></div></div>
- <p class="cap" style="text-align:center" id="cC"></p><p class="cap"><b>Plate</b> · Five shot sizes, from full body to close-up, in five portraits. Photos © Lambros Kazan</p>`;
+ <p class="cap" style="text-align:center" id="cC"></p><p class="cap"><b>${U.sim}</b> · Five shot sizes, from full body to close-up, in five portraits. Photos © Lambros Kazan</p>`;
  const upd=()=>{const l=L[+$('rC').value];$('oC').textContent=l[0];$('cC').textContent=l[2];$('zC').src=`/photography/img/${l[1]}.jpg`;$('zC').alt=l[0]};$('rC').oninput=upd;upd()};
 
 PL.window=el=>{
  el.innerHTML=`<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Plan of a room with a window and a subject"><rect x="20" y="20" width="600" height="260" fill="#faf9f7" stroke="#16161a" stroke-width="2"/><rect x="18" y="80" width="6" height="140" fill="#9cc7e8"/><text x="34" y="74" font-size="14" fill="#5c5f66">window</text>
  <g id="wLight"></g><circle id="wSub" cx="200" cy="150" r="16" fill="#8a1c2b"/><text id="wT" x="200" y="190" text-anchor="middle" font-size="13" fill="#16161a">subject</text><g id="wCam"></g></svg>
  <div style="margin-top:8px">${seg('sW',[['side','Side light'],['front','Facing the window'],['back','Back to the window']],'side')}</div><p class="cap" id="cW"></p>
- <p class="cap"><b>Plate</b> · Seen from above. Where you place the subject and the camera changes the whole mood.</p>`;
+ <p class="cap"><b>${U.sim}</b> · Seen from above. Where you place the subject and the camera changes the whole mood.</p>`;
  const P={side:[200,150,'M200 150 L200 260','Side light: half the face lit, half in soft shadow. Shape, depth, drama. Add a white card on the dark side to soften it.',[200,250]],
   front:[150,150,'','Facing the window: soft, even, flattering light with bright eyes. Stand with your back near the window, slightly to one side.',[90,150]],
   back:[90,150,'','Back to the window: a glowing outline and a soft, airy look. Expose for the face (it will be darker) and let the window go bright.',[300,150]]};
@@ -238,7 +238,7 @@ PL.sun=el=>{
  <rect x="0" y="0" width="640" height="200" fill="url(#skyG)"/><circle id="glow" r="60" fill="url(#sunG)"/><path d="M20 200 Q320 -40 620 200" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/><rect id="gnd" x="0" y="200" width="640" height="50"/><circle id="sunD" r="14"/>
  <g font-size="13" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="3"><text x="40" y="225">sunrise</text><text x="320" y="225" text-anchor="middle">midday</text><text x="600" y="225" text-anchor="end">sunset</text></g></svg>
  <div class="ctl"><div><label>Time of day <output id="oSun"></output></label><input type="range" id="rSun" min="0" max="100" value="12"></div></div><p class="cap" id="cSun"></p>
- <p class="cap"><b>Plate</b> · How the colour and height of daylight change from sunrise to sunset.</p>`;
+ <p class="cap"><b>${U.sim}</b> · How the colour and height of daylight change from sunrise to sunset.</p>`;
  const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=c=>`rgb(${c.join(',')})`;
  const K=[[0,[22,30,70],[70,80,140],[255,120,60],[20,24,40]],[.06,[45,60,120],[240,150,110],[255,140,60],[45,40,45]],[.15,[110,150,200],[255,190,120],[255,190,90],[90,80,60]],[.3,[80,150,220],[200,225,245],[255,240,190],[110,120,80]],[.5,[60,130,215],[190,220,245],[255,255,235],[120,130,85]]];
  const at=t=>{const u=t>.5?1-t:t;let i=0;while(i<K.length-2&&K[i+1][0]<=u)i++;const A=K[i],B=K[i+1],f=Math.min(1,(u-A[0])/(B[0]-A[0]));return [1,2,3,4].map(k=>mix(A[k],B[k],f))};
@@ -251,7 +251,7 @@ PL.hist=el=>{
  el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:center"><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img id="hImg" src="${IMG.dream}" alt="" style="width:100%;height:100%;object-fit:cover"></div>
  <div><canvas id="hCv" width="256" height="120" style="width:100%;height:120px;background:#f6f5f3;border-radius:6px;display:block"></canvas><p class="cap" id="hCap"></p></div></div>
  <div class="ctl"><div><label>Exposure <output id="oH"></output></label><input type="range" id="rH" min="-3" max="3" step=".5" value="0"></div></div>
- <p class="cap"><b>Plate</b> · The histogram counts how many pixels have each brightness, from black (left) to white (right). Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · The histogram counts how many pixels have each brightness, from black (left) to white (right). Photo © Lambros Kazan</p>`;
  const im=new Image();im.src=IMG.dream;const tmp=document.createElement('canvas'),tc=tmp.getContext('2d'),hc=$('hCv').getContext('2d');let base=null;
  const upd=()=>{const ev=+$('rH').value;$('oH').textContent=(ev>0?'+':'')+ev+' EV';$('hImg').style.filter=`brightness(${Math.pow(2,ev*.8).toFixed(3)})`;if(!base)return;
   const g=Math.pow(2,ev),hist=new Array(256).fill(0),a=base.data;for(let i=0;i<a.length;i+=16){const l=(.3*a[i]+.59*a[i+1]+.11*a[i+2])/255,v=Math.min(255,Math.round(Math.pow(Math.min(1,Math.pow(l,2.2)*g),1/2.2)*255));hist[v]++}
@@ -277,7 +277,7 @@ PL.backup=el=>{
  <g font-size="15" text-anchor="middle"><circle cx="110" cy="290" r="20" fill="#8a1c2b"/><text x="110" y="296" fill="#fff" font-weight="700" font-size="20">3</text><text x="110" y="324" font-size="13">copies of every photo</text>
  <circle cx="320" cy="290" r="20" fill="#8a1c2b"/><text x="320" y="296" fill="#fff" font-weight="700" font-size="20">2</text><text x="320" y="324" font-size="13">different kinds of storage</text>
  <circle cx="550" cy="290" r="20" fill="#8a1c2b"/><text x="550" y="296" fill="#fff" font-weight="700" font-size="20">1</text><text x="550" y="324" font-size="13">copy 3, in another place</text></g></svg>
- <p class="cap"><b>Plate</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two, and at least one of them is far from the others.</p>`};
+ <p class="cap"><b>${U.sim}</b> · The 3-2-1 rule: if one copy is lost, stolen or burnt, you still have two, and at least one of them is far from the others.</p>`};
 
 // ---------- Level 2 plates ----------
 const fmtT=t=>t>=3600?(+(t/3600).toFixed(1))+' h':t>=60?Math.round(t/60)+' min':t>=1?Math.round(t)+' s':'1/'+Math.round(1/t)+' s';
@@ -299,7 +299,7 @@ PL.triangle=el=>{
  <div><label>ISO <output id="trOi"></output></label><input type="range" id="trI" min="0" max="8" step="1" value="2"></div></div>
  <p style="margin:12px 0 0"><button class="btn ghost" id="trEq" type="button">Same exposure, different look</button></p>
  <div id="trT" style="margin-top:10px"></div>
- <p class="cap"><b>Plate</b> · A simulation. Start at f/5.6, 1/60 s, ISO 400, the correct exposure for this dusk scene. Each click on a slider is one stop. Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · A simulation. Start at f/5.6, 1/60 s, ISO 400, the correct exposure for this dusk scene. Each click on a slider is one stop. Photo © Lambros Kazan</p>`;
  const im=new Image();im.src='/photography/img/storm-port-wide.jpg';const cv=$('trC');let eq=0;
  const E=[[4,7,2],[2,9,2],[6,5,2],[7,6,4],[1,8,0],[8,4,5]];
  const draw=()=>{const a=+$('trA').value,s=+$('trS').value,i=+$('trI').value,N=FN[a],t=SHL[s],iso=ISOL[i];
@@ -322,7 +322,7 @@ PL.fstops=el=>{
  <svg id="fsS" viewBox="0 0 200 200" style="width:100%;max-width:260px;display:block;margin:auto"></svg><div id="fsT"></div></div>
  <div class="ctl"><div><label>Aperture <output id="fsO"></output></label><input type="range" id="fsR" min="0" max="9" step="1" value="3"></div>
  <div><label>Lens</label>${seg('fsL',[[1,'Ideal (f-stop)'],[.8,'Real cine lens (T-stop)']],1)}</div></div>
- <p class="cap"><b>Plate</b> · The opening drawn to scale. Each full stop halves the area, so half the light reaches the sensor.</p>`;
+ <p class="cap"><b>${U.sim}</b> · The opening drawn to scale. Each full stop halves the area, so half the light reaches the sensor.</p>`;
  let tr=1;const draw=()=>{const k=+$('fsR').value,N=ST[k],r=86/N*1.0,area=1/(N*N);$('fsO').textContent='f/'+N;
   let s=`<circle cx="100" cy="100" r="96" fill="#16161a"/><circle cx="100" cy="100" r="${Math.max(2,r*(N<1.2?1:1))}" fill="#f4e7c7"/>`;
   for(let i=0;i<9;i++){const a=i/9*Math.PI*2;s+=`<line x1="${100+Math.cos(a)*r}" y1="${100+Math.sin(a)*r}" x2="${100+Math.cos(a+.9)*96}" y2="${100+Math.sin(a+.9)*96}" stroke="#2e2e35" stroke-width="2"/>`}
@@ -340,7 +340,7 @@ PL.dof=el=>{
  <div><label>Aperture <output id="dfOa"></output></label><input type="range" id="dfA" min="0" max="8" step="1" value="4"></div>
  <div><label>Focus distance <output id="dfOd"></output></label><input type="range" id="dfD" min="0" max="100" step="1" value="40"></div></div>
  <div id="dfT" style="margin-top:10px"></div>
- <p class="cap"><b>Plate</b> · A depth-of-field calculator. The green band is what looks sharp in a normal-size print. The scale is logarithmic, from 30 cm to 100 m. For pictures, try <a href="/dof-lab/">DoF Lab</a>.</p>`;
+ <p class="cap"><b>${U.sim}</b> · A depth-of-field calculator. The green band is what looks sharp in a normal-size print. The scale is logarithmic, from 30 cm to 100 m. For pictures, try <a href="/dof-lab/">DoF Lab</a>.</p>`;
  let coc=.03;const cv=$('dfC');
  const draw=()=>{const f=FL[+$('dfF').value],N=FN[+$('dfA').value],s=0.3*Math.pow(10,+$('dfD').value/100*2.2)*1000;
   $('dfOf').textContent=f+' mm';$('dfOa').textContent='f/'+N;$('dfOd').textContent=s<1000?Math.round(s/10)+' cm':(s/1000).toFixed(s<10000?1:0)+' m';
@@ -358,7 +358,7 @@ PL.dof=el=>{
 PL.shutter=el=>{
  el.innerHTML=`<canvas id="shC" style="width:100%;aspect-ratio:2/1;display:block;border-radius:6px;background:#f6f5f3"></canvas>
  <div class="ctl"><div><label>Shutter speed <output id="shO"></output></label><input type="range" id="shR" min="0" max="13" step="1" value="6"></div></div>
- <p class="cap" id="shT"></p><p class="cap"><b>Plate</b> · A drawing, not a photo: a fan turning 10 times a second and a ball crossing the frame in one second. The shutter stays open for the time you choose; everything that moves during that time is recorded as a smear.</p>`;
+ <p class="cap" id="shT"></p><p class="cap"><b>${U.sim}</b> · A drawing, not a photo: a fan turning 10 times a second and a ball crossing the frame in one second. The shutter stays open for the time you choose; everything that moves during that time is recorded as a smear.</p>`;
  const cv=$('shC');
  const draw=()=>{const t=SHL[+$('shR').value];$('shO').textContent=fmtT(t);
   const W=cv.width=Math.min(1100,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=W/2,c=cv.getContext('2d');c.clearRect(0,0,W,H);
@@ -376,7 +376,7 @@ PL.movecalc=el=>{
  <div class="ctl"><div><label>Shutter speed <output id="mcO"></output></label><input type="range" id="mcR" min="0" max="10" step="1" value="5"></div>
  <div><label>Width of the scene in the frame <output id="mcOw"></output></label><input type="range" id="mcW" min="0" max="4" step="1" value="1"></div></div>
  <div id="mcT" style="margin-top:10px"></div>
- <p class="cap"><b>Plate</b> · How far the subject moves while the shutter is open, and how many pixels that is across a 6000-pixel-wide photo. Below about 2 pixels it looks frozen.</p>`;
+ <p class="cap"><b>${U.sim}</b> · How far the subject moves while the shutter is open, and how many pixels that is across a 6000-pixel-wide photo. Below about 2 pixels it looks frozen.</p>`;
  let v=15;const WS=[2,5,10,30,100];
  const draw=()=>{const t=SHL[+$('mcR').value],w=WS[+$('mcW').value];$('mcO').textContent=fmtT(t);$('mcOw').textContent=w+' m';
   const ms=v/3.6,d=ms*t,px=d/w*6000;
@@ -388,7 +388,7 @@ PL.pan=el=>{
  el.innerHTML=`<canvas id="pnC" style="width:100%;aspect-ratio:2/1;display:block;border-radius:6px;background:#dfe6ec"></canvas>
  <div class="ctl"><div><label>Camera</label>${seg('pnM',[['still','Still'],['pan','Panning with the subject']],'pan')}</div>
  <div><label>Shutter speed <output id="pnO"></output></label><input type="range" id="pnR" min="0" max="6" step="1" value="3"></div></div>
- <p class="cap" id="pnT"></p><p class="cap"><b>Plate</b> · A drawing: a cyclist passing at 25 km/h in front of a street.</p>`;
+ <p class="cap" id="pnT"></p><p class="cap"><b>${U.sim}</b> · A drawing: a cyclist passing at 25 km/h in front of a street.</p>`;
  const T=[1/1000,1/250,1/125,1/60,1/30,1/15,1/8],cv=$('pnC');let mode='pan';
  const bld=[...Array(14)].map((_,i)=>({x:i*0.09,w:.06+((i*37)%5)/100,h:.35+((i*53)%7)/14,c:['#9aa7b4','#c58b6b','#e0c88c','#7f8f86','#b9a3c4','#d7b49e'][i%6]}));
  const draw=()=>{const t=T[+$('pnR').value];$('pnO').textContent=fmtT(t);
@@ -407,7 +407,7 @@ PL.nd=el=>{
  el.innerHTML=`<div class="ctl"><div><label>Correct shutter speed without filter <output id="ndO"></output></label><input type="range" id="ndR" min="0" max="13" step="1" value="6"></div>
  <div><label>ND filter</label>${seg('ndS',[[3,'ND8 · 3 stops'],[6,'ND64 · 6'],[10,'ND1000 · 10'],[15,'15 stops']],10)}</div></div>
  <div id="ndT" style="margin-top:12px;font-size:18px"></div>
- <p class="cap"><b>Plate</b> · Each stop of filter doubles the time. Above 30 s, most cameras need Bulb mode and a remote, or a built-in long-exposure timer.</p>`;
+ <p class="cap"><b>${U.sim}</b> · Each stop of filter doubles the time. Above 30 s, most cameras need Bulb mode and a remote, or a built-in long-exposure timer.</p>`;
  let nd=10;const draw=()=>{const t=SHL[+$('ndR').value],r=NOMT[Math.min(NOMT.length-1,NOMT.indexOf(snapT(t))+nd)];$('ndO').textContent=fmtT(t);
   $('ndT').innerHTML=`${fmtT(t)} → with ${nd} stops: <b>${fmtT(r)}</b>${r>30?' <span class="cap">(Bulb)</span>':''}<p class="cap" style="margin:6px 0 0">${r<1/30?'Still short: water stays textured.':r<1?'Water starts to soften.':r<15?'Waves become mist, moving people become ghosts.':'Water like glass, clouds stretched into streaks, crowds disappear.'}</p>`};
  $('ndR').oninput=draw;segOn('ndS',v=>{nd=+v;draw()});draw()};
@@ -418,7 +418,7 @@ PL.timelapse=el=>{
  <div><label>Length of the final clip</label>${seg('tlL',[[5,'5 s'],[10,'10 s'],[20,'20 s'],[30,'30 s']],10)}</div>
  <div><label>Frame rate</label>${seg('tlF',[[24,'24'],[25,'25'],[30,'30']],25)}</div></div>
  <div id="tlT" style="margin-top:12px"></div>
- <p class="cap"><b>Plate</b> · A timelapse calculator. Storage uses about 30 MB per RAW and 10 MB per JPEG from a 24–33 MP camera.</p>`;
+ <p class="cap"><b>${U.sim}</b> · A timelapse calculator. Storage uses about 30 MB per RAW and 10 MB per JPEG from a 24–33 MP camera.</p>`;
  let L=10,fps=25;const draw=()=>{const d=D[+$('tlD').value],fr=L*fps,iv=Math.max(1,Math.round(d*60/fr));$('tlOd').textContent=d<60?d+' min':(d/60)+' h';
   $('tlT').innerHTML=`<ul style="margin:0"><li>Frames needed: <b>${fr}</b></li><li>Interval: one photo every <b>${iv} s</b></li><li>Card space: <b>${(fr*30/1000).toFixed(1)} GB</b> in RAW, ${(fr*10/1000).toFixed(1)} GB in JPEG</li>
   <li>Shutter speed for smooth motion: about <b>${fmtT(snapT(iv/2))}</b> (half the interval, “the 180° rule”), with an ND filter in daylight</li></ul>`};
@@ -428,7 +428,7 @@ PL.noise=el=>{
  el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#111"><canvas id="nzC" style="width:100%;height:100%;display:block"></canvas></div>
  <div class="ctl"><div><label>ISO <output id="nzO"></output></label><input type="range" id="nzR" min="0" max="8" step="1" value="0"></div>
  <div><label>View</label>${seg('nzV',[[1,'Whole frame'],[3,'100% crop']],1)}</div></div>
- <p class="cap" id="nzT"></p><p class="cap"><b>Plate</b> · A simulation of sensor noise in a night scene; the exposure stays the same, only the ISO and the light hitting the sensor change. Photo © Lambros Kazan</p>`;
+ <p class="cap" id="nzT"></p><p class="cap"><b>${U.sim}</b> · A simulation of sensor noise in a night scene; the exposure stays the same, only the ISO and the light hitting the sensor change. Photo © Lambros Kazan</p>`;
  const im=new Image();im.src='/photography/img/bench-night-bokeh.jpg';const cv=$('nzC');let z=1;
  const draw=()=>{const iso=ISOL[+$('nzR').value];$('nzO').textContent=iso;if(!im.complete||!im.naturalWidth)return;
   const W=cv.width=Math.min(900,cv.clientWidth*(devicePixelRatio||1)),H=cv.height=Math.round(W/1.5),c=cv.getContext('2d');
@@ -445,7 +445,7 @@ PL.meter=el=>{
   ['hl','Highlight-weighted',-1,null,'Protects the brightest parts from clipping (Nikon, some Sony and Fujifilm models). The opening keeps some detail; the walls go very dark, to be brightened in editing.']];
  el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center"><div style="position:relative;border-radius:6px;overflow:hidden;aspect-ratio:2/3;max-height:460px;margin:auto;width:100%"><img id="mtI" src="/photography/img/tunnel-silhouettes-concept.jpg" alt="Tunnel with two silhouettes walking towards the light" style="width:100%;height:100%;object-fit:cover;transition:filter .25s"><div id="mtM" style="position:absolute;border:2px solid #ffd54a;border-radius:50%;pointer-events:none;display:none"></div></div>
  <div>${seg('mtS',M.map(m=>[m[0],m[1]]),'matrix')}<p id="mtT" style="margin-top:10px"></p></div></div>
- <p class="cap"><b>Plate</b> · A simulation of what each metering mode does with the same scene. The yellow circle shows where the camera measures. Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · A simulation of what each metering mode does with the same scene. The yellow circle shows where the camera measures. Photo © Lambros Kazan</p>`;
  const set=k=>{const m=M.find(x=>x[0]===k);$('mtI').style.filter=`brightness(${Math.pow(2,m[2]*.7).toFixed(3)})${m[2]>1?' contrast(.9)':''}`;const mk=$('mtM');
   if(m[3]){Object.assign(mk.style,{display:'block',left:m[3][0]*100+'%',top:m[3][1]*100+'%',width:m[3][2]*200+'%',aspectRatio:'1',transform:'translate(-50%,-50%)'})}else mk.style.display='none';
   $('mtT').innerHTML=`<b>${m[1]}</b> · ${m[2]>0?'+':''}${m[2].toFixed(1)} stops compared with the photo as published.<br>${m[4]}`};
@@ -455,7 +455,7 @@ PL.drange=el=>{
  const SC=[[7,'Overcast day'],[11,'Sunny landscape'],[15,'Backlit at sunset'],[18,'Night street with lamps']],CA=[[10,'Phone, single frame'],[12,'APS-C camera'],[14,'Full-frame camera'],[17,'Bracketed / phone HDR']];
  el.innerHTML=`<svg id="drS" viewBox="0 0 640 190" style="width:100%;display:block"></svg>
  <div class="ctl"><div><label>Scene</label>${seg('drA',SC,11)}</div><div><label>Camera</label>${seg('drB',CA,14)}</div></div>
- <p class="cap" id="drT"></p><p class="cap"><b>Plate</b> · Dynamic range in stops. The scene must fit inside what the sensor can record; the rest becomes pure black or pure white. Figures are typical, at base ISO.</p>`;
+ <p class="cap" id="drT"></p><p class="cap"><b>${U.sim}</b> · Dynamic range in stops. The scene must fit inside what the sensor can record; the rest becomes pure black or pure white. Figures are typical, at base ISO.</p>`;
  let s=11,cm=14;const draw=()=>{const u=30,x0=20,mid=x0+10*u;const sl=mid-s/2*u,cl=mid-cm/2*u-u*1;
   let g=`<text x="${x0}" y="22" font-size="14" fill="#5c5f66">Scene: ${s} stops</text><rect x="${sl}" y="30" width="${s*u}" height="36" rx="4" fill="url(#gr)"/>
   <text x="${x0}" y="100" font-size="14" fill="#5c5f66">Camera: ${cm} stops</text><rect x="${cl}" y="108" width="${cm*u}" height="36" rx="4" fill="none" stroke="#16161a" stroke-width="2"/>
@@ -474,7 +474,7 @@ PL.manual=el=>{
  <div><label>ISO <output id="maOi"></output></label><input type="range" id="maI" min="0" max="8" step="1" value="3"></div>
  <div><label>Auto ISO</label>${seg('maX',[[0,'Off'],[1,'On']],0)}</div>
  <div><label>Light <output id="maOl"></output></label><input type="range" id="maL" min="-3" max="3" step="1" value="0"></div></div>
- <p class="cap" id="maT"></p><p class="cap"><b>Plate</b> · The photo as it would come out, and the exposure scale in the viewfinder below it. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light. Photo © Lambros Kazan</p>`;
+ <p class="cap" id="maT"></p><p class="cap"><b>${U.sim}</b> · The photo as it would come out, and the exposure scale in the viewfinder below it. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light. Photo © Lambros Kazan</p>`;
  let au=0;const mim=new Image(),mcv=document.createElement('canvas');let mL=null,mw=900,mh=600,mT=0;
  mim.onload=()=>{mh=Math.round(mw*mim.naturalHeight/mim.naturalWidth);mcv.width=mw;mcv.height=mh;const c=mcv.getContext('2d');c.drawImage(mim,0,0,mw,mh);mL=c.getImageData(0,0,mw,mh).data;draw()};mim.src=IMG.water;
  const lin=v=>Math.pow(v/255,2.2);const LUT=new Float32Array(256);for(let i=0;i<256;i++)LUT[i]=lin(i);
@@ -495,7 +495,7 @@ PL.bracket=el=>{
  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${['−2','0','+2'].map((l,i)=>`<figure style="margin:0"><canvas id="brC${i}" style="width:100%;aspect-ratio:3/2;display:block;border-radius:4px;background:#222"></canvas><figcaption style="text-align:center">${l} EV</figcaption></figure>`).join('')}</div>
  <figure style="margin:10px 0 0"><canvas id="brM" style="width:100%;aspect-ratio:3/2;display:block;border-radius:6px;background:#222"></canvas><figcaption id="brT">Merged</figcaption></figure>
  <div class="ctl"><div><label>Merge style</label>${seg('brX',[['nat','Natural'],['hdr','Overdone “HDR look”']],'nat')}</div></div>
- <p class="cap"><b>Plate</b> · Three single frames, simulated, and the final merged photograph. Photo © Lambros Kazan</p>`;
+ <p class="cap"><b>${U.sim}</b> · Three single frames, simulated, and the final merged photograph. Photo © Lambros Kazan</p>`;
  const im=new Image();im.src='/photography/img/edinburgh-wide.jpg';let st='nat',L=null,w=840,h=560;
  const lin=v=>Math.pow(v/255,2.2),enc=v=>255*Math.pow(Math.max(0,Math.min(1,v)),1/2.2);
  const run=()=>{if(!L)return;const ex=[-2,0,2].map(e=>{const o=new Uint8ClampedArray(L.length);const g=Math.pow(2,e);for(let i=0;i<L.length;i+=4){for(let k=0;k<3;k++){const x=enc(lin(L[i+k])*g*1.15)/255;o[i+k]=255*Math.max(0,Math.min(1,.5+(x-.5)*1.45))}o[i+3]=255}return o});
@@ -512,7 +512,7 @@ PL.project=el=>{
  const K='p0100_l34',I=['The camera’s own exposure, in A or P mode','The same scene, −1 and −2 stops','The same scene, +1 and +2 stops','f/2.8 (or your widest) and f/16, same brightness','A fast shutter that freezes something moving','A slow shutter that blurs something moving','The highest ISO you dare, the same scene','A spot-metered frame on the brightest part','A spot-metered frame on the darkest part','A three-frame bracket, merged at home'];
  let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
  el.innerHTML=`<p style="margin:0 0 8px"><b>Your ten exposures</b> <span class="cap" id="pjN"></span></p>${I.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer"><input type="checkbox" data-i="${i}" ${S[i]?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px"><span><b>${i+1}.</b> ${t}</span></label>`).join('')}
- <p class="cap"><b>Plate</b> · Tick each frame as you take it. Your ticks stay on this device.</p>`;
+ <p class="cap"><b>${U.sim}</b> · Tick each frame as you take it. Your ticks stay on this device.</p>`;
  const n=()=>{$('pjN').textContent=`· ${Object.values(S).filter(Boolean).length} of 10 done`};n();
  el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S[c.dataset.i]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};n()})};
 
