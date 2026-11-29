@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.16 — build 20261129.0206 (29 Nov 2026)
+- Wide lenses now stop at the full photo instead of adding a blurred extension around it.
+
 ### 1.15 — build 20261129.0201 (29 Nov 2026)
 - Telephoto compression now works as in a real camera: when you step back to keep the subject the same size (Lock framing or the framing buttons), the background stays the same distance behind the subject, so with a long lens it looks larger and closer.
 
@@ -84,6 +87,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.07 — build 20261129.0203 (29 Nov 2026)
+- Lesson 9: a new, stronger RAW versus JPEG plate on a sunset over the port, 3½ stops underexposed: crushed blacks, blotchy noise and colour shifts in the JPEG, clean detail in the RAW.
 
 ### 1.06 — build 20261129.0200 (29 Nov 2026)
 - Lesson 10 rewritten in depth: read speed versus guaranteed write speed, a table of card symbols (U, V, UHS, VPG), the buffer, card types, fake cards, recovery, card readers, wireless transfer, Wi-Fi SD cards, batteries in the cold and on flights.
