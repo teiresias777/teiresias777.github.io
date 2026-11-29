@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.17 — build 20261129.0208 (29 Nov 2026)
+- The model can move away only until she is fully in the frame (full body); the limit follows the lens and sensor.
+
 ### 1.16 — build 20261129.0206 (29 Nov 2026)
 - Wide lenses now stop at the full photo instead of adding a blurred extension around it.
 
@@ -87,6 +90,16 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.10 — build 20261129.0218 (29 Nov 2026)
+- Lesson 7: the focus plate now uses a real photograph (DREAM, Singapore), blurred according to distance, instead of a cut-out model.
+
+### 1.09 — build 20261129.0217 (29 Nov 2026)
+- Lessons 1–20 roughly doubled in length, with new in-depth sections and a "Secrets of the trade" box in every lesson.
+- Lesson 19: a full section on metadata (EXIF, IPTC, XMP), sidecar files, how sites and your computer read keywords, writing good keywords, and the author's Title Photo plugin for Lightroom Classic.
+
+### 1.08 — build 20261129.0212 (29 Nov 2026)
+- Lesson 9: RAW file sizes, lossless compressed RAW, and the workflow from RAW to a lossless 16-bit master to JPEG export, with JPEG quality settings.
 
 ### 1.07 — build 20261129.0203 (29 Nov 2026)
 - Lesson 9: a new, stronger RAW versus JPEG plate on a sunset over the port, 3½ stops underexposed: crushed blacks, blotchy noise and colour shifts in the JPEG, clean detail in the RAW.
