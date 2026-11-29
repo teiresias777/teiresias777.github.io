@@ -27,6 +27,12 @@ First public release.
 
 ## DoF Lab
 
+### 1.20 — build 20261129.1505 (29 Nov 2026)
+- Telephoto compression is back: the background grows with longer lenses at the same framing, with a “Maximum background scale” limit.
+- Faster on phones: a quick low-resolution preview while dragging, the sharp picture when you let go; smaller background files on phones.
+- The camera stays at least 1 m from the model.
+- New order: the aperture table and focus stacking planner come before Scene and bokeh; Saved setups is last.
+
 ### 1.19 — build 20261129.0351 (29 Nov 2026)
 - Two backgrounds: the book stairs (always 10 m behind the model) and the Sofia building (always 20 m behind). The Singapore background is removed.
 - The background pictures are now under Scene and bokeh, next to the choice of model.

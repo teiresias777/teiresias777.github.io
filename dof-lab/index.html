@@ -31,6 +31,7 @@ h2{font-size:20px;margin:0 0 10px;font-weight:600}
 .frame{position:relative;background:#000;border-radius:6px;overflow:hidden;margin-inline:auto;box-shadow:0 1px 0 var(--line),0 14px 30px -18px #0008}
 .frame canvas{display:block;width:100%;height:100%}
 .busy{position:absolute;right:10px;top:10px;font-size:13px;color:#fff;background:#0008;padding:2px 8px;border-radius:4px;opacity:0;transition:opacity .2s}
+.bgmax{position:absolute;left:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:4px;display:none}.bgmax.on{display:block}
 .busy.on{opacity:1}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .big div span{display:block;font-size:14px;color:var(--mut)}
@@ -93,7 +94,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.19 · build 20261129.0351</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.20 · build 20261129.1505</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -103,7 +104,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 
 <section class="top">
   <div>
-    <div class="frame" id="frame"><canvas id="cv" aria-label="Simulated photo"></canvas><span class="busy" id="busy">…</span></div>
+    <div class="frame" id="frame"><canvas id="cv" aria-label="Simulated photo"></canvas><span class="busy" id="busy">…</span><span class="bgmax" id="bgmax">Maximum background scale</span></div>
     <div class="fig" id="sidefig"><svg id="side" role="img" aria-label="Side view of distances"></svg></div>
     <p class="small" style="margin:4px 2px 0">Background and model photos © Lambros Kazan</p>
     <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject along the scale; the background moves with it. The orange zone is what's sharp.</p>
@@ -154,23 +155,6 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <div class="seg" id="frm"><button data-v="face" data-t="face">Face</button><button data-v="portrait" data-t="portr">Portrait</button><button data-v="medium" data-t="med">Medium</button><button data-v="american" data-t="amer">American</button><button data-v="full" data-t="full">Full body</button></div>
   </fieldset>
 
-  <fieldset><legend data-t="look">Scene and bokeh</legend>
-    <span class="lab" data-t="scene">Scene</span>
-    <div class="scn" id="scn" role="group" aria-label="Background scene">
-      <button data-v="books"><img src="bg/thumb-sofia-book-stairs.jpg" alt=""><span>Book stairs</span></button>
-      <button data-v="sofia"><img src="bg/thumb-sofia-building.jpg" alt=""><span>Sofia</span></button>
-    </div>
-
-    <label for="subj" data-t="subj">Subject</label>
-    <select id="subj"><option value="m1">Anna · black dress (1.65 m)</option><option value="m2">Maria · casual (1.68 m)</option></select>
-    <label for="shape" data-t="shape">Aperture shape</label>
-    <select id="shape"><option value="0" data-t="round">Perfectly round</option><option value="5" data-t="b5">5 blades</option><option value="6" data-t="b6">6 blades</option><option value="7" data-t="b7">7 blades</option><option value="9" data-t="b9">9 blades</option><option value="1" data-t="ring">Mirror lens (ring)</option></select>
-    <span class="lab" data-t="rim">Bokeh character</span>
-    <div class="seg" id="rim"><button data-v="flat" data-t="flat">Neutral</button><button data-v="soft" data-t="soft">Smooth</button><button data-v="bubble" data-t="bubble">Soap bubble</button></div>
-    <label class="chk"><input type="checkbox" id="sdep" checked><span data-t="sdep">Depth on the subject (ears, hair, shoulders)</span></label>
-    <label for="coc" data-t="coc">Sharpness standard (circle of confusion)</label>
-    <select id="coc"><option value="3000" data-t="cocS">Strict · 4K / large print</option><option value="1500" data-t="cocN">Standard</option><option value="1000" data-t="cocW">Web / phone</option></select>
-  </fieldset>
 
   <fieldset hidden><legend data-t="photosT">Your own photos</legend>
     <label for="bgFile" data-t="bgFile">Background photo</label><input type="file" id="bgFile" accept="image/*" class="file">
@@ -199,6 +183,33 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     </div>
     <p id="stSum" style="font-weight:600;margin:12px 0 4px"></p>
     <div class="scroll" style="max-height:260px;overflow-y:auto"><table id="stT"></table></div></div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="grid">
+  <fieldset><legend data-t="look">Scene and bokeh</legend>
+    <span class="lab" data-t="scene">Scene</span>
+    <div class="scn" id="scn" role="group" aria-label="Background scene">
+      <button data-v="books"><img src="bg/thumb-sofia-book-stairs.jpg" alt=""><span>Book stairs</span></button>
+      <button data-v="sofia"><img src="bg/thumb-sofia-building.jpg" alt=""><span>Sofia</span></button>
+    </div>
+
+    <label for="subj" data-t="subj">Subject</label>
+    <select id="subj"><option value="m1">Anna · black dress (1.65 m)</option><option value="m2">Maria · casual (1.68 m)</option></select>
+    <label for="shape" data-t="shape">Aperture shape</label>
+    <select id="shape"><option value="0" data-t="round">Perfectly round</option><option value="5" data-t="b5">5 blades</option><option value="6" data-t="b6">6 blades</option><option value="7" data-t="b7">7 blades</option><option value="9" data-t="b9">9 blades</option><option value="1" data-t="ring">Mirror lens (ring)</option></select>
+    <span class="lab" data-t="rim">Bokeh character</span>
+    <div class="seg" id="rim"><button data-v="flat" data-t="flat">Neutral</button><button data-v="soft" data-t="soft">Smooth</button><button data-v="bubble" data-t="bubble">Soap bubble</button></div>
+    <label class="chk"><input type="checkbox" id="sdep" checked><span data-t="sdep">Depth on the subject (ears, hair, shoulders)</span></label>
+    <label for="coc" data-t="coc">Sharpness standard (circle of confusion)</label>
+    <select id="coc"><option value="3000" data-t="cocS">Strict · 4K / large print</option><option value="1500" data-t="cocN">Standard</option><option value="1000" data-t="cocW">Web / phone</option></select>
+  </fieldset>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="tools">
   <div class="panel"><h2 data-t="saveT">Saved setups</h2>
     <div class="row" style="flex-wrap:wrap"><button class="btn" id="saveB" data-t="save">Save this setup</button><button class="btn ghost" id="copyB" data-t="copy">Copy settings code</button></div>
     <div class="saves" id="saves"></div>
@@ -207,7 +218,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.19 (build 20261129.0351) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.20 (build 20261129.1505) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -272,7 +283,7 @@ function sensIcon(){const sn=SL[S.si],k=2.6,FFw=36*k,FFh=24*k,w=sn.w*k,h=sn.h*k,
 
 function clamp(){lensClamp();const g=geom();const mf=mfdFor(),mn=Math.max(0.12,g.fe*1.25/1000,mf);let w='';
  const mx=(g.fe+FRM.full[0]*subjScale()*1000*g.fe/g.h)/1000;if(S.s>mx+1e-9){const gp=S.b-S.s;S.s=mx;S.b=S.s+Math.max(gp,.3);w='Full body: the model can’t go further away.'}
- if(S.s<mn-1e-9){S.s=mn;w=mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')}if(PH[S.scene])S.b=S.s+PH[S.scene].gap;else if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
+ if(S.s<Math.max(mn,1)-1e-9){S.s=Math.max(mn,1);w=mn>1?(mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')):'The camera stays at least 1 m from the model.'}if(PH[S.scene])S.b=S.s+PH[S.scene].gap;else if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
 
 function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
 function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale(),gap=Math.max(S.b-S.s,1);S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;S.b=S.s+gap}
@@ -289,15 +300,15 @@ function blurCanvas(src,sig,fix){if(sig<0.5)return src;const k=sig>3?Math.min(12
  const s=sig/k,r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),tmp=new Uint8ClampedArray(a.length);
  for(let p=0;p<3;p++){bl(a,tmp,w,h,r,true);bl(tmp,a,w,h,r,false)}x.putImageData(id,0,0);return c}
 
-let BGK=1;const PH={books:{f:'bg/sofia-book-stairs.jpg',w:12,b:8,gap:10,fr:35,ay:.62},sofia:{f:'bg/sofia-building.jpg',w:90,b:60,gap:20,fr:35,ay:.5}};
+let BGK=1,BGMAX=false,draft=0,fullT=0;const KMAX=5,MOB=Math.min(innerWidth,innerHeight)<700;const PH={books:{f:'bg/sofia-book-stairs.jpg',w:12,b:8,gap:10,fr:24,ay:.62},sofia:{f:'bg/sofia-building.jpg',w:90,b:60,gap:20,fr:24,ay:.5}};
 const PIMG={};
 function photoFor(k){if(PIMG[k])return PIMG[k]==='loading'?null:PIMG[k];PIMG[k]='loading';const im=new Image();
- im.onload=()=>{const q=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*q),Math.round(im.naturalHeight*q));c.getContext('2d').drawImage(im,0,0,c.width,c.height);PIMG[k]=c;schedule()};
+ im.onload=()=>{const q=Math.min(1,(MOB?1600:2400)/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*q),Math.round(im.naturalHeight*q));c.getContext('2d').drawImage(im,0,0,c.width,c.height);PIMG[k]=c;schedule()};
  im.onerror=()=>{PIMG[k]=null};im.src=PH[k].f;return null}
 function scene(c,W,H,p,base,hl,D){const ph=PH[S.scene],pim=ph?photoFor(S.scene):null;
  if(ph&&!pim){c.fillStyle='#777b82';c.fillRect(0,0,W,H);return}
  if(pim||(S.scene==='photo'&&IMG.bg)){const im=pim||IMG.bg,iw=(ph?ph.w:S.bgW)*p,ih=iw*im.height/im.width,cv2=Math.max(W/im.width,H/im.height);
- const g0=geom(),fEq=g0.fe*g0.crop,k=1,bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
+ const g0=geom(),fEq=g0.fe*g0.crop,sref=ph?(ph.fr+FRM.full[0]*subjScale()*1000*ph.fr/24)/1000:1,k0=ph?(fEq/ph.fr)*((sref+ph.gap)/S.b):1,k=Math.min(KMAX,Math.max(1,k0)),_m=(BGMAX=k0>KMAX),bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
  if(k>=1){dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(H-dh,dy));c.drawImage(im,dx,dy,dw,dh)}
  else{dx=(W-dw)/2;dy=H-dh;c.drawImage(blurCanvas(im,40),bx,by,bw,bh);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,0,W,H);
   const t=mk(Math.ceil(dw),Math.ceil(dh)),tc=t.getContext('2d'),fw=dw*.12;tc.drawImage(im,0,0,dw,dh);tc.globalCompositeOperation='destination-in';
@@ -434,7 +445,7 @@ function subjectDepth(sub,g,W,H,hx,hy,P,sc){const px=d=>g.blur(S.s+d*sc)/g.w*W/3
 
 let pend=0;const cv=$('cv'),ctx=cv.getContext('2d');
 function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(70vh * ${ar.toFixed(4)}))`;
- const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))),H=Math.round(W/ar);cv.width=W;cv.height=H;
+ const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))*(draft?.45:1)),H=Math.round(W/ar);cv.width=W;cv.height=H;
  const ppm=m=>W/(g.w*(m*1000-g.fe)/g.fe/1000),sc=subjScale(),Hf=g.h*(g.X-g.fe)/g.fe/1000,hcEye=1.64*sc-Hf/6,cy=H/2,hc=Math.max(hcEye,0.43*H/ppm(S.s));
  const bg=mk(W,H),hl=[],pb=ppm(S.b);const D=g.blur(S.b)/g.w*W;scene(bg.getContext('2d'),W,H,pb,cy+hc*pb,hl,D);
 ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
@@ -447,8 +458,8 @@ ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
   if(S.sdep===false){person(ctx,W/2,fyS,P)}
   else{const sub=mk(W,H);person(sub.getContext('2d'),W/2,fyS,P);ctx.drawImage(subjectDepth(sub,g,W,H,W/2,fyS-1.635*P,P,sc),0,0)}}
  if(S.fgOn){const fc=mk(W,H);leaves(fc.getContext('2d'),W,H,ppm(S.fg));ctx.drawImage(blurCanvas(fc,g.blur(S.fg)/g.w*W/3.6,true),0,0,W,H)}
- $('busy').classList.remove('on')}
-const schedule=()=>{if(pend)return;pend=1;$('busy').classList.add('on');setTimeout(()=>requestAnimationFrame(render),30)};
+ if(!draft)$('busy').classList.remove('on');$('bgmax').classList.toggle('on',BGMAX&&!!PH[S.scene])}
+const schedule=()=>{clearTimeout(fullT);fullT=setTimeout(()=>{draft=0;pend=1;requestAnimationFrame(render)},260);if(pend)return;pend=1;draft=1;$('busy').classList.add('on');setTimeout(()=>requestAnimationFrame(render),30)};
 
 // ---------- side view ----------
 let drag=null,frozen=null;const sv=$('side');
