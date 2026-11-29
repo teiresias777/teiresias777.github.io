@@ -56,6 +56,22 @@ main{padding:clamp(24px,4vw,40px) 0 0}
 .open:hover,.open:focus-visible{background:var(--acc);outline:none}
 .help{font-size:14px;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
 .help:hover{color:var(--ink);border-color:var(--ink)}
+.pro{margin:clamp(48px,7vw,72px) 0 0}
+.pro .sect{margin-bottom:18px}
+.procard{display:grid;grid-template-columns:auto 1fr auto;gap:24px 28px;align-items:start;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.procard .logo{width:64px;height:64px;border-radius:15px}
+.procard h3{font:600 26px/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px}
+.procard .lead{margin:0 0 14px;color:var(--mut)}
+.procard ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 24px;font-size:15px}
+.procard li{padding-left:22px;position:relative}
+.procard li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.buy{text-align:right;min-width:190px}
+.price{font:400 34px/1 "Noto Serif",Georgia,serif;margin:2px 0 4px}
+.once{font-size:13px;color:var(--mut);margin:0 0 14px}
+.buybtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.buybtn:hover,.buybtn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+.fine{font-size:12.5px;color:var(--mut);margin:12px 0 0}
+@media (max-width:760px){.procard{grid-template-columns:1fr;padding:24px}.buy{text-align:left}}
 .support{margin:clamp(48px,7vw,72px) 0 0;display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
 .support h2{font:400 26px/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px}
 .support p{margin:0;color:var(--mut)}
@@ -77,7 +93,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   <ul class="facts"><li>Nothing to install</li><li>No account needed</li><li>Free</li></ul>
 </div></header>
 <main><div class="wrap">
-  <div class="sect"><h2>Apps</h2><span>3 apps</span></div>
+  <div class="sect"><h2>Free apps</h2><span>3 apps</span></div>
   <ol class="apps">
     <li class="app">
       <div class="top"><img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64"><span class="num">01</span></div>
@@ -107,6 +123,30 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
     </li>
   </ol>
+  <section class="pro" aria-labelledby="pro-h">
+    <div class="sect"><h2 id="pro-h">Pro tools</h2><span>For working photographers</span></div>
+    <div class="procard">
+      <img class="logo" src="img/title-photo.svg" alt="" width="64" height="64">
+      <div>
+        <h3>Title Photo for Lightroom Classic</h3>
+        <p class="lead">Spend your time on photos, not on typing keywords. AI writes the title, description and keywords for every selected photo, straight into your Lightroom catalog, ready for stock agencies and online shops.</p>
+        <ul>
+          <li>No copying and pasting: metadata goes straight into Lightroom</li>
+          <li>Presets for Adobe Stock, Shutterstock, Etsy and Instagram</li>
+          <li>8 languages</li>
+          <li>Local AI (Ollama, free and private) or Google Gemini with your own key</li>
+          <li>Pause, edit single results, or undo a whole batch</li>
+          <li>Free updates for all 1.x versions</li>
+        </ul>
+      </div>
+      <div class="buy">
+        <div class="price">€19.99</div>
+        <p class="once">One-time payment, no subscription</p>
+        <a class="buybtn" href="https://lamproukos.gumroad.com/l/titlephoto">Get it on Gumroad <span aria-hidden="true">→</span></a>
+        <p class="fine">Secure checkout by Gumroad</p>
+      </div>
+    </div>
+  </section>
   <section class="support">
     <div><h2>Like these apps?</h2><p>They are free. If one saves you time, you can buy me a coffee.</p></div>
     <a class="coffee" href="https://buymeacoffee.com/lambroskazan"><span aria-hidden="true">☕</span> Buy me a coffee</a>

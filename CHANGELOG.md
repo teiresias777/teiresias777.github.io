@@ -5,6 +5,7 @@
 ### 29 Nov 2026
 - New, more formal design: serif headings, small orange “by Lambros”, Buy me a coffee button in its original yellow, warm off-white background, numbered list of apps, dark mode.
 - Apps shown as cards in columns again.
+- New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
 ## Pocket Coach
