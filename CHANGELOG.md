@@ -91,6 +91,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.22 — build 20261129.0324 (29 Nov 2026)
+- Lesson 32: the bracketing and HDR plate uses a new photograph (a street in Edinburgh under a stormy sky).
+
 ### 1.21 — build 20261129.0307 (29 Nov 2026)
 - Level 2 · Exposure & time is online: lessons 21–34, from what exposure is to the Level 2 project.
 - Lesson 22 explains f-stops and T-stops on cinema lenses; lesson 27 now covers long exposure, light trails and timelapse.

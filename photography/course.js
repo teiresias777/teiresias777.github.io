@@ -474,7 +474,7 @@ PL.bracket=el=>{
  <figure style="margin:10px 0 0"><canvas id="brM" style="width:100%;aspect-ratio:3/2;display:block;border-radius:6px;background:#222"></canvas><figcaption id="brT">Merged</figcaption></figure>
  <div class="ctl"><div><label>Merge style</label>${seg('brX',[['nat','Natural'],['hdr','Overdone “HDR look”']],'nat')}</div></div>
  <p class="cap"><b>Plate</b> · A simulation of a three-frame bracket merged into one. Photo © Lambros Kazan</p>`;
- const im=new Image();im.src='/photography/img/storm-port-wide.jpg';let st='nat',L=null,w=840,h=560;
+ const im=new Image();im.src='/photography/img/edinburgh-wide.jpg';let st='nat',L=null,w=840,h=560;
  const lin=v=>Math.pow(v/255,2.2),enc=v=>255*Math.pow(Math.max(0,Math.min(1,v)),1/2.2);
  const run=()=>{if(!L)return;const ex=[-2,0,2].map(e=>{const o=new Uint8ClampedArray(L.length);const g=Math.pow(2,e);for(let i=0;i<L.length;i+=4){for(let k=0;k<3;k++)o[i+k]=enc(lin(L[i+k])*g*1.3);o[i+3]=255}return o});
   ex.forEach((o,i)=>{const cv=$('brC'+i);cv.width=w;cv.height=h;cv.getContext('2d').putImageData(new ImageData(o,w,h),0,0)});
@@ -482,8 +482,8 @@ PL.bracket=el=>{
   for(let i=0;i<L.length;i+=4){let ws=0,r=0,g=0,b=0;for(const o of ex){const l=(o[i]*.3+o[i+1]*.59+o[i+2]*.11)/255,wt=Math.exp(-Math.pow(l-.5,2)/(2*sg*sg))+1e-4;ws+=wt;r+=o[i]*wt;g+=o[i+1]*wt;b+=o[i+2]*wt}
    r/=ws;g/=ws;b/=ws;if(st==='hdr'){const l=(r+g+b)/3,s=1.6;r=l+(r-l)*s;g=l+(g-l)*s;b=l+(b-l)*s}m[i]=r;m[i+1]=g;m[i+2]=b;m[i+3]=255}
   const cv=$('brM');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.putImageData(new ImageData(m,w,h),0,0);
-  $('brT').textContent=st==='hdr'?'Overdone: grey highlights, glowing edges and colours like a cartoon. This is what gave HDR a bad name.':'Merged naturally: the sky keeps its clouds and the street keeps its lights, closer to what your eyes saw.'};
- im.onload=()=>{const t=document.createElement('canvas');t.width=w;t.height=h;const c=t.getContext('2d'),sh=im.naturalWidth/1.5;c.drawImage(im,0,(im.naturalHeight-sh)/2,im.naturalWidth,sh,0,0,w,h);L=c.getImageData(0,0,w,h).data;run()};
+  $('brT').textContent=st==='hdr'?'Overdone: grey highlights, glowing edges and colours like a cartoon. This is what gave HDR a bad name.':'Merged naturally: the stormy sky keeps its clouds and the street keeps the detail in its shadows, closer to what your eyes saw.'};
+ im.onload=()=>{const t=document.createElement('canvas');t.width=w;t.height=h;const c=t.getContext('2d'),sh=im.naturalWidth/1.5;c.drawImage(im,0,(im.naturalHeight-sh)*.42,im.naturalWidth,sh,0,0,w,h);L=c.getImageData(0,0,w,h).data;run()};
  segOn('brX',v=>{st=v;run()})};
 
 PL.project=el=>{
