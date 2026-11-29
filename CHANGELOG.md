@@ -121,6 +121,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.31 — build 20261129.1623 (29 Nov 2026)
+- Lessons 39 (modifiers and flash), 40 (the frame: thirds, centre and balance) and 41 (lines, shapes, patterns and symmetry), in English and Greek.
+- New bilingual simulations: light distance and size with the inverse square law, composition guides (thirds, phi grid, diagonals, centre) over a photograph.
+
 ### 1.30 — build 20261129.1613 (29 Nov 2026)
 - Level 3 begins, in English and Greek: lesson 35 (seeing light), 36 (golden hour, blue hour and weather), 37 (night and artificial light), 38 (white balance and colour).
 - New bilingual simulations: light on a sphere (direction, size, height), colour temperature of light sources, white balance on a photo.
