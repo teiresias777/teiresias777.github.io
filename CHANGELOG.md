@@ -91,6 +91,19 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.14 — build 20261129.0229 (29 Nov 2026)
+- New outline: 100 lessons in seven levels (Foundations; Exposure & time; Light, lenses & composition; Portraits & people; Genres; Special techniques; Editing & professional), including a new lesson on manual and vintage lenses.
+- Cross-references in Level 1 updated to the new numbering.
+
+### 1.13 — build 20261129.0227 (29 Nov 2026)
+- Lesson 8: the dancer photo was a single frame, with a note from the author on timing versus bursts.
+
+### 1.12 — build 20261129.0226 (29 Nov 2026)
+- Lessons 8 and 14: plates now use only real photographs; the eye-detection box sits exactly on the eye.
+
+### 1.11 — build 20261129.0222 (29 Nov 2026)
+- Lesson 7: the focus plate shows three real photos with three choices of focus.
+
 ### 1.10 — build 20261129.0218 (29 Nov 2026)
 - Lesson 7: the focus plate now uses a real photograph (DREAM, Singapore), blurred according to distance, instead of a cut-out model.
 
