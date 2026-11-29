@@ -93,7 +93,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.14 · build 20261129.0154</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.15 · build 20261129.0201</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -208,7 +208,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.14 (build 20261129.0154) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.15 (build 20261129.0201) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -274,8 +274,8 @@ function sensIcon(){const sn=SL[S.si],k=2.6,FFw=36*k,FFh=24*k,w=sn.w*k,h=sn.h*k,
 function clamp(){lensClamp();const g=geom();const mf=mfdFor(),mn=Math.max(0.12,g.fe*1.25/1000,mf);let w='';
  if(S.s<mn-1e-9){S.s=mn;w=mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')}if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
 
-function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.frm=''}}
-function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale();S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;if(S.b<S.s*1.3)S.b=Math.max(S.s*4,S.s+5)}
+function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
+function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale(),gap=Math.max(S.b-S.s,1);S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;S.b=S.s+gap}
 
 // ---------- drawing ----------
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};

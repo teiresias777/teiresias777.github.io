@@ -27,6 +27,9 @@ First public release.
 
 ## DoF Lab
 
+### 1.15 — build 20261129.0201 (29 Nov 2026)
+- Telephoto compression now works as in a real camera: when you step back to keep the subject the same size (Lock framing or the framing buttons), the background stays the same distance behind the subject, so with a long lens it looks larger and closer.
+
 ### 1.14 — build 20261129.0154 (29 Nov 2026)
 - The background follows the lens: a telephoto shows a narrow, magnified slice (compression), a wide-angle shows more of the scene; moving the background further away makes it smaller.
 
@@ -81,6 +84,12 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.06 — build 20261129.0200 (29 Nov 2026)
+- Lesson 10 rewritten in depth: read speed versus guaranteed write speed, a table of card symbols (U, V, UHS, VPG), the buffer, card types, fake cards, recovery, card readers, wireless transfer, Wi-Fi SD cards, batteries in the cold and on flights.
+
+### 1.05 — build 20261129.0156 (29 Nov 2026)
+- Lesson 19: folders named with the date first, as 20261212-description, with a note from the author.
 
 ### 1.04 — build 20261129.0155 (29 Nov 2026)
 - Easier reading: lists of items (camera types, modes, AF areas, shot sizes, mistakes, the photo-walk assignment and more) now appear one under the other.
