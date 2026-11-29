@@ -4,6 +4,7 @@
 
 ### 29 Nov 2026
 - New, more formal design: serif headings, small orange “by Lambros”, Buy me a coffee button in its original yellow, warm off-white background, numbered list of apps, dark mode.
+- Apps shown as cards in columns again.
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
 ## Pocket Coach
@@ -118,6 +119,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 - Metres and feet.
 
 ## Photography 0→100
+
+### 1.29 — build 20261129.1556 (29 Nov 2026)
+- Search: a search box in the top bar finds the lessons that contain your words, in English or Greek, ignoring accents and capitals. Results show the lesson, how many times the words appear and a short excerpt. Opening a result highlights the words in the lesson and scrolls to the first one. Press / to jump to the search box.
 
 ### 1.28 — build 20261129.1546 (29 Nov 2026)
 - “Plate” renamed to “Simulation” (Greek: «Προσομοίωση») in captions and lesson texts.

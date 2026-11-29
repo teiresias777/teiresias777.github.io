@@ -23,7 +23,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,20px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,20px)}
 .serif{font-family:"Noto Serif",Georgia,serif}
 .kicker{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
 header{padding:clamp(56px,10vw,112px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
@@ -36,19 +36,22 @@ main{padding:clamp(24px,4vw,40px) 0 0}
 .sect{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
 .sect h2{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0}
 .sect span{font-size:13px;color:var(--mut)}
-.apps{list-style:none;margin:0;padding:0}
-.app{display:grid;grid-template-columns:40px 64px 1fr auto;gap:0 24px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line)}
-.num{font:400 15px/1 "Noto Serif",serif;color:var(--mut);padding-top:8px;font-variant-numeric:oldstyle-nums}
-.logo{width:64px;height:64px;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}
-.app h3{font:600 clamp(22px,3vw,26px)/1.2 "Noto Serif",Georgia,serif;margin:2px 0 8px;letter-spacing:-.005em}
+.apps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.app{display:flex;flex-direction:column;gap:0;padding:26px 24px 22px;background:var(--paper);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,box-shadow .15s}
+.app:hover{border-color:var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.num{font:400 15px/1 "Noto Serif",serif;color:var(--mut);font-variant-numeric:oldstyle-nums}
+.logo{width:56px;height:56px;border-radius:13px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}
+.app h3{font:600 23px/1.2 "Noto Serif",Georgia,serif;margin:0 0 8px;letter-spacing:-.005em}
 .app h3 a{text-decoration:none}
 .app h3 a:hover{color:var(--acc)}
-.app p{margin:0;color:var(--mut);max-width:40em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--mut)}
+.app p{margin:0;color:var(--mut);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:16px;font-size:13px;color:var(--mut)}
 .tag{font-weight:500}
-.tag:not(:first-child)::before{content:"·";margin-right:14px;color:var(--line)}
+.tag:not(:first-child)::before{content:"·";margin-right:12px;color:var(--line)}
 .meta .tag:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
-.acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:4px;white-space:nowrap}
+.acts{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:22px}
+.body{display:flex;flex-direction:column;flex:1}
 .open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;transition:background .15s}
 .open:hover,.open:focus-visible{background:var(--acc);outline:none}
 .help{font-size:14px;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
@@ -62,10 +65,6 @@ footer{margin-top:clamp(48px,7vw,72px);border-top:1px solid var(--line);padding:
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 @media (max-width:680px){
- .app{grid-template-columns:52px 1fr;gap:0 16px;padding:26px 0}
- .num{display:none}
- .logo{width:52px;height:52px;border-radius:12px}
- .acts{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;margin-top:18px;padding:0}
  .support{grid-template-columns:1fr;padding:24px}
 }
 </style>
@@ -81,9 +80,8 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   <div class="sect"><h2>Apps</h2><span>3 apps</span></div>
   <ol class="apps">
     <li class="app">
-      <span class="num">01</span>
-      <img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64">
-      <div>
+      <div class="top"><img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64"><span class="num">01</span></div>
+      <div class="body">
         <h3><a href="pocket-coach/">Pocket Coach</a></h3>
         <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
       <div class="meta"><span class="tag">v1.02</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
@@ -91,9 +89,8 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       <div class="acts"><a class="open" href="pocket-coach/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pocket-coach/help.html">Help</a></div>
     </li>
     <li class="app">
-      <span class="num">02</span>
-      <img class="logo" src="dof-lab/logo.svg" alt="" width="64" height="64">
-      <div>
+      <div class="top"><img class="logo" src="dof-lab/logo.svg" alt="" width="64" height="64"><span class="num">02</span></div>
+      <div class="body">
         <h3><a href="dof-lab/">DoF Lab</a></h3>
         <p>A depth-of-field simulator for photographers and filmmakers. See what’s sharp and how soft the background gets, for any camera, lens and distance.</p>
       <div class="meta"><span class="tag">v1.22</span><span class="tag">Photography</span><span class="tag">Film &amp; video</span></div>
@@ -101,12 +98,11 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       <div class="acts"><a class="open" href="dof-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="dof-lab/help.html">Help</a></div>
     </li>
     <li class="app">
-      <span class="num">03</span>
-      <img class="logo" src="photography/logo.svg" alt="" width="64" height="64">
-      <div>
+      <div class="top"><img class="logo" src="photography/logo.svg" alt="" width="64" height="64"><span class="num">03</span></div>
+      <div class="body">
         <h3><a href="photography/">Photography 0→100</a></h3>
         <p>A free photography course in 100 lessons and seven levels, from your first photo to professional work, with simulators you can try in the page. In English and Greek. New lessons are added level by level.</p>
-      <div class="meta"><span class="tag">v1.28</span><span class="tag">Photography</span><span class="tag">Course</span></div>
+      <div class="meta"><span class="tag">v1.29</span><span class="tag">Photography</span><span class="tag">Course</span></div>
       </div>
       <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
     </li>
