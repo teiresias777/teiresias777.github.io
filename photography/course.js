@@ -516,6 +516,211 @@ PL.project=el=>{
  const n=()=>{$('pjN').textContent=`· ${Object.values(S).filter(Boolean).length} of 10 done`};n();
  el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S[c.dataset.i]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};n()})};
 
+// ---------------- Level 3 simulations (bilingual) ----------------
+const tx=(e,g)=>LANG==='el'?g:e;
+const capL=(t,photo)=>`<p class="cap"><b>${U.sim}</b> · ${t}${photo?' Photo © Lambros Kazan':''}</p>`;
+const rng=(id,lab,min,max,step,val)=>`<div><label>${lab} <output id="${id}O"></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+
+// 35 · direction and size of light on a sphere
+PL.lightq=el=>{
+ el.innerHTML=`<canvas id="lqC" width="480" height="300" style="width:100%;display:block;border-radius:6px;background:#2a2a2e"></canvas>
+ <div class="ctl">${rng('lqA',tx('Direction','Κατεύθυνση'),0,170,5,60)}${rng('lqS',tx('Size of the light','Μέγεθος της πηγής'),0,100,5,15)}${rng('lqH',tx('Height','Ύψος'),0,70,5,30)}</div>
+ <p class="cap" id="lqT"></p>${capL(tx('A ball on a table, lit by one light. Move the light around it, raise it, and make it bigger or smaller. Bigger lights make softer shadows.','Μια μπάλα σε ένα τραπέζι, με ένα φως. Μετακίνησε το φως γύρω της, ανέβασέ το, κάνε το μεγαλύτερο ή μικρότερο. Οι μεγαλύτερες πηγές δίνουν πιο μαλακές σκιές.'))}`;
+ const cv=$('lqC'),c=cv.getContext('2d'),W=480,H=300,cx=240,cy=150,R=78,GY=228;
+ const draw=()=>{const a=+$('lqA').value,sz=+$('lqS').value/100,h=+$('lqH').value;
+  $('lqAO').textContent=a<20?tx('front','μπροστά'):a<70?tx('45°','45°'):a<110?tx('side','πλάι'):tx('behind','πίσω');
+  $('lqSO').textContent=sz<.2?tx('small, hard','μικρή, σκληρή'):sz<.6?tx('medium','μεσαία'):tx('large, soft','μεγάλη, μαλακή');$('lqHO').textContent=h+'°';
+  // light samples spread over an area that grows with size
+  const S=[],N=sz<.05?1:16,spread=sz*1.1;
+  for(let i=0;i<N;i++){const u=N===1?0:(i%4/3-.5)*spread,v=N===1?0:(Math.floor(i/4)/3-.5)*spread;
+   const az=(a*Math.PI/180)+u,el=(h*Math.PI/180)+v;S.push([Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)])}
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3a3a40');g.addColorStop(.75,'#2c2c31');g.addColorStop(.76,'#4a4540');g.addColorStop(1,'#3a3632');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // shadow on the table: opposite the light, softer with size
+  const sx=-Math.sin(a*Math.PI/180)*(1.6-h/60)*R*.9,len=R*(1.2-h/90);
+  c.save();c.filter=`blur(${2+sz*26}px)`;c.globalAlpha=.75-sz*.35;c.fillStyle='#000';c.beginPath();c.ellipse(cx+sx*.7,GY,Math.max(R*.9,Math.abs(sx)+R*.6),14+len*.12,0,0,7);c.fill();c.restore();
+  const im=c.getImageData(cx-R,cy-R,2*R,2*R),d=im.data;
+  for(let y=0;y<2*R;y++)for(let x=0;x<2*R;x++){const nx=(x-R)/R,ny=-(y-R)/R,q=1-nx*nx-ny*ny;if(q<0)continue;const nz=Math.sqrt(q);
+   let I=0;for(const L of S)I+=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);I/=S.length;
+   const amb=.06+.05*sz,rim=a>110?Math.pow(1-nz,3)*.9*Math.max(0,(a-110)/60):0,v=Math.min(1,amb+I*.95+rim);
+   const k=(y*2*R+x)*4,e=255*Math.pow(v,1/1.6);d[k]=e*.96;d[k+1]=e*.88;d[k+2]=e*.8;d[k+3]=255}
+  const t=document.createElement('canvas');t.width=t.height=2*R;t.getContext('2d').putImageData(im,0,0);c.drawImage(t,cx-R,cy-R);
+  // the light itself
+  const lx=cx+Math.sin(a*Math.PI/180)*200,ly=cy-h*1.6-10,ls=6+sz*44;c.globalAlpha=a>110?.35:1;c.fillStyle='#ffe8b0';c.fillRect(lx-ls/2,ly-ls/2,ls,ls);c.globalAlpha=1;
+  $('lqT').textContent=(a>110?tx('Back light: the ball becomes a dark shape with a bright edge. ','Κόντρα φως: η μπάλα γίνεται σκοτεινό σχήμα με φωτεινή άκρη. '):a>=70?tx('Side light: half lit, half in shadow. The most shape and texture. ','Πλάγιο φως: μισή φωτισμένη, μισή στη σκιά. Το περισσότερο σχήμα και υφή. '):a>=20?tx('Light at about 45°: shape and a gentle shadow side, the classic portrait direction. ','Φως περίπου στις 45°: σχήμα και μια ήπια σκιασμένη πλευρά, η κλασική κατεύθυνση για πορτραίτο. '):tx('Front light: even and clear, but flat. ','Μπροστινό φως: ομοιόμορφο και καθαρό, αλλά επίπεδο. '))+(sz<.2?tx('A small source gives a sharp shadow edge and high contrast.','Μια μικρή πηγή δίνει κοφτή άκρη σκιάς και υψηλή αντίθεση.'):sz<.6?tx('A medium source gives a visible but soft-edged shadow.','Μια μεσαία πηγή δίνει ορατή σκιά με μαλακή άκρη.'):tx('A large source wraps light around the ball. The shadow edge almost disappears.','Μια μεγάλη πηγή τυλίγει τη μπάλα με φως. Η άκρη της σκιάς σχεδόν χάνεται.'))};
+ ['lqA','lqS','lqH'].forEach(k=>$(k).oninput=draw);draw()};
+
+// 37 · colour temperature of light sources
+PL.kelvin=el=>{
+ const SRC=[[1900,tx('Candle','Κερί'),tx('Deep orange. Lovely as a small accent, too warm as the only light.','Βαθύ πορτοκαλί. Ωραίο ως μικρή πινελιά, πολύ ζεστό ως μοναδικό φως.')],[2100,tx('Sodium street light','Λάμπα δρόμου νατρίου'),tx('Orange, with almost no other colours in it. White balance cannot fully fix it. Black and white often can.','Πορτοκαλί, σχεδόν χωρίς άλλα χρώματα μέσα. Το white balance δεν το διορθώνει πλήρως. Το ασπρόμαυρο συχνά ναι.')],[2800,tx('Household bulb, warm LED','Λάμπα σπιτιού, θερμό LED'),tx('Warm and cosy. Set about 2800–3200 K for neutral skin, or leave it a little warm.','Ζεστό και φιλικό. Βάλε περίπου 2800–3200 K για ουδέτερο δέρμα, ή άφησέ το λίγο ζεστό.')],[4000,tx('Office fluorescent, cool LED','Φθορισμός γραφείου, ψυχρό LED'),tx('Neutral to cool, often with a green tint. Fix it with the Tint slider towards magenta.','Ουδέτερο ως ψυχρό, συχνά με πράσινη απόχρωση. Διόρθωσέ το με το Tint προς το ματζέντα.')],[5500,tx('Midday sun, flash','Ήλιος μεσημεριού, flash'),tx('The reference “daylight”. White looks white with the Daylight setting.','Το «φως ημέρας» αναφοράς. Με τη ρύθμιση Daylight το λευκό φαίνεται λευκό.')],[6500,tx('Overcast sky','Συννεφιά'),tx('Slightly blue. The Cloudy setting warms it a little.','Ελαφρώς μπλε. Η ρύθμιση Cloudy το ζεσταίνει λίγο.')],[8000,tx('Open shade','Ανοιχτή σκιά'),tx('Blue, lit only by the sky. The Shade setting warms it more.','Μπλε, φωτίζεται μόνο από τον ουρανό. Η ρύθμιση Shade το ζεσταίνει περισσότερο.')],[11000,tx('Blue hour','Blue hour'),tx('Deep blue. Most photographers keep some of it: that blue is the mood.','Βαθύ μπλε. Οι περισσότεροι φωτογράφοι κρατούν ένα μέρος του: αυτό το μπλε είναι η ατμόσφαιρα.')]];
+ const kx=k=>20+600*(Math.log(k)-Math.log(1700))/(Math.log(12000)-Math.log(1700));
+ const col=k=>{const t=k/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}const f=v=>Math.round(Math.max(0,Math.min(255,v)));return [f(r),f(g),f(b)]};
+ let stops='';for(let i=0;i<=20;i++){const k=1700*Math.pow(12000/1700,i/20),[r,g,b]=col(k);stops+=`<stop offset="${i/20}" stop-color="rgb(${r},${g},${b})"/>`}
+ el.innerHTML=`<svg viewBox="0 0 640 108" width="100%"><defs><linearGradient id="kvG">${stops}</linearGradient></defs><rect x="20" y="30" width="600" height="36" rx="4" fill="url(#kvG)"/>
+ ${[2000,3000,4000,5500,7000,10000].map(k=>`<text x="${kx(k)}" y="22" font-size="12" text-anchor="middle" fill="currentColor">${k} K</text>`).join('')}
+ <g id="kvM"></g></svg><div class="seg" id="kvS" style="flex-wrap:wrap">${SRC.map((s,i)=>`<button data-v="${i}" aria-pressed="${i===2}">${s[1]}</button>`).join('')}</div>
+ <div style="display:flex;gap:14px;align-items:center;margin-top:12px"><div id="kvW" style="width:72px;height:72px;border-radius:8px;flex:none;border:1px solid var(--line)"></div><p class="cap" id="kvT" style="margin:0"></p></div>
+ ${capL(tx('The colour of common light sources in kelvin (K). The swatch shows a white card under that light, with the camera set to Daylight.','Το χρώμα συνηθισμένων πηγών φωτός σε kelvin (K). Το δείγμα δείχνει ένα λευκό χαρτόνι κάτω από αυτό το φως, με την κάμερα ρυθμισμένη σε Daylight.'))}`;
+ const set=i=>{const s=SRC[i],x=kx(s[0]);$('kvM').innerHTML=`<path d="M${x} 70 l-7 12 h14 z" fill="currentColor"/><text x="${x}" y="100" font-size="13" text-anchor="middle" font-weight="600" fill="currentColor">${s[0]} K</text>`;
+  const a=col(s[0]),d=col(5500),w=a.map((v,j)=>Math.round(Math.min(255,235*v/d[j])));$('kvW').style.background=`rgb(${w.join(',')})`;$('kvT').innerHTML=`<b>${s[1]}</b> · ${s[2]}`};
+ segOn('kvS',v=>set(+v));set(2)};
+
+// 38 · white balance on a photo
+PL.wb=el=>{
+ const LT=[[5500,tx('Daylight','Φως ημέρας')],[3000,tx('Tungsten bulbs','Λάμπες πυρακτώσεως')],[7500,tx('Shade','Σκιά')]];
+ el.innerHTML=`<div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#111"><canvas id="wbC" style="width:100%;height:100%;display:block"></canvas></div>
+ <div class="ctl"><div><label>${tx('The light in the scene','Το φως στη σκηνή')}</label>${seg('wbL',LT.map((l,i)=>[i,l[1]]),0)}</div>
+ ${rng('wbK',tx('White balance setting','Ρύθμιση white balance'),2500,10000,100,5500)}${rng('wbT',tx('Tint','Tint'),-40,40,2,0)}</div><p class="cap" id="wbX"></p>
+ ${capL(tx('Choose the light, then move the white balance until the scene looks neutral. Set it lower than the light and the photo turns blue, higher and it turns orange.','Διάλεξε το φως και μετά κίνησε το white balance μέχρι η σκηνή να φαίνεται ουδέτερη. Πιο χαμηλά από το φως και η φωτογραφία γίνεται μπλε, πιο ψηλά και γίνεται πορτοκαλί.'),1)}`;
+ const col=k=>{const t=k/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}return [r,g,b].map(v=>Math.max(1,Math.min(255,v))/255)};
+ const im=new Image();im.src=IMG.water;let L=null,w=840,h=560,li=0;const lin=new Float32Array(256);for(let i=0;i<256;i++)lin[i]=Math.pow(i/255,2.2);
+ im.onload=()=>{h=Math.round(w*im.naturalHeight/im.naturalWidth);const t=document.createElement('canvas');t.width=w;t.height=h;const tc=t.getContext('2d');tc.drawImage(im,0,0,w,h);L=tc.getImageData(0,0,w,h).data;draw()};
+ const draw=()=>{const K=+$('wbK').value,T=+$('wbT').value,lk=LT[li][0];$('wbKO').textContent=K+' K';$('wbTO').textContent=T>0?'+'+T+' '+tx('magenta','ματζέντα'):T<0?T+' '+tx('green','πράσινο'):'0';
+  const a=col(lk),s=col(K),d=col(5500),G=[0,1,2].map(j=>(a[j]/d[j])/(s[j]/d[j]));const n=G[1];const g=[G[0]/n,1*(1-T*.006),G[2]/n].map(v=>Math.pow(v,1.15));
+  const diff=Math.log2(lk/K);$('wbX').textContent=Math.abs(diff)<.08&&Math.abs(T)<6?tx('Neutral: the setting matches the light.','Ουδέτερο: η ρύθμιση ταιριάζει με το φως.'):diff>0?tx('Too blue: the setting is lower than the light.','Πολύ μπλε: η ρύθμιση είναι πιο χαμηλά από το φως.'):tx('Too orange: the setting is higher than the light.','Πολύ πορτοκαλί: η ρύθμιση είναι πιο ψηλά από το φως.');
+  if(!L)return;const cv=$('wbC');cv.width=w;cv.height=h;const o=new Uint8ClampedArray(L.length);
+  for(let i=0;i<L.length;i+=4){for(let k=0;k<3;k++)o[i+k]=255*Math.pow(Math.min(1,lin[L[i+k]]*g[k]),1/2.2);o[i+3]=255}cv.getContext('2d').putImageData(new ImageData(o,w,h),0,0)};
+ segOn('wbL',v=>{li=+v;draw()});['wbK','wbT'].forEach(k=>$(k).oninput=draw);draw()};
+
+// 39 · light distance and size: inverse square and softness
+PL.flash=el=>{
+ const MD=[[0.12,tx('Bare flash','Γυμνό flash')],[0.6,tx('60 cm softbox','Softbox 60 cm')],[1.2,tx('120 cm octabox','Octabox 120 cm')]];let mi=1;
+ el.innerHTML=`<svg id="flS" viewBox="0 0 640 220" width="100%" style="background:var(--soft);border-radius:6px"></svg>
+ <div class="ctl">${rng('flD',tx('Light to subject','Φως ως θέμα'),0.5,4,0.25,1)}<div><label>${tx('Modifier','Modifier')}</label>${seg('flM',MD.map((m,i)=>[i,m[1]]),1)}</div></div>
+ <div id="flR" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px"></div>
+ ${capL(tx('Seen from the side. The background is 2 m behind the subject. Move the light closer and the background falls darker. Move it further and the light becomes harder.','Από το πλάι. Το φόντο είναι 2 m πίσω από το θέμα. Φέρε το φως πιο κοντά και το φόντο σκουραίνει. Πήγαινέ το πιο μακριά και το φως γίνεται πιο σκληρό.'))}`;
+ const draw=()=>{const d=+$('flD').value,sz=MD[mi][0];$('flDO').textContent=d.toFixed(2).replace(/\.?0+$/,'')+' m';
+  const px=m=>420-m*80,sx=420,bx=420+2*80*0.9;const lx=px(d),hs=Math.max(4,sz*40);
+  const sub=-2*Math.log2(d),bg=2*Math.log2((d+2)/d),ang=2*Math.atan(sz/2/d)*180/Math.PI;
+  $('flS').innerHTML=`<rect x="${bx}" y="20" width="10" height="170" fill="#888"/><text x="${bx+5}" y="208" text-anchor="middle" font-size="12" fill="currentColor">${tx('background','φόντο')}</text>
+  <circle cx="${sx}" cy="80" r="14" fill="#c9a27e"/><rect x="${sx-14}" y="96" width="28" height="80" rx="8" fill="#5a6270"/><text x="${sx}" y="208" text-anchor="middle" font-size="12" fill="currentColor">${tx('subject','θέμα')}</text>
+  <path d="M${lx} ${90-hs} L${sx-14} 66 L${sx-14} 110 L${lx} ${90+hs} Z" fill="#f0b429" opacity=".25"/><rect x="${lx-6}" y="${90-hs}" width="8" height="${2*hs}" fill="#f0b429" stroke="#b07a00"/>
+  <line x1="${lx}" y1="150" x2="${sx}" y2="150" stroke="currentColor" stroke-dasharray="4 4"/><text x="${(lx+sx)/2}" y="168" text-anchor="middle" font-size="12" fill="currentColor">${d} m</text>`;
+  const box=(t,v,s)=>`<div style="background:var(--soft);border-radius:6px;padding:8px 10px"><div class="cap" style="margin:0">${t}</div><div style="font-weight:600;font-size:18px">${v}</div><div class="cap" style="margin:0">${s}</div></div>`;
+  $('flR').innerHTML=box(tx('Light on the subject','Φως στο θέμα'),(sub>=0?'+':'')+sub.toFixed(1)+' EV',tx('compared with 1 m','σε σχέση με 1 m'))+box(tx('Background','Φόντο'),'−'+bg.toFixed(1)+' EV',tx('darker than the subject','πιο σκοτεινό από το θέμα'))+box(tx('Shadows','Σκιές'),ang>25?tx('Soft','Μαλακές'):ang>10?tx('Medium','Μεσαίες'):tx('Hard','Σκληρές'),tx(`light ${ang.toFixed(0)}° wide`,`πηγή ${ang.toFixed(0)}° σε πλάτος`))};
+ $('flD').oninput=draw;segOn('flM',v=>{mi=+v;draw()});draw()};
+
+// 40, 41 · composition overlays on a photo
+PL.grid=el=>{
+ const src=el.dataset.img,def=(el.dataset.ov||'thirds').split(',');
+ const OV={thirds:tx('Thirds','Τρίτα'),phi:tx('Phi grid','Phi grid'),diag:tx('Diagonals','Διαγώνιες'),centre:tx('Centre','Κέντρο')};
+ el.innerHTML=`<div style="position:relative;border-radius:6px;overflow:hidden;background:#111"><img src="${src}" alt="" style="width:100%;display:block"><svg id="grS" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+ <div class="seg" id="grB" style="margin-top:8px">${Object.entries(OV).map(([k,l])=>`<button data-v="${k}" aria-pressed="${def.includes(k)}">${l}</button>`).join('')}</div>
+ ${capL(tx('Switch the guides on and off over the photograph. They are tools to check a frame, not rules to obey.','Άναψε και σβήσε τους οδηγούς πάνω στη φωτογραφία. Είναι εργαλεία για να ελέγξεις ένα κάδρο, όχι κανόνες για υπακοή.'),1)}`;
+ const on=new Set(def),L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width=".35" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/>`;
+ const draw=()=>{let g='';const p=38.2,q=61.8;
+  if(on.has('thirds'))for(const v of [33.33,66.67])g+=L(v,0,v,100,'#fff')+L(0,v,100,v,'#fff');
+  if(on.has('phi'))for(const v of [p,q])g+=L(v,0,v,100,'#ffd24a')+L(0,v,100,v,'#ffd24a');
+  if(on.has('diag'))g+=L(0,0,100,100,'#7fd1ff')+L(100,0,0,100,'#7fd1ff');
+  if(on.has('centre'))g+=L(50,0,50,100,'#ff8a8a')+L(0,50,100,50,'#ff8a8a');$('grS').innerHTML=g};
+ $('grB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()};draw()};
+
+// 42 · aerial perspective and layers
+PL.haze=el=>{
+ el.innerHTML=`<svg id="hzS" viewBox="0 0 640 300" width="100%" style="border-radius:6px;display:block"></svg>
+ <div class="ctl">${rng('hzH',tx('Haze','Ομίχλη / θολούρα'),0,100,5,50)}<div><label>${tx('Foreground','Foreground')}</label>${seg('hzF',[[0,tx('None','Χωρίς')],[1,tx('Branches','Κλαδιά')],[2,tx('Walker','Περιπατητής')]],1)}</div></div><p class="cap" id="hzT"></p>
+ ${capL(tx('Four ridges at growing distance. Haze makes each layer lighter and bluer, so the eye reads depth. A foreground element adds a fifth layer and a sense of place.','Τέσσερις κορυφογραμμές σε αυξανόμενη απόσταση. Η θολούρα κάνει κάθε επίπεδο πιο ανοιχτό και πιο μπλε, οπότε το μάτι διαβάζει βάθος. Ένα στοιχείο στο foreground προσθέτει πέμπτο επίπεδο και αίσθηση τόπου.'))}`;
+ let fg=1;const R=[[150,.9,7],[180,.8,5],[212,.7,4],[245,.55,3]];
+ const ridge=(y,a,seed)=>{let d=`M0 300 L0 ${y}`;for(let x=0;x<=640;x+=20){d+=` L${x} ${y-a*40*Math.sin(x/90*seed+seed)-a*18*Math.sin(x/37+seed*2)}`}return d+' L640 300 Z'};
+ const draw=()=>{const h=+$('hzH').value/100;$('hzHO').textContent=Math.round(h*100)+'%';const sky=[200,215,230],far=[40,60,70];
+  let g=`<rect width="640" height="300" fill="rgb(${sky})"/>`;R.forEach(([y,a,s],i)=>{const t=Math.min(1,h*(1-i/R.length)*1.4),c=far.map((v,j)=>Math.round(v+(sky[j]-v)*t));g+=`<path d="${ridge(y,a,s)}" fill="rgb(${c})"/>`});
+  if(fg===1)g+=`<path d="M0 0 C60 30 90 20 150 60 C120 40 80 50 40 90 L0 120 Z M640 300 L600 220 C580 200 560 230 540 210 L520 300 Z" fill="#141a14"/><path d="M60 40 l20 12 M90 30 l10 18 M120 50 l18 4" stroke="#141a14" stroke-width="4"/>`;
+  if(fg===2)g+=`<g fill="#121212"><circle cx="470" cy="214" r="6"/><rect x="465" y="221" width="10" height="26" rx="4"/><rect x="466" y="245" width="3.5" height="20"/><rect x="471" y="245" width="3.5" height="20"/></g>`;
+  $('hzS').innerHTML=g;$('hzT').textContent=h<.15?tx('Clear air: the ridges look close together, the scene feels flat.','Καθαρός αέρας: οι κορυφογραμμές μοιάζουν κοντά η μία στην άλλη, η σκηνή φαίνεται επίπεδη.'):h<.7?tx('Some haze: each layer steps back in tone. Depth without losing detail.','Λίγη θολούρα: κάθε επίπεδο κάνει ένα βήμα πίσω στον τόνο. Βάθος χωρίς να χαθεί λεπτομέρεια.'):tx('Thick haze: the far ridges almost vanish. Mood and mystery, less detail.','Πυκνή θολούρα: οι μακρινές κορυφογραμμές σχεδόν χάνονται. Ατμόσφαιρα και μυστήριο, λιγότερη λεπτομέρεια.')};
+ $('hzH').oninput=draw;segOn('hzF',v=>{fg=+v;draw()});draw()};
+
+// 43 · camera height and what ends up behind the subject
+PL.pov=el=>{
+ const P=[['low',tx('Low','Χαμηλά')],['eye',tx('Eye level','Στο ύψος των ματιών')],['high',tx('High','Ψηλά')],['top',tx('Overhead','Από πάνω')]];
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:center"><svg id="pvA" viewBox="0 0 380 220" width="100%" style="background:var(--soft);border-radius:6px"></svg><svg id="pvB" viewBox="0 0 160 220" width="100%" style="border-radius:6px"></svg></div>
+ ${seg('pvS',P,'eye')}<p class="cap" id="pvT"></p>${capL(tx('Left: the camera’s height beside a standing person. Right: what the frame shows. The background changes as much as the person does.','Αριστερά: το ύψος της κάμερας δίπλα σε έναν όρθιο άνθρωπο. Δεξιά: τι δείχνει το κάδρο. Το φόντο αλλάζει όσο και ο άνθρωπος.'))}`;
+ const C={low:[188,-14,.36],eye:[110,0,.5],high:[40,20,.68],top:[18,80,1.1]};
+ const set=v=>{const [cy,tilt,hz]=C[v];const person=`<g fill="#5a6270"><circle cx="250" cy="76" r="12" fill="#c9a27e"/><rect x="238" y="90" width="24" height="70" rx="8"/><rect x="240" y="158" width="8" height="38"/><rect x="252" y="158" width="8" height="38"/></g>`;
+  const camx=v==='top'?250:90,camy=cy;
+  $('pvA').innerHTML=`<line x1="0" y1="196" x2="380" y2="196" stroke="currentColor"/>${person}<g transform="translate(${camx} ${camy}) rotate(${v==='top'?90:tilt})"><rect x="-14" y="-9" width="28" height="18" rx="3" fill="#16161a"/><rect x="12" y="-5" width="8" height="10" fill="#16161a"/></g>
+  ${v==='top'?'':`<line x1="${camx+20}" y1="${camy}" x2="250" y2="${camy+Math.tan(tilt*Math.PI/180)*160}" stroke="currentColor" stroke-dasharray="4 4"/>`}`;
+  const hy=Math.max(-10,Math.min(230,220*hz));const sky='#bcd7ee',gr='#b9b29c';
+  let f=`<rect width="160" height="220" fill="${v==='top'?gr:sky}"/>`+(v==='top'?'':`<rect y="${hy}" width="160" height="${220-hy}" fill="${gr}"/>`);
+  if(v==='top')f+=`<circle cx="80" cy="110" r="22" fill="#c9a27e"/><ellipse cx="80" cy="110" rx="40" ry="26" fill="#5a6270" opacity=".85"/><circle cx="80" cy="110" r="16" fill="#3b2f26"/>`;
+  else{const s=v==='low'?1.25:v==='eye'?1:.85,top=v==='low'?18:v==='eye'?34:58;const H=170*s*(v==='high'?.9:1);
+   f+=`<g fill="#5a6270"><circle cx="80" cy="${top+14*s}" r="${14*s}" fill="#c9a27e"/><rect x="${80-15*s}" y="${top+30*s}" width="${30*s}" height="${H*.5}" rx="8"/><rect x="${80-12*s}" y="${top+30*s+H*.5}" width="${10*s}" height="${H*(v==='high'?.3:.42)}"/><rect x="${80+2*s}" y="${top+30*s+H*.5}" width="${10*s}" height="${H*(v==='high'?.3:.42)}"/></g>`}
+  $('pvB').innerHTML=f+`<rect width="160" height="220" fill="none" stroke="currentColor" stroke-width="2"/>`;
+  $('pvT').textContent={low:tx('Low: the person looks tall and strong, against the sky. Clean background, dramatic mood.','Χαμηλά: ο άνθρωπος φαίνεται ψηλός και δυνατός, πάνω στον ουρανό. Καθαρό φόντο, δραματική διάθεση.'),eye:tx('Eye level: neutral and honest, like meeting someone. The horizon passes behind the body.','Στο ύψος των ματιών: ουδέτερο και ειλικρινές, σαν να συναντάς κάποιον. Ο ορίζοντας περνά πίσω από το σώμα.'),high:tx('High: the person looks smaller and the ground becomes the background. Calm, protective, sometimes vulnerable.','Ψηλά: ο άνθρωπος φαίνεται μικρότερος και το έδαφος γίνεται φόντο. Ήρεμο, προστατευτικό, μερικές φορές ευάλωτο.'),top:tx('Overhead: a graphic map. Shapes and patterns matter more than faces.','Από πάνω: ένας γραφικός χάρτης. Τα σχήματα και τα patterns μετράνε περισσότερο από τα πρόσωπα.')}[v]};
+ segOn('pvS',set);set('eye')};
+
+// 44 · where a reflection appears, and the polariser
+PL.reflect=el=>{
+ el.innerHTML=`<svg id="rfS" viewBox="0 0 640 260" width="100%" style="border-radius:6px;display:block"></svg>
+ <div class="ctl">${rng('rfH',tx('Camera height','Ύψος κάμερας'),0.2,6,0.2,1.6)}${rng('rfP',tx('Polariser','Πολωτικό φίλτρο'),0,90,15,0)}</div><p class="cap" id="rfT"></p>
+ ${capL(tx('A tree on the far bank, 40 m away, and still water. The reflection follows one rule: the angle in equals the angle out. A polarising filter removes most of the reflection near 37° above the water.','Ένα δέντρο στην απέναντι όχθη, 40 m μακριά, και ήρεμο νερό. Η αντανάκλαση ακολουθεί έναν κανόνα: η γωνία πρόσπτωσης ισούται με τη γωνία ανάκλασης. Ένα πολωτικό φίλτρο αφαιρεί το μεγαλύτερο μέρος της αντανάκλασης κοντά στις 37° πάνω από το νερό.'))}`;
+ const draw=()=>{const h=+$('rfH').value,p=+$('rfP').value;$('rfHO').textContent=h.toFixed(1)+' m';$('rfPO').textContent=p+'°';
+  const WY=170,sc=13,cx=40,tx0=40+40*sc*1.05,TH=12;const camY=WY-h*sc*2.2,topY=WY-TH*sc*.75;
+  // reflection point: mirror image of tree top below the water
+  const mY=WY+(WY-topY),k=(WY-camY)/((mY-camY)||1),rx=cx+(tx0-cx)*k;
+  const ang=Math.atan2(WY-camY,rx-cx)*180/Math.PI;const eff=p/90*Math.exp(-Math.pow((ang-37)/22,2));const op=Math.max(.08,.7*(1-eff*.95));
+  $('rfS').innerHTML=`<rect width="640" height="${WY}" fill="#cfe0ee"/><rect y="${WY}" width="640" height="${260-WY}" fill="#5f7f95"/>
+  <g opacity="${op}" transform="translate(0 ${2*WY}) scale(1 -1)"><rect x="${tx0-5}" y="${topY+60}" width="10" height="${WY-topY-60}" fill="#3d2f22"/><ellipse cx="${tx0}" cy="${topY+40}" rx="32" ry="44" fill="#2f5a2a"/></g>
+  <rect x="${tx0-5}" y="${topY+60}" width="10" height="${WY-topY-60}" fill="#3d2f22"/><ellipse cx="${tx0}" cy="${topY+40}" rx="32" ry="44" fill="#2f5a2a"/>
+  <rect x="${cx-14}" y="${camY-9}" width="28" height="18" rx="3" fill="#16161a"/><line x1="${cx}" y1="${WY}" x2="${cx}" y2="${camY+9}" stroke="#16161a" stroke-width="2"/>
+  <polyline points="${cx+14},${camY} ${rx},${WY} ${tx0},${topY}" fill="none" stroke="#e8590c" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${rx}" cy="${WY}" r="4" fill="#e8590c"/>
+  <text x="${rx}" y="${WY+22}" font-size="12" text-anchor="middle" fill="#fff">${tx('reflection point','σημείο αντανάκλασης')}</text>`;
+  $('rfT').textContent=tx(`Looking down at the water at about ${ang.toFixed(0)}°. `,`Κοιτάς το νερό με γωνία περίπου ${ang.toFixed(0)}°. `)+(h<1?tx('Low down, the reflection is long and the water acts like a mirror.','Χαμηλά, η αντανάκλαση είναι μεγάλη και το νερό λειτουργεί σαν καθρέφτης.'):h>4?tx('From high up you see further into the water and less of the reflection.','Από ψηλά βλέπεις πιο βαθιά μέσα στο νερό και λιγότερη αντανάκλαση.'):tx('The reflection point moves closer as you go higher.','Το σημείο αντανάκλασης έρχεται πιο κοντά όσο ανεβαίνεις.'))+(p?tx(` The polariser removes about ${Math.round(eff*95)}% of it at this angle.`,` Το πολωτικό αφαιρεί περίπου το ${Math.round(eff*95)}% της σε αυτή τη γωνία.`):'')};
+ ['rfH','rfP'].forEach(k=>$(k).oninput=draw);draw()};
+
+// 45 · telephoto compression: same subject size, different distance
+const FLS=[16,24,35,50,85,135,200,300,400];
+PL.compress=el=>{
+ el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:center"><svg id="cpF" viewBox="0 0 240 160" width="100%" style="border-radius:6px;display:block"></svg><svg id="cpA" viewBox="0 0 400 160" width="100%" style="background:var(--soft);border-radius:6px"></svg></div>
+ <div class="ctl">${rng('cpL',tx('Focal length','Focal length'),0,8,1,3)}</div><p class="cap" id="cpT"></p>
+ ${capL(tx('A person, and a building 20 m behind them. You change lens and walk back so that the person stays the same size in the frame. Only the background changes.','Ένας άνθρωπος, και ένα κτίριο 20 m πίσω του. Αλλάζεις φακό και κάνεις πίσω ώστε ο άνθρωπος να μένει ίδιος στο κάδρο. Αλλάζει μόνο το φόντο.'))}`;
+ const draw=()=>{const f=FLS[+$('cpL').value],d=f*1.7/(0.8*24),D=20,bH=24,bW=30;$('cpLO').textContent=f+' mm';
+  const mag=(f/(d+D))/(50/(50*1.7/(0.8*24)+D));const ppm=160/(24/f*(d+D)/1);// frame height covers 24mm*(dist)/f metres
+  const fh=0.024*(d+D)/(f/1000),k=160/fh,bw=bW*k,bh=bH*k;let win='';
+  for(let i=-6;i<=6;i++)for(let j=1;j<=12;j++){const x=120+i*2.4*k-1.0*k,y=160-12-j*2*k;if(bh>0&&y>160-12-bh)win+=`<rect x="${x}" y="${y}" width="${1.4*k}" height="${1.1*k}" fill="#8a96a3"/>`}
+  $('cpF').innerHTML=`<rect width="240" height="160" fill="#cfe0ee"/><rect y="148" width="240" height="12" fill="#b9b29c"/><rect x="${120-bw/2}" y="${148-bh}" width="${bw}" height="${bh}" fill="#c7bfb2"/>${win}
+  <g fill="#5a6270"><circle cx="120" cy="32" r="10" fill="#c9a27e"/><rect x="109" y="43" width="22" height="58" rx="7"/><rect x="111" y="100" width="8" height="40"/><rect x="121" y="100" width="8" height="40"/></g><rect width="240" height="160" fill="none" stroke="currentColor" stroke-width="2"/>`;
+  const tot=d+D,s=360/Math.max(tot,60),cx=20,px=cx+d*s,bx=cx+tot*s;
+  $('cpA').innerHTML=`<line x1="0" y1="130" x2="400" y2="130" stroke="currentColor"/><rect x="${cx-10}" y="112" width="20" height="12" rx="2" fill="#16161a"/><circle cx="${px}" cy="104" r="5" fill="#c9a27e"/><rect x="${px-4}" y="110" width="8" height="20" fill="#5a6270"/><rect x="${bx}" y="${130-Math.min(110,bH*s)}" width="${Math.max(4,bW*s*.3)}" height="${Math.min(110,bH*s)}" fill="#a79f92"/>
+  <line x1="${cx+10}" y1="118" x2="${bx}" y2="${130-Math.min(110,bH*s)}" stroke="currentColor" stroke-dasharray="3 4" opacity=".6"/><text x="${(cx+px)/2}" y="150" font-size="12" text-anchor="middle" fill="currentColor">${d.toFixed(1)} m</text><text x="${(px+bx)/2}" y="150" font-size="12" text-anchor="middle" fill="currentColor">20 m</text>`;
+  $('cpT').textContent=tx(`At ${f} mm you stand ${d.toFixed(1)} m from the person. The building looks ${mag.toFixed(1)}× as big as it does at 50 mm.`,`Στα ${f} mm στέκεσαι ${d.toFixed(1)} m από τον άνθρωπο. Το κτίριο φαίνεται ${mag.toFixed(1).replace('.',',')}× όσο φαίνεται στα 50 mm.`)};
+ $('cpL').oninput=draw;draw()};
+
+// 46 · working distance calculator
+PL.tele=el=>{
+ const FR=[[0.35,tx('Head and shoulders','Κεφάλι και ώμοι')],[0.9,tx('Half body','Μισό σώμα')],[1.9,tx('Full body','Ολόσωμο')]],SE=[[24,'Full frame'],[16,'APS-C'],[13,'Micro 4/3']];let fr=0,se=0;
+ el.innerHTML=`<div class="ctl">${rng('tlL',tx('Focal length','Focal length'),0,8,1,4)}<div><label>${tx('Framing','Κάδρο')}</label>${seg('tlF',FR.map((x,i)=>[i,x[1]]),0)}</div><div><label>Sensor</label>${seg('tlS',SE.map((x,i)=>[i,x[1]]),0)}</div></div>
+ <div id="tlR" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"></div>${capL(tx('How far from the person you need to stand, in a vertical frame, and how much the background is enlarged compared with a 35 mm lens at the same framing.','Πόσο μακριά από τον άνθρωπο πρέπει να σταθείς, σε κάθετο κάδρο, και πόσο μεγεθύνεται το φόντο σε σχέση με έναν φακό 35 mm στο ίδιο κάδρο.'))}`;
+ const draw=()=>{const f=FLS[+$('tlL').value],F=FR[fr][0],sh=SE[se][0]*1.5;$('tlLO').textContent=f+' mm';
+  const d=f*F/sh/0.92,d35=35*F/sh/0.92,bg=10,mag=(f/(d+bg))/(35/(d35+bg)),eq=Math.round(f*36/(SE[se][0]*1.5));
+  const box=(t,v,s)=>`<div style="background:var(--soft);border-radius:6px;padding:8px 10px"><div class="cap" style="margin:0">${t}</div><div style="font-weight:600;font-size:18px">${v}</div><div class="cap" style="margin:0">${s}</div></div>`;
+  $('tlR').innerHTML=box(tx('Distance to the person','Απόσταση από τον άνθρωπο'),d.toFixed(1)+' m',se?tx(`like ${eq} mm on full frame`,`σαν ${eq} mm σε full frame`):'')+box(tx('Background 10 m behind','Φόντο 10 m πίσω'),mag.toFixed(1)+'×',tx('larger than with 35 mm','μεγαλύτερο από ό,τι με 35 mm'))+box(tx('Talking to them','Επικοινωνία'),d<3?tx('Easy','Εύκολη'):d<8?tx('Raise your voice','Με φωνή'):tx('Use gestures or a phone','Με χειρονομίες ή τηλέφωνο'),'')};
+ $('tlL').oninput=draw;segOn('tlF',v=>{fr=+v;draw()});segOn('tlS',v=>{se=+v;draw()});draw()};
+
+// 47 · rectilinear and fisheye projection of a grid wall
+PL.fov=el=>{
+ const M=[['r14',tx('14 mm rectilinear','14 mm rectilinear')],['f8',tx('Fisheye (180° diagonal)','Fisheye (180° διαγώνια)')],['r24','24 mm'],['r50','50 mm']];
+ el.innerHTML=`<svg id="fvS" viewBox="0 0 360 240" width="100%" style="background:#f4f1ea;border-radius:6px;display:block"></svg>${seg('fvM',M,'r14')}<p class="cap" id="fvT"></p>
+ ${capL(tx('A tiled wall seen square-on, with a row of balls in front of every tile. A rectilinear lens keeps straight lines straight but stretches the balls near the corners. A fisheye bends the lines and keeps the balls round.','Ένας τοίχος με πλακάκια από μπροστά, με μια μπάλα μπροστά από κάθε πλακάκι. Ένας rectilinear φακός κρατά τις ευθείες ευθείες, αλλά τεντώνει τις μπάλες κοντά στις γωνίες. Ένα fisheye λυγίζει τις γραμμές και κρατά τις μπάλες στρογγυλές.'))}`;
+ const set=v=>{const fish=v[0]==='f',f=+v.slice(1),diag=43.27;
+  const half=fish?Math.PI/2:Math.atan(diag/2/f),R=Math.hypot(180,120);
+  const proj=(X,Y)=>{const th=Math.atan(Math.hypot(X,Y)),ph=Math.atan2(Y,X);const r=fish?R*(2*Math.sin(th/2))/(2*Math.sin(half/2)):R*Math.tan(th)/Math.tan(half);return [180+r*Math.cos(ph),120-r*Math.sin(ph)]};
+  const span=Math.min(6,Math.tan(Math.min(half,1.45))*1.05/1.6);let g='';const step=0.27;
+  for(let x=-Math.round(span*1.6/step)*step;x<=span*1.6+1e-9;x+=step){let d='';for(let y=-span*1.6;y<=span*1.6;y+=step/8){const [a,b]=proj(x,y);d+=(d?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)}g+=`<path d="${d}" fill="none" stroke="#555" stroke-width="1"/>`}
+  for(let y=-Math.round(span*1.6/step)*step;y<=span*1.6+1e-9;y+=step){let d='';for(let x=-span*1.6;x<=span*1.6;x+=step/8){const [a,b]=proj(x,y);d+=(d?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)}g+=`<path d="${d}" fill="none" stroke="#555" stroke-width="1"/>`}
+  const rr=t=>fish?R*(2*Math.sin(t/2))/(2*Math.sin(half/2)):R*Math.tan(t)/Math.tan(half);
+  for(let x=-Math.round(span*1.6/step)*step+step/2;x<span*1.6;x+=step)for(let y=-Math.round(span*1.6/step)*step+step/2;y<span*1.6;y+=step){const th=Math.atan(Math.hypot(x,y));if(th>(fish?1.52:1.45))continue;const ph=Math.atan2(y,x),al=Math.asin(Math.min(.99,step*.3*Math.cos(th)));
+   const r0=rr(th),rs=t=>Math.sign(t)*rr(Math.abs(t)),ar=(rs(Math.min(th+al,1.55))-rs(th-al))/2,at=th>1e-3?r0*Math.sin(al)/Math.sin(th):ar;const [cx,cy]=proj(x,y);
+   g+=`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${ar.toFixed(1)}" ry="${at.toFixed(1)}" transform="rotate(${(-ph*180/Math.PI).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="#e8590c" opacity=".6"/>`}
+  $('fvS').innerHTML=`<defs><clipPath id="fvC"><rect width="360" height="240"/></clipPath></defs><g clip-path="url(#fvC)">${g}</g>`;
+  const aov=fish?180:2*half*180/Math.PI;$('fvT').textContent=tx(`Diagonal angle of view: about ${aov.toFixed(0)}°. `,`Διαγώνια γωνία θέασης: περίπου ${aov.toFixed(0)}°. `)+(fish?tx('Only lines through the centre stay straight.','Μόνο οι γραμμές που περνούν από το κέντρο μένουν ευθείες.'):f<20?tx('Lines stay straight, but round things near the corners stretch into ovals, like faces at the edge of a group photo.','Οι γραμμές μένουν ευθείες, αλλά τα στρογγυλά πράγματα κοντά στις γωνίες τεντώνονται σε οβάλ, όπως τα πρόσωπα στην άκρη μιας ομαδικής φωτογραφίας.'):tx('Almost no visible stretching.','Σχεδόν καθόλου ορατό τέντωμα.'))};
+ segOn('fvM',set);set('r14')};
+
+// generic checklist (projects)
+PL.check=el=>{const K='p0100_'+el.dataset.key,I=JSON.parse(el.dataset.items);let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ el.innerHTML=`<p style="margin:0 0 8px"><b>${el.dataset.title}</b> <span class="cap" id="ck${el.dataset.key}"></span></p>${I.map((t,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer"><input type="checkbox" data-i="${i}" ${S[i]?'checked':''} style="margin-top:5px"><span>${t}</span></label>`).join('')}
+ ${capL(tx('Tick each photograph as you take it. Your ticks stay on this device.','Τσέκαρε κάθε φωτογραφία όταν την τραβάς. Τα τικ σου μένουν σε αυτή τη συσκευή.'))}`;
+ const n=()=>{$('ck'+el.dataset.key).textContent=tx(`· ${Object.values(S).filter(Boolean).length} of ${I.length} done`,`· ${Object.values(S).filter(Boolean).length} από ${I.length}`)};n();
+ el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S[c.dataset.i]=c.checked;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){};n()})};
+
 window.COURSE={home,lesson,LEVELS};
 document.addEventListener('DOMContentLoaded',()=>{if(window.LESSON)lesson();else home()});
 })();

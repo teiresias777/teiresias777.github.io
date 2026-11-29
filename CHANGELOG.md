@@ -121,6 +121,12 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.30 — build 20261129.1612 (29 Nov 2026)
+- Level 3 begins, in English and Greek: lesson 35 (seeing light), 36 (golden hour, blue hour and weather), 37 (night and artificial light), 38 (white balance and colour).
+- New bilingual simulations: light on a sphere (direction, size, height), colour temperature of light sources, white balance on a photo.
+- Lesson 19: new sections on titles and descriptions that sell, checking AI-written keywords, and a step-by-step workflow with Title Photo. The “Get Title Photo” button is now orange.
+- About 360 glossary terms.
+
 ### 1.29 — build 20261129.1556 (29 Nov 2026)
 - Search: a search box in the top bar finds the lessons that contain your words, in English or Greek, ignoring accents and capitals. Results show the lesson, how many times the words appear and a short excerpt. Opening a result highlights the words in the lesson and scrolls to the first one. Press / to jump to the search box.
 

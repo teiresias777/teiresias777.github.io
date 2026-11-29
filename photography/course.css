@@ -112,3 +112,5 @@ b.gl:focus{outline:none}b.gl.on{text-decoration-style:solid}
 .sres mark,mark.hit{background:#ffe7a3;color:inherit;border-radius:2px;padding:0 1px}
 .sr-none{margin:0;padding:10px 12px;color:var(--mut);font-size:14px}
 @media (max-width:700px){.srch{order:5;flex-basis:100%;max-width:none;margin-left:0}.sres{left:0;right:auto;width:100%}}
+.note.plugin .btn{background:#e8590c;border-color:#e8590c;color:#fff}
+.note.plugin .btn:hover,.note.plugin .btn:focus-visible{background:#c94c0a;border-color:#c94c0a;color:#fff}
