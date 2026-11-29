@@ -604,8 +604,8 @@ PL.grid=el=>{
  const K=(el.dataset.cards||'thirds,phi,diag,centre').split(',');
  const D={thirds:[tx('Rule of thirds','Κανόνας των τρίτων'),tx('The nearer eye on the upper-left crossing, the tie on the left line.','Το πιο κοντινό μάτι στην πάνω αριστερή διασταύρωση, η γραβάτα στην αριστερή γραμμή.')],
   phi:[tx('Phi grid','Phi grid'),tx('The horizon on the lower line, the quay meeting it on the right line.','Ο ορίζοντας στην κάτω γραμμή, η προκυμαία τον συναντά στη δεξιά γραμμή.')],
-  diag:[tx('Diagonals','Διαγώνιες'),tx('The corners of the stairwell fall on the diagonals, which meet at its centre.','Οι γωνίες του κλιμακοστασίου πέφτουν πάνω στις διαγώνιες, που συναντιούνται στο κέντρο του.')],
-  centre:[tx('Centre and symmetry','Κέντρο και συμμετρία'),tx('The axis of the building on the vertical line, the cornice on the horizontal.','Ο άξονας του κτιρίου στην κάθετη γραμμή, το γείσο στην οριζόντια.')],
+  diag:[tx('Diagonals','Διαγώνιες'),tx('The boards run into the vanishing point, where the diagonals cross on the horizon.','Οι σανίδες τρέχουν προς το σημείο φυγής, εκεί που οι διαγώνιες διασταυρώνονται πάνω στον ορίζοντα.')],
+  centre:[tx('Centre and symmetry','Κέντρο και συμμετρία'),tx('The axis of the dome on the vertical line, the waterline on the horizontal: the reflection mirrors the building.','Ο άξονας του τρούλου στην κάθετη γραμμή, η γραμμή του νερού στην οριζόντια: η αντανάκλαση καθρεφτίζει το κτίριο.')],
   golden:[tx('Golden spiral','Χρυσή σπείρα'),tx('Built from the golden ratio: the spiral follows the railing and ends in the stairwell.','Χτισμένη από τη χρυσή τομή: η σπείρα ακολουθεί το κάγκελο και καταλήγει στο κλιμακοστάσιο.')]};
  const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" vector-effect="non-scaling-stroke" style="stroke-width:2px"/>`;
  const ov=k=>{let g='';if(k==='thirds')for(const v of [33.33,66.67])g+=L(v,0,v,100,'#ffe14a')+L(0,v,100,v,'#ffe14a');

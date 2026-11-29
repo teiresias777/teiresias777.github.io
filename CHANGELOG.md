@@ -121,6 +121,11 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.35 — build 20261129.1642 (29 Nov 2026)
+- Level 3 complete, in English and Greek: lessons 45 (telephoto compression: the theory), 46 (telephoto compression: in practice), 47 (wide, ultra-wide and fisheye) and 48 (Level 3 project: a light and lens study).
+- New bilingual simulations: compression with the subject kept the same size, a working-distance calculator, rectilinear and fisheye projection, and a checklist for the Level 3 project.
+- Composition simulation: new photographs for the diagonals (a pier into the vanishing point) and for centre and symmetry (a cathedral and its reflection).
+
 ### 1.34 — build 20261129.1634 (29 Nov 2026)
 - Lesson 41: the golden ratio and the golden spiral, with a new card in the composition simulation where the spiral follows the railing of the staircase.
 
