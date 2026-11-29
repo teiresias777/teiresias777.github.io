@@ -128,14 +128,18 @@ PL.focus=el=>{
  const set=v=>{const p=P.find(x=>x[0]===v);$('fgI').src=`/photography/img/${p[2]}.jpg`;$('fgI').alt=p[3];$('fgC').textContent=p[3]};segOn('sFG',set);set('near')};
 
 PL.afareas=el=>{
- const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']];
- el.innerHTML=`<div style="position:relative;aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;background:url('${IMG.terrace}') center/cover"><img src="${IMG.model2}" alt="A model in a leopard-print shirt" style="position:absolute;left:50%;transform:translateX(-50%);bottom:-2%;height:88%"><svg id="afo" viewBox="0 0 200 300" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
- <div style="margin-top:12px;text-align:center">${seg('sAF',A,'single')}</div><p class="cap" id="cAF"></p><p class="cap"><b>Plate</b> · What each autofocus area mode looks at. Photos © Lambros Kazan.</p>`;
- const grid=()=>{let o='';for(let y=0;y<9;y++)for(let x=0;x<6;x++)o+=`<rect x="${20+x*28}" y="${30+y*28}" width="20" height="20" fill="none" stroke="#fff" stroke-opacity=".35"/>`;return o};
- const T={single:[`${grid()}<rect x="${20+2*28+14}" y="${30+1*28}" width="20" height="20" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'One point you move yourself, for example with a joystick. Precise; ideal for still subjects.'],
-  zone:[`${grid()}<rect x="${20+28}" y="${30}" width="76" height="76" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'A group of points. The camera picks the nearest subject inside the zone; good for action that moves a little.'],
-  wide:[`${grid()}<rect x="18" y="28" width="166" height="252" fill="none" stroke="#ff3b30" stroke-width="3"/>`,'The camera decides where to focus anywhere in the frame. Fast, but it may choose the wrong thing.'],
-  eye:[`<rect x="90" y="40" width="24" height="16" rx="3" fill="none" stroke="#34c759" stroke-width="3"/><rect x="74" y="26" width="56" height="62" rx="6" fill="none" stroke="#fff" stroke-width="1.5" stroke-opacity=".7"/>`,'The camera finds the face (white) and the eye (green) and follows them. Use it for people and animals.']};
+ const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']],IW=1637,IH=2048;
+ el.innerHTML=`<div style="position:relative;aspect-ratio:${IW}/${IH};max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden"><img src="/photography/img/woman-in-sea.jpg" alt="A woman in the sea at golden hour, looking into the lens" style="position:absolute;inset:0;width:100%;height:100%"><svg id="afo" viewBox="0 0 ${IW} ${IH}" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
+ <div style="margin-top:12px;text-align:center">${seg('sAF',A,'single')}</div><p class="cap" id="cAF"></p><p class="cap"><b>Plate</b> · What each autofocus area mode looks at. Photo © Lambros Kazan</p>`;
+ const cols=7,rows=9,cw=IW*.84/cols,ch=IH*.88/rows,ex=.4127*IW,ey=.288*IH,gx=ex-2.5*cw,gy=ey-2.5*ch,sq=Math.min(cw,ch)*.62,sw=IW/300;
+ const grid=()=>{let o='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)o+=`<rect x="${gx+x*cw+(cw-sq)/2}" y="${gy+y*ch+(ch-sq)/2}" width="${sq}" height="${sq}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="${sw}"/>`;return o};
+ const cell=(x,y)=>[gx+x*cw+(cw-sq)/2,gy+y*ch+(ch-sq)/2];
+ const ew=.072*IW,eh=.045*IH;
+ const [sx,sy]=cell(2,2),[zx,zy]=cell(2,1),[zx2,zy2]=cell(4,3);
+ const T={single:[`${grid()}<rect x="${sx}" y="${sy}" width="${sq}" height="${sq}" fill="none" stroke="#ff3b30" stroke-width="${sw*3}"/>`,'One small point that you place yourself, here on her eye. Precise; ideal for still subjects and for choosing exactly what is sharp.'],
+  zone:[`${grid()}<rect x="${zx}" y="${zy}" width="${zx2+sq-zx}" height="${zy2+sq-zy}" fill="none" stroke="#ff3b30" stroke-width="${sw*3}"/>`,'A group of points. The camera chooses the nearest subject inside the zone; good for action that moves a little within the frame.'],
+  wide:[`${grid()}<rect x="${gx}" y="${gy}" width="${cols*cw}" height="${rows*ch}" fill="none" stroke="#ff3b30" stroke-width="${sw*3}"/>`,'The camera decides where to focus anywhere in the frame. Fast, but it may choose the wrong thing: the water, an earring, the shoulder.'],
+  eye:[`<rect x="${.33*IW}" y="${.17*IH}" width="${.31*IW}" height="${.29*IH}" rx="${IW*.01}" fill="none" stroke="#fff" stroke-width="${sw*1.5}" stroke-opacity=".85"/><rect x="${ex-ew/2}" y="${ey-eh/2}" width="${ew}" height="${eh}" rx="${IW*.006}" fill="none" stroke="#34c759" stroke-width="${sw*2.5}"/>`,'The camera finds the face (white) and the nearest eye (green), and keeps following them as she moves. Use it for people and animals.']};
  segOn('sAF',v=>{$('afo').innerHTML=T[v][0];$('cAF').textContent=T[v][1]});$('afo').innerHTML=T.single[0];$('cAF').textContent=T.single[1]};
 
 PL.rawjpeg=el=>{
@@ -195,11 +199,11 @@ PL.mistakes=el=>{
  const set=v=>{const m=M.find(x=>x[0]===v),i=$('mI');i.style.transform=m[3].startsWith('rotate')?m[3]:'none';i.style.filter=m[3].startsWith('rotate')||m[3]==='none'?'none':m[3];$('cM').textContent=m[2]};segOn('sM',set);set('none')};
 
 PL.closer=el=>{
- el.innerHTML=`<div style="aspect-ratio:2/3;max-width:420px;margin:0 auto;border-radius:6px;overflow:hidden;position:relative;background:url('${IMG.books}') center/cover"><img id="zC" src="${IMG.model}" alt="A model in front of book stairs" style="position:absolute;left:50%;bottom:-2%;height:60%;transform:translateX(-50%);transform-origin:50% 8%;transition:transform .3s"></div>
- <div class="ctl" style="max-width:420px;margin:12px auto 0"><div><label>Step closer <output id="oC"></output></label><input type="range" id="rC" min="0" max="4" value="0"></div></div>
- <p class="cap" style="text-align:center" id="cC"></p><p class="cap"><b>Plate</b> · Fill the frame and the photo becomes about the person, not the place. Photos © Lambros Kazan.</p>`;
- const L=[['Full body','Lots of place, a small person: the eye wanders.',1],['American (mid-thigh)','The person starts to dominate.',1.5],['Medium (waist up)','Body language and face together.',2.1],['Head and shoulders','The face leads; the background becomes texture.',3.2],['Close-up','Only expression. Nothing else competes.',5]];
- const upd=()=>{const i=+$('rC').value,l=L[i];$('oC').textContent=l[0];$('cC').textContent=l[1];$('zC').style.transform=`translateX(-50%) scale(${l[2]})`};$('rC').oninput=upd;upd()};
+ const L=[['Full body','blue-dress-low-angle','The whole figure and the sky around her: the place and the gesture.'],['American (mid-thigh)','suit-purple-tie','Cut at mid-thigh: the person dominates, the space still breathes.'],['Medium (waist up)','vintage-camera-portrait','Waist up: body language, hands and face together.'],['Head and shoulders','lowkey-dark-hair','The face leads; the background becomes darkness and texture.'],['Close-up','closeup-split-bw','Only the face: expression, skin, eyes. Nothing else competes.']];
+ el.innerHTML=`<div style="aspect-ratio:4/5;max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden;background:#111"><img id="zC" src="/photography/img/${L[0][1]}.jpg" alt="" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+ <div class="ctl" style="max-width:440px;margin:12px auto 0"><div><label>Step closer <output id="oC"></output></label><input type="range" id="rC" min="0" max="4" value="0"></div></div>
+ <p class="cap" style="text-align:center" id="cC"></p><p class="cap"><b>Plate</b> · Five shot sizes, from full body to close-up, in five portraits. Photos © Lambros Kazan</p>`;
+ const upd=()=>{const l=L[+$('rC').value];$('oC').textContent=l[0];$('cC').textContent=l[2];$('zC').src=`/photography/img/${l[1]}.jpg`;$('zC').alt=l[0]};$('rC').oninput=upd;upd()};
 
 PL.window=el=>{
  el.innerHTML=`<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Plan of a room with a window and a subject"><rect x="20" y="20" width="600" height="260" fill="#faf9f7" stroke="#16161a" stroke-width="2"/><rect x="18" y="80" width="6" height="140" fill="#9cc7e8"/><text x="34" y="74" font-size="14" fill="#5c5f66">window</text>
