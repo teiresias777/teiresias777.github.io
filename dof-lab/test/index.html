@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/dof-lab/"><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoF Lab</title>
+<link rel="icon" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm, a camera instrument
+   IDEA: the distance scale and DoF marks engraved on a lens barrel
+   PICTURE: live simulated frame + a side-view distance scale you can drag
+   COLOUR and TYPE: aluminium, black, one orange pointer; Geist
+   LAYOUT: frame with big readout, the scale, then control groups and tools */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#141517,#eceef0);--mut:light-dark(#5b5f66,#9ca0a8);--card:light-dark(#f7f7f8,#1d1f22);--line:light-dark(#cfd1d5,#30333a);--acc:#ff4f00;--accs:light-dark(#ffe3d6,#3a2216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,14px);max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h1 small{font-size:15px;font-weight:500;color:var(--mut);margin-left:8px;letter-spacing:0}
+h2{font-size:20px;margin:0 0 10px;font-weight:600}
+.sub{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 12px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.frame{position:relative;background:#000;border-radius:6px;overflow:hidden;margin-inline:auto;box-shadow:0 1px 0 var(--line),0 14px 30px -18px #0008}
+.frame canvas{display:block;width:100%;height:100%}
+.busy{position:absolute;right:10px;top:10px;font-size:13px;color:#fff;background:#0008;padding:2px 8px;border-radius:4px;opacity:0;transition:opacity .2s}
+.bgmax{position:absolute;left:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:4px;display:none}.bgmax.on{display:block}
+.busy.on{opacity:1}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.big div span{display:block;font-size:14px;color:var(--mut)}
+.big b{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big b.acc{color:var(--acc)}
+.big em{font-style:normal;font-size:14px;color:var(--mut)}
+dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+dt,dd{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+dt{color:var(--mut)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:var(--acc);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.fig{position:relative;height:150px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:8px;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{font-size:13px;color:var(--mut);margin:6px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+fieldset{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:14px 16px 16px;margin:0}
+legend{font-weight:600;padding:0 6px;font-size:16px}
+label,.lab{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--acc);height:36px}
+input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:42px;padding:0 8px}
+input[type=number]{width:96px;text-align:right}
+.file{font:inherit;font-size:15px;width:100%;min-height:42px;color:var(--ink)}
+.file::file-selector-button{font:inherit;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 12px;margin-right:10px}
+select{width:100%}
+.u{font-size:14px;color:var(--mut);width:28px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:14px;min-height:36px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.small{font-size:13px;color:var(--mut);margin:6px 0 0}
+button.btn{font:inherit;font-size:15px;min-height:42px;padding:0 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:none;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px;white-space:nowrap}
+th{font-weight:500;color:var(--mut);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+tr.cur td{background:var(--accs);font-weight:600}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:16px}
+.scroll{overflow-x:auto}
+.saves{display:grid;gap:8px;margin-top:10px}
+.save{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.save p{margin:0;font-size:15px}.save p span{display:block;color:var(--mut);font-size:13px}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.big b{font-size:28px}th,td{font-size:13px;padding:7px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
+#run:not(.hidden)~.morelink,body.running .morelink{display:none}
+#tip{position:fixed;z-index:30;max-width:290px;background:#141517;color:#f4f4f5;font:13px/1.45 Geist,system-ui,sans-serif;padding:8px 11px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px -10px #000a}
+#tip.on{opacity:1}
+label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[data-tip],.big span[data-tip]{cursor:help;text-decoration:underline dotted color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+.scn{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scroll-snap-type:x proximity}
+.scn button{flex:none;width:92px;padding:0;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;overflow:hidden;text-align:left;scroll-snap-align:start}
+.scn button img,.scn button i{display:block;width:100%;height:132px;object-fit:cover}
+.scn button span{display:block;padding:4px 6px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scn button[aria-pressed=true]{border-color:var(--acc)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="band">
+<header>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.20 TEST · build 20261129.1458</small></h1>
+  <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
+  <div class="row" style="flex-wrap:wrap">
+        <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
+    <button class="btn ghost" id="reset" data-t="reset">Reset</button>
+  </div>
+</header>
+
+<section class="top">
+  <div>
+    <div class="frame" id="frame"><canvas id="cv" aria-label="Simulated photo"></canvas><span class="busy" id="busy">…</span><span class="bgmax" id="bgmax">Maximum background scale</span></div>
+    <div class="fig" id="sidefig"><svg id="side" role="img" aria-label="Side view of distances"></svg></div>
+    <p class="small" style="margin:4px 2px 0">Background and model photos © Lambros Kazan</p>
+    <p class="hint" data-t="drag">Hover over any label or result to see what it means. On a phone, tap the label. Drag the subject along the scale; the background moves with it. The orange zone is what's sharp.</p>
+  </div>
+  <aside>
+    <div class="big">
+      <div><span data-t="dof">Depth of field</span><b id="kDof">–</b></div>
+      <div><span data-t="bgb">Background blur</span><b class="acc" id="kBg">–</b><em id="kBg2"></em></div>
+    </div>
+    <dl id="facts"></dl>
+    <p class="warn" id="warn"></p>
+  </aside>
+</section>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="grid">
+  <fieldset><legend data-t="camera">Camera</legend>
+    <label for="sensor" data-t="sensor">Sensor or camera</label><select id="sensor"></select>
+    <div id="sensIc" style="display:flex;gap:12px;align-items:center;margin-top:10px"></div>
+    <span class="lab" data-t="frameF">Frame format</span>
+    <div class="seg" id="crop"><button data-v="native" data-t="native">Native</button><button data-v="169">16:9</button><button data-v="239">2.39:1</button></div>
+    <span class="lab" data-t="orient">Orientation</span>
+    <div class="seg" id="orient"><button data-v="l" data-t="land">Landscape</button><button data-v="p" data-t="port">Portrait</button></div>
+    <label for="conv" data-t="conv">Adapter</label>
+    <select id="conv"><option value="1" data-t="none">None</option><option value="1.4" data-t="tc14">1.4× teleconverter</option><option value="2" data-t="tc2">2× teleconverter</option><option value="0.71" data-t="sb71">0.71× speed booster</option><option value="0.64" data-t="sb64">0.64× speed booster</option></select>
+  </fieldset>
+
+  <fieldset><legend data-t="lens">Lens</legend>
+    <label for="lensSel" data-t="lensSel">Lens (indicative models)</label><select id="lensSel"></select>
+    <p class="small" id="lensInfo"></p>
+    <label for="fR" data-t="focal">Focal length</label>
+    <div class="row"><input type="range" id="fR" min="0" max="1000"><input type="number" id="fN" min="4" max="2000" step="1"><span class="u">mm</span></div>
+    <label for="nR" data-t="aperture">Aperture</label>
+    <div class="row"><input type="range" id="nR" min="0" max="30"><input type="number" id="nN" min="0.7" max="128" step="0.1"><span class="u">f/</span></div>
+    <label class="chk"><input type="checkbox" id="lock"><span data-t="lock">Lock framing (camera moves when you zoom)</span></label>
+    <p class="small" id="eq"></p>
+  </fieldset>
+
+  <fieldset><legend data-t="dist">Distances</legend>
+    <label for="sR" data-t="subjD">Subject (focus)</label>
+    <div class="row"><input type="range" id="sR" min="0" max="1000"><input type="number" id="sN" step="0.01"><span class="u du">m</span></div>
+    <label for="bR" data-t="bgD">Background</label>
+    <div class="row"><input type="range" id="bR" min="0" max="1000"><input type="number" id="bN" step="0.1"><span class="u du">m</span></div>
+    <label class="chk" hidden><input type="checkbox" id="fgOn"><span data-t="fgOn">Foreground leaves</span></label>
+    <div class="row" hidden><input type="range" id="gR" min="0" max="1000"><input type="number" id="gN" step="0.01"><span class="u du">m</span></div>
+    <span class="lab" data-t="framing">Framing</span>
+    <div class="seg" id="frm"><button data-v="face" data-t="face">Face</button><button data-v="portrait" data-t="portr">Portrait</button><button data-v="medium" data-t="med">Medium</button><button data-v="american" data-t="amer">American</button><button data-v="full" data-t="full">Full body</button></div>
+  </fieldset>
+
+  <fieldset><legend data-t="look">Scene and bokeh</legend>
+    <span class="lab" data-t="scene">Scene</span>
+    <div class="scn" id="scn" role="group" aria-label="Background scene">
+      <button data-v="books"><img src="bg/thumb-sofia-book-stairs.jpg" alt=""><span>Book stairs</span></button>
+      <button data-v="sofia"><img src="bg/thumb-sofia-building.jpg" alt=""><span>Sofia</span></button>
+    </div>
+
+    <label for="subj" data-t="subj">Subject</label>
+    <select id="subj"><option value="m1">Anna · black dress (1.65 m)</option><option value="m2">Maria · casual (1.68 m)</option></select>
+    <label for="shape" data-t="shape">Aperture shape</label>
+    <select id="shape"><option value="0" data-t="round">Perfectly round</option><option value="5" data-t="b5">5 blades</option><option value="6" data-t="b6">6 blades</option><option value="7" data-t="b7">7 blades</option><option value="9" data-t="b9">9 blades</option><option value="1" data-t="ring">Mirror lens (ring)</option></select>
+    <span class="lab" data-t="rim">Bokeh character</span>
+    <div class="seg" id="rim"><button data-v="flat" data-t="flat">Neutral</button><button data-v="soft" data-t="soft">Smooth</button><button data-v="bubble" data-t="bubble">Soap bubble</button></div>
+    <label class="chk"><input type="checkbox" id="sdep" checked><span data-t="sdep">Depth on the subject (ears, hair, shoulders)</span></label>
+    <label for="coc" data-t="coc">Sharpness standard (circle of confusion)</label>
+    <select id="coc"><option value="3000" data-t="cocS">Strict · 4K / large print</option><option value="1500" data-t="cocN">Standard</option><option value="1000" data-t="cocW">Web / phone</option></select>
+  </fieldset>
+
+  <fieldset hidden><legend data-t="photosT">Your own photos</legend>
+    <label for="bgFile" data-t="bgFile">Background photo</label><input type="file" id="bgFile" accept="image/*" class="file">
+    <label for="bgW" data-t="bgW">Real width the background photo covers</label>
+    <div class="row"><input type="number" id="bgW" step="1" min="0.5"><span class="u du">m</span></div>
+    <label for="subFile" data-t="subFile">Person cut-out (PNG with transparent background)</label><input type="file" id="subFile" accept="image/png,image/webp,image/*" class="file">
+    <label for="subCut" data-t="subCut">The cut-out shows</label>
+    <select id="subCut"><option value="full" data-t="cutF">Full body</option><option value="waist" data-t="cutW">Waist up</option><option value="shoulders" data-t="cutS">Head and shoulders</option></select>
+    <label for="subH" data-t="subH">Person's height</label>
+    <div class="row"><input type="number" id="subH" step="0.01" min="0.5"><span class="u du">m</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="clrB" data-t="clr">Remove photos</button></div>
+    <p class="small" data-t="photoTip">Tip: on iPhone, touch and hold the person in a photo, then Share → Save Image to get a cut-out. Or use any background remover. Photos stay on your device and aren't kept after reload.</p>
+  </fieldset>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="tools">
+  <div class="panel"><h2 data-t="apT">Every aperture at this distance</h2>
+    <div class="scroll"><table id="apt"></table></div></div>
+  <div class="panel"><h2 data-t="stackT">Focus stacking planner</h2>
+    <p class="small" data-t="stackD">Enter the zone that must be sharp. Uses the current lens, aperture and sharpness standard.</p>
+    <div class="row" style="flex-wrap:wrap;margin-top:8px">
+      <label for="stA" style="margin:0" data-t="from">From</label><input type="number" id="stA" step="0.01" value="0.5"><span class="u du">m</span>
+      <label for="stB" style="margin:0" data-t="to">To</label><input type="number" id="stB" step="0.1" value="3"><span class="u du">m</span>
+    </div>
+    <p id="stSum" style="font-weight:600;margin:12px 0 4px"></p>
+    <div class="scroll" style="max-height:260px;overflow-y:auto"><table id="stT"></table></div></div>
+  <div class="panel"><h2 data-t="saveT">Saved setups</h2>
+    <div class="row" style="flex-wrap:wrap"><button class="btn" id="saveB" data-t="save">Save this setup</button><button class="btn ghost" id="copyB" data-t="copy">Copy settings code</button></div>
+    <div class="saves" id="saves"></div>
+    <label for="codeIn" data-t="code">Paste a settings code</label>
+    <div class="row"><input type="text" id="codeIn" style="flex:1;font:inherit;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 8px"><button class="btn ghost" id="applyB" data-t="apply">Apply</button></div>
+    <p class="small" id="codeMsg"></p></div>
+</div>
+</div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.19 (build 20261129.0351) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T={en:{}};
+const EN={near:'Sharp from',far:'Sharp to',split:'In front / behind',hyp:'Hyperfocal (½)',fov:'Field of view (H×V)',frameAt:'Frame at subject',equiv:'Full-frame equivalent',diff:'Diffraction disc',difl:'Diffraction softens from',fgb:'Foreground blur',cocU:'Circle of confusion',ofW:'of frame width',disc:'disc',shots:'shots',shotsFor:'shots for',focusAt:'Focus at',covers:'Covers',num:'#',colN:'Near',colB:'Bg blur',colF:'Far',load:'Load',del:'Remove',empty:'No saved setups yet. Save one to compare lenses side by side.',copied:'Copied.',copyFail:'Copy was blocked — select the code below instead.',bad:'That code was not recognised.',ok:'Settings applied.',wBg:'The background can’t be in front of the subject — it was moved behind.',wMin:'The subject is at the closest distance this model allows.',wMacro:'Very close focus: in macro range results are approximate.',inf:'to infinity',mag:'Magnification',noBg:'Upload a background photo to use this scene.'};
+for(const el of document.querySelectorAll('[data-t]'))T.en[el.dataset.t]=el.textContent;Object.assign(T.en,EN);
+const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
+
+const GROUPS=[['Large & medium format',[['4×5" large format',120,96],['6×7 medium format',70,56],['6×4.5 medium format',56,41.5],['Fujifilm GFX / Hasselblad X',43.8,32.9]]],
+['Full frame',[['Full frame 36×24',36,24],['Sony A7 IV / FX3',35.9,23.9],['Canon EOS R6 II',35.9,23.9],['Nikon Z6 III',35.9,23.9]]],
+['Cinema & APS-C',[['Super 35 (cinema)',24.89,18.66],['Canon C70 (Super 35)',26.2,13.8],['Blackmagic Pocket 6K',23.1,12.99],['APS-C Sony / Nikon / Fuji',23.5,15.6],['Fujifilm X-T5',23.5,15.6],['APS-C Canon',22.3,14.9]]],
+['Small sensors',[['Micro Four Thirds',17.3,13],['Panasonic GH6 / GH7',17.3,13],['Blackmagic Pocket 4K',18.96,10],['1" type',13.2,8.8],['DJI Mini 4 Pro (1/1.3")',9.7,7.3],['Phone main camera (1/1.3")',9.7,7.3],['1/2.3" compact',6.17,4.55]]]];
+const SL=[];$('sensor').innerHTML=GROUPS.map(([g,a])=>`<optgroup label="${g}">`+a.map(([n,w,h])=>{SL.push({n,w,h});return `<option value="${SL.length-1}">${n}</option>`}).join('')+'</optgroup>').join('');
+const STOPS=[0.95,1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,32,45,64];
+$('nR').max=STOPS.length-1;
+const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
+const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:8,fgOn:false,fg:0.9,scene:'books',subj:'m1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
+let S=Object.assign({},DEF);
+try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}if(!j.v113){S.scene='books';S.b=8;S.v113=1}}}catch(e){}
+S.lang='en';if(!['books','sofia'].includes(S.scene)){S.scene='books'}if(!['m1','m2'].includes(S.subj))S.subj='m1';S.fgOn=false;
+
+const lg=(a,b)=>({to:v=>a*Math.pow(b/a,v/1000),from:x=>1000*Math.log(x/a)/Math.log(b/a)});
+const FL=lg(6,1200),SD=lg(0.12,300),BD=lg(0.2,3000),GD=lg(0.05,60);
+const FT=3.28084,uv=m=>S.units==='ft'?m*FT:m,um=v=>S.units==='ft'?v/FT:v;
+const fmtD=m=>{if(!isFinite(m))return '∞';if(S.units==='ft'){const f=m*FT;return (f<10?f.toFixed(1):Math.round(f).toLocaleString())+' ft'}if(m<1)return Math.round(m*100)+' cm';return (m<10?m.toFixed(2):m<100?m.toFixed(1):Math.round(m).toLocaleString())+' m'};
+const r2=x=>x<10?x.toFixed(1):Math.round(x);
+
+function geom(st){st=st||S;const sn=SL[st.si]||SL[4];let w=sn.w,h=sn.h;const ar={'169':16/9,'239':2.39}[st.crop];
+ if(ar){if(w/h<ar)h=w/ar;else w=h*ar}if(st.orient==='p')[w,h]=[h,w];
+ const dg=Math.hypot(w,h),c=dg/st.coc,fe=st.f*st.conv,Ne=st.n*st.conv,X=st.s*1000;
+ const H=fe*fe/(Ne*c)+fe,near=X*(H-fe)/(H+X-2*fe),far=X<H?X*(H-fe)/(H-X):Infinity;
+ const blur=xm=>!isFinite(xm)?fe*fe/(Ne*(X-fe)):fe*fe*Math.abs(xm*1000-X)/(Ne*xm*1000*(X-fe));
+ return {w,h,dg,c,fe,Ne,X,H,near:near/1000,far:far/1000,blur,crop:43.27/dg,name:sn.n}}
+
+
+// Indicative lens specs: [name, focal or [wide,tele], max aperture or [wide,tele], closest focus m, format]
+const LENSES=[
+['Canon RF',[['RF 15-35mm f/2.8L IS',[15,35],2.8,.28,'FF'],['RF 24-70mm f/2.8L IS',[24,70],2.8,.38,'FF'],['RF 70-200mm f/2.8L IS',[70,200],2.8,.7,'FF'],['RF 100-500mm f/4.5-7.1L',[100,500],[4.5,7.1],.9,'FF'],['RF 50mm f/1.2L',50,1.2,.4,'FF'],['RF 50mm f/1.8 STM',50,1.8,.3,'FF'],['RF 85mm f/1.2L',85,1.2,.85,'FF'],['RF 100mm f/2.8L Macro',100,2.8,.26,'FF']]],
+['Nikon Z',[['Z 14-24mm f/2.8 S',[14,24],2.8,.28,'FF'],['Z 24-70mm f/2.8 S',[24,70],2.8,.38,'FF'],['Z 70-200mm f/2.8 VR S',[70,200],2.8,.5,'FF'],['Z 50mm f/1.8 S',50,1.8,.4,'FF'],['Z 85mm f/1.8 S',85,1.8,.8,'FF'],['Z 135mm f/1.8 S Plena',135,1.8,.82,'FF'],['Z 400mm f/4.5 VR S',400,4.5,2.5,'FF']]],
+['Sony FE',[['FE 16-35mm f/2.8 GM II',[16,35],2.8,.22,'FF'],['FE 24-70mm f/2.8 GM II',[24,70],2.8,.21,'FF'],['FE 70-200mm f/2.8 GM OSS II',[70,200],2.8,.4,'FF'],['FE 200-600mm f/5.6-6.3 G',[200,600],[5.6,6.3],2.4,'FF'],['FE 35mm f/1.4 GM',35,1.4,.25,'FF'],['FE 50mm f/1.2 GM',50,1.2,.4,'FF'],['FE 85mm f/1.4 GM II',85,1.4,.8,'FF'],['FE 135mm f/1.8 GM',135,1.8,.7,'FF'],['FE 90mm f/2.8 Macro G',90,2.8,.28,'FF']]],
+['Fujifilm X (APS-C)',[['XF 16mm f/1.4 R WR',16,1.4,.15,'APSC'],['XF 23mm f/1.4 R LM WR',23,1.4,.19,'APSC'],['XF 33mm f/1.4 R LM WR',33,1.4,.3,'APSC'],['XF 56mm f/1.2 R WR',56,1.2,.5,'APSC'],['XF 16-55mm f/2.8 R LM WR',[16,55],2.8,.3,'APSC'],['XF 50-140mm f/2.8 R LM OIS WR',[50,140],2.8,1,'APSC']]],
+['Fujifilm GFX',[['GF 80mm f/1.7 R WR',80,1.7,.7,'GFX'],['GF 110mm f/2 R LM WR',110,2,.9,'GFX']]],
+['Panasonic / Leica / OM (MFT)',[['Leica DG 12-60mm f/2.8-4',[12,60],[2.8,4],.2,'MFT'],['Leica DG Nocticron 42.5mm f/1.2',42.5,1.2,.5,'MFT'],['Lumix G 25mm f/1.7',25,1.7,.25,'MFT'],['M.Zuiko 45mm f/1.2 PRO',45,1.2,.5,'MFT']]],
+['Sigma',[['14mm f/1.4 DG DN Art',14,1.4,.3,'FF'],['24-70mm f/2.8 DG DN II Art',[24,70],2.8,.17,'FF'],['35mm f/1.4 DG DN Art',35,1.4,.3,'FF'],['85mm f/1.4 DG DN Art',85,1.4,.85,'FF'],['105mm f/1.4 DG HSM Art',105,1.4,1,'FF']]],
+['Tamron',[['28-75mm f/2.8 Di III VXD G2',[28,75],2.8,.18,'FF'],['70-180mm f/2.8 Di III VXD G2',[70,180],2.8,.3,'FF'],['150-500mm f/5-6.7 Di III VC VXD',[150,500],[5,6.7],.6,'FF']]],
+['Samyang / Zeiss / Viltrox',[['Samyang AF 35mm f/1.4 FE II',35,1.4,.29,'FF'],['Samyang AF 85mm f/1.4 FE II',85,1.4,.85,'FF'],['Zeiss Batis 85mm f/1.8',85,1.8,.78,'FF'],['Viltrox AF 75mm f/1.2 XF',75,1.2,.88,'APSC']]]];
+const LX={};LENSES.forEach(([g,a],gi)=>a.forEach((l,li)=>{LX[gi+'.'+li]={g,n:l[0],f:l[1],a:l[2],mfd:l[3],fmt:l[4]}}));
+$('lensSel').innerHTML='<option value="">Any lens (set focal length and aperture freely)</option>'+LENSES.map(([g,a],gi)=>`<optgroup label="${g}">${a.map((l,li)=>`<option value="${gi}.${li}">${l[0]}</option>`).join('')}</optgroup>`).join('');
+const LN=()=>LX[S.lens]||null;
+function lensMaxAp(L,f){if(!Array.isArray(L.a))return L.a;if(!Array.isArray(L.f))return L.a[0];const k=(Math.log(f)-Math.log(L.f[0]))/(Math.log(L.f[1])-Math.log(L.f[0]));return L.a[0]+(L.a[1]-L.a[0])*Math.max(0,Math.min(1,k))}
+function mfdFor(){const L=LN();if(L)return L.mfd;return S.f<50?.25:S.f<200?.5:1}
+function lensClamp(){const L=LN();if(!L)return;if(Array.isArray(L.f))S.f=Math.min(L.f[1],Math.max(L.f[0],S.f));else S.f=L.f;const m=lensMaxAp(L,S.f);if(S.n<m-1e-9)S.n=Math.round(m*10)/10}
+const FMT_SI={FF:4,APSC:11,MFT:14,GFX:3};
+function applyLens(){const L=LN();if(!L)return;const want=FMT_SI[L.fmt],cr=43.27/Math.hypot(SL[S.si].w,SL[S.si].h),wantCr=43.27/Math.hypot(SL[want].w,SL[want].h);
+ if(L.fmt!=='FF'||cr<0.95){if(Math.abs(cr-wantCr)>0.12)S.si=want}
+ S.f=Array.isArray(L.f)?Math.min(L.f[1],Math.max(L.f[0],S.f)):L.f;S.n=lensMaxAp(L,S.f);S.conv=1}
+$('lensSel').onchange=e=>{S.lens=e.target.value;keepFrame(()=>applyLens());update()};
+function sensIcon(){const sn=SL[S.si],k=2.6,FFw=36*k,FFh=24*k,w=sn.w*k,h=sn.h*k,big=Math.max(FFw,w),bigH=Math.max(FFh,h),W=Math.min(big,140),sc=W/big;
+ const cr=43.27/Math.hypot(sn.w,sn.h);
+ $('sensIc').innerHTML=`<svg width="${(big*sc+4).toFixed(0)}" height="${(bigH*sc+4).toFixed(0)}" viewBox="-2 -2 ${big+4} ${bigH+4}" aria-hidden="true"><rect x="${(big-FFw)/2}" y="${(bigH-FFh)/2}" width="${FFw}" height="${FFh}" fill="none" stroke="currentColor" stroke-dasharray="4 3" opacity=".55"/><rect x="${(big-w)/2}" y="${(bigH-h)/2}" width="${w}" height="${h}" rx="2" fill="#ff4f00" opacity=".85"/></svg><p class="small" style="margin:0">${sn.w} × ${sn.h} mm${Math.abs(cr-1)<.03?' · full frame':` · crop ×${cr.toFixed(cr<1?2:1)}`}<br><span style="opacity:.75">Dashed: full frame 36 × 24 mm</span></p>`}
+
+function clamp(){lensClamp();const g=geom();const mf=mfdFor(),mn=Math.max(0.12,g.fe*1.25/1000,mf);let w='';
+ const mx=(g.fe+FRM.full[0]*subjScale()*1000*g.fe/g.h)/1000;if(S.s>mx+1e-9){const gp=S.b-S.s;S.s=mx;S.b=S.s+Math.max(gp,.3);w='Full body: the model can’t go further away.'}
+ if(S.s<Math.max(mn,1)-1e-9){S.s=Math.max(mn,1);w=mn>1?(mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')):'The camera stays at least 1 m from the model.'}if(PH[S.scene])S.b=S.s+PH[S.scene].gap;else if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
+
+function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
+function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale(),gap=Math.max(S.b-S.s,1);S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;S.b=S.s+gap}
+
+// ---------- drawing ----------
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const hs=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+function bl(s,d,w,h,r,hor){const n=hor?h:w,len=hor?w:h,st=hor?4:w*4,iv=1/(2*r+1);
+ for(let i=0;i<n;i++){const o=hor?i*w*4:i*4;for(let c=0;c<4;c++){let v=0;for(let k=-r;k<=r;k++){const j=k<0?0:k>=len?len-1:k;v+=s[o+j*st+c]}
+  for(let j=0;j<len;j++){d[o+j*st+c]=v*iv;const a=j+r+1,b=j-r;v+=s[o+(a>=len?len-1:a)*st+c]-s[o+(b<0?0:b)*st+c]}}}}
+function blurCanvas(src,sig,fix){if(sig<0.5)return src;const k=sig>3?Math.min(12,sig/2.2):1,w=Math.max(2,Math.round(src.width/k)),h=Math.max(2,Math.round(src.height/k));
+ const c=mk(w,h),x=c.getContext('2d');x.drawImage(src,0,0,w,h);const id=x.getImageData(0,0,w,h),a=id.data;
+ if(fix)for(let i=0;i<a.length;i+=4)if(a[i+3]===0){a[i]=30;a[i+1]=62;a[i+2]=30}
+ const s=sig/k,r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),tmp=new Uint8ClampedArray(a.length);
+ for(let p=0;p<3;p++){bl(a,tmp,w,h,r,true);bl(tmp,a,w,h,r,false)}x.putImageData(id,0,0);return c}
+
+let BGK=1,BGMAX=false,draft=0,fullT=0;const KMAX=5,MOB=Math.min(innerWidth,innerHeight)<700;const PH={books:{f:'bg/sofia-book-stairs.jpg',w:12,b:8,gap:10,fr:24,ay:.62},sofia:{f:'bg/sofia-building.jpg',w:90,b:60,gap:20,fr:24,ay:.5}};
+const PIMG={};
+function photoFor(k){if(PIMG[k])return PIMG[k]==='loading'?null:PIMG[k];PIMG[k]='loading';const im=new Image();
+ im.onload=()=>{const q=Math.min(1,(MOB?1600:2400)/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*q),Math.round(im.naturalHeight*q));c.getContext('2d').drawImage(im,0,0,c.width,c.height);PIMG[k]=c;schedule()};
+ im.onerror=()=>{PIMG[k]=null};im.src=PH[k].f;return null}
+function scene(c,W,H,p,base,hl,D){const ph=PH[S.scene],pim=ph?photoFor(S.scene):null;
+ if(ph&&!pim){c.fillStyle='#777b82';c.fillRect(0,0,W,H);return}
+ if(pim||(S.scene==='photo'&&IMG.bg)){const im=pim||IMG.bg,iw=(ph?ph.w:S.bgW)*p,ih=iw*im.height/im.width,cv2=Math.max(W/im.width,H/im.height);
+ const g0=geom(),fEq=g0.fe*g0.crop,sref=ph?(ph.fr+FRM.full[0]*subjScale()*1000*ph.fr/24)/1000:1,k0=ph?(fEq/ph.fr)*((sref+ph.gap)/S.b):1,k=Math.min(KMAX,Math.max(1,k0)),_m=(BGMAX=k0>KMAX),bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
+ if(k>=1){dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(H-dh,dy));c.drawImage(im,dx,dy,dw,dh)}
+ else{dx=(W-dw)/2;dy=H-dh;c.drawImage(blurCanvas(im,40),bx,by,bw,bh);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,0,W,H);
+  const t=mk(Math.ceil(dw),Math.ceil(dh)),tc=t.getContext('2d'),fw=dw*.12;tc.drawImage(im,0,0,dw,dh);tc.globalCompositeOperation='destination-in';
+  let gr=tc.createLinearGradient(0,0,dw,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(fw/dw,'#000');gr.addColorStop(1-fw/dw,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');tc.fillStyle=gr;tc.fillRect(0,0,dw,dh);
+  gr=tc.createLinearGradient(0,0,0,dh);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(fw/dh,'#000');gr.addColorStop(1,'#000');tc.fillStyle=gr;tc.fillRect(0,0,dw,dh);c.drawImage(t,dx,dy)}
+ BGK=k;
+ if(D>4)try{const d=c.getImageData(0,0,W,H).data,st=Math.max(3,Math.round(D/4));for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){const i=(y*W+x)*4,l=.3*d[i]+.59*d[i+1]+.11*d[i+2];if(l>244&&hl.length<2500)hl.push([x,y,`${d[i]},${d[i+1]},${d[i+2]}`,.5])}}catch(e){}return}
+const X=m=>W/2+m*p,Y=m=>base-m*p,x0=-W/2/p,x1=W/2/p,dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,Math.max(r,0.6),0,7);c.fill()};
+ if(S.scene==='park'||S.scene==='photo'){let g=c.createLinearGradient(0,0,0,Math.max(base,1));g.addColorStop(0,'#86afd8');g.addColorStop(1,'#e2ebee');c.fillStyle=g;c.fillRect(0,0,W,Math.max(base,0)+2);
+  g=c.createLinearGradient(0,base,0,H);g.addColorStop(0,'#6f9a4a');g.addColorStop(1,'#4c7a33');c.fillStyle=g;c.fillRect(0,base,W,H);
+  const sp=5.5,i0=Math.floor(x0/sp)-2,i1=Math.ceil(x1/sp)+2,G=['#3f6d34','#4f7f3a','#2f5a2c','#5d8b41','#375f2f'];
+  if(i1-i0>700){c.fillStyle='#41703a';c.fillRect(0,Y(9),W,base-Y(9)+1);return}
+  for(let i=i0;i<=i1;i++){const tx=i*sp+(hs(i,1)-.5)*2.6,th=7+hs(i,2)*5,cr=2.2+hs(i,3)*1.8;c.fillStyle='#4a3a2c';c.fillRect(X(tx-.18),Y(th-cr),.36*p,(th-cr)*p+1);
+   for(let k=0;k<8;k++){const ox=(hs(i,10+k)-.5)*cr*1.4,oy=(hs(i,20+k)-.5)*cr*1.1,r=cr*(.45+hs(i,30+k)*.4);dot(X(tx+ox),Y(th-cr*.8+oy),r*p,G[(i+k*3+99)%5])}
+   for(let k=0;k<6;k++){const ox=(hs(i,40+k)-.5)*cr*1.6,oy=(hs(i,50+k)-.5)*cr*1.4;hl.push([X(tx+ox),Y(th-cr*.8+oy),'255,248,220',.75])}
+   const bx=tx+sp/2;dot(X(bx),Y(.5),.9*p,'#355e2c');dot(X(bx+.6),Y(.6),.7*p,'#44723a')}}
+ else if(S.scene==='city'){let g=c.createLinearGradient(0,0,0,Math.max(base,1));g.addColorStop(0,'#0a0f24');g.addColorStop(1,'#2b2350');c.fillStyle=g;c.fillRect(0,0,W,Math.max(base,0)+2);
+  c.fillStyle='#17171d';c.fillRect(0,base,W,H);const sp=16,i0=Math.floor(x0/sp)-2,i1=Math.ceil(x1/sp)+2;
+  if(i1-i0>900){c.fillStyle='#1b1e2c';c.fillRect(0,Y(22),W,base-Y(22)+1);for(let k=0;k<1500;k++)hl.push([hs(k,1)*W,Y(hs(k,2)*20),'255,205,140',.5]);return}
+  for(let i=i0;i<=i1;i++){const bx=i*sp,bw=13+hs(i,1)*3,bh=8+hs(i,2)*30;c.fillStyle=['#1a1d2b','#20222f','#161a26'][i&1?1:(i%3===0?2:0)]||'#1a1d2b';c.fillRect(X(bx),Y(bh),bw*p+1,bh*p+1);
+   const cols=Math.floor(bw/3),rows=Math.floor(bh/3.2),small=1.4*p<1.6;
+   for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){if(hs(i*97+r,q)>.42)continue;const wx=bx+.8+q*3,wy=1.5+r*3.2,col=hs(i+r,q+7)>.5?'255,206,140':'255,232,190';
+    if(!small){c.fillStyle=`rgb(${col})`;c.fillRect(X(wx),Y(wy+1.6),1.4*p,1.6*p)}if(hl.length<2600&&(small||hs(r,q*i)>.6))hl.push([X(wx+.7),Y(wy+.8),col,small?.6:.35])}
+   if(hs(i,9)>.35){const lx=bx+hs(i,8)*12;c.fillStyle='#2a2a30';c.fillRect(X(lx),Y(6),.15*p+.5,6*p);dot(X(lx),Y(6),.25*p,'#ffd9a0');hl.push([X(lx),Y(6),'255,196,120',1])}
+   if(hs(i,11)>.55){const cx=bx+hs(i,12)*10;for(const d of[0,1.45]){dot(X(cx+d),Y(.8),.08*p,'#ff4a3a');hl.push([X(cx+d),Y(.8),'255,70,50',.9])}}}}
+ else{let g=c.createLinearGradient(0,0,0,Math.max(Y(3.2),1));g.addColorStop(0,'#cfd9df');g.addColorStop(1,'#a8b8a0');c.fillStyle=g;c.fillRect(0,0,W,Math.max(Y(3.2),0)+2);
+  c.fillStyle='#2f4a2b';c.fillRect(0,Y(6),W,2.8*p);c.fillStyle='#8a7d70';c.fillRect(0,base,W,H);c.fillStyle='#9a5844';c.fillRect(0,Y(3.2),W,3.2*p+1);
+  const bw=.225,bh=.075;if(bw*p>=4){c.fillStyle='#d8cfc4';c.fillRect(0,Y(3.2),W,3.2*p);const q0=Math.floor(x0/bw)-1,q1=Math.ceil(x1/bw)+1;
+   for(let r=0;r<43;r++)for(let q=q0;q<=q1;q++){const v=hs(q,r);c.fillStyle=`rgb(${150+v*40|0},${78+v*25|0},${58+v*18|0})`;c.fillRect(X(q*bw+(r&1)*bw/2)+.6,Y((r+1)*bh)+.6,bw*p-1.2,bh*p-1.2)}}
+  const sp=3,i0=Math.floor(x0/sp)-1,i1=Math.ceil(x1/sp)+1,step=Math.max(.25,2/p);c.strokeStyle='#222';c.lineWidth=Math.max(.6,.008*p);
+  for(let i=i0;i<=i1;i++){c.beginPath();for(let x=0;x<=sp+1e-6;x+=step){const tt=x/sp,y=2.85-.35*4*tt*(1-tt);c.lineTo(X(i*sp+x),Y(y));if(hl.length<3000){const col=['255,214,150','255,190,120','255,236,200'][(((i+Math.round(x/step))%3)+3)%3];dot(X(i*sp+x),Y(y)+.02*p,.025*p,`rgb(${col})`);hl.push([X(i*sp+x),Y(y)+.02*p,col,.9])}}c.stroke()}}}
+
+function bokehPath(c,x,y,r){const n=+S.shape;c.beginPath();if(n===0||n===1){c.arc(x,y,r,0,7);if(n===1){c.moveTo(x+r*.55,y);c.arc(x,y,r*.55,0,7,true)}}else{for(let k=0;k<n;k++){const a=-Math.PI/2+k*2*Math.PI/n+.2;c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a))}c.closePath()}}
+function bokeh(c,hl,D,W,H){const d=Math.max(D,2),r=d/2;c.save();c.globalCompositeOperation='lighter';
+ for(const [x,y,col,I] of hl){if(x<-r||x>W+r||y<-r||y>H+r)continue;const a=Math.min(.95,I*Math.pow(9/Math.max(d,9),.75));
+  if(d<5||S.rim==='flat')c.fillStyle=`rgba(${col},${a})`;else{const g=c.createRadialGradient(x,y,0,x,y,r);
+   if(S.rim==='soft'){g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.75,`rgba(${col},${a*.8})`);g.addColorStop(1,`rgba(${col},${a*.25})`)}
+   else{g.addColorStop(0,`rgba(${col},${a*.35})`);g.addColorStop(.8,`rgba(${col},${a*.55})`);g.addColorStop(.93,`rgba(${col},${Math.min(1,a*1.4)})`);g.addColorStop(1,`rgba(${col},${a*.6})`)}c.fillStyle=g}
+  bokehPath(c,x,y,r);c.fill('evenodd')}c.restore()}
+
+function person(c,cx,fy,p){c.save();c.translate(cx,fy);c.scale(p,-p);
+ const SK='#e2b394',SKL='#f0c9ad',SKD='#b98468',HR='#2f1d14',HRL='#5a3a26',DR='#3e4a5c',DRD='#2a3342',DRL='#566377';
+ const L=(x0,y0,x1,y1,stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach(([o,col])=>g.addColorStop(o,col));return g};
+ const Rg=(x,y,r,stops)=>{const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(([o,col])=>g.addColorStop(o,col));return g};
+ const el=(x,y,rx,ry,col,rot=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,7);c.fill()};
+ const lw=w=>Math.max(w,0.7/p);
+ const stroke=(f,col,w)=>{c.strokeStyle=col;c.lineWidth=lw(w);c.lineCap='round';c.lineJoin='round';c.beginPath();f();c.stroke()};
+ const fill=(f,col)=>{c.fillStyle=col;c.beginPath();f();c.fill()};
+ // ground shadow
+ el(0,0,.34,.035,'rgba(0,0,0,.26)');
+ // hair behind shoulders
+ fill(()=>{c.moveTo(-.1,1.7);c.bezierCurveTo(-.165,1.62,-.15,1.5,-.17,1.4);c.bezierCurveTo(-.11,1.37,.11,1.37,.17,1.4);c.bezierCurveTo(.15,1.5,.165,1.62,.1,1.7);c.closePath()},L(0,1.75,0,1.33,[[0,HR],[1,'#24160f']]));
+ // legs
+ for(const s of[-1,1]){fill(()=>{c.moveTo(s*.035,.47);c.bezierCurveTo(s*.03,.3,s*.045,.2,s*.04,.075);c.lineTo(s*.075,.075);c.bezierCurveTo(s*.085,.22,s*.1,.32,s*.105,.47);c.closePath()},L(s*.03,0,s*.11,0,[[0,SKD],[.45,SK],[1,SKD]]));
+  fill(()=>{c.moveTo(s*.035,.085);c.lineTo(s*.085,.085);c.quadraticCurveTo(s*.1,.02,s*.115,0);c.lineTo(s*.03,0);c.closePath()},'#1d1a1c')}
+ // dress (midi, gently fitted)
+ fill(()=>{c.moveTo(-.135,1.0);c.bezierCurveTo(-.17,.9,-.2,.7,-.23,.46);c.quadraticCurveTo(0,.43,.23,.46);c.bezierCurveTo(.2,.7,.17,.9,.135,1.0);c.closePath()},L(-.23,0,.23,0,[[0,DRD],[.35,DR],[.6,DRL],[1,DRD]]));
+ for(const k of[-.09,.0,.1])stroke(()=>{c.moveTo(k*.5,.98);c.quadraticCurveTo(k*.9,.75,k*1.25,.46)},'rgba(0,0,0,.18)',.005);
+ // torso / bodice
+ fill(()=>{c.moveTo(-.135,1.0);c.bezierCurveTo(-.12,1.12,-.15,1.26,-.175,1.39);c.quadraticCurveTo(-.19,1.44,-.15,1.448);c.lineTo(-.058,1.462);c.quadraticCurveTo(0,1.415,.058,1.462);c.lineTo(.15,1.448);c.quadraticCurveTo(.19,1.44,.175,1.39);c.bezierCurveTo(.15,1.24,.12,1.12,.135,1.0);c.closePath()},L(-.18,0,.18,0,[[0,DRD],[.4,DR],[.62,DRL],[1,DRD]]));
+ fill(()=>{c.moveTo(-.14,.995);c.lineTo(.14,.995);c.lineTo(.138,1.02);c.lineTo(-.138,1.02);c.closePath()},'rgba(0,0,0,.25)');
+ // arms: 3/4 sleeves, relaxed
+ for(const s of[-1,1]){
+  fill(()=>{c.moveTo(s*.15,1.448);c.quadraticCurveTo(s*.218,1.444,s*.216,1.36);c.bezierCurveTo(s*.225,1.24,s*.23,1.12,s*.225,1.06);c.lineTo(s*.17,1.07);c.bezierCurveTo(s*.17,1.16,s*.16,1.28,s*.165,1.38);c.closePath()},L(s*.16,0,s*.23,0,[[0,DRD],[.5,DR],[1,DRD]]));
+  fill(()=>{c.moveTo(s*.225,1.065);c.bezierCurveTo(s*.228,.98,s*.222,.92,s*.212,.86);c.lineTo(s*.182,.86);c.bezierCurveTo(s*.178,.93,s*.172,1.0,s*.172,1.07);c.closePath()},L(s*.17,0,s*.23,0,[[0,SKD],[.5,SK],[1,SKD]]));
+  el(s*.199,.835,.024,.038,SK,s*.15)}
+ // neck with jaw shadow
+ fill(()=>{c.moveTo(-.033,1.45);c.lineTo(.033,1.45);c.lineTo(.035,1.545);c.lineTo(-.035,1.545);c.closePath()},L(-.035,0,.035,0,[[0,SKD],[.5,SK],[1,SKD]]));
+ fill(()=>{c.moveTo(-.058,1.462);c.quadraticCurveTo(0,1.415,.058,1.462);c.lineTo(.033,1.462);c.lineTo(-.033,1.462);c.closePath()},SK);
+ fill(()=>{c.moveTo(-.036,1.545);c.quadraticCurveTo(0,1.5,.036,1.545);c.closePath()},'rgba(120,70,45,.35)');
+ stroke(()=>{c.moveTo(-.02,1.455);c.quadraticCurveTo(0,1.443,.02,1.455)},'rgba(140,90,65,.3)',.0025);
+ // ears, small pearl earrings
+ for(const s of[-1,1]){el(s*.079,1.625,.013,.024,SKD);c.fillStyle=Rg(s*.08,1.592,.006,[[0,'#fff'],[1,'#cfc6bd']]);c.beginPath();c.arc(s*.08,1.592,.0055,0,7);c.fill()}
+ // face shape with soft shading
+ const face=()=>{c.moveTo(-.078,1.66);c.bezierCurveTo(-.08,1.6,-.066,1.556,-.036,1.53);c.quadraticCurveTo(0,1.508,.036,1.53);c.bezierCurveTo(.066,1.556,.08,1.6,.078,1.66);c.bezierCurveTo(.076,1.72,.04,1.748,0,1.748);c.bezierCurveTo(-.04,1.748,-.076,1.72,-.078,1.66)};
+ fill(face,Rg(.008,1.635,.1,[[0,SKL],[.55,SK],[1,SKD]]));
+ c.save();c.beginPath();face();c.clip();
+ for(const s of[-1,1]){c.fillStyle=Rg(s*.042,1.6,.03,[[0,'rgba(214,120,110,.28)'],[1,'rgba(214,120,110,0)']]);c.fillRect(s*.042-.03,1.57,.06,.06)}
+ c.fillStyle=L(0,1.53,0,1.56,[[0,'rgba(120,70,45,.25)'],[1,'rgba(120,70,45,0)']]);c.fillRect(-.08,1.5,.16,.06);
+ c.restore();
+ // eyebrows: soft natural arch
+ for(const s of[-1,1])fill(()=>{c.moveTo(s*.014,1.672);c.quadraticCurveTo(s*.034,1.684,s*.054,1.676);c.lineTo(s*.056,1.672);c.quadraticCurveTo(s*.034,1.677,s*.015,1.667);c.closePath()},'rgba(70,44,30,.6)');
+ // eyes: almond, heavy upper lid for a calm, knowing look
+ for(const s of[-1,1]){const x=s*.032,y=1.643;
+  const eye=()=>{c.moveTo(x-.017,y);c.quadraticCurveTo(x-.002,y+.012,x+.017,y+.002);c.quadraticCurveTo(x+.002,y-.008,x-.017,y)};
+  fill(()=>{c.moveTo(x-.019,y+.002);c.quadraticCurveTo(x,y+.02,x+.019,y+.004);c.quadraticCurveTo(x,y+.01,x-.019,y+.002)},'rgba(150,95,70,.35)');
+  c.save();c.beginPath();eye();c.clip();el(x,y+.001,.02,.012,'#f2ebe6');
+  c.fillStyle=Rg(x+s*.001,y,.0072,[[0,'#6b4a2e'],[.7,'#4a301c'],[1,'#2a1a10']]);c.beginPath();c.arc(x+s*.001,y,.0072,0,7);c.fill();
+  el(x+s*.001,y,.0034,.0034,'#120a06');el(x+s*.001+.0022,y+.0022,.0013,.0013,'rgba(255,255,255,.85)');
+  fill(()=>{c.moveTo(x-.02,y+.02);c.lineTo(x+.02,y+.02);c.lineTo(x+.02,y+.0045);c.quadraticCurveTo(x,y+.0085,x-.02,y+.002);c.closePath()},SK);c.restore();
+  stroke(()=>{c.moveTo(x-.018,y+.0005);c.quadraticCurveTo(x-.002,y+.0118,x+.018,y+.0025)},'rgba(42,24,16,.8)',.0022);
+  stroke(()=>{c.moveTo(x+s*.012,y+.006);c.lineTo(x+s*.019,y+.0075)},'rgba(42,24,16,.6)',.0015);
+  stroke(()=>{c.moveTo(x-.014,y-.004);c.quadraticCurveTo(x,y-.0085,x+.014,y-.0035)},'rgba(150,95,70,.45)',.0016)}
+ // nose: soft side shadow and tip
+ stroke(()=>{c.moveTo(-.008,1.64);c.bezierCurveTo(-.011,1.62,-.012,1.605,-.01,1.596)},'rgba(160,100,75,.22)',.0035);
+ el(.001,1.596,.009,.0065,'rgba(255,225,205,.35)');
+ for(const s of[-1,1])el(s*.0085,1.5905,.0042,.0022,'rgba(120,70,50,.5)');
+ // lips: closed, gentle upturned corners
+ fill(()=>{c.moveTo(-.024,1.567);c.quadraticCurveTo(-.012,1.576,-.004,1.574);c.quadraticCurveTo(0,1.572,.004,1.574);c.quadraticCurveTo(.012,1.576,.024,1.567);c.quadraticCurveTo(0,1.566,-.024,1.567)},'#a8575c');
+ fill(()=>{c.moveTo(-.022,1.5665);c.quadraticCurveTo(0,1.564,.022,1.5665);c.quadraticCurveTo(.012,1.553,0,1.552);c.quadraticCurveTo(-.012,1.553,-.022,1.5665)},L(0,1.552,0,1.567,[[0,'#a8575c'],[1,'#bd6c6f']]));
+ el(0,1.5585,.008,.0025,'rgba(255,220,215,.35)');
+ stroke(()=>{c.moveTo(-.025,1.5685);c.quadraticCurveTo(0,1.5655,.025,1.5685)},'#6e3236',.0022);
+ for(const s of[-1,1])stroke(()=>{c.moveTo(s*.0245,1.5685);c.quadraticCurveTo(s*.029,1.571,s*.031,1.574)},'rgba(120,65,50,.45)',.0018);
+ // hair on top: side part, soft waves framing the face
+ fill(()=>{c.moveTo(-.086,1.58);c.bezierCurveTo(-.1,1.7,-.07,1.775,.005,1.772);c.bezierCurveTo(.075,1.77,.1,1.71,.088,1.6);c.bezierCurveTo(.083,1.66,.065,1.705,.035,1.722);c.bezierCurveTo(-.01,1.712,-.05,1.69,-.07,1.64);c.quadraticCurveTo(-.078,1.61,-.086,1.58)},L(-.08,1.77,.08,1.6,[[0,HRL],[.4,HR],[1,'#20140d']]));
+ for(const s of[-1,1])fill(()=>{c.moveTo(s*.08,1.66);c.bezierCurveTo(s*.098,1.58,s*.092,1.5,s*.112,1.43);c.lineTo(s*.088,1.44);c.bezierCurveTo(s*.078,1.5,s*.083,1.56,s*.072,1.62);c.closePath()},HR);
+ stroke(()=>{c.moveTo(-.04,1.755);c.bezierCurveTo(.0,1.745,.04,1.73,.07,1.69)},'rgba(150,105,70,.45)',.003);
+ stroke(()=>{c.moveTo(-.06,1.73);c.bezierCurveTo(-.03,1.73,0,1.72,.03,1.722)},'rgba(150,105,70,.3)',.002);
+ c.restore()}
+
+function leaves(c,W,H,p){const G=['#2e5a2a','#3f7334','#24481f','#4f8a3c'];for(let k=0;k<34;k++){const sd=k%2,fx=sd?W*(.86+hs(k,1)*.2):W*(-.06+hs(k,1)*.2),fy=H*(.05+hs(k,2)*.95),
+ L=Math.min(H*.22,Math.max(5,.11*p*(.7+hs(k,3)*.6)));c.save();c.translate(fx,fy);c.rotate(hs(k,4)*6.3);c.fillStyle=G[k%4];c.beginPath();c.ellipse(0,0,L,L*.42,0,0,7);c.fill();c.restore()}}
+
+
+// ---------- depth across the subject: ears, hair and shoulders sit behind the eyes ----------
+function blurPM(src,sig){if(sig<0.5)return src;const W=src.width,H=src.height,k=sig>3?Math.min(10,sig/2.2):1,w=Math.max(2,Math.round(W/k)),h=Math.max(2,Math.round(H/k));
+ const c=mk(w,h),x=c.getContext('2d');x.drawImage(src,0,0,w,h);const id=x.getImageData(0,0,w,h),a=id.data;
+ for(let i=0;i<a.length;i+=4){const al=a[i+3]/255;a[i]*=al;a[i+1]*=al;a[i+2]*=al}
+ const s=sig/k,r=Math.max(1,Math.round((Math.sqrt(4*s*s+1)-1)/2)),tmp=new Float32Array(a.length),f=new Float32Array(a);
+ for(let p=0;p<3;p++){bl(f,tmp,w,h,r,true);bl(tmp,f,w,h,r,false)}
+ for(let i=0;i<a.length;i+=4){const al=f[i+3];a[i+3]=al;const m=al>0.5?255/al:0;a[i]=f[i]*m;a[i+1]=f[i+1]*m;a[i+2]=f[i+2]*m}
+ x.putImageData(id,0,0);const o=mk(W,H);o.getContext('2d').drawImage(c,0,0,W,H);return o}
+const DL=[0,.02,.045,.08,.13,.2];
+function depthAt(dx,dy){if(dy>-.125){const h=Math.hypot(dx/.085,dy/.118);return h<=1?.12*h*h:Math.min(.2,.12+.07*(h-1))}return Math.min(.2,.05+.6*dx*dx)}
+function subjectDepth(sub,g,W,H,hx,hy,P,sc){const px=d=>g.blur(S.s+d*sc)/g.w*W/3.6;
+ if(px(DL[DL.length-1])<0.6)return sub;
+ const L=DL.map(d=>{const c=blurPM(sub,px(d));return c.getContext('2d').getImageData(0,0,W,H).data});
+ const out=new ImageData(W,H),o=out.data,n=DL.length;
+ const x0=Math.max(0,Math.floor(hx-.45*P)),x1=Math.min(W,Math.ceil(hx+.45*P)),y0=Math.max(0,Math.floor(hy-.25*P)),y1=H;
+ for(let y=y0;y<y1;y++){const dy=(hy-y)/P;for(let x=x0;x<x1;x++){const i=(y*W+x)*4;let d=depthAt((x-hx)/P,dy),j=0;while(j<n-2&&d>DL[j+1])j++;
+  const t=Math.min(1,Math.max(0,(d-DL[j])/(DL[j+1]-DL[j]))),A=L[j],B=L[j+1],aa=A[i+3]*(1-t),ab=B[i+3]*t,al=aa+ab;if(al<0.5)continue;
+  o[i]=(A[i]*aa+B[i]*ab)/al;o[i+1]=(A[i+1]*aa+B[i+1]*ab)/al;o[i+2]=(A[i+2]*aa+B[i+2]*ab)/al;o[i+3]=al}}
+ const c=mk(W,H);c.getContext('2d').putImageData(out,0,0);return c}
+
+let pend=0;const cv=$('cv'),ctx=cv.getContext('2d');
+function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(70vh * ${ar.toFixed(4)}))`;
+ const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))*(draft?.45:1)),H=Math.round(W/ar);cv.width=W;cv.height=H;
+ const ppm=m=>W/(g.w*(m*1000-g.fe)/g.fe/1000),sc=subjScale(),Hf=g.h*(g.X-g.fe)/g.fe/1000,hcEye=1.64*sc-Hf/6,cy=H/2,hc=Math.max(hcEye,0.43*H/ppm(S.s));
+ const bg=mk(W,H),hl=[],pb=ppm(S.b);const D=g.blur(S.b)/g.w*W;scene(bg.getContext('2d'),W,H,pb,cy+hc*pb,hl,D);
+ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
+ if(IMG.sub){const im=IMG.sub,[a,b]={full:[0,1],waist:[.55,1.02],shoulders:[.76,1.02]}[S.subCut],ps=ppm(S.s),fy=cy+hc*ps,ph=(b-a)*S.subH*ps,pw=ph*im.width/im.height;
+  if(S.subCut==='full'){ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(W/2,fy,pw*.45,pw*.06,0,0,7);ctx.fill()}ctx.drawImage(im,W/2-pw/2,fy-b*S.subH*ps,pw,ph)}
+ else if(SUBJ[S.subj]){const sj=SUBJ[S.subj],im=subjImg(S.subj);if(im){const ps=ppm(S.s),fyS=cy+hc*ps,ph=sj.h*ps,pw=ph*im.naturalWidth/im.naturalHeight,x0=W/2-sj.fx*pw,y0=fyS-ph;
+   const sub=mk(W,H),sx=sub.getContext('2d');sx.fillStyle='rgba(0,0,0,.22)';sx.beginPath();sx.ellipse(W/2,fyS,pw*.42,pw*.05,0,0,7);sx.fill();sx.imageSmoothingQuality='high';sx.drawImage(im,x0,y0,pw,ph);
+   ctx.drawImage(S.sdep===false?sub:subjectDepth(sub,g,W,H,W/2,y0+sj.fy*ph,ps,1),0,0)}}
+ else{const P=ppm(S.s)*sc,fyS=cy+hc*ppm(S.s);
+  if(S.sdep===false){person(ctx,W/2,fyS,P)}
+  else{const sub=mk(W,H);person(sub.getContext('2d'),W/2,fyS,P);ctx.drawImage(subjectDepth(sub,g,W,H,W/2,fyS-1.635*P,P,sc),0,0)}}
+ if(S.fgOn){const fc=mk(W,H);leaves(fc.getContext('2d'),W,H,ppm(S.fg));ctx.drawImage(blurCanvas(fc,g.blur(S.fg)/g.w*W/3.6,true),0,0,W,H)}
+ if(!draft)$('busy').classList.remove('on');$('bgmax').classList.toggle('on',BGMAX&&!!PH[S.scene])}
+const schedule=()=>{clearTimeout(fullT);fullT=setTimeout(()=>{draft=0;pend=1;requestAnimationFrame(render)},260);if(pend)return;pend=1;draft=1;$('busy').classList.add('on');setTimeout(()=>requestAnimationFrame(render),30)};
+
+// ---------- side view ----------
+let drag=null,frozen=null;const sv=$('side');
+function side(g){const W=sv.clientWidth,H=sv.clientHeight,L=50,R=W-18,dmin=0.1,dmax=frozen||Math.max(S.b*1.6,2.5),k=Math.log(dmax/dmin),xp=d=>L+Math.log(Math.max(d,dmin)/dmin)/k*(R-L),ay=H-38;
+ let tk=S.units==='ft'?[1,2,5,10,20,50,100,200,500,1000,2000,5000].map(v=>v/FT):[.2,.5,1,2,5,10,20,50,100,200,500,1000,2000];tk=tk.filter(v=>v>dmin&&v<dmax&&xp(v)<R-28);if(W<520)tk=tk.filter((v,i)=>i%2===0);
+ const nx=xp(g.near),fx=isFinite(g.far)&&g.far<dmax?xp(g.far):R;let o=`<rect x="${nx}" y="14" width="${Math.max(1,fx-nx)}" height="${ay-14}" fill="#ff4f00" opacity=".16"/><line x1="${nx}" x2="${nx}" y1="14" y2="${ay}" stroke="#ff4f00" stroke-width="2"/>`;
+ if(fx<R)o+=`<line x1="${fx}" x2="${fx}" y1="14" y2="${ay}" stroke="#ff4f00" stroke-width="2"/>`;
+ o+=`<line x1="${L-30}" x2="${R}" y1="${ay}" y2="${ay}" stroke="currentColor" opacity=".5"/>`+tk.map(v=>`<line x1="${xp(v)}" x2="${xp(v)}" y1="${ay}" y2="${ay+6}" stroke="currentColor" opacity=".5"/><text x="${xp(v)}" y="${ay+22}" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">${S.units==='ft'?Math.round(v*FT):v}</text>`).join('')+`<text x="${R}" y="${ay+22}" font-size="13" text-anchor="end" fill="currentColor" opacity=".7">${S.units}</text>`;
+ o+=`<rect x="${L-40}" y="${ay-24}" width="26" height="18" rx="3" fill="currentColor"/><rect x="${L-16}" y="${ay-21}" width="9" height="12" fill="currentColor"/>`;
+ if(g.H/1000<dmax){const hx=xp(g.H/1000);o+=`<line x1="${hx}" x2="${hx}" y1="20" y2="${ay}" stroke="currentColor" stroke-dasharray="3 4" opacity=".55"/><text x="${hx+4}" y="30" font-size="13" fill="currentColor" opacity=".7">H</text>`}
+ const sx=xp(S.s),bx=xp(S.b),sh=Math.min(56,ay-30)*subjScale()*1.04;
+ o+=`<g style="cursor:ew-resize"><rect x="${sx-14}" y="${ay-sh-12}" width="28" height="${sh+12}" fill="transparent"/><circle cx="${sx}" cy="${ay-sh+5}" r="5" fill="currentColor"/><rect x="${sx-4}" y="${ay-sh+11}" width="8" height="${sh-11}" rx="3" fill="currentColor"/></g>`;
+ o+=`<g style="cursor:ew-resize"><polygon points="${bx},${ay-62} ${bx-14},${ay-18} ${bx+14},${ay-18}" fill="#3f7334"/><rect x="${bx-2}" y="${ay-18}" width="4" height="18" fill="#4a3a2c"/></g>`;
+ if(S.fgOn){const gx=xp(S.fg);o+=`<ellipse cx="${gx}" cy="${ay-30}" rx="7" ry="12" fill="#2e5a2a"/>`}
+ sv.innerHTML=o;sv._xp={L,R,dmin,dmax}}
+const pos=e=>{const r=sv.getBoundingClientRect();return e.clientX-r.left};
+sv.addEventListener('pointerdown',e=>{const x=pos(e),m=sv._xp,k=Math.log(m.dmax/m.dmin),xp=d=>m.L+Math.log(d/m.dmin)/k*(m.R-m.L);
+ const c=[['s',xp(S.s)]];if(!PH[S.scene])c.push(['b',xp(S.b)]);if(S.fgOn)c.push(['fg',xp(S.fg)]);c.sort((a,b)=>Math.abs(a[1]-x)-Math.abs(b[1]-x));if(Math.abs(c[0][1]-x)<30){drag=c[0][0];frozen=m.dmax;sv.setPointerCapture(e.pointerId);e.preventDefault()}});
+sv.addEventListener('pointermove',e=>{if(!drag)return;const m=sv._xp,d=m.dmin*Math.exp((pos(e)-m.L)/(m.R-m.L)*Math.log(m.dmax/m.dmin));S[drag]=Math.min(m.dmax,Math.max(.05,d));if(drag==='s')S.frm='';update()});
+const end=()=>{if(drag){drag=null;frozen=null;update()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
+
+const IMG={bg:null,sub:null};
+const SUBJ={m1:{f:'subj/model-1.webp',h:1.65,fx:.528,fy:.068},m2:{f:'subj/model-2.webp',h:1.68,fx:.53,fy:.068}},SIMG={};
+function subjImg(k){if(SIMG[k])return SIMG[k].complete&&SIMG[k].naturalWidth?SIMG[k]:null;const im=new Image();im.onload=()=>schedule();im.src=SUBJ[k].f;SIMG[k]=im;return null}
+function subjScale(){return IMG.sub?S.subH/1.75:SUBJ[S.subj]?SUBJ[S.subj].h/1.75:S.subj==='child'?1.2/1.75:1.68/1.75}
+function loadImg(f,cb){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u}
+// ---------- UI ----------
+function seg(id,key,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fn?fn(b.dataset.v):(S[key]=b.dataset.v);update()})}
+const segSet=(id,v)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===String(v))};
+seg('units','units');seg('crop',0,v=>keepFrame(()=>S.crop=v));seg('orient',0,v=>keepFrame(()=>S.orient=v));seg('rim','rim');seg('frm',0,applyFrm);
+$('sensor').onchange=e=>{keepFrame(()=>S.si=+e.target.value);update()};$('conv').onchange=e=>{keepFrame(()=>S.conv=+e.target.value);update()};
+for(const k of['subj','shape','coc'])$(k).onchange=e=>{S[k]=k==='scene'||k==='subj'?e.target.value:+e.target.value;if(k==='scene'&&PH[S.scene])S.b=PH[S.scene].b;if(k==='subj'&&S.frm)applyFrm(S.frm);update()};
+$('scn').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;S.scene=bt.dataset.v;if(PH[S.scene])S.b=PH[S.scene].b;update()});
+$('lock').onchange=e=>{S.lock=e.target.checked;update()};$('sdep').onchange=e=>{S.sdep=e.target.checked;update()};$('fgOn').onchange=e=>{S.fgOn=e.target.checked;update()};
+$('fR').oninput=e=>{keepFrame(()=>S.f=Math.round(FL.to(+e.target.value)));if(!S.lock&&S.frm)S.frm='';update()};
+$('fN').onchange=e=>{const v=+e.target.value;if(v>0)keepFrame(()=>S.f=v);update()};
+$('nR').oninput=e=>{S.n=STOPS[+e.target.value];update()};$('nN').onchange=e=>{const v=+e.target.value;if(v>=.7)S.n=v;update()};
+const dist=(r,n,key,map)=>{$(r).oninput=e=>{S[key]=map.to(+e.target.value);if(key==='s')S.frm='';update()};$(n).onchange=e=>{const v=um(+e.target.value);if(v>0)S[key]=v;if(key==='s')S.frm='';update()}};
+dist('sR','sN','s',SD);dist('bR','bN','b',BD);dist('gR','gN','fg',GD);
+$('reset').onclick=()=>{const l=S.lang,u=S.units;S=Object.assign({},DEF,{lang:l,units:u});update()};
+for(const id of['stA','stB'])$(id).onchange=stack;
+$('bgFile').onchange=e=>loadImg(e.target.files[0],c=>{IMG.bg=c;S.scene='photo';update()});
+$('subFile').onchange=e=>loadImg(e.target.files[0],c=>{IMG.sub=c;if(S.frm)applyFrm(S.frm);update()});
+$('bgW').onchange=e=>{const v=um(+e.target.value);if(v>0)S.bgW=v;update()};$('subH').onchange=e=>{const v=um(+e.target.value);if(v>0)S.subH=v;if(S.frm)applyFrm(S.frm);update()};
+$('subCut').onchange=e=>{S.subCut=e.target.value;update()};
+$('clrB').onclick=()=>{IMG.bg=IMG.sub=null;$('bgFile').value='';$('subFile').value='';if(S.scene==='photo')S.scene='park';update()};
+
+function facts(g){const sp=g.far-g.near,fr=S.s-g.near,bh=g.far-S.s,fovH=2*Math.atan(g.w/(2*g.fe))*180/Math.PI,fovV=2*Math.atan(g.h/(2*g.fe))*180/Math.PI,
+ Wf=g.w*(g.X-g.fe)/g.fe/1000,Hf=g.h*(g.X-g.fe)/g.fe/1000,airy=2.44*.00055*g.Ne,dl=g.c/(2.44*.00055),mag=g.fe/(g.X-g.fe);
+ const rows=[['near',fmtD(g.near)],['far',isFinite(g.far)?fmtD(g.far):t('inf')],['split',isFinite(sp)?`${fmtD(fr)} / ${fmtD(bh)} · ${Math.round(fr/sp*100)}:${Math.round(bh/sp*100)}`:`${fmtD(fr)} / ∞`],
+ ['hyp',`${fmtD(g.H/1000)} (${fmtD(g.H/2000)})`],['fov',`${fovH.toFixed(1)}° × ${fovV.toFixed(1)}°`],['frameAt',`${fmtD(Wf)} × ${fmtD(Hf)}`],
+ ['equiv',`${Math.round(g.fe*g.crop)} mm · f/${r2(g.Ne*g.crop)}`],['diff',`${(airy*1000).toFixed(1)} µm`],['difl',`f/${r2(dl)}`],['cocU',`${(g.c*1000).toFixed(1)} µm`],['mag',`1:${r2(1/mag)}`]];
+ if(S.fgOn){const fb=g.blur(S.fg);rows.push(['fgb',`${(fb/g.w*100).toFixed(1)}%`])}
+ $('facts').innerHTML=rows.map(([k,v])=>`<dt data-tip="${TIP[k]||''}">${t(k)}</dt><dd>${v}</dd>`).join('');
+ $('kDof').textContent=isFinite(sp)?fmtD(sp):'∞';const bb=g.blur(S.b);$('kBg').textContent=(bb/g.w*100).toFixed(bb/g.w*100<10?1:0)+'%';
+ $('kBg2').textContent=` ${t('ofW')} · ${t('disc')} ${bb.toFixed(2)} mm`;
+ $('eq').textContent=`${g.name} · ${t('equiv')}: ${Math.round(g.fe*g.crop)} mm f/${r2(g.Ne*g.crop)}${S.conv!==1?` · ${Math.round(g.fe)} mm f/${r2(g.Ne)}`:''}`}
+
+function apTable(){const list=[1.4,2,2.8,4,5.6,8,11,16,22];if(!list.includes(S.n))list.push(S.n);list.sort((a,b)=>a-b);
+ $('apt').innerHTML=`<tr><th data-tip="F-number">f/</th><th data-tip="${TIP.colN}">${t('colN')}</th><th data-tip="${TIP.colF}">${t('colF')}</th><th data-tip="${TIP.dof}">${t('dof')}</th><th data-tip="${TIP.colB}">${t('colB')}</th></tr>`+list.map(n=>{const g=geom(Object.assign({},S,{n})),sp=g.far-g.near;
+ return `<tr class="${n===S.n?'cur':''}"><td>f/${n}</td><td>${fmtD(g.near)}</td><td>${fmtD(g.far)}</td><td>${isFinite(sp)?fmtD(sp):'∞'}</td><td>${(g.blur(S.b)/g.w*100).toFixed(1)}%</td></tr>`}).join('')}
+
+function stack(){const A=um(+$('stA').value),B=um(+$('stB').value),g=geom();if(!(A>0&&B>A)){$('stSum').textContent='';$('stT').innerHTML='';return}
+ const f=g.fe,H=g.H,shots=[];let dn=A*1000;
+ while(shots.length<300){const den=H-f-dn;let s=den<=0?H:dn*(H-2*f)/den;if(s<f*1.25)s=f*1.25;const near=s*(H-f)/(H+s-2*f),far=s<H?s*(H-f)/(H-s):Infinity;shots.push([s/1000,near/1000,far/1000]);if(far>=B*1000)break;dn=far}
+ $('stSum').textContent=`${shots.length} ${t('shotsFor')} ${fmtD(A)} – ${fmtD(B)} · f/${r2(g.Ne)}`;
+ $('stT').innerHTML=`<tr><th>${t('num')}</th><th data-tip="${TIP.focusAt}">${t('focusAt')}</th><th data-tip="${TIP.covers}">${t('covers')}</th></tr>`+shots.map((s,i)=>`<tr><td>${i+1}</td><td>${fmtD(s[0])}</td><td>${fmtD(s[1])} – ${fmtD(s[2])}</td></tr>`).join('')}
+
+let saves=[];try{saves=JSON.parse(localStorage.getItem('doflab.saves')||'[]')}catch(e){}
+const label=st=>{const g=geom(st);return `${Math.round(st.f*st.conv)} mm f/${r2(st.n*st.conv)} · ${fmtD(st.s)} · ${g.name}`};
+function drawSaves(){$('saves').innerHTML=saves.length?saves.map((st,i)=>{const g=geom(st),sp=g.far-g.near;return `<div class="save"><p>${label(st)}<span>${t('dof')} ${isFinite(sp)?fmtD(sp):'∞'} · ${t('bgb')} ${(g.blur(st.b)/g.w*100).toFixed(1)}%</span></p><button class="btn ghost" data-l="${i}">${t('load')}</button><button class="btn ghost" data-d="${i}" aria-label="${t('del')}">×</button></div>`}).join(''):`<p class="small">${t('empty')}</p>`}
+$('saves').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l)S=Object.assign({},S,saves[+b.dataset.l],{lang:S.lang,units:S.units});else saves.splice(+b.dataset.d,1);persist();update()};
+const pick=st=>{const o={};for(const k in DEF)if(k!=='lang'&&k!=='units')o[k]=st[k];return o};
+$('saveB').onclick=()=>{saves.unshift(pick(S));saves=saves.slice(0,8);persist();drawSaves()};
+$('copyB').onclick=async()=>{const code=btoa(JSON.stringify(pick(S)));$('codeIn').value=code;try{await navigator.clipboard.writeText(code);$('codeMsg').textContent=t('copied')}catch(e){$('codeMsg').textContent=t('copyFail');$('codeIn').select()}};
+$('applyB').onclick=()=>{try{const o=JSON.parse(atob($('codeIn').value.trim()));if(typeof o.f!=='number')throw 0;S=Object.assign({},S,pick(Object.assign({},DEF,o)));$('codeMsg').textContent=t('ok');update()}catch(e){$('codeMsg').textContent=t('bad')}};
+function persist(){try{localStorage.setItem('doflab.state',JSON.stringify(S));localStorage.setItem('doflab.saves',JSON.stringify(saves))}catch(e){}}
+
+
+const TIP={lensSel:'Pick a real lens to use its focal range, widest aperture and closest focusing distance. The values are indicative, taken from typical manufacturer specs.',
+sensor:'Sensor size sets the crop factor. Smaller sensors give more depth of field at the same framing and f-number.',
+frameF:'Crop the frame to a video aspect ratio. The sharpness standard follows the cropped frame.',
+orient:'Turn the frame for vertical shots.',
+conv:'A teleconverter multiplies focal length and f-number. A speed booster shrinks both and makes the lens brighter.',
+focal:'Longer lenses magnify the background, so it looks bigger and blurrier at the same framing.',
+aperture:'Lower f-numbers open the lens: less depth of field and more background blur. Higher numbers make more of the scene sharp.',
+lock:'Keeps the subject the same size when you change focal length by moving the camera, the way you would in real life.',
+subjD:'Distance from the camera sensor to the subject’s eyes, where focus is set.',
+bgD:'Distance from the camera to the background. The further it is behind the subject, the more it blurs.',
+fgOn:'Adds leaves close to the lens to show how the foreground blurs.',
+framing:'Sets the subject distance for a standard shot size with the current lens.',
+face:'A tight shot of the face.',portr:'Head and shoulders.',med:'From the waist up.',amer:'From mid-thigh up, the classic western framing.',full:'Head to toe.',
+scene:'The background behind the subject: two photos by Lambros Kazan, each at a fixed distance behind the model: the book stairs 10 m, the Sofia building 20 m. The book stairs show bokeh most clearly.',
+subj:'Who stands in front of the camera: two models photographed by Lambros Kazan. Their real height is used for framing and scale.',
+shape:'Shape of out-of-focus highlights. Fewer blades give polygons, a mirror lens gives rings.',
+rim:'How out-of-focus highlights look: even, with a smooth fall-off, or with bright edges like a soap bubble.',
+sdep:'Real faces have depth: the ears sit about 8 to 10 cm behind the eyes, the hair and shoulders further back. With the focus on the eyes, a close distance and a wide aperture, they start to blur, just like with a real lens.',
+coc:'How much blur still counts as sharp. Strict for 4K video and large prints, looser for phones and the web.',
+bgFile:'Use your own photo as the background. It stays on your device.',
+bgW:'How wide the scene in your photo is in real life, so it is scaled correctly.',
+subFile:'A PNG of a person with a transparent background, used instead of the drawn figure.',
+subCut:'Which part of the body your cut-out shows, so it is scaled correctly.',
+subH:'The real height of the person in the cut-out.',
+clr:'Removes your photos and goes back to the drawn scene.',
+dof:'The total range of distances that looks acceptably sharp.',
+bgb:'Size of the blur disc at the background distance, as a share of the frame width. Above about 2% the background looks clearly soft.',
+near:'The closest distance that still looks sharp.',far:'The farthest distance that still looks sharp.',
+split:'How the sharp zone divides in front of and behind the subject. Close up it is about 50:50, far away more of it lies behind.',
+hyp:'Focus here and everything from half this distance to infinity looks sharp.',
+fov:'Horizontal and vertical angle of view.',
+frameAt:'Real width and height of the area the frame covers at the subject’s distance.',
+equiv:'The full-frame focal length and f-number that give the same framing and the same depth of field.',
+diff:'Size of the blur spot that diffraction adds at this f-number.',
+difl:'Stopping down beyond this f-number, diffraction softens the image more than the sharpness standard allows.',
+cocU:'The largest blur spot on the sensor that still counts as sharp.',
+mag:'How big the subject is on the sensor compared with real life.',
+fgb:'Blur of the foreground leaves as a share of the frame width.',
+apT:'Near and far limits, depth of field and background blur for each common aperture at the current distance.',
+stackT:'For a zone that must be sharp from front to back, shows how many shots to take and where to focus each one.',
+saveT:'Keep up to 8 setups on this device to compare lenses.',
+save:'Store the current settings in the list below.',copy:'Copy a code that recreates these settings, to share or keep.',
+code:'Paste a settings code from someone else, or one you copied earlier.',apply:'Load the settings from the pasted code.',
+reset:'Back to the default settings.',units:'Switch between metres and feet.',
+colN:'Closest sharp distance.',colF:'Farthest sharp distance.',colB:'Background blur as a share of the frame width.',
+focusAt:'Where to set focus for this shot.',covers:'The sharp zone this shot covers.'};
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
+function applyTips(){
+  for(const el of document.querySelectorAll('[data-t]')){const k=el.dataset.t;if(!TIP[k])continue;el.dataset.tip=TIP[k];
+    const f=el.closest('label')&&el.closest('label').htmlFor||el.htmlFor;if(f&&$(f))$(f).dataset.tip=TIP[k]}
+  $('units').dataset.tip=TIP.units;$('crop').dataset.tip=TIP.frameF;$('orient').dataset.tip=TIP.orient;$('rim').dataset.tip=TIP.rim;
+  for(const id of['fR','fN'])$(id).dataset.tip=TIP.focal;for(const id of['nR','nN'])$(id).dataset.tip=TIP.aperture;
+  for(const id of['sR','sN'])$(id).dataset.tip=TIP.subjD;for(const id of['bR','bN'])$(id).dataset.tip=TIP.bgD;for(const id of['gR','gN'])$(id).dataset.tip='Distance from the camera to the foreground leaves.';
+  $('sidefig').dataset.tip='Side view: drag the figure (subject), the tree (background) or the leaves. Orange is the sharp zone, H marks the hyperfocal distance.';
+  $('frame').dataset.tip='Simulated photo with the current camera, lens and distances.';
+  $('kDof').dataset.tip=TIP.dof;$('kBg').dataset.tip=TIP.bgb;
+}
+let tipT=null;
+function showTip(el,x,y){const t2=el.dataset.tip;if(!t2)return;tipEl.textContent=t2;tipEl.classList.add('on');
+  const r=tipEl.getBoundingClientRect(),W=innerWidth,H=innerHeight;let L=x+14,T=y+16;if(L+r.width>W-8)L=Math.max(8,x-r.width-10);if(T+r.height>H-8)T=Math.max(8,y-r.height-12);
+  tipEl.style.left=L+'px';tipEl.style.top=T+'px'}
+const hideTip=()=>tipEl.classList.remove('on');
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest&&e.target.closest('[data-tip]');if(el&&!drag)showTip(el,e.clientX,e.clientY);else hideTip()});
+document.addEventListener('pointerleave',hideTip);
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(!el){hideTip();return}const r=el.getBoundingClientRect();showTip(el,r.left,r.bottom)});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[data-tip],.big span[data-tip]');
+  if(!el||matchMedia('(hover:hover)').matches)return;showTip(el,e.clientX,e.clientY);clearTimeout(tipT);tipT=setTimeout(hideTip,4000)});
+
+function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
+ for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
+ segSet('units',S.units);segSet('scn',S.scene);segSet('crop',S.crop);segSet('orient',S.orient);segSet('rim',S.rim);segSet('frm',S.frm);
+ $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
+ $('fR').value=FL.from(S.f);$('fN').value=Math.round(S.f*10)/10;let ni=0;STOPS.forEach((v,i)=>{if(Math.abs(v-S.n)<Math.abs(STOPS[ni]-S.n))ni=i});$('nR').value=ni;$('nN').value=S.n;
+ const dv=m=>{const v=uv(m);return v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v)};
+ $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('bR').disabled=$('bN').disabled=!!PH[S.scene];$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
+ $('bgW').value=dv(S.bgW);$('subH').value=dv(S.subH);$('subCut').value=S.subCut;
+ $('warn').textContent=w||(S.scene==='photo'&&!IMG.bg?t('noBg'):'')||(g.fe/(g.X-g.fe)>.25?t('wMacro'):'');
+ facts(g);side(g);apTable();stack();drawSaves();persist();schedule()}
+new ResizeObserver(()=>{side(geom());schedule()}).observe($('sidefig'));
+update();applyTips();
+}
+</script>
+<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
+</body>
+</html>
