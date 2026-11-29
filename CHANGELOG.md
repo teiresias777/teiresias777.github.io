@@ -121,7 +121,7 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
-### 1.31 — build 20261129.1623 (29 Nov 2026)
+### 1.31 — build 20261129.1626 (29 Nov 2026)
 - Lessons 39 (modifiers and flash), 40 (the frame: thirds, centre and balance) and 41 (lines, shapes, patterns and symmetry), in English and Greek.
 - New bilingual simulations: light distance and size with the inverse square law, composition guides (thirds, phi grid, diagonals, centre) over a photograph.
 
