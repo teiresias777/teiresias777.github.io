@@ -599,20 +599,22 @@ PL.flash=el=>{
   $('flR').innerHTML=box(tx('Light on the subject','Φως στο θέμα'),(sub>=0?'+':'')+sub.toFixed(1)+' EV',tx('compared with 1 m','σε σχέση με 1 m'))+box(tx('Background','Φόντο'),'−'+bg.toFixed(1)+' EV',tx('darker than the subject','πιο σκοτεινό από το θέμα'))+box(tx('Shadows','Σκιές'),ang>25?tx('Soft','Μαλακές'):ang>10?tx('Medium','Μεσαίες'):tx('Hard','Σκληρές'),tx(`light ${ang.toFixed(0)}° wide`,`πηγή ${ang.toFixed(0)}° σε πλάτος`))};
  $('flD').oninput=draw;segOn('flM',v=>{mi=+v;draw()});draw()};
 
-// 40, 41 · composition overlays on a photo
+// 40, 41 · composition guides, one photo cropped for each guide
 PL.grid=el=>{
- const src=el.dataset.img,def=(el.dataset.ov||'thirds').split(',');
- const OV={thirds:tx('Thirds','Τρίτα'),phi:tx('Phi grid','Phi grid'),diag:tx('Diagonals','Διαγώνιες'),centre:tx('Centre','Κέντρο')};
- el.innerHTML=`<div style="position:relative;border-radius:6px;overflow:hidden;background:#111"><img src="${src}" alt="" style="width:100%;display:block"><svg id="grS" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"></svg></div>
- <div class="seg" id="grB" style="margin-top:8px">${Object.entries(OV).map(([k,l])=>`<button data-v="${k}" aria-pressed="${def.includes(k)}">${l}</button>`).join('')}</div>
- ${capL(tx('Switch the guides on and off over the photograph. They are tools to check a frame, not rules to obey.','Άναψε και σβήσε τους οδηγούς πάνω στη φωτογραφία. Είναι εργαλεία για να ελέγξεις ένα κάδρο, όχι κανόνες για υπακοή.'),1)}`;
- const on=new Set(def),L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width=".35" vector-effect="non-scaling-stroke" style="stroke-width:1.5px"/>`;
- const draw=()=>{let g='';const p=38.2,q=61.8;
-  if(on.has('thirds'))for(const v of [33.33,66.67])g+=L(v,0,v,100,'#fff')+L(0,v,100,v,'#fff');
-  if(on.has('phi'))for(const v of [p,q])g+=L(v,0,v,100,'#ffd24a')+L(0,v,100,v,'#ffd24a');
-  if(on.has('diag'))g+=L(0,0,100,100,'#7fd1ff')+L(100,0,0,100,'#7fd1ff');
-  if(on.has('centre'))g+=L(50,0,50,100,'#ff8a8a')+L(0,50,100,50,'#ff8a8a');$('grS').innerHTML=g};
- $('grB').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()};draw()};
+ const K=(el.dataset.cards||'thirds,phi,diag,centre').split(',');
+ const D={thirds:[tx('Rule of thirds','Κανόνας των τρίτων'),tx('The nearer eye on the upper-left crossing, the tie on the left line.','Το πιο κοντινό μάτι στην πάνω αριστερή διασταύρωση, η γραβάτα στην αριστερή γραμμή.')],
+  phi:[tx('Phi grid','Phi grid'),tx('The horizon on the lower line, the quay meeting it on the right line.','Ο ορίζοντας στην κάτω γραμμή, η προκυμαία τον συναντά στη δεξιά γραμμή.')],
+  diag:[tx('Diagonals','Διαγώνιες'),tx('The corners of the stairwell fall on the diagonals, which meet at its centre.','Οι γωνίες του κλιμακοστασίου πέφτουν πάνω στις διαγώνιες, που συναντιούνται στο κέντρο του.')],
+  centre:[tx('Centre and symmetry','Κέντρο και συμμετρία'),tx('The axis of the building on the vertical line, the cornice on the horizontal.','Ο άξονας του κτιρίου στην κάθετη γραμμή, το γείσο στην οριζόντια.')]};
+ const L=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" vector-effect="non-scaling-stroke" style="stroke-width:2px"/>`;
+ const ov=k=>{let g='';if(k==='thirds')for(const v of [33.33,66.67])g+=L(v,0,v,100,'#ffe14a')+L(0,v,100,v,'#ffe14a');
+  if(k==='phi')for(const v of [38.2,61.8])g+=L(v,0,v,100,'#ffb02e')+L(0,v,100,v,'#ffb02e');
+  if(k==='diag')g+=L(0,0,100,100,'#5fd4ff')+L(100,0,0,100,'#5fd4ff');
+  if(k==='centre')g+=L(50,0,50,100,'#ff6b6b')+L(0,50,100,50,'#ff6b6b');return g};
+ el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">${K.map(k=>`<figure style="margin:0"><div style="position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#111"><img src="/photography/img/g-${k}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"><svg class="grS" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">${ov(k)}</svg></div><figcaption style="margin-top:6px"><b>${D[k][0]}</b><br><span class="cap" style="margin:0">${D[k][1]}</span></figcaption></figure>`).join('')}</div>
+ <div style="margin-top:10px">${seg('grB',[[1,tx('Guides on','Οδηγοί αναμμένοι')],[0,tx('Guides off','Οδηγοί σβηστοί')]],1)}</div>
+ ${capL(tx('Each photograph is cropped so that one guide fits it exactly. Switch the guides off to see the frame as a viewer does. They are tools to check a frame, not rules to obey.','Κάθε φωτογραφία έχει γίνει crop ώστε ένας οδηγός να ταιριάζει ακριβώς. Σβήσε τους οδηγούς για να δεις το κάδρο όπως το βλέπει ο θεατής. Είναι εργαλεία για να ελέγξεις ένα κάδρο, όχι κανόνες για υπακοή.'),1)}`;
+ segOn('grB',v=>el.querySelectorAll('.grS').forEach(x=>x.style.display=+v?'':'none'))};
 
 // 42 · aerial perspective and layers
 PL.haze=el=>{

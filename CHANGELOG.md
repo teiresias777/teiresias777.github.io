@@ -121,6 +121,10 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.33 — build 20261129.1631 (29 Nov 2026)
+- Composition simulation redesigned: small photographs, one for each guide (rule of thirds, phi grid, diagonals, centre and symmetry), each cropped so the guide fits it exactly, with a switch to hide the guides.
+- Lesson 40: new paragraph on copy space for designers, advertising and stock.
+
 ### 1.32 — build 20261129.1630 (29 Nov 2026)
 - Lessons 42 (foreground, layers and depth), 43 (point of view) and 44 (reflections), in English and Greek.
 - New bilingual simulations: haze and layers, camera height and what ends up behind the subject, where a reflection appears and what a polariser removes.
