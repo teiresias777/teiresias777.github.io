@@ -124,7 +124,7 @@ PL.modes=el=>{
 
 PL.focus=el=>{
  const P=[['near','The object, not the person','floating-book','The focus is on the floating book, not on the woman behind it: she becomes a soft presence and the book becomes the subject. Where you focus decides what the photo is about.'],
-  ['eye','The eye','eagle-owl','The focus is on the eyes. Everything else, even the feathers in front, may soften, but the gaze must be sharp.'],
+  ['eye','The eye','eagle-owl','The focus is on the eyes. Everything else may soften, but the gaze must be sharp. Shot with the legendary Canon EF 200mm f/1.8L.'],
   ['through','Through the foreground','roller-bird-dark','The leaves in front and the branches behind are soft; only the bird on its branch is sharp. Focusing through a blurred foreground isolates the subject and adds depth.']];
  el.innerHTML=`<div style="border-radius:6px;overflow:hidden;background:#111"><img id="fgI" src="/photography/img/${P[0][2]}.jpg" alt="" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto"></div>
  <div style="margin-top:12px;text-align:center">${seg('sFG',P.map(p=>[p[0],p[1]]),'near')}</div><p class="cap" id="fgC" style="text-align:center"></p>
