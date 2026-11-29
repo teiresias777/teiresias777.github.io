@@ -121,6 +121,11 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.32 — build 20261129.1630 (29 Nov 2026)
+- Lessons 42 (foreground, layers and depth), 43 (point of view) and 44 (reflections), in English and Greek.
+- New bilingual simulations: haze and layers, camera height and what ends up behind the subject, where a reflection appears and what a polariser removes.
+- Lesson 41: a tighter, centred crop of the staircase for the symmetry simulation.
+
 ### 1.31 — build 20261129.1626 (29 Nov 2026)
 - Lessons 39 (modifiers and flash), 40 (the frame: thirds, centre and balance) and 41 (lines, shapes, patterns and symmetry), in English and Greek.
 - New bilingual simulations: light distance and size with the inverse square law, composition guides (thirds, phi grid, diagonals, centre) over a photograph.
