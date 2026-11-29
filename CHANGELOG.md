@@ -91,6 +91,25 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.20 — build 20261129.0245 (29 Nov 2026)
+- No photograph is used twice in the course, except in the simulation plates.
+
+### 1.19 — build 20261129.0243 (29 Nov 2026)
+- Lesson 19: illustrated 3-2-1 backup plate (computer, external drive, cloud, a drive elsewhere).
+
+### 1.18 — build 20261129.0242 (29 Nov 2026)
+- Lesson 16: the daylight plate changes the colours of sky, sun and ground with the time of day.
+- Camera credits corrected in captions.
+
+### 1.17 — build 20261129.0238 (29 Nov 2026)
+- Lens credit added to a caption.
+
+### 1.16 — build 20261129.0237 (29 Nov 2026)
+- Lesson 7: new photos for the focus plate (an object instead of the person, the eye, through the foreground).
+
+### 1.15 — build 20261129.0236 (29 Nov 2026)
+- Lens and settings added to photo captions in lessons 6 and 20.
+
 ### 1.14 — build 20261129.0229 (29 Nov 2026)
 - New outline: 100 lessons in seven levels (Foundations; Exposure & time; Light, lenses & composition; Portraits & people; Genres; Special techniques; Editing & professional), including a new lesson on manual and vintage lenses.
 - Cross-references in Level 1 updated to the new numbering.
