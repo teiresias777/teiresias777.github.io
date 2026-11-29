@@ -124,7 +124,7 @@ PL.modes=el=>{
 
 PL.focus=el=>{
  const P=[['near','The object, not the person','floating-book','The focus is on the floating book, not on the woman behind it: she becomes a soft presence and the book becomes the subject. Where you focus decides what the photo is about.'],
-  ['eye','The eye','eagle-owl','The focus is on the eyes. Everything else may soften, but the gaze must be sharp. Shot with the legendary Canon EF 200mm f/1.8L.'],
+  ['eye','The eye','eagle-owl','The focus is on the eyes. Everything else may soften, but the gaze must be sharp. Shot with an iPhone 16 Pro Max.'],
   ['through','Through the foreground','roller-bird-dark','The leaves in front and the branches behind are soft; only the bird on its branch is sharp. Focusing through a blurred foreground isolates the subject and adds depth.']];
  el.innerHTML=`<div style="border-radius:6px;overflow:hidden;background:#111"><img id="fgI" src="/photography/img/${P[0][2]}.jpg" alt="" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto"></div>
  <div style="margin-top:12px;text-align:center">${seg('sFG',P.map(p=>[p[0],p[1]]),'near')}</div><p class="cap" id="fgC" style="text-align:center"></p>
@@ -223,11 +223,17 @@ PL.window=el=>{
  segOn('sW',set);set('side')};
 
 PL.sun=el=>{
- el.innerHTML=`<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="The sun's path through a day"><defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="#26305e"/><stop offset=".12" stop-color="#f19a3e"/><stop offset=".3" stop-color="#9cc7e8"/><stop offset=".7" stop-color="#9cc7e8"/><stop offset=".88" stop-color="#f19a3e"/><stop offset="1" stop-color="#26305e"/></linearGradient></defs>
- <rect x="0" y="0" width="640" height="200" fill="url(#sky)" opacity=".35"/><path d="M20 200 Q320 -40 620 200" fill="none" stroke="#e0a13d" stroke-width="2" stroke-dasharray="5 5"/><line x1="0" y1="200" x2="640" y2="200" stroke="#16161a"/><circle id="sunD" r="14" fill="#f0b429"/><g font-size="13" fill="#16161a"><text x="40" y="225">sunrise</text><text x="320" y="225" text-anchor="middle">midday</text><text x="600" y="225" text-anchor="end">sunset</text></g></svg>
+ el.innerHTML=`<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="The sun's path through a day"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0"/><stop id="sk2" offset="1"/></linearGradient><radialGradient id="sunG"><stop id="sn1" offset="0"/><stop id="sn2" offset="1" stop-opacity="0"/></radialGradient></defs>
+ <rect x="0" y="0" width="640" height="200" fill="url(#skyG)"/><circle id="glow" r="60" fill="url(#sunG)"/><path d="M20 200 Q320 -40 620 200" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/><rect id="gnd" x="0" y="200" width="640" height="50"/><circle id="sunD" r="14"/>
+ <g font-size="13" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="3"><text x="40" y="225">sunrise</text><text x="320" y="225" text-anchor="middle">midday</text><text x="600" y="225" text-anchor="end">sunset</text></g></svg>
  <div class="ctl"><div><label>Time of day <output id="oSun"></output></label><input type="range" id="rSun" min="0" max="100" value="12"></div></div><p class="cap" id="cSun"></p>
- <p class="cap"><b>Plate</b> · How daylight changes from sunrise to sunset.</p>`;
- const upd=()=>{const t=+$('rSun').value/100,x=20+600*t,y=200-(4*t*(1-t))*240*.82;$('sunD').setAttribute('cx',x);$('sunD').setAttribute('cy',y);const h=6+t*14;$('oSun').textContent=`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
+ <p class="cap"><b>Plate</b> · How the colour and height of daylight change from sunrise to sunset.</p>`;
+ const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=c=>`rgb(${c.join(',')})`;
+ const K=[[0,[22,30,70],[70,80,140],[255,120,60],[20,24,40]],[.06,[45,60,120],[240,150,110],[255,140,60],[45,40,45]],[.15,[110,150,200],[255,190,120],[255,190,90],[90,80,60]],[.3,[80,150,220],[200,225,245],[255,240,190],[110,120,80]],[.5,[60,130,215],[190,220,245],[255,255,235],[120,130,85]]];
+ const at=t=>{const u=t>.5?1-t:t;let i=0;while(i<K.length-2&&K[i+1][0]<=u)i++;const A=K[i],B=K[i+1],f=Math.min(1,(u-A[0])/(B[0]-A[0]));return [1,2,3,4].map(k=>mix(A[k],B[k],f))};
+ const upd=()=>{const t=+$('rSun').value/100,x=20+600*t,y=(1-t)*(1-t)*200+2*t*(1-t)*(-40)+t*t*200;$('sunD').setAttribute('cx',x);$('sunD').setAttribute('cy',y);$('glow').setAttribute('cx',x);$('glow').setAttribute('cy',y);
+  const [s1,s2,sun,g]=at(t);$('sk1').setAttribute('stop-color',rgb(s1));$('sk2').setAttribute('stop-color',rgb(s2));$('sunD').setAttribute('fill',rgb(sun));$('sn1').setAttribute('stop-color',rgb(sun));$('sn2').setAttribute('stop-color',rgb(sun));$('gnd').setAttribute('fill',rgb(g));
+  const h=6+t*14;$('oSun').textContent=`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
   $('cSun').textContent=t<.06||t>.94?'Blue hour: soft, cool, even light. City lights start to glow.':t<.18||t>.82?'Golden hour: warm, low, soft light and long shadows. The favourite time for portraits and landscapes.':t<.35||t>.65?'Mid-morning or afternoon: clear light with some direction. Good for architecture and travel.':'Midday: hard light from above, short dark shadows under eyes and noses. Find open shade for people.'};$('rSun').oninput=upd;upd()};
 
 PL.hist=el=>{
