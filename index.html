@@ -5,68 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Apps by Lambros</title>
 <meta name="description" content="Free web apps by Lambros: tools for training, photography and music that run in your browser.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Lambros Apps">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f26);--ink:light-dark(#10142e,#eef0ff);--mut:light-dark(#555b78,#a7acd0);--line:light-dark(#e1e4f0,#252c5a);--soft:light-dark(#f3f5ff,#141a3d);--blue:#1d34d8;--red:#ff4b2b}
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf7,#101114);--paper:light-dark(#ffffff,#16171b);--ink:light-dark(#16161a,#ecebe6);--mut:light-dark(#5f6068,#a3a3a9);
+ --line:light-dark(#e4e1da,#2a2b31);--acc:light-dark(#8a1c2b,#e0707f);--soft:light-dark(#f3f1ec,#1c1d22)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{background:var(--blue);color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px)}
-.wrap{max-width:960px;margin:0 auto}
-h1{font:800 clamp(34px,7vw,52px)/1.05 Commissioner,Inter,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
-header p{margin:0;max-width:34em;opacity:.92;font-size:17px}
-main{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
-.card:hover,.card:focus-visible{border-color:var(--blue);outline:none}
-.card h2{font:800 22px/1.15 Commissioner,sans-serif;margin:0}
-.card p{margin:0;color:var(--mut)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;font-size:13px}
-.tag{background:var(--soft);border-radius:999px;padding:3px 10px;font-weight:600}
-.open{font-weight:600;color:var(--blue)}
-.links{display:flex;gap:14px;font-size:14px}
-.support{margin-top:40px;background:var(--soft);border-radius:18px;padding:22px}
-.support h2{font:800 20px Commissioner,sans-serif;margin:0 0 6px}
-.btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 18px;min-height:44px}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(5vw,20px)}
+.serif{font-family:"Noto Serif",Georgia,serif}
+.kicker{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+header{padding:clamp(56px,10vw,112px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
+h1{font:400 clamp(40px,7.5vw,68px)/1.04 "Noto Serif",Georgia,serif;letter-spacing:-.015em;margin:0 0 22px}
+h1 em{font-style:italic;color:var(--acc)}
+.intro{font-size:clamp(17px,2vw,19px);color:var(--mut);max-width:36em;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
+main{padding:clamp(24px,4vw,40px) 0 0}
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.sect h2{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0}
+.sect span{font-size:13px;color:var(--mut)}
+.apps{list-style:none;margin:0;padding:0}
+.app{display:grid;grid-template-columns:40px 64px 1fr auto;gap:0 24px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line)}
+.num{font:400 15px/1 "Noto Serif",serif;color:var(--mut);padding-top:8px;font-variant-numeric:oldstyle-nums}
+.logo{width:64px;height:64px;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}
+.app h3{font:600 clamp(22px,3vw,26px)/1.2 "Noto Serif",Georgia,serif;margin:2px 0 8px;letter-spacing:-.005em}
+.app h3 a{text-decoration:none}
+.app h3 a:hover{color:var(--acc)}
+.app p{margin:0;color:var(--mut);max-width:40em}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--mut)}
+.tag{font-weight:500}
+.tag:not(:first-child)::before{content:"·";margin-right:14px;color:var(--line)}
+.meta .tag:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding-top:4px;white-space:nowrap}
+.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;transition:background .15s}
+.open:hover,.open:focus-visible{background:var(--acc);outline:none}
+.help{font-size:14px;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
+.help:hover{color:var(--ink);border-color:var(--ink)}
+.support{margin:clamp(48px,7vw,72px) 0 0;display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.support h2{font:400 26px/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px}
+.support p{margin:0;color:var(--mut)}
+.coffee{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.coffee:hover,.coffee:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+footer{margin-top:clamp(48px,7vw,72px);border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media (max-width:680px){
+ .app{grid-template-columns:52px 1fr;gap:0 16px;padding:26px 0}
+ .num{display:none}
+ .logo{width:52px;height:52px;border-radius:12px}
+ .acts{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;margin-top:18px;padding:0}
+ .support{grid-template-columns:1fr;padding:24px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Free Apps by Lambros</h1>
-  <p>Free tools that run in your browser, on phone or computer. Nothing to install and no account needed.</p>
+  <p class="kicker">Free web apps</p>
+  <h1>Free Apps <em>by Lambros</em></h1>
+  <p class="intro">Tools for training and photography that run in your browser, on a phone or a computer.</p>
+  <ul class="facts"><li>Nothing to install</li><li>No account needed</li><li>Free</li></ul>
 </div></header>
 <main><div class="wrap">
-  <div class="grid">
-    <div class="card">
-      <img src="pocket-coach/logo.svg" alt="" width="48" height="48" style="border-radius:11px">
-      <h2>Pocket Coach</h2>
-      <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
+  <div class="sect"><h2>Apps</h2><span>3 apps</span></div>
+  <ol class="apps">
+    <li class="app">
+      <span class="num">01</span>
+      <img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64">
+      <div>
+        <h3><a href="pocket-coach/">Pocket Coach</a></h3>
+        <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
       <div class="meta"><span class="tag">v1.02</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
-      <div class="links"><a class="open" href="pocket-coach/">Open app →</a><a href="pocket-coach/help.html">Help</a></div>
-    </div>
-    <div class="card">
-      <img src="dof-lab/logo.svg" alt="" width="48" height="48" style="border-radius:11px">
-      <h2>DoF Lab</h2>
-      <p>A depth-of-field simulator for photographers and filmmakers. See what’s sharp and how soft the background gets, for any camera, lens and distance.</p>
+      </div>
+      <div class="acts"><a class="open" href="pocket-coach/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pocket-coach/help.html">Help</a></div>
+    </li>
+    <li class="app">
+      <span class="num">02</span>
+      <img class="logo" src="dof-lab/logo.svg" alt="" width="64" height="64">
+      <div>
+        <h3><a href="dof-lab/">DoF Lab</a></h3>
+        <p>A depth-of-field simulator for photographers and filmmakers. See what’s sharp and how soft the background gets, for any camera, lens and distance.</p>
       <div class="meta"><span class="tag">v1.22</span><span class="tag">Photography</span><span class="tag">Film &amp; video</span></div>
-      <div class="links"><a class="open" href="dof-lab/">Open app →</a><a href="dof-lab/help.html">Help</a></div>
-    </div>
-    <div class="card">
-      <img src="photography/logo.svg" alt="" width="48" height="48" style="border-radius:11px">
-      <h2>Photography 0→100</h2>
-      <p>A free photography course in 100 lessons and seven levels, from your first photo to professional work, with simulators you can try in the page. New lessons are added level by level.</p>
+      </div>
+      <div class="acts"><a class="open" href="dof-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="dof-lab/help.html">Help</a></div>
+    </li>
+    <li class="app">
+      <span class="num">03</span>
+      <img class="logo" src="photography/logo.svg" alt="" width="64" height="64">
+      <div>
+        <h3><a href="photography/">Photography 0→100</a></h3>
+        <p>A free photography course in 100 lessons and seven levels, from your first photo to professional work, with simulators you can try in the page. In English and Greek. New lessons are added level by level.</p>
       <div class="meta"><span class="tag">v1.26</span><span class="tag">Photography</span><span class="tag">Course</span></div>
-      <div class="links"><a class="open" href="photography/">Open course →</a><a href="photography/help.html">Help</a></div>
-    </div>
-  </div>
+      </div>
+      <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
+    </li>
+  </ol>
   <section class="support">
-    <h2>Like these apps?</h2>
-    <p style="margin:0">They are free. If one saves you time, you can buy me a coffee.</p>
-    <a class="btn" href="https://buymeacoffee.com/lambroskazan">☕ Buy me a coffee</a>
+    <div><h2>Like these apps?</h2><p>They are free. If one saves you time, you can buy me a coffee.</p></div>
+    <a class="coffee" href="https://buymeacoffee.com/lambroskazan"><span aria-hidden="true">☕</span> Buy me a coffee</a>
   </section>
 </div></main>
-<footer>© 2026 Lambros · <a href="https://github.com/teiresias777">GitHub</a></footer>
+<footer><div class="wrap"><span>© 2026 Lambros</span><a href="https://github.com/teiresias777">GitHub</a></div></footer>
 </body>
 </html>

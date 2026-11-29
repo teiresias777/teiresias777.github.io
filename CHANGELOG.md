@@ -1,5 +1,11 @@
 # Changelog
 
+## Home page
+
+### 29 Nov 2026
+- New, more formal design: serif headings, warm off-white background, numbered list of apps, dark mode.
+- Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
+
 ## Pocket Coach
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
