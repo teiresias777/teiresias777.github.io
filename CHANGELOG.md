@@ -119,6 +119,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.27 — build 20261129.1544 (29 Nov 2026)
+- Lesson 31, manual exposure plate: a photo above the viewfinder scale now shows the result, darker when underexposed and brighter when overexposed, with noise at high ISO, and a label (Correct exposure / Underexposed / Overexposed).
+
 ### 1.26 — build 20261129.1532 (29 Nov 2026)
 - Greek version of Level 2 (lessons 21–34): all of the course written so far is now in both languages.
 - Glossary tooltips: bold technical terms show a short definition on mouse-over (tap on phones), in English or Greek. About 270 terms.

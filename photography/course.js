@@ -468,19 +468,26 @@ PL.drange=el=>{
  segOn('drA',v=>{s=+v;draw()});segOn('drB',v=>{cm=+v;draw()});draw()};
 
 PL.manual=el=>{
- el.innerHTML=`<svg id="maS" viewBox="0 0 640 80" style="width:100%;display:block;background:#16161a;border-radius:6px"></svg>
+ el.innerHTML=`<div style="position:relative;aspect-ratio:3/2;border-radius:6px 6px 0 0;overflow:hidden;background:#111"><canvas id="maC" style="width:100%;height:100%;display:block"></canvas><span id="maB" style="position:absolute;left:10px;top:10px;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff"></span></div><svg id="maS" viewBox="0 0 640 80" style="width:100%;display:block;background:#16161a;border-radius:0 0 6px 6px"></svg>
  <div class="ctl"><div><label>Aperture <output id="maOa"></output></label><input type="range" id="maA" min="0" max="8" step="1" value="2"></div>
  <div><label>Shutter speed <output id="maOs"></output></label><input type="range" id="maS2" min="0" max="13" step="1" value="4"></div>
  <div><label>ISO <output id="maOi"></output></label><input type="range" id="maI" min="0" max="8" step="1" value="3"></div>
  <div><label>Auto ISO</label>${seg('maX',[[0,'Off'],[1,'On']],0)}</div>
  <div><label>Light <output id="maOl"></output></label><input type="range" id="maL" min="-3" max="3" step="1" value="0"></div></div>
- <p class="cap" id="maT"></p><p class="cap"><b>Plate</b> · The exposure scale in the viewfinder. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light.</p>`;
- let au=0;const draw=()=>{const a=+$('maA').value,s=+$('maS2').value,L=+$('maL').value,N=FN[a],t=SHL[s];
+ <p class="cap" id="maT"></p><p class="cap"><b>Plate</b> · The photo as it would come out, and the exposure scale in the viewfinder below it. Change the light to see a bird fly from sun into shade. With Auto ISO on, your aperture and shutter stay fixed and only the ISO follows the light. Photo © Lambros Kazan</p>`;
+ let au=0;const mim=new Image(),mcv=document.createElement('canvas');let mL=null,mw=900,mh=600,mT=0;
+ mim.onload=()=>{mh=Math.round(mw*mim.naturalHeight/mim.naturalWidth);mcv.width=mw;mcv.height=mh;const c=mcv.getContext('2d');c.drawImage(mim,0,0,mw,mh);mL=c.getImageData(0,0,mw,mh).data;draw()};mim.src=IMG.water;
+ const lin=v=>Math.pow(v/255,2.2);const LUT=new Float32Array(256);for(let i=0;i<256;i++)LUT[i]=lin(i);
+ const paint=(ev,iso)=>{if(!mL)return;const cv=$('maC');cv.width=mw;cv.height=mh;const g=Math.pow(2,Math.max(-5,Math.min(5,ev))),o=new Uint8ClampedArray(mL.length);
+  for(let i=0;i<mL.length;i+=4){for(let k=0;k<3;k++)o[i+k]=255*Math.pow(Math.min(1,LUT[mL[i+k]]*g),1/2.2);o[i+3]=255}
+  cv.getContext('2d').putImageData(new ImageData(o,mw,mh),0,0);const n=Math.max(0,Math.log2(iso/800));if(n>0)noiseOn(cv,n*4,n>2?.8:0)};
+ const draw=()=>{const a=+$('maA').value,s=+$('maS2').value,L=+$('maL').value,N=FN[a],t=SHL[s];
   let iso=ISOL[+$('maI').value];const need=800*Math.pow(2,-L+(a-2)-(s-4));
   if(au){iso=snapISO(Math.max(100,Math.min(25600,need)));$('maI').disabled=true}else $('maI').disabled=false;
   const ev=Math.log2(iso/need);$('maOa').textContent='f/'+N;$('maOs').textContent=fmtT(t);$('maOi').textContent=au?'Auto '+iso:iso;$('maOl').textContent=L>0?'+'+L+' (sun)':L<0?L+' (shade)':'0';
   const x=320+Math.max(-3.3,Math.min(3.3,ev))*80;let g='';for(let k=-3;k<=3;k++){g+=`<rect x="${320+k*80-1}" y="20" width="2" height="${k?14:22}" fill="#fff"/><text x="${320+k*80}" y="60" fill="#fff" font-size="13" text-anchor="middle">${k>0?'+'+k:k}</text>`;if(k<3)for(let j=1;j<3;j++)g+=`<rect x="${320+k*80+j*26.7-1}" y="26" width="2" height="8" fill="#9a9a9a"/>`}
   g+=`<path d="M${x} 14 l-7 -10 h14 z" fill="${Math.abs(ev)<.17?'#7fd18b':'#ffb74a'}"/>`;$('maS').innerHTML=g;
+  clearTimeout(mT);mT=setTimeout(()=>paint(ev,iso),30);const r=Math.round(ev);$('maB').textContent=Math.abs(ev)<.17?'Correct exposure':r>0?`Overexposed +${r}`:`Underexposed ${r}`;$('maB').style.background=Math.abs(ev)<.17?'rgba(46,125,60,.85)':'rgba(0,0,0,.6)';
   $('maT').textContent=Math.abs(ev)<.17?'The needle is on 0: the camera thinks the exposure is correct.':ev>0?`Over by ${Math.round(ev)} stop${Math.round(ev)>1?'s':''}: ${au?'Auto ISO has reached its limit.':'make the photo darker (smaller aperture, faster shutter or lower ISO).'}`:`Under by ${Math.round(-ev)} stop${Math.round(-ev)>1?'s':''}: ${au?'Auto ISO has reached its limit.':'open the aperture, slow the shutter or raise the ISO.'}`};
  ['maA','maS2','maI','maL'].forEach(k=>$(k).oninput=draw);segOn('maX',v=>{au=+v;draw()});draw()};
 
