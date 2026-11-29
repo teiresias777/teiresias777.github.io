@@ -119,17 +119,13 @@ PL.modes=el=>{
   $('t14').innerHTML=`<table><tr><th>Aperture</th><th>Shutter speed</th><th>ISO</th></tr><tr>${cell(m[1])}${cell(m[2])}${cell(m[3])}</tr></table><p style="margin:6px 0 0"><b>${m[0]}:</b> ${m[4]}</p>`};segOn('s14',v=>set(+v));set(2)};
 
 PL.focus=el=>{
- el.innerHTML=`<canvas id="cvF7" style="width:100%;display:block;border-radius:6px;cursor:crosshair;background:#222"></canvas>
- <div style="margin-top:12px;text-align:center">${seg('s15',[['1','Ground (1 m)'],['3','Ground (3 m)'],['15','Letters (15 m)'],['500','Skyline']],'15')}</div>
- <p class="cap" style="text-align:center">Tap the photo, or a button, to choose where the lens focuses (wide aperture).</p>
- <p class="cap"><b>Plate</b> · A sharp photo, with blur added according to the distance of each part of the scene: what is at the focus distance stays sharp, everything nearer or further softens. Simulation using a photo © Lambros Kazan.</p>`;
- const im=new Image();im.src='/photography/img/singapore-dream-hires.jpg';const cv=$('cvF7'),c=cv.getContext('2d'),W=900,H=600;cv.width=W;cv.height=H;let lv=null,F=15;
- const LV=[0,1.2,2.5,4,6,9,13];
- const dist=y=>{const t=y/H,yh=.53;if(t<.435)return 500;if(t<yh)return 15;return Math.min(15,.8*(1-yh)/Math.max(.005,t-yh))};
- const draw=()=>{if(!lv)return;for(let y=0;y<H;y++){const d=dist(y),bl=Math.min(13,Math.abs(1/d-1/F)*F*3.2*(F>100?1.4:1)+Math.abs(1/d-1/F)*9);let k=0;while(k<LV.length-1&&LV[k+1]<=bl)k++;c.drawImage(lv[k],0,y,W,1,0,y,W,1)}};
- im.onload=()=>{lv=LV.map(r=>{const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.filter=r?`blur(${r}px)`:'none';const sw=im.naturalWidth,sh=sw*H/W,sy=(im.naturalHeight-sh)/2;x.drawImage(im,0,Math.max(0,sy),sw,Math.min(sh,im.naturalHeight),-r*2,-r*2,W+r*4,H+r*4);return o});draw()};
- const set=v=>{F=+v;for(const b of $('s15').children)b.setAttribute('aria-pressed',b.dataset.v==String(v));draw()};
- segOn('s15',v=>set(v));cv.onclick=e=>{const r=cv.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*H,d=dist(y),opts=[1,3,15,500];set(opts.reduce((a,b)=>Math.abs(Math.log(b/d))<Math.abs(Math.log(a/d))?b:a))}};
+ const P=[['near','Foreground','leaf-white-tower','A dry leaf a few centimetres from the lens is sharp; the White Tower behind it is only a soft shape. The eye goes to the leaf first, and the tower gives the place.'],
+  ['mid','The subject','cobbles-selective-bw','The focus is on the people walking in the middle distance. The cobbles in front and the street behind fall away, so the eye finds them at once.'],
+  ['through','Through an object','glasses-city-bw','Focus set through a pair of glasses on the city beyond: the frame of the glasses is soft, the scene inside it sharp.']];
+ el.innerHTML=`<div style="border-radius:6px;overflow:hidden;background:#111"><img id="fgI" src="/photography/img/${P[0][2]}.jpg" alt="" style="width:100%;max-height:70vh;object-fit:contain;display:block;margin:0 auto"></div>
+ <div style="margin-top:12px;text-align:center">${seg('sFG',P.map(p=>[p[0],p[1]]),'near')}</div><p class="cap" id="fgC" style="text-align:center"></p>
+ <p class="cap"><b>Plate</b> · Three photographs, three choices of where the focus goes. Photos © Lambros Kazan</p>`;
+ const set=v=>{const p=P.find(x=>x[0]===v);$('fgI').src=`/photography/img/${p[2]}.jpg`;$('fgI').alt=p[3];$('fgC').textContent=p[3]};segOn('sFG',set);set('near')};
 
 PL.afareas=el=>{
  const A=[['single','Single point'],['zone','Zone'],['wide','Wide / auto'],['eye','Eye detection']];
