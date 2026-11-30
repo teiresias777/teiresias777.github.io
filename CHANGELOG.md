@@ -121,6 +121,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.37 — build 20261201.0135 (1 Dec 2026)
+- Lesson 35 simulation: the light now comes from the left, and the light source is drawn about three times larger, so its size on screen matches its effect on the shadows. The source sits behind the ball in back light.
+
 ### 1.36 — build 20261130.0250 (30 Nov 2026)
 - Quotes from great photographers, in the original English with a Greek translation on the Greek pages: one opens each level (Lange, Cartier-Bresson, Winogrand, Karsh, Hine, Arbus, Cunningham), on the course home and in the first lesson of the level, and others appear inside lessons where they teach something (12 Cartier-Bresson, 14 Capa, 92 Avedon, 93 Hine). Only quotes traced to a source; Capa's is marked "as attributed".
 - Level 7 reorganised: "The workflow" and "Lightroom: import and catalogue" are now one lesson (87, "The workflow: RAW, catalogue and export"), and a new lesson 99, "The world of photography: Magnum, awards and museums", comes before the final project.
