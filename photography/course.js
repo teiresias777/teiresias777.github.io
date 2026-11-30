@@ -557,14 +557,17 @@ PL.lightq=el=>{
   // shadow on the table: opposite the light, softer with size
   const sx=Math.sin(a*Math.PI/180)*(1.6-h/60)*R*.9,len=R*(1.2-h/90);
   c.save();c.filter=`blur(${2+sz*26}px)`;c.globalAlpha=.75-sz*.35;c.fillStyle='#000';c.beginPath();c.ellipse(cx+sx*.7,GY,Math.max(R*.9,Math.abs(sx)+R*.6),14+len*.12,0,0,7);c.fill();c.restore();
-  {const ls=18+sz*132;let lx=cx-Math.sin(a*Math.PI/180)*205,ly=cy-h*1.6-10;lx=Math.max(ls/2+4,Math.min(W-ls/2-4,lx));ly=Math.max(ls/2+4,ly);
-   c.save();c.globalAlpha=a>110?.35:1;c.shadowColor='rgba(255,226,160,.55)';c.shadowBlur=18+sz*30;c.fillStyle='#ffe8b0';c.fillRect(lx-ls/2,ly-ls/2,ls,ls);c.restore()}
+  // the light: drawn behind the ball when it is behind (back light), in front of it otherwise
+  const lamp=()=>{const ls=18+sz*132;let lx=cx-Math.sin(a*Math.PI/180)*205,ly=cy-h*1.6-10;lx=Math.max(ls/2+4,Math.min(W-ls/2-4,lx));ly=Math.max(ls/2+4,ly);
+   c.save();c.globalAlpha=a>90?.35:1;c.shadowColor='rgba(255,226,160,.55)';c.shadowBlur=18+sz*30;c.fillStyle='#ffe8b0';c.fillRect(lx-ls/2,ly-ls/2,ls,ls);c.restore()};
+  if(a>90)lamp();
   const im=c.getImageData(cx-R,cy-R,2*R,2*R),d=im.data;
   for(let y=0;y<2*R;y++)for(let x=0;x<2*R;x++){const nx=(x-R)/R,ny=-(y-R)/R,q=1-nx*nx-ny*ny;if(q<0)continue;const nz=Math.sqrt(q);
    let I=0;for(const L of S)I+=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);I/=S.length;
    const amb=.06+.05*sz,rim=a>110?Math.pow(1-nz,3)*.9*Math.max(0,(a-110)/60):0,v=Math.min(1,amb+I*.95+rim);
    const k=(y*2*R+x)*4,e=255*Math.pow(v,1/1.6);d[k]=e*.96;d[k+1]=e*.88;d[k+2]=e*.8;d[k+3]=255}
   const t=document.createElement('canvas');t.width=t.height=2*R;t.getContext('2d').putImageData(im,0,0);c.drawImage(t,cx-R,cy-R);
+  if(a<=90)lamp();
   $('lqT').textContent=(a>110?tx('Back light: the ball becomes a dark shape with a bright edge. ','Κόντρα φως: η μπάλα γίνεται σκοτεινό σχήμα με φωτεινή άκρη. '):a>=70?tx('Side light: half lit, half in shadow. The most shape and texture. ','Πλάγιο φως: μισή φωτισμένη, μισή στη σκιά. Το περισσότερο σχήμα και υφή. '):a>=20?tx('Light at about 45°: shape and a gentle shadow side, the classic portrait direction. ','Φως περίπου στις 45°: σχήμα και μια ήπια σκιασμένη πλευρά, η κλασική κατεύθυνση για πορτραίτο. '):tx('Front light: even and clear, but flat. ','Μπροστινό φως: ομοιόμορφο και καθαρό, αλλά επίπεδο. '))+(sz<.2?tx('A small source gives a sharp shadow edge and high contrast.','Μια μικρή πηγή δίνει κοφτή άκρη σκιάς και υψηλή αντίθεση.'):sz<.6?tx('A medium source gives a visible but soft-edged shadow.','Μια μεσαία πηγή δίνει ορατή σκιά με μαλακή άκρη.'):tx('A large source wraps light around the ball. The shadow edge almost disappears.','Μια μεγάλη πηγή τυλίγει τη μπάλα με φως. Η άκρη της σκιάς σχεδόν χάνεται.'))};
  ['lqA','lqS','lqH'].forEach(k=>$(k).oninput=draw);draw()};
 

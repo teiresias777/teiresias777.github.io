@@ -121,6 +121,9 @@ First release on the site (same features as v1.3, now numbered 1.04).
 
 ## Photography 0→100
 
+### 1.38 — build 20261201.0140 (1 Dec 2026)
+- Lesson 35 simulation: the light source is drawn in front of the ball for front, 45° and side light (it sits between camera and ball), and behind it only in back light.
+
 ### 1.37 — build 20261201.0135 (1 Dec 2026)
 - Lesson 35 simulation: the light now comes from the left, and the light source is drawn about three times larger, so its size on screen matches its effect on the shadows. The source sits behind the ball in back light.
 
