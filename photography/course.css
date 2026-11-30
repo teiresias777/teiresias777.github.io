@@ -114,3 +114,9 @@ b.gl:focus{outline:none}b.gl.on{text-decoration-style:solid}
 @media (max-width:700px){.srch{order:5;flex-basis:100%;max-width:none;margin-left:0}.sres{left:0;right:auto;width:100%}}
 .note.plugin .btn{background:#e8590c;border-color:#e8590c;color:#fff}
 .note.plugin .btn:hover,.note.plugin .btn:focus-visible{background:#c94c0a;border-color:#c94c0a;color:#fff}
+
+.pq{margin:22px 0 26px;padding:4px 0 4px 18px;border-left:2px solid var(--acc);font-family:"Source Serif 4","Noto Serif",serif}
+.pq p{font-size:21px;font-style:italic;line-height:1.45;margin:0}
+.pq p.tr{font-size:17px;color:var(--mut);margin-top:6px}
+.pq cite{display:block;margin-top:10px;font:600 12px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--mut)}
+.pq cite span{text-transform:none;letter-spacing:.02em;font-weight:400;font-style:italic}
