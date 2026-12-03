@@ -212,8 +212,8 @@ PL.cards=el=>{
 
 PL.orient=el=>{
  el.innerHTML=`<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:end"><div><div style="aspect-ratio:3/2;border-radius:6px;overflow:hidden"><img src="/photography/img/singapore-dream-hires.jpg" alt="The DREAM letters in Singapore, horizontal" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Horizontal: space, calm, the place</p></div>
- <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="/photography/img/st-peters-vertical-pano.jpg" alt="St Peter's Basilica, a vertical panorama" style="width:100%;height:100%;object-fit:cover"></div><p class="cap">Vertical: height, depth, a person</p></div></div>
- <p class="cap"><b>${U.sim}</b> · Left, a horizontal frame that reads across, from the letters to the skyline. Right, a vertical panorama that pulls the eye from the floor to the vault. Photos © Lambros Kazan</p>`};
+ <div><div style="aspect-ratio:2/3;border-radius:6px;overflow:hidden"><img src="/photography/img/blue-dress-low-angle.jpg" alt="Vertical low-angle shot of a woman in a blue dress, with the sky adding height and the foreground line adding depth" style="width:100%;height:100%;object-fit:cover;object-position:center 30%"></div><p class="cap">Vertical: height, depth, a person</p></div></div>
+ <p class="cap"><b>${U.sim}</b> · Left, a horizontal frame that reads across, from the letters to the skyline. Right, a vertical frame from a low angle, where the sky adds height and the foreground line adds depth. Photos © Lambros Kazan</p>`};
 
 PL.bitdepth=el=>{
  el.innerHTML=`<canvas id="cvB" width="900" height="300" style="width:100%;display:block;border-radius:6px"></canvas>
