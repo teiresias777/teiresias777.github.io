@@ -18,11 +18,12 @@
 
 ## Studio Light Lab
 
-### 1.15 (build 20261206.2130)
-- Course lesson numbers updated after the course was reorganised (seeing light 29, white balance 32, modifiers 33, low and high key 50, studio 95).
-- In English, the lesson references now read “29 and 95” instead of the Greek “και”.
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.15 — build 20261206.2130 (6 Dec 2026)
+- Lesson numbers updated for the reorganised Photography 0→100 course (29, 32, 33, 50 and 95).
+- In English, lesson references read “29 and 95” instead of the Greek “και”.
 
 ### 1.14 — build 20261206.2115 (6 Dec 2026)
 - Lesson numbers updated for the renumbered Photography 0→100 course (31, 34, 35, 53 and 95).
