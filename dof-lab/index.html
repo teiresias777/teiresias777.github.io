@@ -99,7 +99,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.23 · build 20261207.0057</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.23 · build 20261207.0101</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -222,7 +222,7 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.23 (build 20261207.0057) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.23 (build 20261207.0101) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
@@ -242,7 +242,7 @@ $('nR').max=STOPS.length-1;
 const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
 const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:8,fgOn:false,fg:0.9,scene:'sofia',subj:'s1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
-try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}if(!j.v113){S.v113=1}}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}if(!j.v113){S.v113=1}if(!j.v123){S.subj='s1';S.v123=1}}}catch(e){}
 S.lang='en';S.scene='sofia';if(!['s1','m1','m2'].includes(S.subj))S.subj='s1';S.fgOn=false;
 
 const lg=(a,b)=>({to:v=>a*Math.pow(b/a,v/1000),from:x=>1000*Math.log(x/a)/Math.log(b/a)});

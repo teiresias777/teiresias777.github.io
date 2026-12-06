@@ -141,7 +141,7 @@ First public release.
 
 ## DoF Lab
 
-### 1.23 — build 20261207.0057 (7 Dec 2026)
+### 1.23 — build 20261207.0101 (7 Dec 2026)
 - New default subject: an illustrated woman (1.65 m), drawn from scratch, so the simulator no longer depends on a real person's photo.
 - The two model photos (Anna, Maria) stay available in the subject list.
 
