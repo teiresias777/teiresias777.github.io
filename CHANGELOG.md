@@ -141,6 +141,10 @@ First public release.
 
 ## DoF Lab
 
+### 1.23 — build 20261207.0057 (7 Dec 2026)
+- New default subject: an illustrated woman (1.65 m), drawn from scratch, so the simulator no longer depends on a real person's photo.
+- The two model photos (Anna, Maria) stay available in the subject list.
+
 ### 1.22 — build 20261129.1520 (29 Nov 2026)
 - One background only: the old Party House in Sofia, 20 m behind the model.
 - Compact layout: lens and distance controls next to the picture; on phones the picture stays at the top while you scroll the controls.
