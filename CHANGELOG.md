@@ -141,6 +141,12 @@ First public release.
 
 ## DoF Lab
 
+### 1.24 — build 20261207.0110 (7 Dec 2026)
+- New Lens compression mode: compare the same framing at 24–200 mm (full-frame equivalent), each picture labelled with focal length, camera distance and background size; tap a picture to switch lens, or play an automatic sweep.
+- Readouts for camera-to-subject, camera-to-background and background size; new Help section explaining that compression is perspective from camera distance.
+- Fixed a sudden jump of the background when the subject's feet enter the frame.
+- Redrawn illustrated figure: more natural face, hands and dress.
+
 ### 1.23 — build 20261207.0101 (7 Dec 2026)
 - New default subject: an illustrated woman (1.65 m), drawn from scratch, so the simulator no longer depends on a real person's photo.
 - The two model photos (Anna, Maria) stay available in the subject list.

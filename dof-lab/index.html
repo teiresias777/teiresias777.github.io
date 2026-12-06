@@ -94,12 +94,26 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
 .top aside .ctl2 label,.top aside .ctl2 .lab{margin-top:6px}
 @media(max-width:900px){.top>div:first-child{top:0;background:var(--bg);padding:6px 0 4px;box-shadow:0 8px 12px -10px rgba(0,0,0,.35)}.top>div:first-child .hint,.top>div:first-child .small{display:none}#sidefig{height:74px;margin-top:6px}}
 [hidden]{display:none!important}
+#cmpBox.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.cstrip{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cstrip button{flex:none;position:relative;padding:0;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;text-align:left;scroll-snap-align:start}
+.cstrip canvas{display:block;background:#777b82}
+.cstrip span{display:block;padding:4px 6px 5px;font-size:12px;line-height:1.35;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cstrip span b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.cstrip span em{font-style:normal;color:var(--acc);font-weight:500}
+.cstrip button[aria-pressed=true]{border-color:var(--acc)}
+.cstrip button[aria-pressed=true] span b{color:var(--acc)}
+.cstrip button:disabled{cursor:not-allowed}.cstrip button:disabled canvas{opacity:.45}
+.cstrip i{position:absolute;left:4px;top:4px;font:500 10px/1.3 Geist,system-ui,sans-serif;font-style:normal;background:rgba(0,0,0,.6);color:#fff;padding:1px 5px;border-radius:3px}
+.crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.crow .btn{min-height:38px}
+dt.ca,dd.ca{color:var(--acc);font-weight:500}
 </style>
 </head>
 <body>
 <div class="band">
 <header>
-  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.23 · build 20261207.0101</small></h1>
+  <div><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="logo.svg" alt="" width="48" height="48" style="border-radius:11px"><span data-t="title">Depth of field lab</span><small>v1.24 · build 20261207.0110</small></h1>
   <p class="sub" data-t="sub">See how much is sharp and how soft the background gets — for any camera, lens and distance.</p></div>
   <div class="row" style="flex-wrap:wrap">
         <div class="seg" id="units"><button data-v="m">m</button><button data-v="ft">ft</button></div>
@@ -124,6 +138,14 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <div class="row"><input type="range" id="nR" min="0" max="30"><input type="number" id="nN" min="0.7" max="128" step="0.1"><span class="u">f/</span></div>
     <label class="chk"><input type="checkbox" id="lock"><span data-t="lock">Lock framing (camera moves when you zoom)</span></label>
     <p class="small" id="eq"></p>
+  </fieldset>
+  <fieldset class="ctl2" id="cmpBox"><legend data-t="cmpT">Lens compression</legend>
+    <label class="chk" style="margin-top:4px"><input type="checkbox" id="cmp"><span data-t="cmpOn">Compare focal lengths at the same framing</span></label>
+    <p class="small" data-t="cmpLead">Same subject size, different lens: with a longer lens the camera moves back, so the background looks bigger and closer and less of it fits in the frame. The blur changes too.</p>
+    <div id="cmpUI" hidden>
+      <div class="cstrip" id="cstrip" role="group" aria-label="The same framing at different focal lengths"></div>
+      <div class="crow"><button class="btn ghost" id="sweep" type="button">Play sweep</button><span class="small" id="cmpNote" style="margin:0"></span></div>
+    </div>
   </fieldset>
   <fieldset class="ctl2"><legend data-t="dist">Distances</legend>
     <label for="sR" data-t="subjD">Subject (focus)</label>
@@ -222,13 +244,13 @@ label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[dat
     <p class="small" id="codeMsg"></p></div>
 </div>
 </div>
-<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.23 (build 20261207.0101) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
+<div class="band" style="padding-top:0"><footer><span data-t="note">Simplified thin-lens model.</span> · Background and model photos © Lambros Kazan, <a href="https://www.lambroskazan.com" style="color:inherit">lambroskazan.com</a>. All rights reserved: not to be copied or reused. · DoF Lab v1.24 (build 20261207.0110) · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">All apps</a></footer></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const T={en:{}};
-const EN={near:'Sharp from',far:'Sharp to',split:'In front / behind',hyp:'Hyperfocal (½)',fov:'Field of view (H×V)',frameAt:'Frame at subject',equiv:'Full-frame equivalent',diff:'Diffraction disc',difl:'Diffraction softens from',fgb:'Foreground blur',cocU:'Circle of confusion',ofW:'of frame width',disc:'disc',shots:'shots',shotsFor:'shots for',focusAt:'Focus at',covers:'Covers',num:'#',colN:'Near',colB:'Bg blur',colF:'Far',load:'Load',del:'Remove',empty:'No saved setups yet. Save one to compare lenses side by side.',copied:'Copied.',copyFail:'Copy was blocked — select the code below instead.',bad:'That code was not recognised.',ok:'Settings applied.',wBg:'The background can’t be in front of the subject — it was moved behind.',wMin:'The subject is at the closest distance this model allows.',wMacro:'Very close focus: in macro range results are approximate.',inf:'to infinity',mag:'Magnification',noBg:'Upload a background photo to use this scene.'};
+const EN={near:'Sharp from',far:'Sharp to',split:'In front / behind',hyp:'Hyperfocal (½)',fov:'Field of view (H×V)',frameAt:'Frame at subject',equiv:'Full-frame equivalent',diff:'Diffraction disc',difl:'Diffraction softens from',fgb:'Foreground blur',cocU:'Circle of confusion',ofW:'of frame width',disc:'disc',shots:'shots',shotsFor:'shots for',focusAt:'Focus at',covers:'Covers',num:'#',colN:'Near',colB:'Bg blur',colF:'Far',load:'Load',del:'Remove',empty:'No saved setups yet. Save one to compare lenses side by side.',copied:'Copied.',copyFail:'Copy was blocked — select the code below instead.',bad:'That code was not recognised.',ok:'Settings applied.',wBg:'The background can’t be in front of the subject — it was moved behind.',wMin:'The subject is at the closest distance this model allows.',wMacro:'Very close focus: in macro range results are approximate.',inf:'to infinity',mag:'Magnification',noBg:'Upload a background photo to use this scene.',camS:'Camera to subject',camB:'Camera to background',bgx:'Background size'};
 for(const el of document.querySelectorAll('[data-t]'))T.en[el.dataset.t]=el.textContent;Object.assign(T.en,EN);
 const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
 
@@ -240,7 +262,7 @@ const SL=[];$('sensor').innerHTML=GROUPS.map(([g,a])=>`<optgroup label="${g}">`+
 const STOPS=[0.95,1,1.2,1.4,1.6,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22,32,45,64];
 $('nR').max=STOPS.length-1;
 const FRM={face:[0.42,1.6],portrait:[0.85,1.42],medium:[1.25,1.25],american:[1.6,1.05],full:[2.6,0.95]};
-const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:8,fgOn:false,fg:0.9,scene:'sofia',subj:'s1',shape:9,rim:'soft',coc:1500,lock:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
+const DEF={si:4,crop:'native',orient:'p',conv:1,f:85,n:1.8,s:2.6,b:8,fgOn:false,fg:0.9,scene:'sofia',subj:'s1',shape:9,rim:'soft',coc:1500,lock:false,comp:false,lens:'',units:'m',lang:'en',hc:1.42,frm:'portrait',bgW:25,subCut:'waist',subH:1.68};
 let S=Object.assign({},DEF);
 try{const j=JSON.parse(localStorage.getItem('doflab.state')||'null');if(j){S=Object.assign(S,j);if(!j.v112){S.orient='p';S.v112=1}if(!j.v113){S.v113=1}if(!j.v123){S.subj='s1';S.v123=1}}}catch(e){}
 S.lang='en';S.scene='sofia';if(!['s1','m1','m2'].includes(S.subj))S.subj='s1';S.fgOn=false;
@@ -289,7 +311,7 @@ function clamp(){lensClamp();if(S.f>400)S.f=400;const g=geom();const mf=mfdFor()
  const mx=(g.fe+FRM.full[0]*subjScale()*1000*g.fe/g.h)/1000;if(S.s>mx+1e-9){const gp=S.b-S.s;S.s=mx;S.b=S.s+Math.max(gp,.3);w='Full body: the model can’t go further away.'}
  const fmin=(g.fe+FRM.face[0]*subjScale()*1000*g.fe/g.h)/1000,lo=Math.max(mn,1,fmin);if(S.s<lo-1e-9){S.s=lo;w=lo===mn?(mf>=g.fe*1.25/1000?`Closest focus for this lens is ${fmtD(mf)}. You can’t get nearer.`:t('wMin')):lo===fmin?'Head only: the model can’t come any closer.':'The camera stays at least 1 m from the model.'}if(PH[S.scene])S.b=S.s+PH[S.scene].gap;else if(S.b<=S.s*1.02){S.b=S.s*1.15;if(!w)w=t('wBg')}if(S.fg>=S.s*0.95)S.fg=S.s*0.6;if(S.fg<0.05)S.fg=0.05;return w}
 
-function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
+function keepFrame(fn){const g0=geom(),Ws=g0.w*(g0.X-g0.fe)/g0.fe,gap=S.b-S.s;fn();if(S.lock||S.comp){const g1=geom();S.s=g1.fe*(1+Ws/g1.w)/1000;S.b=S.s+Math.max(gap,.3);S.frm=''}}
 function applyFrm(k){const g=geom(),[th,hc]=FRM[k],sc=subjScale(),gap=Math.max(S.b-S.s,1);S.s=(g.fe+th*sc*1000*g.fe/g.h)/1000;S.hc=hc;S.frm=k;S.b=S.s+gap}
 
 // ---------- drawing ----------
@@ -313,7 +335,7 @@ function scene(c,W,H,p,base,hl,D){const ph=PH[S.scene],pim=ph?photoFor(S.scene):
  if(ph&&!pim){c.fillStyle='#777b82';c.fillRect(0,0,W,H);return}
  if(pim||(S.scene==='photo'&&IMG.bg)){const im=pim||IMG.bg,iw=(ph?ph.w:S.bgW)*p,ih=iw*im.height/im.width,cv2=Math.max(W/im.width,H/im.height);
  const g0=geom(),fEq=g0.fe*g0.crop,sref=ph?(ph.fr+FRM.full[0]*subjScale()*1000*ph.fr/24)/1000:1,k0=ph?(fEq/ph.fr)*((sref+ph.gap)/S.b):1,k=Math.min(KMAX,Math.max(1,k0)),_m=(BGMAX=k0>KMAX),bw=im.width*cv2,bh=im.height*cv2,bx=(W-bw)/2,by=H-bh,ax=.5,ay=ph?ph.ay:.5,Px=bx+ax*bw,Py=by+ay*bh,dw=bw*k,dh=bh*k;let dx=Px-ax*dw,dy=Py-ay*dh;
- if(k>=1){if(ph&&ph.gy&&FEETY<H)dy=FEETY-ph.gy*dh;dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(H-dh,dy));c.drawImage(im,dx,dy,dw,dh)}
+ if(k>=1){if(ph&&ph.gy&&FEETY<1e8){const gd=FEETY-ph.gy*dh,t=Math.min(1,Math.max(0,(FEETY-H)/(.6*H)));dy=gd+(dy-gd)*t}dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(H-dh,dy));c.drawImage(im,dx,dy,dw,dh)}
  else{dx=(W-dw)/2;dy=H-dh;c.drawImage(blurCanvas(im,40),bx,by,bw,bh);c.fillStyle='rgba(0,0,0,.12)';c.fillRect(0,0,W,H);
   const t=mk(Math.ceil(dw),Math.ceil(dh)),tc=t.getContext('2d'),fw=dw*.12;tc.drawImage(im,0,0,dw,dh);tc.globalCompositeOperation='destination-in';
   let gr=tc.createLinearGradient(0,0,dw,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(fw/dw,'#000');gr.addColorStop(1-fw/dw,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');tc.fillStyle=gr;tc.fillRect(0,0,dw,dh);
@@ -447,9 +469,11 @@ function subjectDepth(sub,g,W,H,hx,hy,P,sc){const px=d=>g.blur(S.s+d*sc)/g.w*W/3
   o[i]=(A[i]*aa+B[i]*ab)/al;o[i+1]=(A[i+1]*aa+B[i+1]*ab)/al;o[i+2]=(A[i+2]*aa+B[i+2]*ab)/al;o[i+3]=al}}
  const c=mk(W,H);c.getContext('2d').putImageData(out,0,0);return c}
 
-let pend=0;const cv=$('cv'),ctx=cv.getContext('2d');
-function render(){pend=0;const g=geom(),fr=$('frame'),ar=g.w/g.h;fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(${innerWidth<900?44:74}vh * ${ar.toFixed(4)}))`;
- const W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))*(draft?.45:1)),H=Math.round(W/ar);cv.width=W;cv.height=H;
+let pend=0;const cv=$('cv'),CX=cv.getContext('2d');
+function render(tc,TW){tc=tc&&tc.getContext?tc:null;const g=geom(),ar=g.w/g.h;let W,H,ctx;
+ if(tc){W=TW;H=Math.round(W/ar);tc.width=W;tc.height=H;ctx=tc.getContext('2d')}
+ else{pend=0;ctx=CX;const fr=$('frame');fr.style.aspectRatio=ar;fr.style.width=`min(100%, calc(${innerWidth<900?44:74}vh * ${ar.toFixed(4)}))`;
+ W=Math.round(Math.min(1300,Math.max(420,fr.clientWidth*(window.devicePixelRatio||1)))*(draft?.45:1));H=Math.round(W/ar);cv.width=W;cv.height=H}
  const ppm=m=>W/(g.w*(m*1000-g.fe)/g.fe/1000),sc=subjScale(),Hf=g.h*(g.X-g.fe)/g.fe/1000,hcEye=1.64*sc-Hf/6,cy=H/2,hc=Math.max(hcEye,0.43*H/ppm(S.s));
  FEETY=cy+hc*ppm(S.s);const bg=mk(W,H),hl=[],pb=ppm(S.b);const D=g.blur(S.b)/g.w*W;scene(bg.getContext('2d'),W,H,pb,cy+hc*pb,hl,D);
 ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
@@ -462,7 +486,7 @@ ctx.drawImage(blurCanvas(bg,D/3.6),0,0,W,H);bokeh(ctx,hl,D,W,H);
   if(S.sdep===false){person(ctx,W/2,fyS,P)}
   else{const sub=mk(W,H);person(sub.getContext('2d'),W/2,fyS,P);ctx.drawImage(subjectDepth(sub,g,W,H,W/2,fyS-1.635*P,P,sc),0,0)}}
  if(S.fgOn){const fc=mk(W,H);leaves(fc.getContext('2d'),W,H,ppm(S.fg));ctx.drawImage(blurCanvas(fc,g.blur(S.fg)/g.w*W/3.6,true),0,0,W,H)}
- if(!draft)$('busy').classList.remove('on');$('bgmax').classList.toggle('on',BGMAX&&!!PH[S.scene])}
+ if(tc)return;if(!draft){$('busy').classList.remove('on');cmpQueue()}$('bgmax').classList.toggle('on',BGMAX&&!!PH[S.scene])}
 const schedule=()=>{clearTimeout(fullT);fullT=setTimeout(()=>{draft=0;pend=1;requestAnimationFrame(render)},260);if(pend)return;pend=1;draft=1;$('busy').classList.add('on');setTimeout(()=>requestAnimationFrame(render),30)};
 
 // ---------- side view ----------
@@ -474,7 +498,7 @@ function side(g){const W=sv.clientWidth,H=sv.clientHeight,L=50,R=W-18,dmin=0.1,d
  o+=`<line x1="${L-30}" x2="${R}" y1="${ay}" y2="${ay}" stroke="currentColor" opacity=".5"/>`+tk.map(v=>`<line x1="${xp(v)}" x2="${xp(v)}" y1="${ay}" y2="${ay+6}" stroke="currentColor" opacity=".5"/><text x="${xp(v)}" y="${ay+22}" font-size="13" text-anchor="middle" fill="currentColor" opacity=".7">${S.units==='ft'?Math.round(v*FT):v}</text>`).join('')+`<text x="${R}" y="${ay+22}" font-size="13" text-anchor="end" fill="currentColor" opacity=".7">${S.units}</text>`;
  o+=`<rect x="${L-40}" y="${ay-24}" width="26" height="18" rx="3" fill="currentColor"/><rect x="${L-16}" y="${ay-21}" width="9" height="12" fill="currentColor"/>`;
  if(g.H/1000<dmax){const hx=xp(g.H/1000);o+=`<line x1="${hx}" x2="${hx}" y1="20" y2="${ay}" stroke="currentColor" stroke-dasharray="3 4" opacity=".55"/><text x="${hx+4}" y="30" font-size="13" fill="currentColor" opacity=".7">H</text>`}
- const sx=xp(S.s),bx=xp(S.b),sh=Math.min(56,ay-30)*subjScale()*1.04;
+ const sx=xp(S.s),bx=xp(S.b),sh=Math.max(14,Math.min(56,ay-30))*subjScale()*1.04;
  o+=`<g style="cursor:ew-resize"><rect x="${sx-14}" y="${ay-sh-12}" width="28" height="${sh+12}" fill="transparent"/><circle cx="${sx}" cy="${ay-sh+5}" r="5" fill="currentColor"/><rect x="${sx-4}" y="${ay-sh+11}" width="8" height="${sh-11}" rx="3" fill="currentColor"/></g>`;
  o+=`<g style="cursor:ew-resize"><polygon points="${bx},${ay-62} ${bx-14},${ay-18} ${bx+14},${ay-18}" fill="#3f7334"/><rect x="${bx-2}" y="${ay-18}" width="4" height="18" fill="#4a3a2c"/></g>`;
  if(S.fgOn){const gx=xp(S.fg);o+=`<ellipse cx="${gx}" cy="${ay-30}" rx="7" ry="12" fill="#2e5a2a"/>`}
@@ -486,7 +510,7 @@ sv.addEventListener('pointermove',e=>{if(!drag)return;const m=sv._xp,d=m.dmin*Ma
 const end=()=>{if(drag){drag=null;frozen=null;update()}};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end);
 
 const IMG={bg:null,sub:null};
-const SUBJ={s1:{f:'subj/sketch-1.webp',h:1.65,fx:.5,fy:.062},m1:{f:'subj/model-1.webp',h:1.65,fx:.528,fy:.068},m2:{f:'subj/model-2.webp',h:1.68,fx:.53,fy:.068}},SIMG={};
+const SUBJ={s1:{f:'subj/sketch-1.webp',h:1.65,fx:.497,fy:.0755},m1:{f:'subj/model-1.webp',h:1.65,fx:.528,fy:.068},m2:{f:'subj/model-2.webp',h:1.68,fx:.53,fy:.068}},SIMG={};
 function subjImg(k){if(SIMG[k])return SIMG[k].complete&&SIMG[k].naturalWidth?SIMG[k]:null;const im=new Image();im.onload=()=>schedule();im.src=SUBJ[k].f;SIMG[k]=im;return null}
 function subjScale(){return IMG.sub?S.subH/1.75:SUBJ[S.subj]?SUBJ[S.subj].h/1.75:S.subj==='child'?1.2/1.75:1.68/1.75}
 function loadImg(f,cb){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2400/Math.max(im.naturalWidth,im.naturalHeight)),c=mk(Math.round(im.naturalWidth*k),Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c)};im.onerror=()=>URL.revokeObjectURL(u);im.src=u}
@@ -517,7 +541,8 @@ function facts(g){const sp=g.far-g.near,fr=S.s-g.near,bh=g.far-S.s,fovH=2*Math.a
  ['hyp',`${fmtD(g.H/1000)} (${fmtD(g.H/2000)})`],['fov',`${fovH.toFixed(1)}° × ${fovV.toFixed(1)}°`],['frameAt',`${fmtD(Wf)} × ${fmtD(Hf)}`],
  ['equiv',`${Math.round(g.fe*g.crop)} mm · f/${r2(g.Ne*g.crop)}`],['diff',`${(airy*1000).toFixed(1)} µm`],['difl',`f/${r2(dl)}`],['cocU',`${(g.c*1000).toFixed(1)} µm`],['mag',`1:${r2(1/mag)}`]];
  if(S.fgOn){const fb=g.blur(S.fg);rows.push(['fgb',`${(fb/g.w*100).toFixed(1)}%`])}
- $('facts').innerHTML=rows.map(([k,v])=>`<dt data-tip="${TIP[k]||''}">${t(k)}</dt><dd>${v}</dd>`).join('');
+ if(S.comp){const x=bgRel(S,frameW(S)),k0=bgK0(S);rows.unshift(['camS',fmtD(S.s),1],['camB',fmtD(S.b),1],['bgx',`×${x.toFixed(x<10?2:1)} vs 24 mm${Math.abs(g.crop-1)>.05?' eq.':''}${k0>KMAX?' · photo at max':''}`,1])}
+ $('facts').innerHTML=rows.map(([k,v,a])=>`<dt data-tip="${TIP[k]||''}"${a?' class="ca"':''}>${t(k)}</dt><dd${a?' class="ca"':''}>${v}</dd>`).join('');
  $('kDof').textContent=isFinite(sp)?fmtD(sp):'∞';const bb=g.blur(S.b);$('kBg').textContent=(bb/g.w*100).toFixed(bb/g.w*100<10?1:0)+'%';
  $('kBg2').textContent=` ${t('ofW')} · ${t('disc')} ${bb.toFixed(2)} mm`;
  $('eq').textContent=`${g.name} · ${t('equiv')}: ${Math.round(g.fe*g.crop)} mm f/${r2(g.Ne*g.crop)}${S.conv!==1?` · ${Math.round(g.fe)} mm f/${r2(g.Ne)}`:''}`}
@@ -536,7 +561,7 @@ let saves=[];try{saves=JSON.parse(localStorage.getItem('doflab.saves')||'[]')}ca
 const label=st=>{const g=geom(st);return `${Math.round(st.f*st.conv)} mm f/${r2(st.n*st.conv)} · ${fmtD(st.s)} · ${g.name}`};
 function drawSaves(){$('saves').innerHTML=saves.length?saves.map((st,i)=>{const g=geom(st),sp=g.far-g.near;return `<div class="save"><p>${label(st)}<span>${t('dof')} ${isFinite(sp)?fmtD(sp):'∞'} · ${t('bgb')} ${(g.blur(st.b)/g.w*100).toFixed(1)}%</span></p><button class="btn ghost" data-l="${i}">${t('load')}</button><button class="btn ghost" data-d="${i}" aria-label="${t('del')}">×</button></div>`}).join(''):`<p class="small">${t('empty')}</p>`}
 $('saves').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l)S=Object.assign({},S,saves[+b.dataset.l],{lang:S.lang,units:S.units});else saves.splice(+b.dataset.d,1);persist();update()};
-const pick=st=>{const o={};for(const k in DEF)if(k!=='lang'&&k!=='units')o[k]=st[k];return o};
+const pick=st=>{const o={};for(const k in DEF)if(k!=='lang'&&k!=='units'&&k!=='comp')o[k]=st[k];return o};
 $('saveB').onclick=()=>{saves.unshift(pick(S));saves=saves.slice(0,8);persist();drawSaves()};
 $('copyB').onclick=async()=>{const code=btoa(JSON.stringify(pick(S)));$('codeIn').value=code;try{await navigator.clipboard.writeText(code);$('codeMsg').textContent=t('copied')}catch(e){$('codeMsg').textContent=t('copyFail');$('codeIn').select()}};
 $('applyB').onclick=()=>{try{const o=JSON.parse(atob($('codeIn').value.trim()));if(typeof o.f!=='number')throw 0;S=Object.assign({},S,pick(Object.assign({},DEF,o)));$('codeMsg').textContent=t('ok');update()}catch(e){$('codeMsg').textContent=t('bad')}};
@@ -588,7 +613,11 @@ save:'Store the current settings in the list below.',copy:'Copy a code that recr
 code:'Paste a settings code from someone else, or one you copied earlier.',apply:'Load the settings from the pasted code.',
 reset:'Back to the default settings.',units:'Switch between metres and feet.',
 colN:'Closest sharp distance.',colF:'Farthest sharp distance.',colB:'Background blur as a share of the frame width.',
-focusAt:'Where to set focus for this shot.',covers:'The sharp zone this shot covers.'};
+focusAt:'Where to set focus for this shot.',covers:'The sharp zone this shot covers.',
+cmpT:'“Compression” is really perspective: it comes from where the camera stands, not from the lens. A longer lens only lets you stand further back and still fill the frame.',
+cmpOn:'Keeps the subject the same size and shows the same shot at several focal lengths. The camera moves back with longer lenses, the background stays the same distance behind the subject.',
+camS:'How far the camera is from the subject to keep this framing.',camB:'How far the camera is from the background. The background stays at the same distance behind the subject; the camera moves.',
+bgx:'How big the background looks compared with the same framing on a 24 mm full-frame-equivalent lens. It grows with focal length divided by the distance from the camera to the background.'};
 const tipEl=document.createElement('div');tipEl.id='tip';tipEl.setAttribute('role','tooltip');document.body.appendChild(tipEl);
 function applyTips(){
   for(const el of document.querySelectorAll('[data-t]')){const k=el.dataset.t;if(!TIP[k])continue;el.dataset.tip=TIP[k];
@@ -612,16 +641,53 @@ document.addEventListener('focusout',hideTip);
 document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('label[data-tip],.lab[data-tip],legend[data-tip],dt[data-tip],th[data-tip],h2[data-tip],.big span[data-tip]');
   if(!el||matchMedia('(hover:hover)').matches)return;showTip(el,e.clientX,e.clientY);clearTimeout(tipT);tipT=setTimeout(hideTip,4000)});
 
+// ---------- lens compression: same framing, different focal lengths ----------
+const CEQ=[24,35,50,85,135,200],CMP={key:'',Ws:0,gen:0,T:0,sw:0,jump:0,vis:false,list:[]};
+const frameW=st=>{const g=geom(st);return g.w*(g.X-g.fe)/g.fe};
+function atFocal(f,Ws){const st=Object.assign({},S,{f,frm:''}),L=LN();if(L){const lo=Array.isArray(L.f)?L.f[0]:L.f,hi=Array.isArray(L.f)?L.f[1]:L.f;if(f<lo-.5||f>hi+.5)st.lens=''}
+ const g=geom(st),gap=PH[S.scene]?PH[S.scene].gap:Math.max(S.b-S.s,.3);st.s=g.fe*(1+Ws/g.w)/1000;st.b=st.s+gap;return st}
+function bgRel(st,Ws){const g=geom(st),gap=st.b-st.s,fe0=24/g.crop,s0=fe0*(1+Ws/g.w)/1000;return (g.fe/st.b)/(fe0/(s0+gap))}
+function bgK0(st){const ph=PH[st.scene];if(!ph)return 1;const g=geom(st),sref=(ph.fr+FRM.full[0]*subjScale()*1000*ph.fr/24)/1000;return (g.fe*g.crop/ph.fr)*((sref+ph.gap)/st.b)}
+function minS(st){const g=geom(st),L=LX[st.lens],mf=L?L.mfd:st.f<50?.25:st.f<200?.5:1;return Math.max(.12,g.fe*1.25/1000,mf,1)}
+function cmpList(){const g=geom(),k=g.crop*S.conv,out=[];for(const e of CEQ){let f=e/k;f=f<10?Math.round(f*10)/10:Math.round(f);if(f<4||f>400||out.some(o=>Math.abs(o.f-f)<.5))continue;
+ const st=atFocal(f,CMP.Ws),mn=minS(st);out.push({e,f,st,mn,near:st.s<mn-1e-6,x:bgRel(st,CMP.Ws),cap:bgK0(st)>KMAX})}return out}
+function cmpRefresh(){const on=!!S.comp;$('cmpUI').hidden=!on;$('cmpBox').classList.toggle('on',on);if(!on){cmpStop();CMP.key='';return}
+ if(!CMP.jump)CMP.Ws=frameW(S);const L=CMP.list=cmpList(),g=geom(),ar=g.w/g.h,cw=Math.round(Math.max(96,(ar>1?100:132)*ar)),ch=Math.round(cw/ar),eq=Math.abs(g.crop*S.conv-1)>.05;
+ const key=JSON.stringify([S.si,S.crop,S.orient,S.conv,S.n,S.subj,S.shape,S.rim,S.coc,S.sdep,S.scene,S.lens,Math.round(CMP.Ws),S.units]),box=$('cstrip');
+ if(key!==CMP.key){CMP.key=key;CMP.gen++;if(box.children.length!==L.length)box.innerHTML=L.map((_,i)=>`<button type="button" data-i="${i}"><canvas></canvas><i hidden></i><span></span></button>`).join('');
+  L.forEach((it,i)=>{const b=box.children[i],c=b.firstChild,tag=b.querySelector('i');b.dataset.ok='';c.style.width=cw+'px';c.style.height=ch+'px';b.disabled=it.near;
+   tag.hidden=!(it.near||it.cap);tag.textContent=it.near?'too close':'bg at max';
+   b.title=it.near?`At ${it.f} mm the camera would have to be ${fmtD(it.st.s)} from the subject; the closest allowed here is ${fmtD(it.mn)}.`:`${it.f} mm: camera ${fmtD(it.st.s)} from the subject, ${fmtD(it.st.b)} from the background. Background ×${it.x.toFixed(2)} compared with 24 mm${eq?' eq.':''}.`+(it.cap?' The background photo is shown at its largest scale.':'');
+   b.querySelector('span').innerHTML=`<b>${it.f} mm</b>${eq?`${it.e} mm eq.<br>`:''}camera ${fmtD(it.st.s)}<br>bg <em>×${it.x.toFixed(it.x<10?1:0)}</em>`})}
+ for(const b of box.children){const on=Math.abs(L[+b.dataset.i].f-S.f)<.6;if(on&&CMP.jump&&b.getAttribute('aria-pressed')!=='true'){const r=b.getBoundingClientRect(),q=box.getBoundingClientRect();box.scrollTo({left:box.scrollLeft+r.left-q.left-(q.width-r.width)/2,behavior:'smooth'})}b.setAttribute('aria-pressed',on)}
+ const nn=L.filter(i=>i.near).length;$('cmpNote').textContent=(nn?`${nn} too close to keep this framing. `:'')+'Tap a picture to use that lens.';
+ cmpQueue()}
+function cmpQueue(){clearTimeout(CMP.T);if(S.comp&&CMP.vis)CMP.T=setTimeout(cmpStep,350)}
+function cmpStep(){if(!S.comp||!CMP.vis)return;const box=$('cstrip'),bs=box.children;let i=0;while(i<bs.length&&bs[i].dataset.ok)i++;if(i>=bs.length||!CMP.list[i])return;
+ if((PH[S.scene]&&!photoFor(S.scene))||(!IMG.sub&&SUBJ[S.subj]&&!subjImg(S.subj))){CMP.T=setTimeout(cmpStep,400);return}
+ const c=bs[i].firstChild,S0=S,keep=[BGK,BGMAX,FEETY];
+ try{S=Object.assign({},CMP.list[i].st);render(c,Math.round(parseFloat(c.style.width)*Math.min(2,window.devicePixelRatio||1)))}catch(e){console.warn(e)}finally{S=S0;[BGK,BGMAX,FEETY]=keep}
+ bs[i].dataset.ok=1;CMP.T=setTimeout(cmpStep,20)}
+function cmpGo(i){const it=CMP.list[i];if(!it||it.near)return;CMP.jump=1;S.lens=it.st.lens;S.f=it.f;S.s=it.st.s;S.b=it.st.b;S.frm='';try{update()}finally{CMP.jump=0}}
+function cmpStop(){if(CMP.sw){clearInterval(CMP.sw);CMP.sw=0}$('sweep').textContent='Play sweep';$('sweep').setAttribute('aria-pressed','false')}
+$('cmp').onchange=e=>{S.comp=e.target.checked;update()};
+$('cstrip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cmpStop();cmpGo(+b.dataset.i)});
+$('sweep').onclick=()=>{if(CMP.sw){cmpStop();return}const ok=CMP.list.map((it,i)=>it.near?-1:i).filter(i=>i>=0);if(ok.length<2)return;
+ let k=ok.findIndex(i=>Math.abs(CMP.list[i].f-S.f)<.6),dir=1;const step=()=>{k+=dir;if(k>=ok.length){dir=-1;k=ok.length-2}if(k<0){dir=1;k=Math.min(1,ok.length-1)}cmpGo(ok[k])};
+ step();CMP.sw=setInterval(step,1600);$('sweep').textContent='Stop sweep';$('sweep').setAttribute('aria-pressed','true')};
+document.addEventListener('pointerdown',e=>{if(CMP.sw&&!e.target.closest('#sweep'))cmpStop()},true);
+new IntersectionObserver(es=>{CMP.vis=es[es.length-1].isIntersecting;if(CMP.vis)cmpQueue()}).observe($('cstrip'));
+
 function update(){const w=clamp(),g=geom();document.documentElement.lang=S.lang;
  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);for(const el of document.querySelectorAll('.du'))el.textContent=S.units;
  segSet('units',S.units);segSet('scn',S.scene);segSet('crop',S.crop);segSet('orient',S.orient);segSet('rim',S.rim);segSet('frm',S.frm);
- $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
+ $('sensor').value=S.si;$('lensSel').value=S.lens||'';sensIcon();{const L=LN();$('lensInfo').textContent=L?`${L.g} · ${Array.isArray(L.f)?L.f[0]+'–'+L.f[1]:L.f} mm · max f/${Array.isArray(L.a)?L.a[0]+'–'+L.a[1]:L.a} · closest focus ${fmtD(L.mfd)} · ${({FF:'full frame',APSC:'APS-C',MFT:'Micro Four Thirds',GFX:'medium format'})[L.fmt]}. Indicative specs.`:`Closest focus without a lens model: ${S.f<50?'25 cm under 50 mm':S.f<200?'50 cm from 50 to 199 mm':'1 m from 200 mm'}.`}$('conv').value=S.conv;$('subj').value=S.subj;$('shape').value=S.shape;$('coc').value=S.coc;$('lock').checked=S.lock||!!S.comp;$('lock').disabled=!!S.comp;$('cmp').checked=!!S.comp;$('sdep').checked=S.sdep!==false;$('fgOn').checked=S.fgOn;
  $('fR').value=FL.from(S.f);$('fN').value=Math.round(S.f*10)/10;let ni=0;STOPS.forEach((v,i)=>{if(Math.abs(v-S.n)<Math.abs(STOPS[ni]-S.n))ni=i});$('nR').value=ni;$('nN').value=S.n;
  const dv=m=>{const v=uv(m);return v<10?v.toFixed(2):v<100?v.toFixed(1):Math.round(v)};
  $('sR').value=SD.from(S.s);$('sN').value=dv(S.s);$('bR').value=BD.from(S.b);$('bN').value=dv(S.b);$('bR').disabled=$('bN').disabled=!!PH[S.scene];$('gR').value=GD.from(S.fg);$('gN').value=dv(S.fg);$('gR').disabled=$('gN').disabled=!S.fgOn;
  $('bgW').value=dv(S.bgW);$('subH').value=dv(S.subH);$('subCut').value=S.subCut;
  $('warn').textContent=w||(S.scene==='photo'&&!IMG.bg?t('noBg'):'')||(g.fe/(g.X-g.fe)>.25?t('wMacro'):'');
- facts(g);side(g);apTable();stack();drawSaves();persist();schedule()}
+ facts(g);side(g);apTable();stack();drawSaves();cmpRefresh();persist();schedule()}
 new ResizeObserver(()=>{side(geom());schedule()}).observe($('sidefig'));
 update();applyTips();
 }
