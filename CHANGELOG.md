@@ -2,6 +2,9 @@
 
 ## Home page
 
+### 6 Dec 2026 (evening)
+- Added Studio Light Lab to the catalog.
+
 ### 6 Dec 2026
 - Added Foodfoto Cam to the catalog.
 - Foodfoto Cam now lives at www.foodfoto.gr/cam/; the catalog card links there and the old foodfoto-cam/ links redirect to it.
@@ -11,6 +14,37 @@
 - Apps shown as cards in columns again.
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
+
+## Studio Light Lab
+
+Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.05 — build 20261206.1850 (6 Dec 2026)
+First release on this site.
+- New app logo (octabox, lit sphere and rim light), also used as the browser icon.
+- Links to the user guide (Greek and English) and to more free apps.
+
+### 1.04 — build 20261206.1840 (6 Dec 2026)
+- Removed the close-up eye view and the mannequin head: the scanned head has closed eyes, so catchlights are now explained as a text lesson.
+
+### 1.03 — build 20261206.1835 (6 Dec 2026)
+- Lights are called Flash 1 to Flash 5.
+- Real flash power: choose 100, 200, 400, 600 or 1000 Ws, set 1/1 to 1/128 in 1/3-stop steps; − / + buttons on the picture.
+- Every setup shows a small floor-plan thumbnail of its lights.
+- "by Lambros Kazan" under the app name.
+
+### 1.02 — build 20261206.1845 (6 Dec 2026)
+- Realistic full-body model: 3D-scanned head (Lee Perry-Smith, Infinite-Realities, CC BY 3.0) on a clothed body with arms and legs.
+- Framing: portrait, half body or full body.
+- Drag lights directly in the 3D studio view (Shift changes height).
+
+### 1.01 — build 2026-12-06 18:05 (6 Dec 2026)
+First version.
+- 3D studio with one to five lights and eight modifiers (bare bulb, reflector, fresnel, beauty dish, softbox, stripbox, octabox, umbrella).
+- Inverse-square falloff; softness from the apparent size of the light; soft shadows; colour temperature.
+- Incident meter readings per light, automatic or manual aperture.
+- Twelve setups with explanations (pure white, pure black, Rembrandt, loop, butterfly, clamshell, split, rim, film noir, window light, corporate headshot, warm and cool gels).
+- Live "what you see now" analysis and eight lessons.
 
 ## Foodfoto Cam
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Light Lab · Οδηγός</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--ink:light-dark(#16161a,#eceae4);--mut:light-dark(#5f6068,#a0a2a8);--soft:light-dark(#f3f1ec,#1c1e22);--acc:#ff5a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+a{color:light-dark(#c43d00,#ff8a6b)}
+header{background:#141517;color:#eceae4;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header a{color:#eceae4}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:700 clamp(34px,6vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:10px 0 6px}
+h2{font:700 25px/1.2 'Barlow Condensed',sans-serif;margin:34px 0 8px}
+.by{font-size:13px;color:#a0a2a8;margin:0 0 6px}
+main{padding:8px max(5vw,16px) 40px}
+li{margin-bottom:6px}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px}
+.btn{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← Όλες οι δωρεάν εφαρμογές</a> · <a href="help.html">English</a>
+  <h1><img src="logo.svg" alt="" width="46" height="46" style="vertical-align:-9px;border-radius:11px;margin-right:12px">Studio Light Lab · Οδηγός</h1>
+  <p class="by">by Lambros Kazan</p>
+  <p style="margin:0">Έκδοση 1.05 · build 20261206.1850</p>
+  <a class="btn" href="./">Άνοιξε το Studio Light Lab</a>
+</div></header>
+<main><div class="wrap">
+
+<h2>Τι κάνει</h2>
+<p>Το Studio Light Lab είναι ένα 3D στούντιο φωτογραφίας μέσα στον browser. Βάζεις έως πέντε flash γύρω από ένα ολόσωμο μοντέλο, διαλέγεις διαμορφωτές και ισχύ, και βλέπεις αμέσως πώς αλλάζουν οι σκιές, η μαλακότητα και η έκθεση. Είναι φτιαγμένο για να μαθαίνεις: κάθε αλλαγή εξηγείται με απλά λόγια.</p>
+
+<h2>Γρήγορο ξεκίνημα</h2>
+<ol>
+  <li>Άνοιξε την καρτέλα <strong>Setups</strong> και διάλεξε ένα έτοιμο στήσιμο, π.χ. <em>Pure white background</em>, <em>Rembrandt</em> ή <em>Loop</em>. Κάθε setup έχει μικρή κάτοψη και εξηγεί πού μπαίνουν τα φώτα και γιατί.</li>
+  <li>Διάβασε το <strong>«Τι βλέπεις τώρα»</strong> κάτω από την εικόνα: λέει το σχήμα φωτισμού, αν το φως είναι μαλακό ή σκληρό, την αναλογία key:fill και πόσο φωτεινό είναι το φόντο.</li>
+  <li>Στην καρτέλα <strong>Φώτα</strong> αλλάζεις κάθε flash: διαμορφωτή, μέγεθος, απόσταση, γωνία, ύψος, feathering, ισχύ και θερμοκρασία χρώματος.</li>
+  <li>Δοκίμασε τα μαθήματα στην καρτέλα <strong>Μάθημα</strong>. Κάθε κουμπί στήνει μόνο του το παράδειγμα.</li>
+</ol>
+
+<h2>Μετακίνηση των φώτων</h2>
+<ul>
+  <li><strong>Κάτοψη</strong> (κάτω δεξιά): σύρε οποιοδήποτε αριθμημένο φως με το ποντίκι ή το δάχτυλο.</li>
+  <li><strong>Προβολή «Στούντιο 3D»</strong>: πιάσε ένα φως και σύρε το πάνω στο πάτωμα. Με πατημένο το <strong>Shift</strong> αλλάζει το ύψος.</li>
+  <li>Ή χρησιμοποίησε τις μπάρες στην καρτέλα «Φώτα» για ακριβείς τιμές.</li>
+</ul>
+
+<h2>Ισχύς flash</h2>
+<ul>
+  <li>Κάθε flash έχει μέγιστη ισχύ <strong>100, 200, 400, 600 ή 1000 Ws</strong>.</li>
+  <li>Η ισχύς ρυθμίζεται όπως σε πραγματικό flash στούντιο: <strong>1/1, 1/2, 1/4 … 1/128</strong>, σε βήματα 1/3 στοπ (π.χ. «1/4 +0.3»).</li>
+  <li>Τα κουμπιά <strong>− / +</strong> πάνω στην εικόνα αλλάζουν την ισχύ κατά 1/3 στοπ. Η ένδειξη φωτόμετρου δίπλα σε κάθε flash ενημερώνεται αμέσως.</li>
+</ul>
+
+<h2>Φωτόμετρο και διάφραγμα</h2>
+<p>Δίπλα σε κάθε flash βλέπεις τι θα έδειχνε ένα φωτόμετρο προσπίπτοντος φωτός σε ISO 100. Με το <strong>Αυτόματο</strong> ενεργό, το διάφραγμα ακολουθεί το κύριο φως και το πρόσωπο εκτίθεται πάντα σωστά. Κλείσ' το για να ρυθμίσεις μόνος σου το διάφραγμα και να δεις υπερέκθεση και υποέκθεση.</p>
+
+<h2>Προβολές και κάδρο</h2>
+<ul>
+  <li><strong>Κάμερα</strong>: ό,τι βλέπει ο φακός σου. Διάλεξε κάδρο (πορτρέτο, μέση, ολόσωμο) και εστιακή απόσταση.</li>
+  <li><strong>Στούντιο 3D</strong>: γύρνα γύρω από το σετ, δες βάσεις και διαμορφωτές, και σύρε τα φώτα.</li>
+  <li>Μοντέλο: ολόσωμο με ρεαλιστικό κεφάλι από 3D σάρωση, ή γκρι σφαίρα 18% για καθαρή μελέτη του φωτός.</li>
+</ul>
+
+<h2>Τι προσομοιώνεται</h2>
+<div class="box">
+  <p style="margin:0">Το φως πέφτει σύμφωνα με τον νόμο του αντιστρόφου τετραγώνου. Η μαλακότητα εξαρτάται από το φαινόμενο μέγεθος της πηγής (μέγεθος διαμορφωτή ÷ απόσταση). Η θερμοκρασία χρώματος φαίνεται σε σχέση με λευκή ισορροπία ημέρας (5500 K). Οι ενδείξεις φωτόμετρου είναι προσεγγιστικές, για μάθηση. Το μαλακό φως είναι προσέγγιση και όχι πλήρης φυσική προσομοίωση.</p>
+</div>
+
+<h2>Καλό να ξέρεις</h2>
+<ul>
+  <li>Δουλεύει σε κάθε σύγχρονο browser, σε υπολογιστή, tablet ή κινητό. Στον υπολογιστή το 3D είναι πιο ομαλό.</li>
+  <li>Το τελευταίο σου στήσιμο θυμάται ο browser.</li>
+  <li>Κεφάλι: 3D σάρωση Lee Perry-Smith, Infinite-Realities, άδεια <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+</ul>
+
+</div></main>
+<footer>Studio Light Lab · by Lambros Kazan · <a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές</a></footer>
+</body>
+</html>

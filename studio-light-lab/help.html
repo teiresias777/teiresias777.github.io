@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Light Lab help</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--ink:light-dark(#16161a,#eceae4);--mut:light-dark(#5f6068,#a0a2a8);--soft:light-dark(#f3f1ec,#1c1e22);--acc:#ff5a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+a{color:light-dark(#c43d00,#ff8a6b)}
+header{background:#141517;color:#eceae4;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header a{color:#eceae4}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:700 clamp(34px,6vw,48px)/1.05 'Barlow Condensed',sans-serif;margin:10px 0 6px}
+h2{font:700 25px/1.2 'Barlow Condensed',sans-serif;margin:34px 0 8px}
+.by{font-size:13px;color:#a0a2a8;margin:0 0 6px}
+main{padding:8px max(5vw,16px) 40px}
+li{margin-bottom:6px}
+.box{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:12px}
+.btn{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← All free apps</a> · <a href="help-el.html">Ελληνικά</a>
+  <h1><img src="logo.svg" alt="" width="46" height="46" style="vertical-align:-9px;border-radius:11px;margin-right:12px">Studio Light Lab help</h1>
+  <p class="by">by Lambros Kazan</p>
+  <p style="margin:0">Version 1.05 · build 20261206.1850 · Greek interface</p>
+  <a class="btn" href="./">Open Studio Light Lab</a>
+</div></header>
+<main><div class="wrap">
+
+<h2>What it does</h2>
+<p>Studio Light Lab is a 3D photo studio in your browser. Place up to five flash heads around a full-body model, choose modifiers and power, and see in real time how the shadows, the softness and the exposure change. It is built for learning: every change is explained in plain words.</p>
+
+<h2>Quick start</h2>
+<ol>
+  <li>Open the <strong>Setups</strong> tab and pick a ready-made lighting setup, for example <em>Pure white background</em>, <em>Rembrandt</em> or <em>Loop</em>. Each one has a small floor plan and explains where the lights go and why.</li>
+  <li>Look at <strong>«Τι βλέπεις τώρα»</strong> (What you see now) under the picture. It names the lighting pattern, says whether the light is soft or hard, and gives the key-to-fill ratio and the background brightness.</li>
+  <li>Open the <strong>Φώτα</strong> (Lights) tab to change any flash: modifier, size, distance, angle, height, feathering, power and colour temperature.</li>
+  <li>Try the lessons in the <strong>Μάθημα</strong> (Lesson) tab. Each button sets up an example for you.</li>
+</ol>
+
+<h2>Moving the lights</h2>
+<ul>
+  <li><strong>Floor plan</strong> (bottom right): drag any numbered light with the mouse or a finger.</li>
+  <li><strong>3D studio view</strong>: grab a light and drag it across the floor. Hold <strong>Shift</strong> while dragging to raise or lower it.</li>
+  <li>Or use the sliders in the Lights tab for exact values.</li>
+</ul>
+
+<h2>Flash power</h2>
+<ul>
+  <li>Each flash has a maximum power: <strong>100, 200, 400, 600 or 1000 Ws</strong>.</li>
+  <li>Power is set like a real studio flash: <strong>1/1, 1/2, 1/4 … 1/128</strong>, in 1/3-stop steps (for example “1/4 +0.3”).</li>
+  <li>The <strong>− / +</strong> buttons on the picture change power by 1/3 stop. The meter reading next to each flash updates at once.</li>
+</ul>
+
+<h2>Meter and aperture</h2>
+<p>Next to each flash you see what an incident light meter would read at ISO 100. With <strong>Auto</strong> on, the camera aperture follows the main light, so the face is always correctly exposed. Turn it off to set the aperture yourself and see over- and under-exposure.</p>
+
+<h2>Views and framing</h2>
+<ul>
+  <li><strong>Κάμερα</strong> (Camera): what your lens sees. Choose the framing (portrait, half body, full body) and the focal length.</li>
+  <li><strong>Στούντιο 3D</strong> (3D studio): walk around the set, see the stands and modifiers, and drag the lights.</li>
+  <li>Model: a full-body model with a realistic 3D-scanned head, or an 18% grey ball for pure light study.</li>
+</ul>
+
+<h2>What is simulated</h2>
+<div class="box">
+  <p style="margin:0">Light falls off with the inverse-square law. Softness depends on the apparent size of the light (modifier size ÷ distance). Colour temperature is shown against a daylight white balance (5500 K). Meter readings are approximate and meant for learning. Soft light is an approximation, not a full physical render.</p>
+</div>
+
+<h2>Good to know</h2>
+<ul>
+  <li>Works in any modern browser on a computer, tablet or phone. A computer gives the smoothest 3D.</li>
+  <li>Your last setup is remembered in this browser.</li>
+  <li>Head: 3D scan by Lee Perry-Smith, Infinite-Realities, licence <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+</ul>
+
+</div></main>
+<footer>Studio Light Lab · by Lambros Kazan · <a href="https://teiresias777.github.io/">More free apps</a></footer>
+</body>
+</html>

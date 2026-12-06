@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Light Lab</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet studio at night, a teacher standing beside the set
+   IDEA: the studio floor itself — model, stands, modifiers, a light meter in hand
+   PICTURE: the live 3D set fills the first screen; plan view of the floor beside it
+   COLOUR and TYPE: graphite studio dark, paper white, one gel-red accent; Barlow / Barlow Condensed
+   LAYOUT: set left, control desk right; stacks below 900px */
+:root{color-scheme:dark;--bg:#131417;--pan:#1c1e22;--pan2:#24272c;--line:#33363d;--ink:#eceae4;--mute:#a0a2a8;--acc:#ff5a3c;--paper:#f4f0e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px max(2vw,14px) 10px}
+.top h1{font-size:34px;letter-spacing:.01em}.top h1 i{font-style:normal;color:var(--acc)}
+.top p{margin:0;color:var(--mute);font-size:15px;flex:1 1 300px}
+.by{font-size:13px;color:var(--mute);margin-top:3px}
+.top{align-items:center}.lg{width:52px;height:52px;border-radius:12px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.lk{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}.lk a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.lk a:hover{border-color:var(--acc)}
+.ver{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
+</style>
+<header class="top">
+  <img class="lg" src="logo.svg" alt="" width="52" height="52"><div><h1>Studio Light <i>Lab</i></h1><div class="by">by Lambros Kazan</div></div>
+  <p>Στήσε έως 5 φώτα γύρω από το μοντέλο και δες σε πραγματικό χρόνο πώς αλλάζουν οι σκιές, η σκληρότητα και η έκθεση με την απόσταση και το μέγεθος κάθε φωτός.</p>
+  <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a><span class="ver" id="ver">v1.05</span></span>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:12px;padding:0 max(2vw,14px) 14px}
+.stage{position:relative;height:clamp(380px,66vh,780px);background:#0b0c0e;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.bar{position:absolute;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto}.bar.t{top:10px}.bar.b{bottom:10px;align-items:flex-end}
+.seg{display:flex;background:rgba(20,21,24,.82);border:1px solid var(--line);border-radius:8px;overflow:hidden;backdrop-filter:blur(6px)}
+.seg button{border:0;background:none;padding:0 12px;min-height:40px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--paper);color:#151515}
+.chip{background:rgba(20,21,24,.82);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;backdrop-filter:blur(6px);display:flex;align-items:center;gap:8px;min-height:40px}
+.chip select{background:transparent;border:0;font-size:16px;font-weight:600;padding:4px 0}
+.chip select option{background:#222;color:#eee}
+.meter{display:grid;gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
+.meter div{display:flex;gap:7px;align-items:center;white-space:nowrap}.meter .mh{font-size:13px;color:var(--mute)}.meter>div:not(.mh){display:grid;grid-template-columns:10px auto 5.6em auto 36px 36px}.meter .ws{color:var(--mute);font-size:13px}
+.meter button{min-width:36px;min-height:36px;border:1px solid var(--line);background:#2a2d33;border-radius:6px;cursor:pointer;font-size:17px;line-height:1}.meter button.ln{min-width:30px;padding:0 8px;font-size:14px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.err{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(340px,58vh,560px)}}
+@media(max-width:600px){.stage{height:auto;padding-top:min(112vw,540px)}.stage canvas,.err{height:min(112vw,540px);bottom:auto}.bar.b{position:static;padding:10px}.chip{font-size:13px}}
+</style>
+<main class="app">
+<section>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="3D στούντιο με μοντέλο και φώτα"></canvas>
+    <div class="err" id="err">Φόρτωση του 3D στούντιο…</div>
+    <div class="bar t">
+      <div class="seg" id="views">
+        <button data-v="cam" aria-pressed="true">Κάμερα</button><button data-v="free" aria-pressed="false">Στούντιο 3D</button>
+      </div>
+      <label class="chip">Κάδρο <select id="frame"><option value="p">Πορτρέτο</option><option value="h">Μέση</option><option value="f">Ολόσωμο</option></select></label>
+      <span class="chip" id="hint" hidden>Σύρε ένα φως για να το μετακινήσεις · με Shift αλλάζει το ύψος</span>
+      <label class="chip">Φακός <select id="lens"><option value="35">35mm</option><option value="50">50mm</option><option value="85" selected>85mm</option><option value="135">135mm</option></select></label>
+    </div>
+    <div class="bar b">
+      <div class="chip meter" id="meter"></div>
+      <label class="chip">Διάφραγμα <select id="fst"></select></label>
+      <label class="chip"><input type="checkbox" id="auto" checked> Αυτόματο από το κύριο φως</label>
+    </div>
+  </div>
+
+<style>
+.read{margin-top:12px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h2{font-size:22px;margin-bottom:8px}
+.now p{margin:0 0 8px;max-width:70ch}.now b{color:var(--paper)}
+.now .warn{color:#ffb39f}
+#pinfo p{margin:0 0 8px}#pinfo h3{font-size:19px;margin:10px 0 4px;color:var(--acc)}
+@media(max-width:700px){.read{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="read">
+    <div class="card now" aria-live="polite"><h2>Τι βλέπεις τώρα</h2><div id="now"></div></div>
+    <div class="card" id="pinfo"><h2>Διάλεξε ένα setup</h2><p>Στην καρτέλα «Setups» θα βρεις έτοιμα στησίματα. Το καθένα εξηγεί πού μπαίνουν τα φώτα και γιατί.</p></div>
+  </div>
+</section>
+
+<style>
+.desk{background:var(--pan);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;min-height:46px;cursor:pointer;font-family:'Barlow Condensed';font-size:19px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.pane{padding:14px 16px;display:none}.pane.on{display:block}
+.pre{display:grid;gap:8px}
+.pre button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--pan2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
+.pre button svg{width:76px;height:76px;flex:none;background:#121316;border-radius:6px}.pre button b{display:block;font-size:16px;color:var(--ink)}.pre button span{font-size:14px;color:var(--mute)}
+.pre button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.cnt{display:flex;gap:6px;margin:4px 0 12px;align-items:center;flex-wrap:wrap}
+.cnt button,.ltab button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;font-weight:600}
+.cnt button[aria-pressed=true]{background:var(--paper);color:#151515}
+.ltab{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ltab button{display:flex;align-items:center;gap:6px;padding:0 12px}
+.ltab button[aria-pressed=true]{border-color:var(--ink);background:#30333a}
+.ltab button.off{opacity:.45}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.row select,.fld select{background:var(--pan2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;font-size:16px;flex:1}
+.rg{display:block;margin-bottom:8px}
+.rg span{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+.rg span b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:30px}
+input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-align:middle}
+.fld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+.fld label{font-size:14px;color:var(--mute);display:grid;gap:3px}
+.lbl{font-size:14px;color:var(--mute);margin:12px 0 4px}
+.lesson{border-top:1px solid var(--line);padding:12px 0}
+.lesson:first-child{border:0;padding-top:0}
+.lesson h3{font-size:20px;margin-bottom:4px}.lesson p{margin:0 0 8px;font-size:15px}
+.lesson .acts{display:flex;gap:6px;flex-wrap:wrap}
+.lesson .acts button{background:var(--pan2);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;font-size:14px}
+.lesson .acts button:hover{border-color:var(--acc)}
+.map{border-top:1px solid var(--line);padding:12px 16px 14px;margin-top:auto}
+.map h2{font-size:18px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}.map h2 span{font:400 13px Barlow;color:var(--mute)}
+.mapc{position:relative;height:280px}
+.mapc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;border-radius:8px;background:#141518}
+</style>
+<aside class="desk">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="pre" aria-selected="true">Setups</button>
+    <button role="tab" data-tab="lit" aria-selected="false">Φώτα</button>
+    <button role="tab" data-tab="les" aria-selected="false">Μάθημα</button>
+  </div>
+  <div class="pane on" id="pane-pre"><div class="pre" id="pre"></div></div>
+  <div class="pane" id="pane-lit">
+    <div class="cnt" id="cnt"><span class="lbl" style="margin:0 6px 0 0">Πλήθος φώτων</span></div>
+    <div class="ltab" id="ltab"></div>
+    <div id="lp"></div>
+    <div class="lbl">Σκηνή</div>
+    <div class="fld">
+      <label>Μοντέλο<select id="model"><option value="head">Ολόσωμο μοντέλο</option><option value="ball">Γκρι σφαίρα</option></select></label>
+      <label>Επιδερμίδα<select id="skin"></select></label>
+      <label>Φόντο<select id="bg"></select></label>
+      <label>Ανάκλαση χώρου<select id="amb"><option value="0">Καμία (μαύρο στούντιο)</option><option value="0.04">Λίγη</option><option value="0.12">Μέτρια</option><option value="0.3">Πολλή (λευκοί τοίχοι)</option></select></label>
+    </div>
+    <label class="row" style="font-size:15px"><input type="checkbox" id="gear"> Εξοπλισμός ορατός και στην προβολή «Κάμερα»</label>
+  </div>
+  <div class="pane" id="pane-les"><div id="les"></div></div>
+  <div class="map"><h2>Κάτοψη <span>σύρε τα φώτα με το δάχτυλο ή το ποντίκι</span></h2><div class="mapc"><canvas id="map" aria-label="Κάτοψη στούντιο"></canvas></div></div>
+</aside>
+</main>
+
+<style>
+.foot{padding:4px max(2vw,14px) 24px;color:var(--mute);font-size:13px;max-width:110ch}
+</style>
+<footer class="foot" id="foot">Εκπαιδευτική προσομοίωση: η ένταση ακολουθεί τον νόμο του αντιστρόφου τετραγώνου και η μαλακότητα το φαινόμενο μέγεθος της πηγής (μέγεθος ÷ απόσταση). Οι ενδείξεις φωτόμετρου είναι προσεγγιστικές (ISO 100, 1/125, flash με ρύθμιση 1/1 έως 1/128). Κεφάλι: 3D σάρωση Lee Perry-Smith, Infinite-Realities, άδεια <a href="https://creativecommons.org/licenses/by/3.0/" style="color:inherit">CC BY 3.0</a>. by Lambros Kazan.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lights/RectAreaLightUniformsLib.js"></script>
+<script>
+{
+const VER='1.05',BUILD='20261206.1850';
+const $=s=>document.querySelector(s),D2R=Math.PI/180;
+$('#ver').textContent='v'+VER+' · build '+BUILD;
+$('#foot').append(' · Studio Light Lab v'+VER+' (build '+BUILD+')');
+const COL=['#ff5a3c','#f2c14e','#5ec8e5','#9be37c','#c792ea'];
+const MODS={
+ bare:{n:'Γυμνή λάμπα',shape:'disc',min:6,max:12,eff:-0.5,ang:80,pen:.2},
+ refl:{n:'Ανακλαστήρας',shape:'disc',min:15,max:30,eff:.5,ang:35,pen:.35},
+ fres:{n:'Fresnel / σποτ',shape:'disc',min:10,max:25,eff:1,ang:14,pen:.25},
+ dish:{n:'Beauty dish',shape:'dish',min:40,max:70,eff:-.3,ang:50,pen:.6},
+ soft:{n:'Softbox',shape:'rect',min:40,max:180,eff:-1,ang:70,pen:.9},
+ strip:{n:'Stripbox',shape:'strip',min:60,max:180,eff:-1.2,ang:70,pen:.9},
+ octa:{n:'Octabox',shape:'oct',min:60,max:200,eff:-1,ang:70,pen:.9},
+ umb:{n:'Ομπρέλα',shape:'umb',min:80,max:180,eff:-.7,ang:80,pen:.95}};
+const SKINS=[['Φυσική','#ffffff'],['Πιο σκούρα','#9a7462'],['Πιο ανοιχτή','#fff1ea'],['Γκρι 18% (μελέτη)','#777777',1]];
+const BGS=[['Λευκό','#f3f3f3'],['Γκρι','#8b8d90'],['Σκούρο γκρι','#3a3b3e'],['Μαύρο','#141415'],['Μπλε','#2d4a68']];
+const FST=[1.4,1.8,2,2.2,2.5,2.8,3.2,3.5,4,4.5,5,5.6,6.3,7.1,8,9,10,11,13,14,16,18,20,22];
+const L0=o=>Object.assign({on:true,mod:'soft',size:90,dist:1.5,az:40,el:30,feather:0,power:0,temp:5500,tgt:'m'},o);
+const PAD=[{},{mod:'umb',size:105,az:-40,el:5,dist:2.5,power:-.5},{mod:'strip',size:120,az:165,el:50,dist:1.2,power:-1},{mod:'soft',az:150,el:-5,dist:1.6,power:-.4,tgt:'b'},{mod:'soft',az:-150,el:-5,dist:1.6,power:-.4,tgt:'b'}];
+const RAT=[100,200,400,600,1000],r3=x=>Math.round(x*3)/3,clp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const toFl=L=>{const p=L.power;L.ws=p<=0?400:p<=.585?600:1000;L.lvl=clp(r3(p-Math.log2(L.ws/400)),-7,0);delete L.power;return L};
+const pw=L=>Math.log2(L.ws/400)+L.lvl;
+function frac(l){const s=-l,n=Math.ceil(s-1e-6),p=n-s;return '1/'+2**n+(p>.05?' +'+p.toFixed(1):'')}
+const pad=a=>PAD.map((d,i)=>toFl(L0(Object.assign({},d,a[i]||{}))));
+
+const PRESETS=[
+{id:'white',n:'Pure white background',s:'High key · 3 φώτα · καθαρό λευκό φόντο',bg:0,L:[{mod:'octa',size:150,dist:1.8,az:0,el:22},{mod:'soft',size:90,az:150,el:-5,dist:1.6,power:-.4,tgt:'b'},{mod:'soft',size:90,az:-150,el:-5,dist:1.6,power:-.4,tgt:'b'}],
+ t:`<p>Το κλασικό στήσιμο για e-shop, headshots και καταλόγους: το φόντο βγαίνει καθαρό λευκό χωρίς επεξεργασία.</p><h3>Πώς στήνεται</h3><p>Ένα μεγάλο octabox μπροστά και λίγο ψηλά φωτίζει το μοντέλο. Δύο softbox πίσω από το μοντέλο, ένα σε κάθε πλευρά, κοιτάνε <b>μόνο το φόντο</b>.</p><h3>Το μυστικό</h3><p>Το φόντο πρέπει να μετράει περίπου <b>+1 έως +1,5 EV</b> πάνω από το κύριο φως. Με λιγότερο βγαίνει γκρι. Με πολύ περισσότερο, το φως ανακλάται πίσω στο μοντέλο και «τρώει» τις άκρες των μαλλιών και του προσώπου. Κράτα το μοντέλο τουλάχιστον 2 μ. μπροστά από το φόντο.</p>`},
+{id:'black',n:'Pure black background',s:'Low key · 2 φώτα · μαύρο φόντο',bg:3,L:[{mod:'strip',size:120,az:60,el:20,dist:1},{mod:'strip',size:120,az:-140,el:15,dist:1.3,power:-.5}],
+ t:`<p>Το μοντέλο «βγαίνει» από το σκοτάδι. Δραματικό για πορτρέτα, μουσικούς και προϊόντα.</p><h3>Πώς στήνεται</h3><p>Ένα stripbox <b>κοντά</b> στο μοντέλο, στο πλάι. Ένα δεύτερο από πίσω δίνει περίγραμμα, ώστε τα μαλλιά να μη χάνονται στο μαύρο.</p><h3>Το μυστικό</h3><p>Νόμος αντιστρόφου τετραγώνου: όταν το φως είναι στο 1 μ. από το μοντέλο και το φόντο στα 3,5 μ. από το φως, το φόντο δέχεται περίπου 12 φορές λιγότερο φως (≈ −3,6 EV). Έτσι γίνεται μαύρο ακόμη κι αν είναι γκρι χαρτί.</p>`},
+{id:'rem',n:'Rembrandt',s:'Κλασικό πορτρέτο · τρίγωνο φωτός',bg:1,L:[{mod:'soft',size:90,dist:1.3,az:45,el:35},{mod:'umb',size:105,az:-35,el:5,dist:2.8,power:.3}],
+ t:`<p>Πήρε το όνομά του από τον ζωγράφο. Η σκιά της μύτης ενώνεται με τη σκιά του μάγουλου και αφήνει ένα <b>μικρό φωτεινό τρίγωνο</b> κάτω από το μάτι της σκιασμένης πλευράς.</p><h3>Πώς στήνεται</h3><p>Κύριο φως περίπου 45° στο πλάι και 30 έως 40° ψηλότερα από τα μάτια. Ένα ασθενέστερο fill από την άλλη πλευρά ανοίγει τις σκιές.</p><h3>Τι να προσέξεις</h3><p>Αν το τρίγωνο χαθεί, το φως είναι πολύ στο πλάι ή πολύ ψηλά. Αν το τρίγωνο ανοίξει πάνω στο μάγουλο, έχεις περάσει σε loop. Δοκίμασε την οριζόντια γωνία από 40° έως 55°.</p>`},
+{id:'loop',n:'Loop',s:'Το πιο «ασφαλές» πορτρέτο · 3 φώτα',bg:1,L:[{mod:'octa',size:120,dist:1.5,az:30,el:28},{mod:'soft',size:90,az:-45,el:0,dist:2.5,power:-.5},{mod:'strip',size:120,az:170,el:50,dist:1.2,power:-1}],
+ t:`<p>Η σκιά της μύτης κάνει ένα μικρό «loop» προς τη γωνία του στόματος, χωρίς να ενώνεται με τη σκιά του μάγουλου. Ταιριάζει σχεδόν σε κάθε πρόσωπο.</p><h3>Πώς στήνεται</h3><p>Κύριο φως 25 έως 35° στο πλάι, λίγο πάνω από τα μάτια. Fill από την άλλη πλευρά με αναλογία περίπου 4:1. Ένα hair light από πίσω και ψηλά ξεχωρίζει τα μαλλιά από το φόντο.</p>`},
+{id:'butterfly',n:'Butterfly / Paramount',s:'Beauty · σκιά πεταλούδα κάτω από τη μύτη',bg:1,L:[{mod:'dish',size:55,dist:1.1,az:0,el:40},{mod:'soft',size:60,az:0,el:-30,dist:1,power:-2},{mod:'refl',size:18,az:180,el:-30,dist:.9,power:-1,tgt:'b'}],
+ t:`<p>Το Hollywood φως των παλιών studios. Το φως έρχεται κατευθείαν από μπροστά και ψηλά. Κάτω από τη μύτη σχηματίζεται συμμετρική σκιά σαν πεταλούδα και τα ζυγωματικά τονίζονται.</p><h3>Πώς στήνεται</h3><p>Beauty dish πάνω από την κάμερα, 35 έως 45° ψηλά. Ένα αδύναμο φως ή ανακλαστήρας από κάτω ανοίγει τη σκιά στον λαιμό. Ένα μικρό φως πίσω από το μοντέλο φωτίζει το φόντο με ένα «φωτοστέφανο».</p>`},
+{id:'clam',n:'Clamshell',s:'Beauty · ελάχιστες σκιές, λαμπερά μάτια',bg:1,L:[{mod:'octa',size:120,dist:1.2,az:0,el:35},{mod:'strip',size:120,az:0,el:-25,dist:.9,power:-1.5}],
+ t:`<p>Δύο φώτα σαν όστρακο: ένα από πάνω και ένα από κάτω, με την κάμερα ανάμεσά τους. Δίνει πολύ λείο δέρμα και διπλά catchlights στα μάτια.</p><h3>Πώς στήνεται</h3><p>Μεγάλο octabox ψηλά μπροστά. Από κάτω, 1 έως 2 EV ασθενέστερο, ένα stripbox ή ανακλαστήρας. Η κάμερα φωτογραφίζει από το κενό ανάμεσα.</p>`},
+{id:'split',n:'Split',s:'Μισό φως / μισό σκιά',bg:3,L:[{mod:'strip',size:120,az:90,el:10,dist:1}],
+ t:`<p>Το φως στις 90° χωρίζει το πρόσωπο στη μέση: η μία πλευρά φωτεινή, η άλλη σε σκιά. Δείχνει δύναμη, μυστήριο, ένταση.</p><h3>Τι να προσέξεις</h3><p>Γύρνα λίγο το μοντέλο ή το φως (80 έως 100°) μέχρι η γραμμή να πέφτει ακριβώς στη μύτη. Χωρίς fill η σκιασμένη πλευρά μένει μαύρη. Πρόσθεσε δεύτερο φως αν θέλεις λεπτομέρεια.</p>`},
+{id:'rim',n:'Rim / κόντρα',s:'Περίγραμμα από πίσω · δράση, sport',bg:3,L:[{mod:'dish',size:55,az:25,el:25,dist:1.4,power:-.3},{mod:'strip',size:120,az:135,el:15,dist:1.4,power:.3},{mod:'strip',size:120,az:-135,el:15,dist:1.4,power:.3}],
+ t:`<p>Δύο stripbox πίσω και στα πλάγια σχεδιάζουν μια φωτεινή γραμμή στο περίγραμμα του προσώπου και των ώμων. Ένα κύριο φως μπροστά δίνει πληροφορία στο πρόσωπο.</p><h3>Τι να προσέξεις</h3><p>Τα rim lights συνήθως χρειάζονται ίδια ή περισσότερη ισχύ από το κύριο, γιατί φωτίζουν την επιφάνεια σε πολύ πλάγια γωνία. Πρόσεξε να μη χτυπάνε τον φακό (flare). Δες τα στην προβολή «Κάμερα».</p>`},
+{id:'noir',n:'Film noir',s:'Σκληρό φως · σκληρές σκιές',bg:2,L:[{mod:'fres',size:15,az:55,el:40,dist:3.5,power:1.5,temp:4300},{mod:'fres',size:15,az:150,el:-10,dist:1.5,power:-1,temp:3200,tgt:'b',feather:0}],
+ t:`<p>Ένα μικρό, μακρινό φως (fresnel) δίνει σκιές με κοφτές άκρες, όπως στο σινεμά των '40s. Ένα δεύτερο σποτ κάνει μια «λίμνη» φωτός στο φόντο.</p><h3>Το μάθημα</h3><p>Μικρή πηγή και μεγάλη απόσταση σημαίνουν πολύ μικρό φαινόμενο μέγεθος, άρα σκληρό φως. Η ζεστή θερμοκρασία (3200 έως 4300K) δίνει ατμόσφαιρα tungsten.</p>`},
+{id:'window',n:'Φως παραθύρου',s:'Μαλακό, φυσικό · 1 φως',bg:1,L:[{mod:'soft',size:180,az:85,el:5,dist:1.6}],
+ t:`<p>Ένα πολύ μεγάλο softbox στο πλάι μιμείται ένα παράθυρο με συννεφιά. Η μετάβαση από φως σε σκιά γίνεται απαλή και σταδιακή.</p><h3>Δοκίμασε</h3><p>Άλλαξε το «Ανάκλαση χώρου» σε «Πολλή». Είναι σαν να έχεις λευκούς τοίχους που ανοίγουν τη σκιασμένη πλευρά χωρίς δεύτερο φως.</p>`},
+{id:'corp',n:'Corporate headshot',s:'4 φώτα · key, fill, hair, φόντο',bg:1,L:[{mod:'octa',size:120,az:35,el:25,dist:1.4},{mod:'umb',size:105,az:-40,el:5,dist:2.5,power:-.4},{mod:'strip',size:120,az:160,el:55,dist:1.2,power:-.7},{mod:'refl',size:18,az:180,el:-35,dist:.9,power:-.5,tgt:'b'}],
+ t:`<p>Το «εργοστασιακό» στήσιμο για επαγγελματικά πορτρέτα: καθαρό, κολακευτικό, επαναλήψιμο.</p><h3>Ο ρόλος κάθε φωτός</h3><p><b>1 Key</b>: σχήμα και διάθεση. <b>2 Fill</b>: πόσο σκοτεινές θα είναι οι σκιές (αναλογία). <b>3 Hair</b>: ξεχωρίζει το κεφάλι από το φόντο. <b>4 Background</b>: διαβάθμιση φωτός πίσω από το κεφάλι.</p><p>Σβήσε ένα ένα τα φώτα από την καρτέλα «Φώτα» για να δεις τι προσφέρει το καθένα.</p>`},
+{id:'gel',n:'Χρώμα: ζεστό & κρύο',s:'Δημιουργικό · θερμοκρασίες χρώματος',bg:3,L:[{mod:'soft',size:90,az:30,el:25,dist:1.4,power:-.5},{mod:'strip',size:120,az:120,el:10,dist:1.3,power:.3,temp:2900},{mod:'strip',size:120,az:-120,el:10,dist:1.3,power:.3,temp:10000}],
+ t:`<p>Ουδέτερο κύριο φως (5500K) και δύο rim lights: ένα πορτοκαλί (tungsten 2900K) και ένα μπλε (10000K). Η αντίθεση ζεστού και κρύου είναι κλασική στο σινεμά.</p><h3>Το μάθημα</h3><p>Η κάμερα εδώ είναι ρυθμισμένη σε λευκή ισορροπία ημέρας (5500K). Ό,τι είναι χαμηλότερο φαίνεται πορτοκαλί, ό,τι είναι υψηλότερο μπλε.</p>`}];
+
+/* ---------- state ---------- */
+let st=null;
+const def=()=>({v:6,count:3,sel:0,model:'head',frame:'p',skin:0,bg:1,lens:85,fst:5.6,auto:true,view:'cam',gear:false,amb:0.04,pre:'loop',lights:pad(PRESETS[3].L)});
+try{const s=JSON.parse(localStorage.getItem('sll-1'));if(s&&s.v===6&&s.lights&&s.lights.length===5)st=s}catch(e){}
+if(!st)st=def();
+let sv;const save=()=>{clearTimeout(sv);sv=setTimeout(()=>{try{localStorage.setItem('sll-1',JSON.stringify(st))}catch(e){}},300)};
+
+/* ---------- maths ---------- */
+const T={x:0,y:1.62,z:0},BG={x:0,y:1.4,z:-2.5};
+function lpos(L){const t=L.az*D2R,f=L.el*D2R;return{x:T.x+L.dist*Math.sin(t)*Math.cos(f),y:Math.max(.25,T.y+L.dist*Math.sin(f)),z:T.z+L.dist*Math.cos(t)*Math.cos(f)}}
+const dst=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+function dims(L){const S=L.size/100,sh=MODS[L.mod].shape;return sh==='rect'?[S*.75,S]:sh==='strip'?[S*.25,S]:sh==='oct'?[S*.91,S*.91]:[S*.886,S*.886]}
+function reading(L){const d=dst(lpos(L),L.tgt==='b'?BG:T);return 8*Math.sqrt(2**(pw(L)+MODS[L.mod].eff)/(d*d))}
+function apparent(L){const[w,h]=dims(L);return Math.sqrt(w*h)/dst(lpos(L),L.tgt==='b'?BG:T)}
+const ev=(a,b)=>2*Math.log2(a/b);
+function fmtF(N){let s=2*Math.log2(N),f=Math.floor(s+1e-6),t=Math.round((s-f)*10);if(t===10){f++;t=0}const nm=['1','1.4','2','2.8','4','5.6','8','11','16','22','32','45','64'][f];return nm?'f/'+nm+(t?' +0.'+t:''):(N<1?'< f/1':'> f/64')}
+const nearF=N=>FST.reduce((a,b)=>Math.abs(Math.log(b/N))<Math.abs(Math.log(a/N))?b:a);
+function act(){return st.lights.map((L,i)=>({L,i})).filter(o=>o.i<st.count&&o.L.on)}
+function keyLight(){const m=act().filter(o=>o.L.tgt==='m');if(!m.length)return null;return m.reduce((a,b)=>reading(b.L)>reading(a.L)?b:a)}
+function setReading(L,N){const d=dst(lpos(L),L.tgt==='b'?BG:T);L.lvl=clp(r3(Math.log2((N/8)**2*d*d)-MODS[L.mod].eff-Math.log2(L.ws/400)),-7,0)}
+
+/* ---------- 3D ---------- */
+let scanOk=false,R,S,camC,camE,camF,ctr,rigs=[],hemi,mats={},groups={},needs=true,envDirty=false,cubeCam;
+const dirty=()=>{needs=true};const envUp=dirty;
+function kraw(k){const t=k/100;let r,g,b;if(t<=66){r=255;g=99.47*Math.log(t)-161.12;b=t<=19?0:138.52*Math.log(t-10)-305.04}else{r=329.7*Math.pow(t-60,-.1332);g=288.12*Math.pow(t-60,-.0755);b=255}return[r,g,b].map(v=>(Math.min(255,Math.max(0,v))/255)**2.2)}
+const REF=kraw(5500);
+function kcol(k){const c=kraw(k).map((v,i)=>v/REF[i]),l=.2126*c[0]+.7152*c[1]+.0722*c[2];return new THREE.Color(c[0]/l,c[1]/l,c[2]/l)}
+const FR={p:[.52,1.56,1.6],h:[1.05,1.27,1.45],f:[2.1,.98,1.3]};
+const camDist=()=>FR[st.frame][0]/2/Math.tan(Math.atan(12/st.lens));
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const g=(a,b,w)=>Math.exp(-(((a-b)/w)**2));
+const sst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function headPos(x,y,z){
+ const ax=Math.abs(x);let tp=y<-.15?1-.3*Math.min(1,(-y-.15)/.85):1;
+ let px=x*.076*tp,py=y*.112,pz=z*(z<0?.1:.094);
+ if(y<-.35&&z<0)pz*=1-.35*Math.min(1,(-y-.35)/.65);
+ const w=sst(.15,.6,z);let d=0;
+ const band=sst(-.47,-.4,y)*(1-sst(.12,.3,y));
+ d+=(.006+.022*sst(.25,-.38,y))*band*g(x,0,.08+.07*sst(-.2,-.42,y));
+ d-=.014*g(ax,.36,.15)*g(y,.07,.12);
+ d+=.007*g(y,.25,.07)*g(ax,.3,.28);
+ d+=.006*g(ax,.5,.14)*g(y,-.18,.16);
+ d+=.008*g(x,0,.2)*g(y,-.57,.05)+.007*g(x,0,.19)*g(y,-.69,.05)-.004*g(x,0,.3)*g(y,-.78,.04);
+ d+=.011*g(x,0,.24)*g(y,-.88,.07)+.003*g(y,.55,.25);
+ return new THREE.Vector3(px,py,pz+d*w)}
+function mesh(geo,mat,cs=true){const m=new THREE.Mesh(geo,mat);m.castShadow=cs;m.receiveShadow=true;return m}
+function build(){
+ R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ R.physicallyCorrectLights=true;R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+ R.shadowMap.enabled=true;R.shadowMap.type=THREE.VSMShadowMap;
+ THREE.RectAreaLightUniformsLib.init();
+ S=new THREE.Scene();S.background=new THREE.Color(0x0a0b0d);
+ camC=new THREE.PerspectiveCamera(16,1,.05,60);camE=new THREE.PerspectiveCamera(4.5,1,.05,60);camF=new THREE.PerspectiveCamera(45,1,.05,80);
+ camF.position.set(3.8,2.8,4.4);
+ ctr=new THREE.OrbitControls(camF,$('#cv'));ctr.target.set(0,1.2,-.5);ctr.update();ctr.addEventListener('change',dirty);
+ hemi=new THREE.HemisphereLight(0xffffff,0x555555,0);S.add(hemi);
+ const std=(c,r)=>new THREE.MeshStandardMaterial({color:lin(c),roughness:r});
+ mats.skin=new THREE.MeshStandardMaterial({color:lin('#c08a6b'),roughness:.5});
+ mats.bg=std('#8b8d90',.95);mats.cloth=std('#2a2c31',.85);mats.dark=std('#151618',.55);mats.dark.side=THREE.DoubleSide;
+ const floor=mesh(new THREE.PlaneGeometry(40,40),std('#2e2f33',.9));floor.rotation.x=-Math.PI/2;S.add(floor);
+ const bd=mesh(new THREE.PlaneGeometry(6,4.6),mats.bg);bd.position.set(0,2.3,-2.5);S.add(bd);
+ const sweep=mesh(new THREE.PlaneGeometry(6,3.3),mats.bg);sweep.rotation.x=-Math.PI/2;sweep.position.set(0,.003,-.85);S.add(sweep);
+ // body (world coordinates)
+ const H=new THREE.Group(),FB=new THREE.Group();FB.position.set(T.x,T.y,T.z);H.add(FB);groups.fb=FB;
+ const cubeRT=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType});cubeCam=new THREE.CubeCamera(.03,40,cubeRT);cubeCam.position.set(0,T.y,.14);S.add(cubeCam);mats.env=cubeRT.texture;
+ const sph=new THREE.SphereGeometry(1,48,36);
+ mats.body=new THREE.MeshStandardMaterial({color:lin('#c1998c'),roughness:.55});
+ mats.pants=std('#22252c',.9);mats.shoe=std('#0d0d0e',.35);mats.cloth.side=THREE.DoubleSide;
+ const V=a=>new THREE.Vector3(...a);
+ const seg=(a,b,r1,r2,mat)=>{const A=V(a),B=V(b),m=mesh(new THREE.CylinderGeometry(r2,r1,A.distanceTo(B),36,1,true),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.sub(A).normalize());H.add(m)};
+ const ell=(p,sc,mat)=>{const m=mesh(sph,mat);m.position.set(...p);m.scale.set(...sc);H.add(m)};
+ function loft(sec,cz,n,seg_,sub){const pos=[],idx=[];let rows=0;
+  for(let q=0;q<sec.length-1;q++)for(let k=0;k<(q===sec.length-2?sub+1:sub);k++){const t=k/sub,u=t*t*(3-2*t),a=sec[q],b=sec[q+1],y=a[0]+(b[0]-a[0])*t,rx=a[1]+(b[1]-a[1])*u,rz=a[2]+(b[2]-a[2])*u;
+   for(let i=0;i<=seg_;i++){const th=i/seg_*Math.PI*2,c=Math.cos(th),si=Math.sin(th);pos.push(rx*Math.sign(c)*Math.abs(c)**(2/n),y,cz+rz*Math.sign(si)*Math.abs(si)**(2/n))}rows++}
+  for(let r=0;r<rows-1;r++)for(let i=0;i<seg_;i++){const a=r*(seg_+1)+i,b=a+seg_+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gm.setIndex(idx);gm.computeVertexNormals();return gm}
+ H.add(mesh(loft([[.9,.165,.108],[.98,.158,.1],[1.06,.148,.094],[1.15,.156,.104],[1.25,.172,.114],[1.33,.183,.118],[1.40,.205,.12],[1.43,.2,.112],[1.455,.188,.1],[1.47,.15,.09],[1.485,.112,.083],[1.502,.09,.078]],-.035,2.4,72,5),mats.cloth));
+ ell([0,.92,-.035],[.172,.115,.113],mats.pants);
+ [-1,1].forEach(s=>{
+  const sh=[s*.195,1.385,-.035],el=[s*.235,1.12,-.035],wr=[s*.245,.87,0],hp=[s*.09,.9,-.03],kn=[s*.1,.5,-.015],an=[s*.1,.09,-.03];
+  ell(sh,[.056,.056,.056],mats.cloth);seg(sh,[s*.216,1.255,-.035],.056,.052,mats.cloth);
+  seg([s*.216,1.28,-.035],el,.047,.041,mats.body);ell(el,[.041,.041,.041],mats.body);seg(el,wr,.041,.028,mats.body);ell(wr,[.028,.028,.028],mats.body);
+  ell([s*.25,.79,.01],[.022,.085,.046],mats.body);
+  ell(hp,[.09,.09,.09],mats.pants);seg(hp,kn,.088,.06,mats.pants);ell(kn,[.06,.06,.06],mats.pants);seg(kn,an,.058,.043,mats.pants);ell(an,[.043,.043,.043],mats.pants);
+  ell([s*.1,.045,.035],[.052,.045,.13],mats.shoe)});
+ // fallback head (used only if the 3D scan cannot load)
+ const geo=new THREE.SphereGeometry(1,192,144),p=geo.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();const q=headPos(v.x,v.y,v.z);p.setXYZ(i,q.x,q.y,q.z)}
+ geo.computeVertexNormals();FB.add(mesh(geo,mats.body));
+ [-1,1].forEach(s=>{const e=mesh(sph,mats.body);e.scale.set(.012,.03,.02);e.position.set(s*.08,0,-.008);FB.add(e);
+  const q=headPos(s*.35,.07,Math.sqrt(1-.35*.35-.07*.07));
+  const eye=mesh(sph,new THREE.MeshPhysicalMaterial({color:lin('#e9e4dc'),roughness:.12,clearcoat:1,envMap:mats.env,envMapIntensity:.4}),false);eye.scale.setScalar(.013);eye.position.set(q.x,q.y,q.z-.0085);FB.add(eye);
+  const ir=mesh(sph,new THREE.MeshPhysicalMaterial({color:lin('#5a3d27'),roughness:.1,clearcoat:1,envMap:mats.env,envMapIntensity:.4}),false);ir.scale.setScalar(.0049);ir.position.set(q.x,q.y,q.z+.0033);FB.add(ir)});
+ const neck=mesh(new THREE.CylinderGeometry(.056,.064,.2,40),mats.body);neck.position.set(0,-.14,-.015);FB.add(neck);
+ S.add(H);groups.head=H;
+ loadScan(H);
+ const B=new THREE.Group();B.position.set(T.x,T.y,T.z);
+ const ball=mesh(new THREE.SphereGeometry(.11,96,72),new THREE.MeshStandardMaterial({color:lin('#777777'),roughness:.55}));B.add(ball);
+ const pole=mesh(new THREE.CylinderGeometry(.012,.012,T.y-.11,12),mats.dark);pole.position.y=-(T.y-.11)/2-.11;B.add(pole);
+ S.add(B);groups.ball=B;
+ for(let i=0;i<5;i++){
+  const spot=new THREE.SpotLight(0xffffff,0,0,.6,.8,2);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0003;spot.shadow.blurSamples=16;spot.shadow.camera.near=.1;spot.shadow.camera.far=14;
+  S.add(spot,spot.target);
+  const rect=new THREE.RectAreaLight(0xffffff,0,1,1);S.add(rect);
+  const gear=new THREE.Group(),hd=new THREE.Group(),st_=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,8),mats.dark);gear.add(hd,st_);S.add(gear);
+  rigs.push({spot,rect,gear,hd,st:st_,key:'',face:new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false,side:THREE.DoubleSide})});
+ }
+}
+function loadScan(H){
+ const dec=(b,T)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer)};
+ fetch('head.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(J=>{
+  const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(dec(J.p,Float32Array),3));gm.setAttribute('normal',new THREE.BufferAttribute(dec(J.n,Float32Array),3));gm.setAttribute('uv',new THREE.BufferAttribute(dec(J.uv,Float32Array),2));gm.setIndex(new THREE.BufferAttribute(dec(J.i,J.it===5125?Uint32Array:Uint16Array),1));
+  const tl=new THREE.TextureLoader(),map=tl.load('head-color.jpg',envUp),nm=tl.load('head-normal.jpg',envUp);
+  map.encoding=THREE.sRGBEncoding;map.anisotropy=8;mats.headMap=map;
+  mats.head=new THREE.MeshStandardMaterial({map,normalMap:nm,normalScale:new THREE.Vector2(.7,.7),roughness:.5});
+  const m=mesh(gm,mats.head),w=new THREE.Group();w.add(m);w.scale.setScalar(.046);w.position.set(0,1.546,0);
+  H.add(w);groups.scan=w;scanOk=true;apply()}).catch(e=>console.warn('scan',e));
+}
+function gearShape(r,L){
+ const key=L.mod+L.size;if(r.key===key)return;r.key=key;
+ while(r.hd.children.length)r.hd.remove(r.hd.children[0]);
+ const[w,h]=dims(L),sh=MODS[L.mod].shape,D=L.size/100,F=r.face,K=mats.dark,add=(m,z)=>{m.position.z=z;r.hd.add(m);return m};
+ const cone=(a,b,l,n)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(a,b,l,n,1,true),K);c.rotation.x=Math.PI/2;return c};
+ if(sh==='rect'||sh==='strip'){add(new THREE.Mesh(new THREE.BoxGeometry(w+.03,h+.03,.3),K),-.16);add(new THREE.Mesh(new THREE.PlaneGeometry(w,h),F),0)}
+ else if(sh==='oct'){add(cone(D/2,.09,.45,8),-.225);const c=add(new THREE.Mesh(new THREE.CircleGeometry(D/2,8),F),0);c.rotation.z=Math.PI/8}
+ else if(sh==='umb'){add(cone(D/2,.02,.32,16),-.16);add(new THREE.Mesh(new THREE.CircleGeometry(D/2,16),F),.0)}
+ else if(sh==='dish'){add(cone(D/2,.08,.16,32),-.08);add(new THREE.Mesh(new THREE.CircleGeometry(D/2*.95,32),F),-.13);add(new THREE.Mesh(new THREE.CircleGeometry(.07,24),K),.0)}
+ else{add(cone(D/2,.05,.16,24),-.08);add(new THREE.Mesh(new THREE.CircleGeometry(D/2*.8,24),F),-.1)}
+ add(new THREE.Mesh(new THREE.BoxGeometry(.12,.12,.28),K),-.45);
+}
+function apply(){
+ const n=st.count;
+ if(st.auto){const k=keyLight();if(k)st.fst=nearF(reading(k.L))}
+ if(R){
+  groups.head.visible=st.model!=='ball';groups.ball.visible=st.model==='ball';groups.fb.visible=st.model==='mq'||!scanOk;if(groups.scan)groups.scan.visible=st.model==='head';
+  const sk=SKINS[st.skin],gray=!!sk[2],tint=lin(sk[1]);mats.body.color.copy(gray?lin('#777777'):lin('#c1998c').multiply(tint));
+  if(mats.head){const want=gray?null:mats.headMap;if(mats.head.map!==want){mats.head.map=want;mats.head.needsUpdate=true}mats.head.color.copy(gray?lin('#777777'):tint)}
+  mats.bg.color.copy(lin(BGS[st.bg][1]));
+  hemi.intensity=st.amb*Math.PI*1.2;
+  R.toneMappingExposure=.6*(8/st.fst)**2;
+  rigs.forEach((r,i)=>{
+   const L=st.lights[i],m=MODS[L.mod],on=i<n&&L.on,p=lpos(L),tg=L.tgt==='b'?BG:T;
+   const pv=new THREE.Vector3(p.x,p.y,p.z),dir=new THREE.Vector3(tg.x-p.x,tg.y-p.y,tg.z-p.z),d=dir.length();
+   dir.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),L.feather*D2R);
+   const aim=pv.clone().addScaledVector(dir,d),[w,h]=dims(L),a=Math.sqrt(w*h)/d;
+   const frac=Math.min(.35,Math.max(0,(a-.06)/.5)),I=Math.PI*2**(pw(L)+m.eff),c=kcol(L.temp);
+   r.spot.visible=r.rect.visible=on;
+   r.spot.color.copy(c);r.rect.color.copy(c);
+   r.spot.intensity=on?I*(1-frac):0;r.rect.intensity=on?I*frac/(w*h):0;
+   r.spot.position.copy(pv);r.spot.target.position.copy(aim);r.spot.target.updateMatrixWorld();
+   r.spot.angle=Math.min(m.ang,80)*D2R;r.spot.penumbra=m.pen;
+   r.spot.shadow.radius=2+a*28;r.spot.shadow.focus=Math.min(1,Math.atan((st.frame==='p'?.8:1.8)/d)/r.spot.angle);
+   r.rect.position.copy(pv);r.rect.width=w;r.rect.height=h;r.rect.lookAt(aim);
+   r.gear.visible=(st.gear||st.view==='free')&&i<n;gearShape(r,L);
+   r.face.color.copy(c).multiplyScalar(on?12:.08);
+   r.hd.position.copy(pv);r.hd.lookAt(aim);
+   r.st.position.set(p.x,p.y/2,p.z-.0);r.st.scale.y=Math.max(.01,p.y);
+  });
+  const[fh,ly,cy]=FR[st.frame];camC.fov=2*Math.atan(12/st.lens)/D2R;camC.position.set(0,cy,camDist());camC.lookAt(0,ly,0);camC.updateProjectionMatrix();
+  camE.position.set(0,T.y,1);camE.lookAt(0,T.y,0);
+  ctr.enabled=st.view==='free';envUp();
+ }
+ ui();save();
+}
+
+/* ---------- UI ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#fst').innerHTML=FST.map(f=>`<option value="${f}">f/${f}</option>`).join('');
+$('#skin').innerHTML=SKINS.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+$('#bg').innerHTML=BGS.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+function thumb(p){const Ls=pad(p.L).slice(0,p.L.length);let o=`<line x1="-2.5" y1="-2.5" x2="2.5" y2="-2.5" stroke="${BGS[p.bg][1]}" stroke-width=".22"/><circle r="1.6" fill="none" stroke="#26282d" stroke-width=".04"/><path d="M0 1.95l-.36.62h.72z" fill="#cfcbc2"/><circle r=".3" fill="#c1998c"/>`;
+ Ls.forEach((L,i)=>{const q=lpos(L),tg=L.tgt==='b'?BG:T,a=Math.atan2(tg.z-q.z,tg.x-q.x),[w]=dims(L),h=Math.max(.22,w/2),px=-Math.sin(a)*h,pz=Math.cos(a)*h;
+  o+=`<line x1="${q.x}" y1="${q.z}" x2="${tg.x}" y2="${tg.z}" stroke="${COL[i]}" stroke-width=".06" stroke-dasharray=".14 .12" opacity=".8"/><line x1="${q.x-px}" y1="${q.z-pz}" x2="${q.x+px}" y2="${q.z+pz}" stroke="${COL[i]}" stroke-width=".32" stroke-linecap="round"/>`});
+ return `<svg viewBox="-2.8 -2.8 5.6 5.6" aria-hidden="true">${o}</svg>`}
+$('#pre').innerHTML=PRESETS.map(p=>`<button data-p="${p.id}" aria-pressed="false">${thumb(p)}<span><b>${p.n}</b><span>${p.s}</span></span></button>`).join('');
+const ws=v=>Math.round(400*2**v);
+const fmtv=(k,v)=>k==='dist'?(+v).toFixed(2)+' m':k==='size'?v+' cm':k==='lvl'?frac(v):k==='temp'?v+' K':v+'°';
+function lightPanel(){
+ const L=st.lights[st.sel],m=MODS[L.mod];
+ const rg=(k,l,a,b,s)=>`<label class="rg"><span>${l}<b id="o-${k}">${fmtv(k,L[k])}</b></span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${L[k]}"></label>`;
+ $('#lp').innerHTML=`<div class="row"><label style="font-size:15px;white-space:nowrap"><input type="checkbox" data-k="on" ${L.on?'checked':''}> Αναμμένο</label>
+ <select data-k="mod" aria-label="Διαμορφωτής">${Object.entries(MODS).map(([k,o])=>`<option value="${k}"${k===L.mod?' selected':''}>${o.n}</option>`).join('')}</select></div>
+ <div class="row"><select data-k="tgt" aria-label="Στόχος"><option value="m"${L.tgt==='m'?' selected':''}>Στόχος: μοντέλο</option><option value="b"${L.tgt==='b'?' selected':''}>Στόχος: φόντο</option></select></div>
+ ${rg('size','Μέγεθος διαμορφωτή',m.min,m.max,1)}${rg('dist','Απόσταση από τον στόχο',.4,5,.05)}${rg('az','Οριζόντια γωνία (0° = από την κάμερα)',-180,180,1)}${rg('el','Ύψος (γωνία από τα μάτια)',-40,80,1)}${rg('feather','Feather (στρίψιμο του φωτός)',-45,45,1)}<div class="row"><label style="font-size:15px;color:var(--mute);white-space:nowrap">Flash (μέγιστη ισχύς)</label><select data-k="ws" aria-label="Ισχύς flash">${RAT.map(w=>`<option value="${w}"${w===L.ws?' selected':''}>${w} Ws</option>`).join('')}</select></div>${rg('lvl','Ρύθμιση ισχύος (1/1 = πλήρης)',-7,0,1/3)}<p style="margin:-4px 0 10px;font-size:14px;color:var(--mute)">Αποδίδει περίπου ${Math.round(L.ws*2**L.lvl)} Ws. Κάθε βήμα είναι 1/3 στοπ, όπως στα πραγματικά φλας.</p>${rg('temp','Θερμοκρασία χρώματος',2700,10000,100)}`;
+}
+function ui(){
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
+ $('#lens').value=st.lens;$('#fst').value=st.fst;$('#auto').checked=st.auto;$('#fst').disabled=st.auto;
+ $('#model').value=st.model;$('#skin').value=st.skin;$('#bg').value=st.bg;$('#amb').value=st.amb;$('#gear').checked=st.gear;
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.pre));
+ $('#cnt').innerHTML='<span class="lbl" style="margin:0 6px 0 0">Πλήθος φώτων</span>'+[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-pressed="${n===st.count}">${n}</button>`).join('');
+ $('#ltab').innerHTML=st.lights.slice(0,st.count).map((L,i)=>`<button data-i="${i}" aria-pressed="${i===st.sel}" class="${L.on?'':'off'}"><span class="dot" style="background:${COL[i]}"></span>Flash ${i+1}</button>`).join('');
+ // meter
+ const k=keyLight(),rows=act().map(({L,i})=>`<div><span class="dot" style="background:${COL[i]}"></span><button class="ln" data-sel="${i}" title="Ρυθμίσεις flash ${i+1}">Flash ${i+1}</button><b>${fmtF(reading(L))}</b><span class="ws">${L.ws} Ws · ${frac(L.lvl)}${L.tgt==='b'?' · φόντο':''}</span><button class="pw" data-pw="${i}" data-d="-1" aria-label="Λιγότερη ένταση">−</button><button class="pw" data-pw="${i}" data-d="1" aria-label="Περισσότερη ένταση">+</button></div>`);
+ $('#meter').innerHTML=(rows.length?'<div class="mh">Ισχύς flash (βήμα 1/3 στοπ)</div>':'')+(rows.join('')||'<div>Όλα τα φώτα σβηστά</div>');
+ $('#frame').value=st.frame;$('#hint').hidden=st.view!=='free';
+ now(k);drawMap();
+}
+function pattern(L){const a=Math.abs(L.az),e=L.el;
+ if(e<-5)return['Φως από κάτω','Φωτισμός «τρόμου»: οι σκιές πέφτουν προς τα πάνω, κάτι που δεν βλέπουμε στη φύση.'];
+ if(a>110)return['Κόντρα / rim','Το φως έρχεται από πίσω και φωτίζει μόνο το περίγραμμα.'];
+ if(a>=65)return['Split','Το πρόσωπο χωρίζεται στη μέση σε φως και σκιά.'];
+ if(a>=38)return['Rembrandt',e>=15?'Ψάξε το μικρό τρίγωνο φωτός κάτω από το μάτι της σκιασμένης πλευράς.':'Ανέβασε το φως πάνω από τα μάτια για να σχηματιστεί το τρίγωνο.'];
+ if(a>=14)return['Loop','Η σκιά της μύτης γέρνει προς τη γωνία του στόματος.'];
+ return e>=20?['Butterfly','Συμμετρική σκιά κάτω από τη μύτη, τονισμένα ζυγωματικά.']:['Flat / μετωπικό','Πολύ λίγες σκιές. Το πρόσωπο φαίνεται πιο «επίπεδο».']}
+function soft(a){return a>.5?'πολύ μαλακό':a>.25?'μαλακό':a>.12?'μέτριο':'σκληρό'}
+function now(k){
+ const o=[];
+ if(!k){$('#now').innerHTML='<p>Κανένα φως δεν φωτίζει το μοντέλο. Άναψε ένα φως ή όρισε στόχο «μοντέλο».</p>';return}
+ const L=k.L,[pn,pt]=pattern(L),a=apparent(L),Nk=reading(L);
+ o.push(`<p><b>Κύριο φως: Flash ${k.i+1} (${MODS[L.mod].n}, ${L.size} cm στα ${L.dist.toFixed(2)} m).</b> Σχήμα φωτισμού: <b>${pn}</b>. ${pt}</p>`);
+ o.push(`<p>Φαινόμενο μέγεθος ${a.toFixed(2)} (μέγεθος ÷ απόσταση), άρα φως <b>${soft(a)}</b>. ${a>.25?'Οι σκιές έχουν απαλές άκρες. Μάκρυνε το φως ή μίκρυνε τον διαμορφωτή για πιο σκληρό αποτέλεσμα.':'Οι σκιές έχουν κοφτές άκρες. Φέρε το φως πιο κοντά ή χρησιμοποίησε μεγαλύτερο διαμορφωτή για πιο μαλακό.'}</p>`);
+ const fills=act().filter(x=>x.L.tgt==='m'&&x.i!==k.i&&Math.abs(x.L.az)<110&&(Math.sign(x.L.az)!==Math.sign(L.az)||Math.abs(L.az)<14||Math.abs(x.L.az)<14));
+ if(fills.length){const f=fills.reduce((a,b)=>reading(b.L)>reading(a.L)?b:a),d=ev(Nk,reading(f.L)),r=2**d+1;
+  o.push(`<p>Fill: Flash ${f.i+1}, ${d.toFixed(1)} EV κάτω από το κύριο. Αναλογία φωτισμού περίπου <b>${r.toFixed(r<10?1:0)}:1</b> (${r<2.5?'ήπιο, «εμπορικό»':r<5?'κλασικό πορτρέτο':'δραματικό'}).</p>`)}
+ else if(Math.abs(L.az)>=14)o.push(`<p>Δεν υπάρχει fill: η σκιασμένη πλευρά μένει ${st.amb>0.1?'λίγο ανοιχτή από την ανάκλαση χώρου':'σκοτεινή'}.</p>`);
+ const bl=act().filter(x=>x.L.tgt==='b');
+ if(bl.length){const Nb=8*Math.sqrt(bl.reduce((s,x)=>s+(reading(x.L)/8)**2,0)),d=ev(Nb,Nk);
+  o.push(`<p>Φόντο: ${fmtF(Nb)}, δηλαδή <b>${d>=0?'+':''}${d.toFixed(1)} EV</b> σε σχέση με το κύριο. ${st.bg===0?(d>=1&&d<=1.8?'Ιδανικό για pure white.':d<1?'Θα βγει ανοιχτό γκρι. Ανέβασε την ισχύ του φόντου.':'<span class="warn">Υπερβολικό: το φως θα «σκάσει» στις άκρες του μοντέλου.</span>'):''}</p>`)}
+ else if(st.bg===0)o.push(`<p>Λευκό φόντο χωρίς δικό του φως: θα βγει <b>γκρι</b>, γιατί είναι πιο μακριά από το φως απ' ό,τι το μοντέλο (νόμος αντιστρόφου τετραγώνου).</p>`);
+ const x=ev(st.fst,Nk);
+ if(!st.auto&&Math.abs(x)>.4)o.push(`<p class="warn">Η κάμερα στο f/${st.fst} ενώ το κύριο φως μετράει ${fmtF(Nk)}: ${x>0?'υποέκθεση':'υπερέκθεση'} κατά ${Math.abs(x).toFixed(1)} EV.</p>`);
+ $('#now').innerHTML=o.join('');
+}
+function presetInfo(p){$('#pinfo').innerHTML=`<h2>${esc(p.n)}</h2>${p.t}`}
+function loadPreset(id){const p=PRESETS.find(x=>x.id===id);st.pre=id;st.count=p.L.length;st.lights=pad(p.L);st.bg=p.bg;st.sel=0;st.auto=true;presetInfo(p);lightPanel();apply()}
+
+/* lessons */
+const LS=[
+{h:'1. Μέγεθος + απόσταση = μαλακό ή σκληρό',p:'Δεν μετράει το πόσο μεγάλος είναι ο διαμορφωτής, αλλά πόσο μεγάλος «φαίνεται» από το μοντέλο. Το ίδιο softbox των 90 cm δίνει μαλακό φως στα 0,8 μ. και σχεδόν σκληρό στα 3 μ. Κοίτα τις άκρες της σκιάς της μύτης.',
+ a:[['Softbox 90 στα 3 m',()=>one({dist:3})],['Softbox 90 στα 0,8 m',()=>one({dist:.8})],['Γυμνή λάμπα στο 1,5 m',()=>one({mod:'bare',size:8,dist:1.5})]]},
+{h:'2. Νόμος αντιστρόφου τετραγώνου',p:'Διπλάσια απόσταση σημαίνει 4 φορές λιγότερο φως (−2 EV). Με το διάφραγμα να ακολουθεί το μοντέλο, κοίτα το φόντο: όσο πιο κοντά είναι το φως στο μοντέλο, τόσο πιο σκοτεινό βγαίνει το φόντο.',
+ a:[['Φως κοντά (0,7 m)',()=>one({dist:.7},1)],['Φως μακριά (3,5 m)',()=>one({dist:3.5},1)]]},
+{h:'3. Αναλογία φωτισμού (key : fill)',p:'Η διαφορά σε EV ανάμεσα στο κύριο φως και στο fill καθορίζει πόσο σκοτεινή θα είναι η σκιά. 1 EV ≈ 3:1, 2 EV ≈ 5:1, 3 EV ≈ 9:1 (στο φωτεινό μέρος προστίθενται και τα δύο φώτα).',
+ a:[['Fill −1 EV',()=>ratio(1)],['Fill −2 EV',()=>ratio(2)],['Fill −3 EV',()=>ratio(3)]]},
+{h:'4. Feathering',p:'Το φως δεν χρειάζεται να «κοιτάει» το μοντέλο. Αν το στρίψεις ώστε το μοντέλο να φωτίζεται από την άκρη της δέσμης, παίρνεις πιο μαλακή μετάβαση και λιγότερο φως στο φόντο.',
+ a:[['Κατευθείαν (0°)',()=>one({feather:0,mod:'dish',size:55,dist:1.3})],['Feather 30°',()=>one({feather:30,mod:'dish',size:55,dist:1.3})]]},
+{h:'5. Catchlights στα μάτια',p:'Στη φωτογραφία, το σχήμα του διαμορφωτή καθρεφτίζεται στα μάτια: το octabox δίνει στρογγυλή αντανάκλαση, το softbox τετράγωνη, το stripbox μια γραμμή και το beauty dish δαχτυλίδι. Βάλε το κύριο φως λίγο πάνω από τα μάτια και στο πλάι, ώστε η αντανάκλαση να πέφτει στο πάνω μέρος της ίριδας (περίπου «στις 10 ή στις 2»). Το μοντέλο εδώ έχει κλειστά μάτια, οπότε αυτό το δοκιμάζεις στη δική σου λήψη.',
+ a:[]},
+{h:'6. Θέση του φωτός = σχήμα σκιάς',p:'Γύρνα το κύριο φως γύρω από το μοντέλο και δες πώς αλλάζει το σχήμα (pattern). Στο «Τι βλέπεις τώρα» γράφεται το όνομα κάθε φορά.',
+ a:[['0° Butterfly',()=>one({az:0,el:35})],['30° Loop',()=>one({az:30,el:25})],['45° Rembrandt',()=>one({az:45,el:35})],['90° Split',()=>one({az:90,el:10})],['135° Rim',()=>one({az:135,el:15})]]},
+{h:'7. Θερμοκρασία χρώματος',p:'Η κάμερα είναι σε λευκή ισορροπία ημέρας (5500K). Ένα φως tungsten (3200K) βγαίνει πορτοκαλί και ένα «σκιερό» φως (8000K και πάνω) μπλε.',
+ a:[['3200K',()=>one({temp:3200})],['5500K',()=>one({temp:5500})],['9000K',()=>one({temp:9000})]]},
+{h:'8. Φωτόμετρο και διάφραγμα',p:'Κάτω αριστερά στη σκηνή βλέπεις τι μετράει ένα φωτόμετρο προσπίπτοντος φωτός για κάθε φως (ISO 100). Ξεκλείδωσε το διάφραγμα και άλλαξέ το: f/ μικρότερο από τη μέτρηση σημαίνει υπερέκθεση, μεγαλύτερο σημαίνει υποέκθεση.',
+ a:[['Χειροκίνητο διάφραγμα',()=>{st.auto=false;apply()}],['Αυτόματο',()=>{st.auto=true;apply()}]]}];
+$('#les').innerHTML=LS.map((l,i)=>`<div class="lesson"><h3>${l.h}</h3><p>${l.p}</p><div class="acts">${l.a.map((a,j)=>`<button data-l="${i}-${j}">${a[0]}</button>`).join('')}</div></div>`).join('');
+function base(bg){if(st.pre!=='lesson'){st.pre='lesson';st.count=1;st.lights=pad([{mod:'soft',size:90,az:35,el:25,dist:1.5}]);st.bg=bg??1;st.view='cam'}st.auto=true;st.sel=0}
+function one(o,bg){base(bg);if(bg!=null)st.bg=bg;Object.assign(st.lights[0],o,{on:true});if(st.view==='eyes'&&!o.mod)st.view='cam';lightPanel();apply()}
+function eyes(o){base();st.model='mq';Object.assign(st.lights[0],{az:30,el:25,dist:1.3},o);st.view='eyes';lightPanel();apply()}
+function ratio(d){base();st.count=Math.max(2,st.count);const k=st.lights[0];Object.assign(k,{on:true,tgt:'m'});if(Math.abs(k.az)<20)k.az=40;
+ Object.assign(st.lights[1],{on:true,mod:'umb',size:105,az:-Math.sign(k.az)*40,el:5,dist:2.5,tgt:'m',feather:0});setReading(st.lights[1],reading(k)/2**(d/2));st.sel=1;lightPanel();apply()}
+
+/* events */
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadPreset(b.dataset.p)});
+$('#les').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[i,j]=b.dataset.l.split('-');LS[i].a[j][1]()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+b.dataset.tab))}));
+$('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.v;if(st.view==='eyes'&&st.model==='head')st.model='mq';apply()}});
+$('#frame').addEventListener('change',e=>{st.frame=e.target.value;if(st.view==='eyes')st.view='cam';apply()});
+$('#meter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sel){st.sel=+b.dataset.sel;document.querySelector('[data-tab=lit]').click();lightPanel();ui();return}const L=st.lights[+b.dataset.pw];L.lvl=clp(r3(L.lvl+(+b.dataset.d)/3),-7,0);st.sel=+b.dataset.pw;lightPanel();apply()});
+$('#lens').addEventListener('change',e=>{st.lens=+e.target.value;if(st.view==='eyes')st.view='cam';apply()});
+$('#fst').addEventListener('change',e=>{st.fst=+e.target.value;apply()});
+$('#auto').addEventListener('change',e=>{st.auto=e.target.checked;apply()});
+['model','skin','bg','amb'].forEach(k=>$('#'+k).addEventListener('change',e=>{st[k]=k==='model'?e.target.value:+e.target.value;apply()}));
+$('#gear').addEventListener('change',e=>{st.gear=e.target.checked;apply()});
+$('#cnt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.count=+b.dataset.n;for(let i=0;i<st.count;i++)st.lights[i].on=true;if(st.sel>=st.count)st.sel=st.count-1;lightPanel();apply()});
+$('#ltab').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sel=+b.dataset.i;lightPanel();ui()});
+$('#lp').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||e.target.type!=='range')return;const L=st.lights[st.sel];L[k]=+e.target.value;$('#o-'+k).textContent=fmtv(k,L[k]);apply()});
+$('#lp').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const L=st.lights[st.sel];
+ if(k==='on')L.on=e.target.checked;else if(k==='tgt')L.tgt=e.target.value;else if(k==='ws')L.ws=+e.target.value;else if(k==='mod'){L.mod=e.target.value;const m=MODS[L.mod];L.size=Math.min(m.max,Math.max(m.min,L.size))}else return;lightPanel();apply()});
+
+/* plan view */
+const mc=$('#map'),mx=mc.getContext('2d');let MW=0,MH=0,drag=-1;
+const mScale=()=>Math.min(MW,MH)/2/4.3,mC=()=>({x:MW/2,y:MH*.52});
+function drawMap(){
+ if(!MW)return;const s=mScale(),c=mC(),P=(x,z)=>[c.x+x*s,c.y+z*s];
+ mx.clearRect(0,0,MW,MH);mx.lineWidth=1;mx.strokeStyle='#2a2c31';
+ for(let r=1;r<=4;r++){mx.beginPath();mx.arc(c.x,c.y,r*s,0,7);mx.stroke()}
+ mx.fillStyle='#6f7178';mx.font='12px Barlow';for(let r=1;r<=4;r++)mx.fillText(r+' m',c.x+r*s*.71+3,c.y-r*s*.71);
+ mx.strokeStyle=BGS[st.bg][1];mx.lineWidth=4;mx.beginPath();mx.moveTo(...P(-3,-2.5));mx.lineTo(...P(3,-2.5));mx.stroke();
+ mx.fillStyle='#a0a2a8';mx.fillText('φόντο',P(-2.9,-2.5)[0],P(0,-2.5)[1]+16);
+ const cz=Math.min(3.9,camDist()),[kx,ky]=P(0,cz);mx.fillStyle='#eceae4';mx.beginPath();mx.moveTo(kx,ky-8);mx.lineTo(kx-8,ky+7);mx.lineTo(kx+8,ky+7);mx.fill();mx.fillText('κάμερα',kx+11,ky+5);
+ mx.fillStyle='#c08a6b';mx.beginPath();mx.arc(c.x,c.y,7,0,7);mx.fill();mx.fillStyle='#eceae4';mx.beginPath();mx.arc(c.x,c.y+7,2.5,0,7);mx.fill();
+ st.lights.forEach((L,i)=>{if(i>=st.count)return;const p=lpos(L),[x,y]=P(p.x,p.z),tg=L.tgt==='b'?BG:T,an=Math.atan2(tg.z-p.z,tg.x-p.x)+L.feather*D2R*-1,[w]=dims(L),hl=Math.max(5,w*s/2);
+  mx.globalAlpha=L.on?1:.35;mx.strokeStyle=COL[i];mx.lineWidth=1;mx.setLineDash([3,4]);mx.beginPath();mx.moveTo(x,y);mx.lineTo(...P(tg.x,tg.z));mx.stroke();mx.setLineDash([]);
+  mx.lineWidth=5;mx.beginPath();mx.moveTo(x-Math.sin(an)*hl,y+Math.cos(an)*hl);mx.lineTo(x+Math.sin(an)*hl,y-Math.cos(an)*hl);mx.stroke();
+  mx.fillStyle=COL[i];mx.beginPath();mx.arc(x-Math.cos(an)*7,y-Math.sin(an)*7,i===st.sel?9:7,0,7);mx.fill();
+  mx.fillStyle='#111';mx.font='600 11px Barlow';mx.fillText(i+1,x-Math.cos(an)*7-3,y-Math.sin(an)*7+4);mx.font='12px Barlow';mx.globalAlpha=1});
+}
+new ResizeObserver(()=>{const r=mc.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);MW=r.width;MH=r.height;mc.width=MW*d;mc.height=MH*d;mx.setTransform(d,0,0,d,0,0);drawMap()}).observe(mc);
+function mpt(e){const r=mc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+mc.addEventListener('pointerdown',e=>{const q=mpt(e),s=mScale(),c=mC();let best=-1,bd=26;
+ st.lights.forEach((L,i)=>{if(i>=st.count)return;const p=lpos(L),dd=Math.hypot(c.x+p.x*s-q.x,c.y+p.z*s-q.y);if(dd<bd){bd=dd;best=i}});
+ if(best>=0){drag=best;st.sel=best;mc.setPointerCapture(e.pointerId);lightPanel();ui()}});
+mc.addEventListener('pointermove',e=>{if(drag<0)return;const q=mpt(e),s=mScale(),c=mC(),x=(q.x-c.x)/s,z=(q.y-c.y)/s,L=st.lights[drag];
+ L.az=Math.round(Math.atan2(x,z)/D2R);L.dist=Math.round(Math.min(5,Math.max(.4,Math.hypot(x,z)/Math.max(.2,Math.cos(L.el*D2R))))*20)/20;lightPanel();apply()});
+mc.addEventListener('pointerup',()=>{drag=-1});
+
+/* boot */
+const stage=$('#stage');
+function size(){if(!R)return;const c=$('#cv'),w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);[camC,camE,camF].forEach(c=>{c.aspect=w/h;c.updateProjectionMatrix()});dirty()}
+function tick(){requestAnimationFrame(tick);if(!needs||!R)return;needs=false;
+ if(envDirty){envDirty=false;const vis=rigs.map(r=>r.gear.visible);rigs.forEach((r,i)=>{r.gear.visible=i<st.count;r.st.visible=false});const hv=groups.head.visible,bv=groups.ball.visible;groups.head.visible=groups.ball.visible=false;R.shadowMap.autoUpdate=false;cubeCam.update(R,S);R.shadowMap.autoUpdate=true;groups.head.visible=hv;groups.ball.visible=bv;rigs.forEach((r,i)=>{r.gear.visible=vis[i];r.st.visible=true})}
+R.render(S,st.view==='free'?camF:st.view==='eyes'?camE:camC)}
+try{if(!window.THREE)throw new Error('three');build();new ResizeObserver(size).observe($('#cv'));size();$('#err').style.display='none'}
+catch(e){R=null;const el=$('#err');el.style.display='grid';el.textContent='Το 3D δεν μπόρεσε να ξεκινήσει σε αυτή τη συσκευή (χρειάζεται WebGL). Η κάτοψη, το φωτόμετρο και τα μαθήματα λειτουργούν κανονικά.'}
+if(R)/* drag lights in the 3D studio view */
+{const cv=$('#cv'),ray=new THREE.Raycaster(),pl=new THREE.Plane(),hp=new THREE.Vector3(),nd=new THREE.Vector2();let dg=-1,y0=0,el0=0;
+ const ndc=e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)};
+ cv.addEventListener('pointerdown',e=>{if(!R||st.view!=='free')return;ndc(e);ray.setFromCamera(nd,camF);
+  const hit=ray.intersectObjects(rigs.filter((r,i)=>i<st.count).map(r=>r.gear),true)[0];if(!hit)return;
+  dg=rigs.findIndex(r=>{let o=hit.object;while(o){if(o===r.gear)return true;o=o.parent}return false});if(dg<0)return;
+  e.stopImmediatePropagation();e.preventDefault();ctr.enabled=false;cv.setPointerCapture(e.pointerId);st.sel=dg;y0=e.clientY;el0=st.lights[dg].el;pl.set(new THREE.Vector3(0,1,0),-lpos(st.lights[dg]).y);lightPanel();ui()},{capture:true});
+ cv.addEventListener('pointermove',e=>{if(dg<0)return;const L=st.lights[dg];
+  if(e.shiftKey){L.el=Math.round(Math.max(-40,Math.min(80,el0+(y0-e.clientY)*.4)))}
+  else{ndc(e);ray.setFromCamera(nd,camF);if(!ray.ray.intersectPlane(pl,hp))return;const x=hp.x-T.x,z=hp.z-T.z;L.az=Math.round(Math.atan2(x,z)/D2R);L.dist=Math.round(Math.min(5,Math.max(.4,Math.hypot(x,z)/Math.max(.2,Math.cos(L.el*D2R))))*20)/20}
+  lightPanel();apply()});
+ const up=()=>{if(dg<0)return;dg=-1;ctr.enabled=st.view==='free'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+const cp=PRESETS.find(p=>p.id===st.pre);if(cp)presetInfo(cp);
+lightPanel();apply();tick();
+}
+</script>
+</body>
+</html>
