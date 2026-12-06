@@ -19,6 +19,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.11 — build 20261206.2035 (6 Dec 2026)
+- The hover smile is now faint and natural: only a slight lift at the corners of the mouth.
+
 ### 1.10 — build 20261206.2015 (6 Dec 2026)
 - The model smiles when you hover over (or tab to) a link to the Photography 0→100 lessons.
 - Header: the version moved under the title; the "more free apps" link removed.
