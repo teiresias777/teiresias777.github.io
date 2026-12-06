@@ -4,6 +4,7 @@
 
 ### 6 Dec 2026
 - Added Foodfoto Cam to the catalog.
+- Foodfoto Cam now lives at www.foodfoto.gr/cam/; the catalog card links there and the old foodfoto-cam/ links redirect to it.
 
 ### 29 Nov 2026
 - New, more formal design: serif headings, small orange “by Lambros”, Buy me a coffee button in its original yellow, warm off-white background, numbered list of apps, dark mode.
@@ -14,6 +15,10 @@
 ## Foodfoto Cam
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.04 — build 20261206.0255 (6 Dec 2026)
+- **Background:** blur the background or replace the table with white marble, dark wood, slate, linen, white or black. The dish is found automatically on the phone; tap the plate if it picks the wrong area; plate-edge slider; soft shadow under the plate. Only the table changes, never the food.
+- The app moves to www.foodfoto.gr/cam/. The copy on this site is replaced by a redirect.
 
 ### 1.03 — build 20261206.0243 (6 Dec 2026)
 - App title is now www.foodfoto.gr, with "Foodfoto Cam · by Lambros Kazan" under it, so it is not confused with other sites of a similar name.
