@@ -20,6 +20,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.14 — build 20261206.2115 (6 Dec 2026)
+- Lesson numbers updated for the renumbered Photography 0→100 course (31, 34, 35, 53 and 95).
+
 ### 1.13 — build 20261206.2010 (6 Dec 2026)
 - Fixed a hard, blocky shadow patch at the corner of the mouth (and small jagged marks on the eyelid) with small, hard lights such as Film noir. The shadows now sit a little off the surface (normal bias), so the face no longer shadows itself in steps.
 
