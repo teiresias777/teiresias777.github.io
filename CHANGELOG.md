@@ -19,6 +19,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.06 — build 20261206.1905 (6 Dec 2026)
+- Setups now take much less space: one drop-down list, grouped (background, classic portraits, beauty, dramatic and creative, natural light). The floor-plan thumbnail appears next to the chosen setup only.
+
 ### 1.05 — build 20261206.1850 (6 Dec 2026)
 First release on this site.
 - New app logo (octabox, lit sphere and rim light), also used as the browser icon.
