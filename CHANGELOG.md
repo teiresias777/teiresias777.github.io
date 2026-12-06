@@ -2,11 +2,29 @@
 
 ## Home page
 
+### 6 Dec 2026
+- Added Foodfoto Cam to the catalog.
+
 ### 29 Nov 2026
 - New, more formal design: serif headings, small orange “by Lambros”, Buy me a coffee button in its original yellow, warm off-white background, numbered list of apps, dark mode.
 - Apps shown as cards in columns again.
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
+
+## Foodfoto Cam
+
+Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.01 — build 20261206.0210 (6 Dec 2026)
+First public release.
+
+- Five dish types, each with its best angle and shooting tips (pasta and salads 45°, pizza from above, burgers and drinks from the side, dish of the day).
+- Live camera with rule-of-thirds grid, plate ring and live indicators for angle, light and colour cast.
+- Falls back to the phone camera or gallery when live camera access is not available.
+- Photo check: light, colour cast and sharpness, with advice in Greek.
+- Auto fix for brightness, contrast, colour temperature and vividness, with sliders and a hold-to-compare "before" view. Never changes the food itself.
+- Export in 1:1, 4:3, 16:9 and 4:5, named after the dish; save or share.
+- Photos are processed on the phone; nothing is uploaded.
 
 ## Pocket Coach
 
