@@ -19,6 +19,10 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.10 — build 20261206.2015 (6 Dec 2026)
+- The model smiles when you hover over (or tab to) a link to the Photography 0→100 lessons.
+- Header: the version moved under the title; the "more free apps" link removed.
+
 ### 1.09 — build 20261206.1940 (6 Dec 2026)
 - The floor plan (Κάτοψη) moved to the top of the side panel, above the Setups / Lights / Lesson tabs.
 - The "Η θεωρία, στα μαθήματα" card (Photography 0→100) moved to the bottom of the side panel and is always visible.
