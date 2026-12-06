@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <img class="lg" src="logo.svg" alt="" width="52" height="52"><div><h1>Studio Light <i>Lab</i></h1><div class="by">by Lambros Kazan</div></div>
   <p>Στήσε έως 5 φώτα γύρω από το μοντέλο και δες σε πραγματικό χρόνο πώς αλλάζουν οι σκιές, η σκληρότητα και η έκθεση με την απόσταση και το μέγεθος κάθε φωτός.</p>
-  <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener">Μαθήματα: Photography 0→100</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a><span class="ver" id="ver">v1.07</span></span>
+  <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener">Μαθήματα: Photography 0→100</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a><span class="ver" id="ver">v1.08</span></span>
 </header>
 
 <style>
@@ -129,6 +129,7 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-ali
 .lesson .acts{display:flex;gap:6px;flex-wrap:wrap}
 .lesson .acts button{background:var(--pan2);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;font-size:14px}
 .lesson .acts button:hover{border-color:var(--acc)}
+.lnav{background:var(--pan2);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;font-size:14px;color:inherit}.lnav:disabled{opacity:.4;cursor:default}
 .map{border-top:1px solid var(--line);padding:12px 16px 14px}
 .map h2{font-size:18px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}.map h2 span{font:400 13px Barlow;color:var(--mute)}
 .mapc{position:relative;height:280px}
@@ -169,7 +170,7 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-ali
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lights/RectAreaLightUniformsLib.js"></script>
 <script>
 {
-const VER='1.07',BUILD='20261206.1910';
+const VER='1.08',BUILD='20261206.1920';
 const $=s=>document.querySelector(s),D2R=Math.PI/180;
 $('#ver').textContent='v'+VER+' · build '+BUILD;
 $('#foot').append(' · Studio Light Lab v'+VER+' (build '+BUILD+')');
@@ -450,24 +451,57 @@ function presetInfo(p){$('#pinfo').innerHTML=`<h2>${esc(p.n)}</h2>${p.t}`}
 function loadPreset(id){const p=PRESETS.find(x=>x.id===id);st.pre=id;st.count=p.L.length;st.lights=pad(p.L);st.bg=p.bg;st.sel=0;st.auto=true;presetInfo(p);lightPanel();apply()}
 
 /* lessons */
-const LS=[
-{h:'1. Μέγεθος + απόσταση = μαλακό ή σκληρό',p:'Δεν μετράει το πόσο μεγάλος είναι ο διαμορφωτής, αλλά πόσο μεγάλος «φαίνεται» από το μοντέλο. Το ίδιο softbox των 90 cm δίνει μαλακό φως στα 0,8 μ. και σχεδόν σκληρό στα 3 μ. Κοίτα τις άκρες της σκιάς της μύτης.',
- a:[['Softbox 90 στα 3 m',()=>one({dist:3})],['Softbox 90 στα 0,8 m',()=>one({dist:.8})],['Γυμνή λάμπα στο 1,5 m',()=>one({mod:'bare',size:8,dist:1.5})]]},
-{h:'2. Νόμος αντιστρόφου τετραγώνου',p:'Διπλάσια απόσταση σημαίνει 4 φορές λιγότερο φως (−2 EV). Με το διάφραγμα να ακολουθεί το μοντέλο, κοίτα το φόντο: όσο πιο κοντά είναι το φως στο μοντέλο, τόσο πιο σκοτεινό βγαίνει το φόντο.',
- a:[['Φως κοντά (0,7 m)',()=>one({dist:.7},1)],['Φως μακριά (3,5 m)',()=>one({dist:3.5},1)]]},
-{h:'3. Αναλογία φωτισμού (key : fill)',p:'Η διαφορά σε EV ανάμεσα στο κύριο φως και στο fill καθορίζει πόσο σκοτεινή θα είναι η σκιά. 1 EV ≈ 3:1, 2 EV ≈ 5:1, 3 EV ≈ 9:1 (στο φωτεινό μέρος προστίθενται και τα δύο φώτα).',
- a:[['Fill −1 EV',()=>ratio(1)],['Fill −2 EV',()=>ratio(2)],['Fill −3 EV',()=>ratio(3)]]},
-{h:'4. Feathering',p:'Το φως δεν χρειάζεται να «κοιτάει» το μοντέλο. Αν το στρίψεις ώστε το μοντέλο να φωτίζεται από την άκρη της δέσμης, παίρνεις πιο μαλακή μετάβαση και λιγότερο φως στο φόντο.',
- a:[['Κατευθείαν (0°)',()=>one({feather:0,mod:'dish',size:55,dist:1.3})],['Feather 30°',()=>one({feather:30,mod:'dish',size:55,dist:1.3})]]},
-{h:'5. Catchlights στα μάτια',p:'Στη φωτογραφία, το σχήμα του διαμορφωτή καθρεφτίζεται στα μάτια: το octabox δίνει στρογγυλή αντανάκλαση, το softbox τετράγωνη, το stripbox μια γραμμή και το beauty dish δαχτυλίδι. Βάλε το κύριο φως λίγο πάνω από τα μάτια και στο πλάι, ώστε η αντανάκλαση να πέφτει στο πάνω μέρος της ίριδας (περίπου «στις 10 ή στις 2»). Το μοντέλο εδώ έχει κλειστά μάτια, οπότε αυτό το δοκιμάζεις στη δική σου λήψη.',
- a:[]},
-{h:'6. Θέση του φωτός = σχήμα σκιάς',p:'Γύρνα το κύριο φως γύρω από το μοντέλο και δες πώς αλλάζει το σχήμα (pattern). Στο «Τι βλέπεις τώρα» γράφεται το όνομα κάθε φορά.',
- a:[['0° Butterfly',()=>one({az:0,el:35})],['30° Loop',()=>one({az:30,el:25})],['45° Rembrandt',()=>one({az:45,el:35})],['90° Split',()=>one({az:90,el:10})],['135° Rim',()=>one({az:135,el:15})]]},
-{h:'7. Θερμοκρασία χρώματος',p:'Η κάμερα είναι σε λευκή ισορροπία ημέρας (5500K). Ένα φως tungsten (3200K) βγαίνει πορτοκαλί και ένα «σκιερό» φως (8000K και πάνω) μπλε.',
- a:[['3200K',()=>one({temp:3200})],['5500K',()=>one({temp:5500})],['9000K',()=>one({temp:9000})]]},
-{h:'8. Φωτόμετρο και διάφραγμα',p:'Κάτω αριστερά στη σκηνή βλέπεις τι μετράει ένα φωτόμετρο προσπίπτοντος φωτός για κάθε φως (ISO 100). Ξεκλείδωσε το διάφραγμα και άλλαξέ το: f/ μικρότερο από τη μέτρηση σημαίνει υπερέκθεση, μεγαλύτερο σημαίνει υποέκθεση.',
- a:[['Χειροκίνητο διάφραγμα',()=>{st.auto=false;apply()}],['Αυτόματο',()=>{st.auto=true;apply()}]]}];
-$('#les').innerHTML=LS.map((l,i)=>`<div class="lesson"><h3>${l.h}</h3><p>${l.p}</p><div class="acts">${l.a.map((a,j)=>`<button data-l="${i}-${j}">${a[0]}</button>`).join('')}</div></div>`).join('')+`<div class="lesson"><h3>Η θεωρία, στα μαθήματα</h3><p>Όσα δοκιμάζεις εδώ εξηγούνται βήμα βήμα στο <b>Photography 0→100</b>, τον κύκλο μαθημάτων φωτογραφίας του Lambros Kazan:</p><ul style="margin:0 0 10px 18px;font-size:15px"><li>Μάθημα 35: σκληρό και μαλακό φως, κατεύθυνση</li><li>Μάθημα 39: modifiers και flash</li><li>Μάθημα 57: low key και high key</li><li>Μάθημα 98: το στούντιο, από ένα φως μέχρι πέντε</li></ul><p><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener" style="color:var(--ink)">Δες τα μαθήματα →</a></p></div>`;
+const LG=[
+['Τα βασικά του φωτός',[
+ {h:'Μέγεθος + απόσταση = μαλακό ή σκληρό',p:'Δεν μετράει το πόσο μεγάλος είναι ο διαμορφωτής, αλλά πόσο μεγάλος «φαίνεται» από το μοντέλο. Το ίδιο softbox των 90 cm δίνει μαλακό φως στα 0,8 μ. και σχεδόν σκληρό στα 3 μ. Κοίτα τις άκρες της σκιάς της μύτης.',
+ a:[['Softbox 90 στα 3 m',()=>one({dist:3})],['Softbox 90 στα 0,8 m',()=>one({dist:.8})],['Γυμνή λάμπα στο 1,5 m',()=>one({mod:'bare',size:8,dist:1.5})]],c:'35 και 98'},
+ {h:'Νόμος αντιστρόφου τετραγώνου',p:'Διπλάσια απόσταση σημαίνει 4 φορές λιγότερο φως (−2 EV). Με το διάφραγμα να ακολουθεί το μοντέλο, κοίτα το φόντο: όσο πιο κοντά είναι το φως στο μοντέλο, τόσο πιο σκοτεινό βγαίνει το φόντο.',
+ a:[['Φως κοντά (0,7 m)',()=>one({dist:.7},1)],['Φως μακριά (3,5 m)',()=>one({dist:3.5},1)]],c:'98'},
+ {h:'Το μέγεθος του διαμορφωτή',p:'Στην ίδια απόσταση, ένα μεγαλύτερο octabox «φαίνεται» μεγαλύτερο από το μοντέλο και τυλίγει περισσότερο το πρόσωπο. Η σκιά της μύτης και η μετάβαση στο μάγουλο γίνονται πιο απαλές. Για να μαλακώσεις το φως έχεις δύο δρόμους: μεγαλύτερο διαμορφωτή ή μικρότερη απόσταση.',c:'35 και 98',
+  a:[['Octabox 60 cm',()=>one({mod:'octa',size:60,dist:1.5})],['Octabox 120 cm',()=>one({mod:'octa',size:120,dist:1.5})],['Octabox 200 cm',()=>one({mod:'octa',size:200,dist:1.5})]]},
+ {h:'Το χρώμα του φόντου αλλάζει με την απόσταση',p:'Ένα γκρι φόντο μπορεί να βγει από ανοιχτό γκρι μέχρι σχεδόν μαύρο, χωρίς να αλλάξεις φόντο. Φέρε το φως πολύ κοντά στο μοντέλο: το φόντο, που είναι πιο μακριά, πέφτει πολλά stops πιο σκοτεινά. Πήγαινε το φως μακριά: μοντέλο και φόντο φωτίζονται σχεδόν το ίδιο.',c:'98',
+  a:[['Γκρι φόντο, φως στα 0,6 m',()=>one({dist:.6,az:40},1)],['Γκρι φόντο, φως στα 4 m',()=>one({dist:4,az:40},1)]]},
+ {h:'Δες το φως σε μια γκρι σφαίρα',p:'Οι φωτογράφοι μελετούν το φως πάνω σε μια απλή γκρι σφαίρα. Χωρίς μάτια, μαλλιά και χρώματα, βλέπεις καθαρά πού είναι το φωτεινότερο σημείο, πόσο απαλά περνάει το φως στη σκιά και πόσο σκοτεινή μένει η σκιά.',c:'35',
+  a:[['Γκρι σφαίρα',()=>{st.model='ball';if(st.view==='eyes')st.view='cam';apply()}],['Πίσω στο μοντέλο',()=>{st.model='head';if(st.view==='eyes')st.view='cam';apply()}]]}]],
+['Διαμορφωτές',[
+ {h:'Ο χαρακτήρας κάθε διαμορφωτή',p:'Ίδια θέση, ίδια απόσταση, άλλος διαμορφωτής. Η γυμνή λάμπα και το fresnel δίνουν κοφτές σκιές. Ο ανακλαστήρας είναι σκληρός και κατευθυνόμενος. Το beauty dish είναι ανάμεσα, καθαρό με λάμψη. Το softbox, το octabox και η ομπρέλα δίνουν μαλακό φως, με την ομπρέλα να σκορπίζει φως παντού.',c:'39 και 98',
+  a:[['Γυμνή λάμπα',()=>one({mod:'bare',size:8,dist:1.5})],['Fresnel',()=>one({mod:'fres',size:15,dist:1.5})],['Ανακλαστήρας',()=>one({mod:'refl',size:22,dist:1.5})],['Beauty dish',()=>one({mod:'dish',size:55,dist:1.5})],['Softbox 90',()=>one({mod:'soft',size:90,dist:1.5})],['Octabox 120',()=>one({mod:'octa',size:120,dist:1.5})],['Ομπρέλα 105',()=>one({mod:'umb',size:105,dist:1.5})]]},
+ {h:'Feathering',p:'Το φως δεν χρειάζεται να «κοιτάει» το μοντέλο. Αν το στρίψεις ώστε το μοντέλο να φωτίζεται από την άκρη της δέσμης, παίρνεις πιο μαλακή μετάβαση και λιγότερο φως στο φόντο.',
+ a:[['Κατευθείαν (0°)',()=>one({feather:0,mod:'dish',size:55,dist:1.3})],['Feather 30°',()=>one({feather:30,mod:'dish',size:55,dist:1.3})]],c:'39 και 98'},
+ {h:'Catchlights στα μάτια',p:'Στη φωτογραφία, το σχήμα του διαμορφωτή καθρεφτίζεται στα μάτια: το octabox δίνει στρογγυλή αντανάκλαση, το softbox τετράγωνη, το stripbox μια γραμμή και το beauty dish δαχτυλίδι. Βάλε το κύριο φως λίγο πάνω από τα μάτια και στο πλάι, ώστε η αντανάκλαση να πέφτει στο πάνω μέρος της ίριδας (περίπου «στις 10 ή στις 2»). Το μοντέλο εδώ έχει κλειστά μάτια, οπότε αυτό το δοκιμάζεις στη δική σου λήψη.',
+ a:[],c:'98'},
+ {h:'Stripbox: μια γραμμή φωτός',p:'Το stripbox είναι στενό και μακρύ. Από το πλάι σχεδιάζει μια καθαρή γραμμή φωτός στο πρόσωπο, και από πίσω το περίγραμμα του σώματος. Είναι το εργαλείο για rim light και για ολόσωμα πορτρέτα.',c:'98',
+  a:[['Strip στο πλάι (90°)',()=>one({mod:'strip',size:120,az:90,el:10,dist:1},3)],['Strip πίσω (140°)',()=>one({mod:'strip',size:120,az:140,el:15,dist:1.2},3)]]}]],
+['Κατεύθυνση και σχήματα',[
+ {h:'Θέση του φωτός = σχήμα σκιάς',p:'Γύρνα το κύριο φως γύρω από το μοντέλο και δες πώς αλλάζει το σχήμα (pattern). Στο «Τι βλέπεις τώρα» γράφεται το όνομα κάθε φορά.',
+ a:[['0° Butterfly',()=>one({az:0,el:35})],['30° Loop',()=>one({az:30,el:25})],['45° Rembrandt',()=>one({az:45,el:35})],['90° Split',()=>one({az:90,el:10})],['135° Rim',()=>one({az:135,el:15})]],c:'98'},
+ {h:'Το ύψος του φωτός',p:'Το ίδιο φως, στην ίδια οριζόντια γωνία, αλλάζει εντελώς χαρακτήρα με το ύψος. Από κάτω δίνει το «φως τρόμου», γιατί δεν υπάρχει στη φύση. Στο ύψος των ματιών ισιώνει το πρόσωπο. Λίγο πιο ψηλά από τα μάτια είναι το πιο φυσικό. Πολύ ψηλά βάζει τα μάτια σε σκιά, σαν ήλιος του μεσημεριού.',c:'35',
+  a:[['Από κάτω (−25°)',()=>one({az:30,el:-25})],['Στα μάτια (0°)',()=>one({az:30,el:0})],['Λίγο ψηλά (30°)',()=>one({az:30,el:30})],['Πολύ ψηλά (65°)',()=>one({az:30,el:65})]]},
+ {h:'Rim και κόντρα φως',p:'Όταν το φως περάσει πίσω από το μοντέλο, δεν φωτίζει πια το πρόσωπο αλλά το περίγραμμα. Στις 120–150° παίρνεις μια λεπτή φωτεινή γραμμή στο μάγουλο και στους ώμους. Στις 180° το φως είναι ακριβώς πίσω και φωτίζει μόνο τα μαλλιά. Σε σκοτεινό φόντο, το rim ξεχωρίζει το μοντέλο από το σκοτάδι.',c:'98',
+  a:[['120°',()=>one({mod:'strip',size:120,az:120,el:15,dist:1.3},3)],['150°',()=>one({mod:'strip',size:120,az:150,el:15,dist:1.3},3)],['180°',()=>one({mod:'strip',size:120,az:180,el:30,dist:1.3},3)]]}]],
+['Πολλά φώτα',[
+ {h:'Χτίσε ένα setup, ένα φως τη φορά',p:'Έτσι στήνεται κάθε στούντιο: πρώτα το key, που ορίζει τη διάθεση. Μετά το fill, που ανοίγει τις σκιές. Μετά ένα φως στα μαλλιά ή rim, που ξεχωρίζει το μοντέλο από το φόντο. Τέλος τα φώτα του φόντου. Πάτα τα κουμπιά με τη σειρά και κοίτα τι προσθέτει το καθένα. Αν ένα φως δεν βελτιώνει καθαρά την εικόνα, σβήσ\' το.',c:'98',
+  a:[['1 · Key',()=>steps(1)],['2 · + Fill',()=>steps(2)],['3 · + Μαλλιά / rim',()=>steps(3)],['4 · + Φόντο',()=>steps(4)],['5 · + Δεύτερο φως φόντου',()=>steps(5)]]},
+ {h:'Αναλογία φωτισμού (key : fill)',p:'Η διαφορά σε EV ανάμεσα στο κύριο φως και στο fill καθορίζει πόσο σκοτεινή θα είναι η σκιά. 1 EV ≈ 3:1, 2 EV ≈ 5:1, 3 EV ≈ 9:1 (στο φωτεινό μέρος προστίθενται και τα δύο φώτα).',
+ a:[['Fill −1 EV',()=>ratio(1)],['Fill −2 EV',()=>ratio(2)],['Fill −3 EV',()=>ratio(3)]],c:'98'},
+ {h:'Low key και high key',p:'Δύο κόσμοι με λίγα φώτα. Στο high key το φόντο φωτίζεται περίπου ένα stop πιο φωτεινά από το πρόσωπο και βγαίνει καθαρό λευκό. Στο low key το φως έρχεται κοντά και από το πλάι, και το φόντο μένει σκοτεινό γιατί δεν φτάνει φως σε αυτό.',c:'57 και 98',
+  a:[['High key (λευκό φόντο)',()=>loadPreset('white')],['Low key (μαύρο φόντο)',()=>loadPreset('black')]]}]],
+['Χρώμα και έκθεση',[
+ {h:'Θερμοκρασία χρώματος',p:'Η κάμερα είναι σε λευκή ισορροπία ημέρας (5500K). Ένα φως tungsten (3200K) βγαίνει πορτοκαλί και ένα «σκιερό» φως (8000K και πάνω) μπλε.',
+ a:[['3200K',()=>one({temp:3200})],['5500K',()=>one({temp:5500})],['9000K',()=>one({temp:9000})]],c:'38'},
+ {h:'Φωτόμετρο και διάφραγμα',p:'Κάτω αριστερά στη σκηνή βλέπεις τι μετράει ένα φωτόμετρο προσπίπτοντος φωτός για κάθε φως (ISO 100). Ξεκλείδωσε το διάφραγμα και άλλαξέ το: f/ μικρότερο από τη μέτρηση σημαίνει υπερέκθεση, μεγαλύτερο σημαίνει υποέκθεση.',
+ a:[['Χειροκίνητο διάφραγμα',()=>{st.auto=false;apply()}],['Αυτόματο',()=>{st.auto=true;apply()}]],c:'98'}]]];
+const LS=LG.flatMap(g=>g[1]);let curL=0;
+const COURSE='https://photography-pro-erf.pages.dev/el/';
+function lesHTML(){let n=0;
+ const opts=LG.map(([g,ls])=>`<optgroup label="${g}">${ls.map(l=>{const k=n++;return`<option value="${k}"${k===curL?' selected':''}>${k+1}. ${l.h}</option>`}).join('')}</optgroup>`).join('');
+ const l=LS[curL];
+ $('#les').innerHTML=`<label class="lbl" for="lessel" style="display:block;margin-top:0">Μάθημα (${LS.length} μαθήματα σε ${LG.length} ενότητες)</label><div class="pre"><select id="lessel">${opts}</select></div>
+ <div class="lesson" style="border:0;padding-top:14px"><h3>${curL+1}. ${l.h}</h3><p>${l.p}</p><div class="acts">${l.a.map((a,j)=>`<button data-l="${curL}-${j}">${a[0]}</button>`).join('')}</div>${l.c?`<p style="margin-top:10px;font-size:14px;color:var(--mute)">Η θεωρία: Photography 0→100, μάθημα ${l.c}.</p>`:''}</div>
+ <div class="acts" style="display:flex;gap:6px;justify-content:space-between;margin:6px 0 4px"><button class="lnav" data-nav="-1"${curL?'':' disabled'}>← Προηγούμενο</button><button class="lnav" data-nav="1"${curL<LS.length-1?'':' disabled'}>Επόμενο →</button></div>
+ <div class="lesson"><h3>Η θεωρία, στα μαθήματα</h3><p>Όσα δοκιμάζεις εδώ εξηγούνται βήμα βήμα στο <b>Photography 0→100</b>, τον κύκλο μαθημάτων φωτογραφίας του Lambros Kazan:</p><ul style="margin:0 0 10px 18px;font-size:15px"><li>Μάθημα 35: σκληρό και μαλακό φως, κατεύθυνση</li><li>Μάθημα 39: modifiers και flash</li><li>Μάθημα 57: low key και high key</li><li>Μάθημα 98: το στούντιο, από ένα φως μέχρι πέντε</li></ul><p><a href="${COURSE}" target="_blank" rel="noopener" style="color:var(--ink)">Δες τα μαθήματα →</a></p></div>`}
+lesHTML();
+function steps(n){st.pre='lesson';st.count=n;st.lights=pad([{mod:'octa',size:120,az:35,el:25,dist:1.4},{mod:'umb',size:105,az:-40,el:5,dist:2.5,power:-1.5},{mod:'strip',size:120,az:160,el:55,dist:1.2,power:-.7}]);st.bg=1;st.model=st.model==='ball'?'head':st.model;st.view='cam';st.auto=true;st.sel=n-1;lightPanel();apply()}
 function base(bg){if(st.pre!=='lesson'){st.pre='lesson';st.count=1;st.lights=pad([{mod:'soft',size:90,az:35,el:25,dist:1.5}]);st.bg=bg??1;st.view='cam'}st.auto=true;st.sel=0}
 function one(o,bg){base(bg);if(bg!=null)st.bg=bg;Object.assign(st.lights[0],o,{on:true});if(st.view==='eyes'&&!o.mod)st.view='cam';lightPanel();apply()}
 function eyes(o){base();st.model='mq';Object.assign(st.lights[0],{az:30,el:25,dist:1.3},o);st.view='eyes';lightPanel();apply()}
@@ -476,7 +510,8 @@ function ratio(d){base();st.count=Math.max(2,st.count);const k=st.lights[0];Obje
 
 /* events */
 $('#pre').addEventListener('change',e=>{if(e.target.id==='presel'&&e.target.value)loadPreset(e.target.value)});
-$('#les').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[i,j]=b.dataset.l.split('-');LS[i].a[j][1]()});
+$('#les').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.nav){curL=clp(curL+(+b.dataset.nav),0,LS.length-1);lesHTML();return}const[i,j]=b.dataset.l.split('-');LS[i].a[j][1]()});
+$('#les').addEventListener('change',e=>{if(e.target.id==='lessel'){curL=+e.target.value;lesHTML()}});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+b.dataset.tab))}));
 $('#views').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.view=b.dataset.v;if(st.view==='eyes'&&st.model==='head')st.model='mq';apply()}});
 $('#frame').addEventListener('change',e=>{st.frame=e.target.value;if(st.view==='eyes')st.view='cam';apply()});

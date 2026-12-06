@@ -19,6 +19,11 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.08 — build 20261206.1920 (6 Dec 2026)
+- Lessons tab: a grouped drop-down list (5 sections), one lesson at a time with Previous / Next.
+- Nine new lessons: modifier size, background tone by distance, the grey ball, the character of each modifier, the stripbox, light height, rim and back light, building a setup one light at a time, low key and high key. 17 lessons in all.
+- Each lesson names the matching Photography 0→100 lesson.
+
 ### 1.07 — build 20261206.1910 (6 Dec 2026)
 - Links to the Photography 0→100 course: in the header, and a new "Η θεωρία, στα μαθήματα" card at the end of the lessons tab (lessons 35, 39, 57 and 98).
 
