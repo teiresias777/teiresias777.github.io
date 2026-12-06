@@ -19,6 +19,10 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.09 — build 20261206.1940 (6 Dec 2026)
+- The floor plan (Κάτοψη) moved to the top of the side panel, above the Setups / Lights / Lesson tabs.
+- The "Η θεωρία, στα μαθήματα" card (Photography 0→100) moved to the bottom of the side panel and is always visible.
+
 ### 1.08 — build 20261206.1920 (6 Dec 2026)
 - Lessons tab: a grouped drop-down list (5 sections), one lesson at a time with Previous / Next.
 - Nine new lessons: modifier size, background tone by distance, the grey ball, the character of each modifier, the stripbox, light height, rim and back light, building a setup one light at a time, low key and high key. 17 lessons in all.
