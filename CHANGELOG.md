@@ -19,6 +19,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.07 — build 20261206.1910 (6 Dec 2026)
+- Links to the Photography 0→100 course: in the header, and a new "Η θεωρία, στα μαθήματα" card at the end of the lessons tab (lessons 35, 39, 57 and 98).
+
 ### 1.06 — build 20261206.1905 (6 Dec 2026)
 - Setups now take much less space: one drop-down list, grouped (background, classic portraits, beauty, dramatic and creative, natural light). The floor-plan thumbnail appears next to the chosen setup only.
 

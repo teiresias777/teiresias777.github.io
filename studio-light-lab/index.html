@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 <header class="top">
   <img class="lg" src="logo.svg" alt="" width="52" height="52"><div><h1>Studio Light <i>Lab</i></h1><div class="by">by Lambros Kazan</div></div>
   <p>Στήσε έως 5 φώτα γύρω από το μοντέλο και δες σε πραγματικό χρόνο πώς αλλάζουν οι σκιές, η σκληρότητα και η έκθεση με την απόσταση και το μέγεθος κάθε φωτός.</p>
-  <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a><span class="ver" id="ver">v1.06</span></span>
+  <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener">Μαθήματα: Photography 0→100</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a><span class="ver" id="ver">v1.07</span></span>
 </header>
 
 <style>
@@ -169,7 +169,7 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-ali
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/lights/RectAreaLightUniformsLib.js"></script>
 <script>
 {
-const VER='1.06',BUILD='20261206.1905';
+const VER='1.07',BUILD='20261206.1910';
 const $=s=>document.querySelector(s),D2R=Math.PI/180;
 $('#ver').textContent='v'+VER+' · build '+BUILD;
 $('#foot').append(' · Studio Light Lab v'+VER+' (build '+BUILD+')');
@@ -467,7 +467,7 @@ const LS=[
  a:[['3200K',()=>one({temp:3200})],['5500K',()=>one({temp:5500})],['9000K',()=>one({temp:9000})]]},
 {h:'8. Φωτόμετρο και διάφραγμα',p:'Κάτω αριστερά στη σκηνή βλέπεις τι μετράει ένα φωτόμετρο προσπίπτοντος φωτός για κάθε φως (ISO 100). Ξεκλείδωσε το διάφραγμα και άλλαξέ το: f/ μικρότερο από τη μέτρηση σημαίνει υπερέκθεση, μεγαλύτερο σημαίνει υποέκθεση.',
  a:[['Χειροκίνητο διάφραγμα',()=>{st.auto=false;apply()}],['Αυτόματο',()=>{st.auto=true;apply()}]]}];
-$('#les').innerHTML=LS.map((l,i)=>`<div class="lesson"><h3>${l.h}</h3><p>${l.p}</p><div class="acts">${l.a.map((a,j)=>`<button data-l="${i}-${j}">${a[0]}</button>`).join('')}</div></div>`).join('');
+$('#les').innerHTML=LS.map((l,i)=>`<div class="lesson"><h3>${l.h}</h3><p>${l.p}</p><div class="acts">${l.a.map((a,j)=>`<button data-l="${i}-${j}">${a[0]}</button>`).join('')}</div></div>`).join('')+`<div class="lesson"><h3>Η θεωρία, στα μαθήματα</h3><p>Όσα δοκιμάζεις εδώ εξηγούνται βήμα βήμα στο <b>Photography 0→100</b>, τον κύκλο μαθημάτων φωτογραφίας του Lambros Kazan:</p><ul style="margin:0 0 10px 18px;font-size:15px"><li>Μάθημα 35: σκληρό και μαλακό φως, κατεύθυνση</li><li>Μάθημα 39: modifiers και flash</li><li>Μάθημα 57: low key και high key</li><li>Μάθημα 98: το στούντιο, από ένα φως μέχρι πέντε</li></ul><p><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener" style="color:var(--ink)">Δες τα μαθήματα →</a></p></div>`;
 function base(bg){if(st.pre!=='lesson'){st.pre='lesson';st.count=1;st.lights=pad([{mod:'soft',size:90,az:35,el:25,dist:1.5}]);st.bg=bg??1;st.view='cam'}st.auto=true;st.sel=0}
 function one(o,bg){base(bg);if(bg!=null)st.bg=bg;Object.assign(st.lights[0],o,{on:true});if(st.view==='eyes'&&!o.mod)st.view='cam';lightPanel();apply()}
 function eyes(o){base();st.model='mq';Object.assign(st.lights[0],{az:30,el:25,dist:1.3},o);st.view='eyes';lightPanel();apply()}
