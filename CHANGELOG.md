@@ -20,6 +20,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.13 — build 20261206.2010 (6 Dec 2026)
+- Fixed a hard, blocky shadow patch at the corner of the mouth (and small jagged marks on the eyelid) with small, hard lights such as Film noir. The shadows now sit a little off the surface (normal bias), so the face no longer shadows itself in steps.
+
 ### 1.12 — build 20261206.2110 (6 Dec 2026)
 - English version. A link in the header switches between English and Ελληνικά, and the choice is remembered. New visitors get Greek if their browser is in Greek, English otherwise (also ?lang=en or ?lang=el).
 - Everything is translated: setups and their explanations, the 17 lessons, “What you see now”, the light panel, the floor plan and the footer. The guide and course links follow the language.

@@ -34,7 +34,7 @@ button,select,input{font:inherit;color:inherit}
 .ver{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}
 </style>
 <header class="top">
-  <img class="lg" src="logo.svg" alt="" width="52" height="52"><div><h1>Studio Light <i>Lab</i></h1><div class="by">by Lambros Kazan</div><span class="ver" id="ver" style="display:inline-block;margin-top:6px">v1.12</span></div>
+  <img class="lg" src="logo.svg" alt="" width="52" height="52"><div><h1>Studio Light <i>Lab</i></h1><div class="by">by Lambros Kazan</div><span class="ver" id="ver" style="display:inline-block;margin-top:6px">v1.13</span></div>
   <p>Στήσε έως 5 φώτα γύρω από το μοντέλο και δες σε πραγματικό χρόνο πώς αλλάζουν οι σκιές, η σκληρότητα και η έκθεση με την απόσταση και το μέγεθος κάθε φωτός.</p>
   <span class="lk"><a href="https://teiresias777.github.io/studio-light-lab/help-el.html">Οδηγός</a><a href="https://photography-pro-erf.pages.dev/el/" target="_blank" rel="noopener">Μαθήματα: Photography 0→100</a></span>
 </header>
@@ -174,7 +174,7 @@ input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px;vertical-ali
 const LANG=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='el'){localStorage.setItem('sll-lang',q);return q}const s=localStorage.getItem('sll-lang');if(s)return s}catch(e){}return (navigator.language||'').toLowerCase().startsWith('el')?'el':'en'})();
 const EN=LANG==='en',TR=(el,en)=>EN?en:el;
 document.documentElement.lang=LANG;
-const VER='1.12',BUILD='20261206.2110';
+const VER='1.13',BUILD='20261206.2010';
 const $=s=>document.querySelector(s),D2R=Math.PI/180;
 if(EN){const H=(q,h)=>{const e=document.querySelector(q);if(e)e.innerHTML=h};
 H("header.top>p","Set up to 5 lights around the model and watch, in real time, how the shadows, the hardness of the light and the exposure change with the distance and size of each light.");
@@ -350,7 +350,7 @@ function build(){
  const pole=mesh(new THREE.CylinderGeometry(.012,.012,T.y-.11,12),mats.dark);pole.position.y=-(T.y-.11)/2-.11;B.add(pole);
  S.add(B);groups.ball=B;
  for(let i=0;i<5;i++){
-  const spot=new THREE.SpotLight(0xffffff,0,0,.6,.8,2);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0003;spot.shadow.blurSamples=16;spot.shadow.camera.near=.1;spot.shadow.camera.far=14;
+  const spot=new THREE.SpotLight(0xffffff,0,0,.6,.8,2);spot.castShadow=true;spot.shadow.mapSize.set(2048,2048);spot.shadow.bias=-.0003;spot.shadow.normalBias=.004;spot.shadow.blurSamples=16;spot.shadow.camera.near=.1;spot.shadow.camera.far=14;
   S.add(spot,spot.target);
   const rect=new THREE.RectAreaLight(0xffffff,0,1,1);S.add(rect);
   const gear=new THREE.Group(),hd=new THREE.Group(),st_=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,8),mats.dark);gear.add(hd,st_);S.add(gear);
