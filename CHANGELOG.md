@@ -21,6 +21,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.16 — build 20261206.2137 (6 Dec 2026)
+- The studio lesson in Photography 0→100 is now lesson 96.
+
 ### 1.15 — build 20261206.2130 (6 Dec 2026)
 - Lesson numbers updated for the reorganised Photography 0→100 course (29, 32, 33, 50 and 95).
 - In English, lesson references read “29 and 95” instead of the Greek “και”.
