@@ -15,6 +15,14 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.03 — build 20261206.0243 (6 Dec 2026)
+- App title is now www.foodfoto.gr, with "Foodfoto Cam · by Lambros Kazan" under it, so it is not confused with other sites of a similar name.
+
+### 1.02 — build 20261206.0242 (6 Dec 2026)
+- "by Lambros Kazan" under the title and "© 2026 Lambros Kazan · All rights reserved" at the bottom.
+- User guide now also in Greek (help-el.html), linked from the English guide and back.
+- Footer link to professional photography at foodfoto.gr.
+
 ### 1.01 — build 20261206.0210 (6 Dec 2026)
 First public release.
 
