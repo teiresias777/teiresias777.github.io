@@ -3,6 +3,7 @@
 ## Home page
 
 ### 6 Dec 2026 (evening)
+- Studio Light Lab card: now in English and Greek, 17 lessons.
 - Added Studio Light Lab to the catalog.
 
 ### 6 Dec 2026
