@@ -24,6 +24,17 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.04 — build 20261210.1440 (10 Dec 2026)
+- New pension tab with a full form:
+  - date of birth and retirement date, category, an optional special age limit, insurance days;
+  - earnings since 2002 as an average, year by year from the e-ΕΦΚΑ record, or from the self-employed contribution;
+  - supplementary pension (part A: 0.45% per year up to 2014; part B entered from e-ΕΦΚΑ) and children for tax.
+- Results:
+  - whether a full or reduced pension is due and from which date, with the reduction (0.5% per month before 67);
+  - national and contributory parts, the 6% health deduction, tax and the net monthly amount.
+- A button copies the calculation.
+- Fixed hidden fields that were still showing.
+
 ### 1.03 — build 20261210.1420 (10 Dec 2026)
 - First release on this site.
 - The AI now searches official Greek sources itself (ΑΑΔΕ, e-ΕΦΚΑ, Ministry of Labour, ΦΕΚ, taxheaven, kodiko) through a Cloudflare Worker, and lists the links it used. The connection is set under Ρώτα → Ρυθμίσεις σύνδεσης AI.
