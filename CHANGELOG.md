@@ -24,6 +24,14 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.10 — build 20261210.1655 (10 Dec 2026)
+- Import of the e-ΕΦΚΑ / ATLAS detailed insurance history (“Αναλυτικό ιστορικό ασφάλισης”) from Excel or CSV.
+  - Column detection: fund, employer, from–to or year/month, days, earnings type, package and gross earnings.
+  - Supplementary and duplicate package rows are skipped.
+  - Records are grouped into periods per fund and year, with the actual days and the earnings (bonuses included, so × 14/12 is turned off).
+  - A fund overlapping another in the same months is marked as parallel insurance.
+  - Funds are recognised by name (ΙΚΑ, ΟΑΕΕ/ΤΕΒΕ, ΟΓΑ, ΕΤΑΑ/ΤΣΜΕΔΕ, Δημόσιο, ΝΑΤ, ΤΑΠ, ΕΤΑΠ-ΜΜΕ, ΟΑΕΔ/ΔΥΠΑ).
+
 ### 1.09 — build 20261210.1640 (10 Dec 2026)
 - Unemployment periods:
   - new period types “Επιδοτούμενη ανεργία (ΔΥΠΑ/ΟΑΕΔ)” and “Βοήθημα ανεργίας μη μισθωτών”;
