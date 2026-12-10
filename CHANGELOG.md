@@ -24,6 +24,16 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.08 — build 20261210.1625 (10 Dec 2026)
+- The revaluation factor is now called “Σωρευτικός δείκτης” and is shown with 9 decimals, as in the ministry’s official tables.
+- It is computed exactly like the official table: the mean annual CPI of the year before the application divided by the mean annual CPI of each year, never below 1.
+  - It matches the official 2023 table to the last decimal.
+- `indices.json` now holds the mean annual CPI levels (2020=100):
+  - 2002–2022 from the official cumulative CPI table;
+  - 2023–2025 from ELSTAT.
+- The editor shows the cumulative index under each year for the chosen retirement year. A new year is added each January with the new mean annual CPI.
+- CPI applies until 31/12/2026 (ν.5255/2025); a wage index is planned from 2027.
+
 ### 1.07 — build 20261210.1600 (10 Dec 2026)
 - Insured person: ΑΜΚΑ, gender and a minor child’s date of birth; checks for transitional rules use them.
 - Practitioner details (name, capacity, address, phone): kept in the browser and printed on the PDF and Excel reports. Notes for each case are printed as well.
