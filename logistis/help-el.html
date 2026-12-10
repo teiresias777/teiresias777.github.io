@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Λογιστικός Βοηθός: οδηγίες</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f26);--ink:light-dark(#10142e,#eef0ff);--mut:light-dark(#555b78,#a7acd0);--line:light-dark(#e1e4f0,#252c5a);--soft:light-dark(#f3f5ff,#141a3d);--blue:#0b4f8a;--red:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:#c43d00}
+header{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header a{color:#fff}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,46px)/1.05 Commissioner,sans-serif;margin:8px 0 10px}
+h2{font:800 22px/1.2 Commissioner,sans-serif;margin:36px 0 8px}
+main{padding:8px max(5vw,16px) 40px}
+li{margin-bottom:6px}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:12px}
+.btn{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 18px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+.morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
+#run:not(.hidden)~.morelink,body.running .morelink{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← All apps</a>
+  <h1><img src="logo.svg" alt="" width="44" height="44" style="vertical-align:-8px;border-radius:10px;margin-right:10px">Λογιστικός Βοηθός: οδηγίες</h1>
+  <p style="margin:0">Version 1.03 · build 20261210.1420 · by Lambros Kazan</p>
+  <a class="btn" href="./">Άνοιγμα εφαρμογής</a>
+</div></header>
+<main><div class="wrap">
+<h2>Τι κάνει</h2>
+<p>Εργαλείο αναφοράς για λογιστές: εργατικά, ασφαλιστικά και συντάξεις, φορολογία εισοδήματος, βιβλία (ΕΛΠ), ΦΠΑ και myDATA, με ποσά σε ισχύ τον Δεκέμβριο του 2026.</p>
+<h2>Καρτέλες</h2>
+<ul>
+  <li><strong>Ρώτα:</strong> ερωτήσεις προς AI που ψάχνει μόνο του σε επίσημες πηγές (ΑΑΔΕ, e-ΕΦΚΑ, Υπουργείο Εργασίας, ΦΕΚ, taxheaven, kodiko) και στη βιβλιοθήκη σας. Κάθε απάντηση δίνει νομική βάση και τους συνδέσμους που χρησιμοποίησε. Χρειάζεται τη σύνδεση AI (δείτε παρακάτω).</li>
+  <li><strong>Βιβλιοθήκη:</strong> ανεβάστε νόμους, εγκυκλίους και σημειώσεις (PDF, TXT, HTML) ή επικολλήστε κείμενο. Τα πιο σχετικά αποσπάσματα στέλνονται μαζί με κάθε ερώτηση. Η βιβλιοθήκη μένει στον browser σας· με <em>Εξαγωγή</em> τη σώζετε σε αρχείο και με <em>Εισαγωγή</em> τη φορτώνετε σε άλλη συσκευή.</li>
+  <li><strong>Υπολογιστές:</strong> μισθοδοσία (καθαρά, εισφορές, παρακράτηση, κόστος εργοδότη), αποζημίωση απόλυσης, φόρος εισοδήματος 2026, εισφορές ελεύθερων επαγγελματιών και εκτίμηση κύριας σύνταξης.</li>
+  <li><strong>Προθεσμίες:</strong> οι προθεσμίες ΦΠΑ, ΦΜΥ, ΑΠΔ και myDATA για τους επόμενους τρεις μήνες, και τα ορόσημα του 2027.</li>
+  <li><strong>Στοιχεία &amp; πηγές:</strong> όλα τα ποσά με νομική βάση και σήμανση «επιβεβαιωμένο» ή «προς επιβεβαίωση».</li>
+</ul>
+<h2>Σύνδεση AI</h2>
+<p>Ο ιδιοκτήτης της εφαρμογής στήνει έναν δωρεάν Cloudflare Worker με κλειδί API της Anthropic. Τα βήματα είναι στο <a href="https://github.com/teiresias777/teiresias777.github.io/tree/main/logistis/worker">logistis/worker/README.md</a>. Κάθε χρήστης μετά ανοίγει <em>Ρώτα → Ρυθμίσεις σύνδεσης AI</em> και βάζει τη διεύθυνση του Worker και τον κωδικό πρόσβασης.</p>
+<h2>Σημαντικό</h2>
+<div class="box">Ενημερωτικό εργαλείο, όχι λογιστική ή νομική υπηρεσία. Τα ποσά με σήμανση «προς επιβεβαίωση» δεν έχουν ελεγχθεί σε επίσημο κείμενο. Ελέγχετε πάντα την πηγή πριν από κάθε δήλωση.</div>
+<h2>Απόρρητο</h2>
+<p>Οι ρυθμίσεις και η βιβλιοθήκη μένουν στον browser σας. Οι ερωτήσεις, μαζί με τα αποσπάσματα της βιβλιοθήκης, πηγαίνουν στον Worker σας και από εκεί στο API της Anthropic.</p>
+</div></main>
+<footer>Λογιστικός Βοηθός 1.03 · build 20261210.1420 · by Lambros Kazan</footer>
+<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
+</body>
+</html>

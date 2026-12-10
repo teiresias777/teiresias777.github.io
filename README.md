@@ -13,6 +13,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | DoF Lab | 1.24 (build 20261207.0110) | Depth-of-field simulator: sharp zone, background blur, focus stacking for any camera and lens | [Open](https://teiresias777.github.io/dof-lab/) · [Help](https://teiresias777.github.io/dof-lab/help.html) |
 | Foodfoto Cam | 1.04 (build 20261206.0255) | Menu-ready food photos with a phone: live angle, light and colour guidance, faithful auto fix, background change, crops for delivery apps, menus and Instagram (English and Greek). Hosted at foodfoto.gr | [Open](https://www.foodfoto.gr/cam/) · [Help](https://www.foodfoto.gr/cam/help-en.html) |
 | Studio Light Lab | 1.16 (build 20261206.2137) | 3D studio lighting simulator: up to five flash heads (100–1000 Ws, 1/1 to 1/128) with softboxes, octas, strips, dishes and umbrellas around a full-body model; live shadows, softness and meter readings; twelve classic setups and 17 lessons in 5 sections (English and Greek) | [Open](https://teiresias777.github.io/studio-light-lab/) · [Help](https://teiresias777.github.io/studio-light-lab/help.html) |
+| Λογιστικός Βοηθός | 1.03 (build 20261210.1420) | Reference tool for accountants in Greece (Greek): AI answers from official sources via a Cloudflare Worker, a document library, calculators for payroll, severance, income tax, self-employed contributions and pensions, and a deadline calendar | [Open](https://teiresias777.github.io/logistis/) · [Help](https://teiresias777.github.io/logistis/help.html) |
 
 ## Structure
 
@@ -41,6 +42,11 @@ photography/
   course.js           shared engine and interactive simulations
   course.css          shared design
   help.html           how to use the course
+logistis/
+  index.html          the app (Greek)
+  help.html, help-el.html  user guide in English and Greek
+  logo.svg            app icon
+  worker/worker.js    Cloudflare Worker for the AI answers (setup in worker/README.md)
 CHANGELOG.md          release notes for every app
 ```
 

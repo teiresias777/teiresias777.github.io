@@ -2,6 +2,9 @@
 
 ## Home page
 
+### 10 Dec 2026
+- Added Λογιστικός Βοηθός to the catalog.
+
 ### 6 Dec 2026 (evening)
 - Studio Light Lab card: now in English and Greek, 17 lessons.
 - Added Studio Light Lab to the catalog.
@@ -15,6 +18,23 @@
 - Apps shown as cards in columns again.
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
+
+
+## Λογιστικός Βοηθός
+
+Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.03 — build 20261210.1420 (10 Dec 2026)
+- First release on this site.
+- The AI now searches official Greek sources itself (ΑΑΔΕ, e-ΕΦΚΑ, Ministry of Labour, ΦΕΚ, taxheaven, kodiko) through a Cloudflare Worker, and lists the links it used. The connection is set under Ρώτα → Ρυθμίσεις σύνδεσης AI.
+- The library is kept in the browser. New Export and Import buttons move it to another device.
+- Added English and Greek help pages and the Worker setup guide.
+
+### 1.02 — build 20261210.1400 (10 Dec 2026)
+- Added the document library for laws and circulars (PDF, TXT, HTML or pasted text). The AI searches it and cites the document and page.
+
+### 1.01 — build 20261210.1350 (10 Dec 2026)
+- First version: Ask tab; calculators for payroll, severance, income tax 2026, self-employed contributions and pension; deadline calendar; table of figures with legal basis and status.
 
 ## Studio Light Lab
 
