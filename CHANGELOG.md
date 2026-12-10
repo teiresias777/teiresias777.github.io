@@ -24,6 +24,21 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.06 — build 20261210.1520 (10 Dec 2026)
+- Insurance periods from–to:
+  - each period has a date range, a fund (ΙΚΑ-ΕΤΑΜ, ΟΑΕΕ, ΟΓΑ, ΕΤΑΑ, Δημόσιο, ΝΑΤ, ΤΑΠ and others), monthly earnings, optional actual days and supplementary insurance;
+  - add as many as needed with “+ Add περίοδο”.
+  - Days are counted at 25 per month, prorated for partial months.
+  - The yearly earnings since 2002 are derived from the periods; employee salaries include the Christmas, Easter and holiday bonuses (× 14/12).
+- Parallel insurance:
+  - a period can be marked as parallel, with its extra pension contribution %;
+  - up to 2016 it adds an increase of 0.075% per contribution point per year (ν.4387/2016 art. 36Α);
+  - from 2017 its earnings join the average;
+  - its time is counted once.
+- Excel export with three sheets: summary, periods, year by year.
+- Save a case to a file and open it again.
+- Export buttons no longer lose the tap when a field was just edited.
+
 ### 1.05 — build 20261210.1500 (10 Dec 2026)
 - The pension tab now opens first.
 - Year-by-year earnings are revalued with the cumulative consumer price index (ν.4387/2016 art. 8 §2a, circular 15726/605/2017):
