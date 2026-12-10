@@ -24,6 +24,15 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.11 — build 20261210.1710 (10 Dec 2026)
+- ATLAS import tested and tuned on a real e-ΕΦΚΑ “Αναλυτικό” export (sheet “Στοιχεία Ασφάλισης”):
+  - funds given as numeric codes (“Κωδικός Φορέα”, e.g. 21001 = ΙΚΑ-ΕΤΑΜ) or recognised from the package name;
+  - earnings written as “814.96 €” or in drachmas (“… ΔΡΧ”, converted at 340.75);
+  - yearly records before 2002 alongside monthly records later;
+  - bonus and retroactive pay rows with 0 days, whose earnings are added to the year.
+- The import message lists how each fund code was read.
+- Years slightly above 300 days (e.g. 26-day months) are capped at 300 with a gentle note. Only large excesses are flagged as possible overlaps.
+
 ### 1.10 — build 20261210.1655 (10 Dec 2026)
 - Import of the e-ΕΦΚΑ / ATLAS detailed insurance history (“Αναλυτικό ιστορικό ασφάλισης”) from Excel or CSV.
   - Column detection: fund, employer, from–to or year/month, days, earnings type, package and gross earnings.
