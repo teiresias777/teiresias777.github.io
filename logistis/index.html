@@ -50,7 +50,7 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--blue);font-we
     <p>PK Accounting · Λογιστικό-Φοροτεχνικό Γραφείο</p>
     </div>
   </div>
-  <div class="ver">v1.08 · build 20261210.1625<br>by Lambros Kazan · <a href="help-el.html" style="color:inherit">Οδηγίες</a></div>
+  <div class="ver">v1.09 · build 20261210.1640<br>by Lambros Kazan · <a href="help-el.html" style="color:inherit">Οδηγίες</a></div>
 </header>
 <nav role="tablist" id="tabs">
   <button role="tab" data-t="pen" aria-selected="true">Σύνταξη</button>
@@ -137,6 +137,14 @@ ul.tip{padding-left:20px;margin:8px 0}ul.tip li{margin:4px 0}
     <div>
       <h3>Έγγραφα (<span id="lib-n">0</span>)</h3>
       <div class="docs" id="lib-l"><p class="note">Φόρτωση…</p></div>
+      <h3 style="margin-top:24px">Πού βρίσκονται τα νέα έγγραφα</h3>
+      <ul class="tip note">
+        <li><a href="https://www.e-efka.gov.gr/el/egkyklioi-kai-genika-eggrapha">e-ΕΦΚΑ: εγκύκλιοι και γενικά έγγραφα</a> (σωρευτικοί ΔΤΚ, εισφορές, συντάξεις)</li>
+        <li><a href="https://www.aade.gr/egkyklioi-kai-apofaseis">ΑΑΔΕ: εγκύκλιοι και αποφάσεις</a></li>
+        <li><a href="https://ypergasias.gov.gr/">Υπουργείο Εργασίας</a> · <a href="https://search.et.gr/">Εθνικό Τυπογραφείο (ΦΕΚ)</a></li>
+        <li><a href="https://www.taxheaven.gr/circulars">Taxheaven: φορολογικό και ασφαλιστικό αρχείο</a></li>
+      </ul>
+      <p class="note">Κατεβάστε το PDF και ανεβάστε το εδώ. Τον πίνακα σωρευτικών ΔΤΚ ανεβάστε τον στη Σύνταξη → «Εισαγωγή επίσημου πίνακα σωρευτικών ΔΤΚ», για να περάσουν οι τιμές στους υπολογισμούς.</p>
       <h3 style="margin-top:24px">Τι αξίζει να ανεβεί πρώτα</h3>
       <ul class="tip note">
         <li>ΚΦΕ ν.4172/2013 κωδικοποιημένος (με ν.5246/2025 και ν.5355/2026)</li>
@@ -250,6 +258,8 @@ ul.tip{padding-left:20px;margin:8px 0}ul.tip li{margin:4px 0}
           <label class="chk" style="margin-top:12px"><input id="pn-ix" type="checkbox" checked> Αναπροσαρμογή αποδοχών με τον σωρευτικό δείκτη</label>
           <details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">Μέσος ετήσιος ΓΔΤΚ ανά έτος και σωρευτικός δείκτης · <span id="ix-src" class="note" style="margin-left:6px"></span></summary>
             <div id="ix-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px"></div>
+            <div class="two" style="margin-top:10px"><label>Εισαγωγή επίσημου πίνακα σωρευτικών ΔΤΚ (PDF, Excel, CSV)<input id="ix-file" type="file" accept=".pdf,.xlsx,.xls,.csv,.txt"></label><label>Για αιτήσεις του έτους<input id="ix-ry" type="number" min="2017" max="2100" step="1"></label></div>
+            <p class="note" id="ix-msg" style="margin:4px 0 0"></p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn" id="ix-add">+ Νέο έτος</button><button type="button" class="btn" id="ix-reset">Επαναφορά επίσημων τιμών</button></div>
             <p class="note">Σωρευτικός δείκτης έτους Υ για αίτηση το έτος R = μέσος ετήσιος ΓΔΤΚ του έτους R−1 ÷ μέσος ετήσιος ΓΔΤΚ του έτους Υ, όχι κάτω από 1 (ν.4387/2016 άρθρο 8). Τιμές: μέσος ετήσιος Γενικός ΔΤΚ ΕΛΣΤΑΤ (2020=100) — 2002–2022 από τον επίσημο πίνακα σωρευτικών ΔΤΚ του Υπουργείου Εργασίας, 2023–2025 από την ΕΛΣΤΑΤ. Κάτω από κάθε τιμή φαίνεται ο σωρευτικός δείκτης για το έτος συνταξιοδότησης. Ο ΓΔΤΚ ισχύει έως 31/12/2026 (ν.5255/2025)· από το 2027 προβλέπεται δείκτης μισθών. Κάθε Ιανουάριο προσθέστε τον νέο μέσο ετήσιο ΓΔΤΚ με «+ Νέο έτος». Οι αλλαγές σας μένουν σε αυτόν τον browser.</p>
           </details>
@@ -262,18 +272,30 @@ ul.tip{padding-left:20px;margin:8px 0}ul.tip li{margin:4px 0}
       </fieldset>
       <fieldset><legend>5. Προσαυξήσεις και πρόσθετος χρόνος</legend>
         <label>Έτη διαμονής στην Ελλάδα (για την εθνική, έως 40)<input id="pn-res" type="number" min="0" max="40" step="1" value="40"></label>
-        <div class="two"><label>Πλασματικά έτη χωρίς εξαγορά<input id="pn-fic" type="number" min="0" step="0.5" value="0"></label><label>Έτη εξαγοράς<input id="pn-buy" type="number" min="0" step="0.5" value="0"></label></div>
-        <label>Κόστος εξαγοράς ανά έτος (€)<input id="pn-buyc" type="number" min="0" step="1" value="2208"></label>
+        <label>Άλλα πλασματικά έτη χωρίς εξαγορά (π.χ. ασθένεια)<input id="pn-fic" type="number" min="0" step="0.5" value="0"></label>
         <div class="two"><label>Έτη ΒΑΕ με επιπλέον εισφορά<input id="pn-bae" type="number" min="0" step="0.5" value="0"></label><label>Μονάδες επιπλέον εισφοράς ΒΑΕ (%)<input id="pn-baeu" type="number" min="0" step="0.5" value="3.6"></label></div>
         <label>Πρόσθετο ποσοστό αναπλήρωσης (%)<input id="pn-xr" type="number" min="0" step="0.01" value="0"></label>
         <p class="note" style="margin:0">Τα πλασματικά και τα έτη εξαγοράς προστίθενται στον χρόνο (θεμελίωση, εθνική, ποσοστό αναπλήρωσης), όχι στις αποδοχές. Η προσαύξηση ΒΑΕ υπολογίζεται με 0,075% ανά μονάδα επιπλέον εισφοράς ανά έτος (προς επιβεβαίωση).</p>
       </fieldset>
-      <fieldset><legend>6. Επικουρική (πρώην ΕΤΕΑΕΠ)</legend>
+      <fieldset><legend>6. Ανεργία και εξαγοράσιμος χρόνος</legend>
+        <p class="note" style="margin:0"><b>Επιδοτούμενη ανεργία:</b> δηλώστε τη ως περίοδο με φορέα «Επιδοτούμενη ανεργία (ΔΥΠΑ/ΟΑΕΔ)» ή «Βοήθημα ανεργίας μη μισθωτών», ώστε να μπει στο σωστό έτος (και στον έλεγχο της τελευταίας πενταετίας). Αναγνωρίζεται χωρίς εξαγορά έως 300 ημέρες.</p>
+        <label class="chk"><input id="pn-uo" type="checkbox" checked> Η ανεργία μετρά μόνο όταν χρειάζεται για τη θεμελίωση</label>
+        <label class="chk"><input id="pn-ua" type="checkbox"> Η ανεργία μετρά και στον υπολογισμό του ποσού</label>
+        <b style="margin-top:6px">Εξαγορά πλασματικού χρόνου (μήνες)</b>
+        <div class="two"><label>Στρατιωτική θητεία<input id="bx-army" type="number" min="0" step="1" value="0"></label><label>Σπουδές<input id="bx-study" type="number" min="0" step="1" value="0"></label></div>
+        <div class="two"><label>Παιδιά (1ο 12, 2ο 24, 3ο 24)<input id="bx-kids" type="number" min="0" step="1" value="0"></label><label>Κενά ασφάλισης<input id="bx-gaps" type="number" min="0" step="1" value="0"></label></div>
+        <div class="two"><label>Ανεργία πέραν της επιδοτούμενης<input id="bx-unemp" type="number" min="0" step="1" value="0"></label><label>Άλλος χρόνος<input id="bx-other" type="number" min="0" step="1" value="0"></label></div>
+        <label class="chk"><input id="bx-cap" type="checkbox" checked> Όριο 7 ετών (84 μήνες) για ιδιωτικό τομέα και ελεύθερους επαγγελματίες</label>
+        <div class="two"><label>Βάση κόστους<select id="bx-b"><option value="min">20% κατώτατου μισθού</option><option value="unsk">20% × 25 ημερομίσθια ανειδίκευτου</option><option value="sal">20% του μισθού μου</option><option value="self">Μηνιαία εισφορά κατηγορίας (μη μισθωτοί)</option></select></label><label>Μισθός ή εισφορά (€)<input id="bx-v" type="number" min="0" step="1" value="1300"></label></div>
+        <label>Έκπτωση εφάπαξ εξόφλησης (%)<input id="bx-d" type="number" min="0" max="50" step="1" value="0"></label>
+        <p class="note" style="margin:0" id="bx-sum"></p>
+      </fieldset>
+      <fieldset><legend>7. Επικουρική (πρώην ΕΤΕΑΕΠ)</legend>
         <label class="chk"><input id="pn-e" type="checkbox" checked> Υπάρχει επικουρική ασφάλιση</label>
         <div class="two"><label>Έτη επικουρικής έως 31/12/2014<input id="pn-ey" type="number" value="25" min="0" step="0.5"></label><label>Μέσες μηνιαίες αποδοχές 2002–2014 (€)<input id="pn-ea" type="number" min="0" step="10" placeholder="ίδιες με την κύρια"></label></div>
         <label>Τμήμα Β από 1/1/2015 (€/μήνα, αν το γνωρίζετε)<input id="pn-eb" type="number" value="0" min="0" step="0.01"></label>
       </fieldset>
-      <fieldset><legend>7. Φόρος και σημειώσεις</legend>
+      <fieldset><legend>8. Φόρος και σημειώσεις</legend>
         <label>Εξαρτώμενα παιδιά<select id="pn-k"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
         <label>Σημειώσεις λογιστή (τυπώνονται στην αναφορά)<textarea id="pn-notes" rows="3"></textarea></label>
       </fieldset>
@@ -300,7 +322,7 @@ ul.tip{padding-left:20px;margin:8px 0}ul.tip li{margin:4px 0}
   <div id="dtables"></div>
 </section>
 
-<footer class="band note" style="border-top:1px solid var(--line)">Λογιστικός Βοηθός v1.08 · build 20261210.1625 · by Lambros Kazan. Ενημερωτικό εργαλείο, όχι λογιστική ή νομική υπηρεσία.</footer>
+<footer class="band note" style="border-top:1px solid var(--line)">Λογιστικός Βοηθός v1.09 · build 20261210.1640 · by Lambros Kazan. Ενημερωτικό εργαλείο, όχι λογιστική ή νομική υπηρεσία.</footer>
 <a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
 
 <script>
@@ -442,7 +464,7 @@ function pdate(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new D
 function addY(d,y){const x=new Date(d);x.setMonth(x.getMonth()+Math.round(y*12));return x}
 function pnRow(y,e,d){const r=document.createElement('div');r.className='yr';r.innerHTML=`<input type="number" class="py" value="${+y}" min="2002" max="2100"><input type="number" class="pe" value="${+e}" min="0" step="10"><input type="number" class="pd" value="${+d}" min="0" max="366" step="25"><button type="button" aria-label="Διαγραφή">×</button>`;$('#pn-rows').append(r)}
 let pnText='',PN=null;
-const FOR=[['ΙΚΑ-ΕΤΑΜ','m'],['e-ΕΦΚΑ μισθωτοί','m'],['Δημόσιο','m'],['ΝΑΤ','m'],['ΤΑΠ-ΟΤΕ','m'],['ΤΑΠ-ΔΕΗ','m'],['Ταμεία τραπεζών','m'],['ΕΤΑΠ-ΜΜΕ','m'],['ΟΑΕΕ (ΤΕΒΕ, ΤΑΕ, ΤΣΑ)','s'],['ΕΤΑΑ (ΤΣΜΕΔΕ, ΤΣΑΥ, ΤΑΝ)','s'],['ΟΓΑ','s'],['e-ΕΦΚΑ μη μισθωτοί','s'],['Άλλος φορέας','m']];
+const FOR=[['ΙΚΑ-ΕΤΑΜ','m'],['e-ΕΦΚΑ μισθωτοί','m'],['Δημόσιο','m'],['ΝΑΤ','m'],['ΤΑΠ-ΟΤΕ','m'],['ΤΑΠ-ΔΕΗ','m'],['Ταμεία τραπεζών','m'],['ΕΤΑΠ-ΜΜΕ','m'],['ΟΑΕΕ (ΤΕΒΕ, ΤΑΕ, ΤΣΑ)','s'],['ΕΤΑΑ (ΤΣΜΕΔΕ, ΤΣΑΥ, ΤΑΝ)','s'],['ΟΓΑ','s'],['e-ΕΦΚΑ μη μισθωτοί','s'],['Άλλος φορέας','m'],['Επιδοτούμενη ανεργία (ΔΥΠΑ/ΟΑΕΔ)','u'],['Βοήθημα ανεργίας μη μισθωτών','u']];
 function perRow(o={}){const r=document.createElement('div');r.className='per';
   r.innerHTML=`<div class="two"><label>Από<input type="date" class="pa"></label><label>Έως<input type="date" class="pb"></label></div>
   <div class="two"><label>Φορέας<select class="pf">${FOR.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('')}</select></label><label>Ποσό (€)<input type="number" class="pm" min="0" step="10"></label></div>
@@ -452,7 +474,7 @@ function perRow(o={}){const r=document.createElement('div');r.className='per';
   <p class="note pinfo"></p><button type="button" class="pdel">Διαγραφή περιόδου</button>`;
   r.querySelector('.pa').value=o.a||'';r.querySelector('.pb').value=o.b||'';r.querySelector('.pf').value=String(o.f??0);r.querySelector('.pm').value=o.m??'';r.querySelector('.po').value=o.o??'';r.querySelector('.px').checked=o.x!==false;r.querySelector('.pp').checked=!!o.p;r.querySelector('.pt').value=['e','c','y'].includes(o.t)?o.t:'e';r.querySelector('.ppc').value=o.pc??20;
   $('#pn-per').append(r);return r}
-const CSF=['pn-n','pn-amka','pn-g','pn-ch','pn-b','pn-r','pn-t','pn-sa','pn-m','pn-d','pn-avg','pn-c','pn-ff','pn-fm','pn-res','pn-fic','pn-buy','pn-buyc','pn-bae','pn-baeu','pn-xr','pn-ey','pn-ea','pn-eb','pn-k','pn-notes'],CSC=['pn-bon','pn-ix','pn-fu','pn-e'];
+const CSF=['pn-n','pn-amka','pn-g','pn-ch','pn-b','pn-r','pn-t','pn-sa','pn-m','pn-d','pn-avg','pn-c','pn-ff','pn-fm','pn-res','pn-fic','bx-army','bx-study','bx-kids','bx-gaps','bx-unemp','bx-other','bx-b','bx-v','bx-d','pn-bae','pn-baeu','pn-xr','pn-ey','pn-ea','pn-eb','pn-k','pn-notes'],CSC=['pn-bon','pn-ix','pn-fu','pn-e','pn-uo','pn-ua','bx-cap'];
 function csGet(){const o={app:'logistis-case',v:2,f:{},c:{}};CSF.forEach(id=>o.f[id]=$('#'+id).value);CSC.forEach(id=>o.c[id]=$('#'+id).checked);
   o.periods=perSpecs().map(p=>({a:p.as,b:p.bs,f:p.fi,m:p.el.querySelector('.pm').value,t:p.t,o:p.el.querySelector('.po').value,x:p.hx,p:p.par,pc:p.el.querySelector('.ppc').value}));
   o.rows=$$('#pn-rows .yr').map(x=>({y:x.querySelector('.py').value,e:x.querySelector('.pe').value,d:x.querySelector('.pd').value}));return o}
@@ -464,7 +486,7 @@ function csSet(j){
   if(Array.isArray(j.rows)){$('#pn-rows').innerHTML='';j.rows.forEach(o=>pnRow(+o.y||2002,+o.e||0,+o.d||0))}}
 function perSpecs(){return $$('#pn-per .per').map(el=>({el,a:pdate(el.querySelector('.pa').value),b:pdate(el.querySelector('.pb').value),as:el.querySelector('.pa').value,bs:el.querySelector('.pb').value,fi:+el.querySelector('.pf').value,m:parseFloat(el.querySelector('.pm').value)||0,t:el.querySelector('.pt').value,ov:parseFloat(el.querySelector('.po').value),hx:el.querySelector('.px').checked,par:el.querySelector('.pp').checked,pct:parseFloat(el.querySelector('.ppc').value)||0}))}
 function perFill(fut,ui,r){
-  const bon=$('#pn-bon').checked,Y={},list=[],warn=[];let aux14=0,parInc=0,parD=0;const iv=[];
+  const bon=$('#pn-bon').checked,Y={},UY={},list=[],warn=[];let aux14=0,parInc=0,parD=0,uRaw=0;const iv=[];
   const specs=perSpecs();
   if(fut&&$('#pn-fu').checked&&r){const ends=specs.filter(x=>x.b&&!x.par).map(x=>x.b).sort((p,q)=>q-p);const today=new Date();let st=ends.length?new Date(ends[0].getFullYear(),ends[0].getMonth(),ends[0].getDate()+1):today;const en=new Date(r.getFullYear(),r.getMonth(),r.getDate()-1);
     if(st<en)specs.push({el:null,a:st,b:en,as:ymd(st),bs:ymd(en),fi:+$('#pn-ff').value,m:val('pn-fm'),t:'e',ov:NaN,hx:false,par:false,pct:0,future:true})}
@@ -472,6 +494,10 @@ function perFill(fut,ui,r){
     if(el)el.querySelector('.ppw').style.visibility=par?'visible':'hidden';
     if(!a||!b||b<a){if(ui&&info)info.textContent='Συμπληρώστε σωστές ημερομηνίες.';return}
     const fo=FOR[fi]||FOR[0],me=t==='c'?m/0.20:t==='y'?m/12:m,mult=t==='e'&&fo[1]==='m'&&bon?14/12:1,py={};let pd=0,pinc=0;
+    if(fo[1]==='u'){const pyU={};let ud=0;for(let c=new Date(a.getFullYear(),a.getMonth(),1);c<=b;c=new Date(c.getFullYear(),c.getMonth()+1,1)){const dim=new Date(c.getFullYear(),c.getMonth()+1,0).getDate(),st=c<a?a:c,last=new Date(c.getFullYear(),c.getMonth(),dim),en=b<last?b:last,fr=(Math.round((en-st)/864e5)+1)/dim,y=c.getFullYear();pyU[y]=(pyU[y]||0)+fr*25;ud+=fr*25}
+      const k=isFinite(ov)&&ov>0&&ud?ov/ud:1;for(const y in pyU){UY[y]=(UY[y]||0)+pyU[y]*k}uRaw+=ud*k;
+      if(ui&&info)info.textContent=`${Math.round(ud*k)} ημέρες επιδοτούμενης ανεργίας · αναγνωρίζονται χωρίς εξαγορά έως 300 συνολικά · χωρίς αποδοχές`;
+      list.push({a:sp.as,b:sp.bs,f:fo[0],m:0,t,me:0,d:Math.round(ud*k),x:false,p:false,pc:0,inc:0,u:true});return}
     if(!m&&b.getFullYear()>=2002)warn.push(`Περίοδος ${a.toLocaleDateString('el-GR')}–${b.toLocaleDateString('el-GR')}: χωρίς ποσό αποδοχών.`);
     for(let c=new Date(a.getFullYear(),a.getMonth(),1);c<=b;c=new Date(c.getFullYear(),c.getMonth()+1,1)){
       const dim=new Date(c.getFullYear(),c.getMonth()+1,0).getDate(),st=c<a?a:c,last=new Date(c.getFullYear(),c.getMonth(),dim),en=b<last?b:last;
@@ -489,15 +515,24 @@ function perFill(fut,ui,r){
   iv.sort((p,q)=>p[0]-q[0]);let over=false;for(let i=1;i<iv.length;i++)if(iv[i][0]<=iv[i-1][1])over=true;
   if(over)warn.push('Επικάλυψη περιόδων: σημειώστε τη μία ως «Παράλληλη ασφάλιση».');
   const days=Math.round(tot);
-  if(ui){$('#pn-ey').value=(aux14/300).toFixed(1);$('#pn-psum').innerHTML=`<b>${list.length} περίοδοι · ${days} ημέρες (${Math.floor(days/300)} έτη και ${Math.floor((days%300)/25)} μήνες)</b>${parD?` · παράλληλη ${Math.round(parD)} ημέρες (μετρούν μία φορά)`:''}`}
-  const byY={};for(const y in Y)byY[y]=Y[y].d;
+  if(ui){$('#pn-ey').value=(aux14/300).toFixed(1);$('#pn-psum').innerHTML=`<b>${list.length} περίοδοι · ${days} ημέρες${uRaw?' + '+Math.round(Math.min(300,uRaw))+' ανεργίας':''} (${Math.floor(days/300)} έτη και ${Math.floor((days%300)/25)} μήνες)</b>${parD?` · παράλληλη ${Math.round(parD)} ημέρες (μετρούν μία φορά)`:''}`}
+  const uDays=Math.min(300,uRaw),uk=uRaw?uDays/uRaw:1;if(uRaw>300.5)warn.push(`Επιδοτούμενη ανεργία ${Math.round(uRaw)} ημέρες: αναγνωρίζονται έως 300.`);
+  const byY={};for(const y in Y)byY[y]=Y[y].d;for(const y in UY)byY[y]=(byY[y]||0)+UY[y]*uk;
   const years=Object.keys(Y).map(Number).filter(y=>y>=2002).sort((a,b)=>a-b).map(y=>({y,e:Math.round(Y[y].e*100)/100,d:Math.round(Y[y].d)}));
-  return{years,list,days,parInc,warn,byY,aux14}}
+  return{years,list,days,parInc,warn,byY,aux14,uDays:Math.round(uDays)}}
 function core(fut,ui){
   const t=$('#pn-t').value,mode=$('#pn-m').value,b=pdate($('#pn-b').value),r=pdate($('#pn-r').value)||new Date(),sa=parseFloat($('#pn-sa').value);
   const PER=mode==='per'?perFill(fut,ui,r):null,warn=PER?[...PER.warn]:[];
-  const fic=val('pn-fic'),buy=val('pn-buy'),extraD=Math.round((fic+buy)*300);
-  const baseD=PER?PER.days:val('pn-d'),days=baseD+extraD,yrs=days/300;
+  const BX=[['Στρατιωτική θητεία','bx-army'],['Σπουδές','bx-study'],['Παιδιά','bx-kids'],['Κενά ασφάλισης','bx-gaps'],['Ανεργία (εξαγορά)','bx-unemp'],['Άλλος χρόνος','bx-other']].map(([n,id])=>[n,Math.max(0,val(id))]);
+  let bxM=BX.reduce((p,q)=>p+q[1],0);const bxRaw=bxM;if($('#bx-cap').checked&&bxM>84){warn.push(`Εξαγορά ${bxM} μηνών: εφαρμόζεται το όριο των 84 μηνών (7 ετών).`);bxM=84}
+  const bb=$('#bx-b').value,bv=val('bx-v'),bxMonthly=bb==='min'?0.2*D.wage.min:bb==='unsk'?0.2*25*D.wage.daily:bb==='sal'?0.2*bv:bv,bxDisc=Math.min(50,Math.max(0,val('bx-d')))/100,bxCost=bxM*bxMonthly,bxCostD=bxCost*(1-bxDisc);
+  if(BX[2][1]>60)warn.push('Παιδιά: έως 60 μήνες (1ο 12, 2ο 24, 3ο 24).');
+  const fic=val('pn-fic'),buy=bxM/12,extraD=Math.round(fic*300+bxM*25);
+  const baseD=PER?PER.days:val('pn-d'),calc0=baseD+extraD,uD=PER?PER.uDays:0;
+  const agePre=b?(r.getFullYear()-b.getFullYear())*12+(r.getMonth()-b.getMonth())-(r.getDate()<b.getDate()?1:0):0;
+  let uUsed=0;if(uD){if(!$('#pn-uo').checked||calc0<4500||(calc0<12000&&calc0+uD>=12000&&agePre<67*12))uUsed=uD}
+  const days=calc0+uUsed,calcD=$('#pn-ua').checked?days:calc0,yrs=calcD/300;
+  if(uD&&!uUsed)warn.push(`Επιδοτούμενη ανεργία ${uD} ημέρες: δεν χρειάζεται για τη θεμελίωση, άρα δεν προσμετράται.`);
   let avg=0,avg14=0,src='';const pyRows=[];
   if(mode==='avg'){avg=val('pn-avg');avg14=avg;src='μέσος όρος που δόθηκε'}
   else if(mode==='c'){avg=val('pn-c')/0.20;avg14=avg;src='εισφορά ÷ 0,20'}
@@ -529,7 +564,7 @@ function core(fut,ui){
   if(days<4500)warn.push(`Συνολικά ${days} ημέρες: λείπουν ${4500-days} για θεμελίωση.`);
   if(PER&&PER.list.some(p=>p.a&&pdate(p.a)<new Date(1993,0,1)))warn.push('Ασφαλισμένος πριν από το 1993: ελέγξτε μεταβατικές διατάξεις (θεμελίωση έως 31/12/2012) και ορίστε ειδικό όριο ηλικίας αν ισχύει.');
   const ch=pdate($('#pn-ch').value);if($('#pn-g').value==='f'&&ch)warn.push('Μητέρα με παιδί: ελέγξτε τις διατάξεις για μητέρες ανήλικων (θεμελίωση έως 31/12/2012) και ορίστε ειδικό όριο ηλικίας αν ισχύει.');
-  return{t,mode,b,r,days,baseD,extraD,fic,buy,buyCost:buy*val('pn-buyc'),yrs,ageM,st,cls,ok:cls==='ok',red,fullAge,fullDate,redDate,src,avg,avg14,rate,baeAdd,xr,rateT,nat,res,antBase,parInc,ant,mainG,hasE,eav,ey:Math.min(ey,yrs),auxA,auxB,aux,health,mtax,net,kids:+$('#pn-k').value,rows:pyRows.sort((p,q)=>p.y-q.y),useIx:(mode==='yr'||mode==='per')&&$('#pn-ix').checked,periods:PER?PER.list:null,warn}}
+  return{t,mode,b,r,days,calcD,baseD,extraD,uD,uUsed,fic,buy,BX,bxM,bxRaw,bxMonthly,bxDisc,bxCost,bxCostD,buyCost:bxCostD,yrs,ageM,st,cls,ok:cls==='ok',red,fullAge,fullDate,redDate,src,avg,avg14,rate,baeAdd,xr,rateT,nat,res,antBase,parInc,ant,mainG,hasE,eav,ey:Math.min(ey,yrs),auxA,auxB,aux,health,mtax,net,kids:+$('#pn-k').value,rows:pyRows.sort((p,q)=>p.y-q.y),useIx:(mode==='yr'||mode==='per')&&$('#pn-ix').checked,periods:PER?PER.list:null,warn}}
 function office(){return{n:$('#of-n').value.trim(),c:$('#of-c').value.trim(),a:$('#of-a').value.trim(),p:$('#of-p').value.trim()}}
 function pen(){
   const mode=$('#pn-m').value,futOn=mode==='per'&&$('#pn-fu').checked;
@@ -537,7 +572,8 @@ function pen(){
   $('#pn-d').readOnly=$('#pn-ey').readOnly=mode==='per';
   const R=core(true,true),R0=futOn?core(false,false):null;
   if(mode==='per')$('#pn-d').value=R.baseD;
-  $('#pn-dy').textContent=`= ${Math.floor(R.baseD/300)} έτη και ${Math.floor((R.baseD%300)/25)} μήνες (300 ημέρες = 1 έτος)${R.extraD?` · μαζί με πλασματικά/εξαγορά: ${R.days} ημέρες`:''}`;
+  $('#pn-dy').textContent=`= ${Math.floor(R.baseD/300)} έτη και ${Math.floor((R.baseD%300)/25)} μήνες (300 ημέρες = 1 έτος)${R.days!==R.baseD?` · για θεμελίωση: ${R.days} ημέρες`:''}${R.calcD!==R.days?` · για το ποσό: ${R.calcD}`:''}`;
+  $('#bx-sum').textContent=R.bxRaw?`Σύνολο ${R.bxRaw} μήνες${R.bxRaw>R.bxM?` (μετρούν ${R.bxM})`:''} = ${R.bxM*25} ημέρες · κόστος ${eur(R.bxCostD)}${R.bxDisc?' μετά την έκπτωση':''}`:'';
   const pcs=x=>x.toFixed(2).replace('.',',')+'%',mn=x=>x<0?'−'+eur(-x):eur(x);
   const rows=[['Εθνική σύνταξη'+(R.yrs<20&&R.yrs>=15?' (μειωμένη, <20 έτη)':'')+(R.res<40?` × ${R.res}/40 διαμονή`:''),R.nat],[`Ανταποδοτική: ${eur(R.avg)} × ${pcs(R.rateT)}`,R.antBase]];
   if(R.parInc)rows.push(['Προσαύξηση παράλληλης ασφάλισης έως 2016 (άρθρο 36Α)',R.parInc]);
@@ -558,12 +594,13 @@ function pen(){
   <tr><th>Καθαρό σύνολο</th><th class="num">${eur(R.net)}</th></tr>
   </tbody></table>
   ${R.rateT!==R.rate?`<p class="note">Ποσοστό αναπλήρωσης: ${pcs(R.rate)} από τα έτη${R.baeAdd?` + ${pcs(R.baeAdd)} ΒΑΕ`:''}${R.xr?` + ${pcs(R.xr)} πρόσθετο`:''}.</p>`:''}
-  ${R.buy?`<p class="note">Εξαγορά ${String(R.buy).replace('.',',')} ετών: κόστος περίπου ${eur(R.buyCost)}.</p>`:''}
+  ${R.bxM?`<p class="note">Εξαγορά ${R.bxM} μηνών (${R.BX.filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ')}): ${eur(R.bxMonthly)} / μήνα × ${R.bxM} = ${eur(R.bxCost)}${R.bxDisc?` · με έκπτωση εφάπαξ ${Math.round(R.bxDisc*100)}%: ${eur(R.bxCostD)}`:''}.</p>`:''}
+  ${R.uD?`<p class="note">Επιδοτούμενη ανεργία: ${R.uD} ημέρες, προσμετρώνται ${R.uUsed}${R.uUsed&&R.calcD!==R.days?' μόνο για τη θεμελίωση':''}.</p>`:''}
   ${cmp}${chk}
   <p class="note">Ηλικία στη συνταξιοδότηση: ${Math.floor(R.ageM/12)} ετών και ${R.ageM%12} μηνών · ${Math.floor(R.yrs)} έτη ασφάλισης.${R.fullDate?` Πλήρης σύνταξη από ${R.fullDate.toLocaleDateString('el-GR')}`:''}${R.redDate&&R.days>=4500&&R.fullAge>62?`, μειωμένη από ${R.redDate.toLocaleDateString('el-GR')}`:''}. Αποδοχές: ${R.src}.</p>
   <p class="note">${mode==='yr'||mode==='per'?'':'Η αναπροσαρμογή με τον σωρευτικό δείκτη γίνεται μόνο στους τρόπους «Περίοδοι» και «Ανά έτος». '}Δεν περιλαμβάνονται: ΕΑΣ, προσωπική διαφορά, διαδοχική ασφάλιση και ειδικές/μεταβατικές διατάξεις πέραν του ορίου ηλικίας που δίνεται. Εκτίμηση· η οριστική σύνταξη ορίζεται από τον e-ΕΦΚΑ.</p>`;
   PN={...R,name:$('#pn-n').value.trim(),amka:$('#pn-amka').value.trim(),g:$('#pn-g').value,notes:$('#pn-notes').value.trim(),office:office(),R0,futOn};
-  pnText=[`ΥΠΟΛΟΓΙΣΜΟΣ ΣΥΝΤΑΞΗΣ — Λογιστικός Βοηθός v1.08`,PN.name?`Ασφαλισμένος: ${PN.name}`:'',`Κατάσταση: ${R.st}`,`Ημέρες: ${R.days} (${Math.floor(R.yrs)} έτη) · Μέσες αποδοχές: ${eur(R.avg)} (${R.src})`,...rows.map(x=>`${x[0]}: ${mn(x[1])}`),`Κύρια μικτή: ${eur(R.mainG)}`,R.hasE?`Επικουρική μικτή: ${eur(R.aux)}`:'',`Κράτηση υγείας 6%: ${eur(R.health)}`,`Φόρος/μήνα: ${eur(R.mtax)}`,`ΚΑΘΑΡΟ/ΜΗΝΑ: ${eur(R.net)}`,R0?`Σημερινή εκτίμηση καθαρού: ${eur(R0.net)}`:'',...R.warn.map(w=>'! '+w),'Εκτίμηση — ν.4387/2016, ν.4670/2020, ΚΥΑ 31854/2025.'].filter(Boolean).join('\n');
+  pnText=[`ΥΠΟΛΟΓΙΣΜΟΣ ΣΥΝΤΑΞΗΣ — Λογιστικός Βοηθός v1.09`,PN.name?`Ασφαλισμένος: ${PN.name}`:'',`Κατάσταση: ${R.st}`,`Ημέρες: ${R.days} (${Math.floor(R.yrs)} έτη) · Μέσες αποδοχές: ${eur(R.avg)} (${R.src})`,...rows.map(x=>`${x[0]}: ${mn(x[1])}`),`Κύρια μικτή: ${eur(R.mainG)}`,R.hasE?`Επικουρική μικτή: ${eur(R.aux)}`:'',`Κράτηση υγείας 6%: ${eur(R.health)}`,`Φόρος/μήνα: ${eur(R.mtax)}`,`ΚΑΘΑΡΟ/ΜΗΝΑ: ${eur(R.net)}`,R0?`Σημερινή εκτίμηση καθαρού: ${eur(R0.net)}`:'',...R.warn.map(w=>'! '+w),'Εκτίμηση — ν.4387/2016, ν.4670/2020, ΚΥΑ 31854/2025.'].filter(Boolean).join('\n');
 }
 function lastWork(y,m){const d=new Date(y,m+1,0);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()-1);return d}
 function fmt(d){return d.toLocaleDateString('el-GR',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
@@ -587,14 +624,25 @@ $('#efka-c').innerHTML=D.efka.map((c,i)=>`<option value="${i}">${c[0]} — ${eur
 const IX0={2002:76.8417704193,2003:79.5312323829,2004:81.8376381135,2005:84.7019554769,2006:87.4124180575,2007:89.9473781742,2008:93.7251680608,2009:94.8593119315,2010:99.3300138213,2011:102.6375742616,2012:104.17869777,2013:103.2189287456,2014:101.8644461868,2015:100.0961788189,2016:99.2697271136,2017:100.3827978929,2018:101.0108132699,2019:101.2663632903,2020:100.0025877776,2021:101.2264450707,2022:110.99,2023:114.83,2024:117.98,2025:120.91};
 let IXB={...IX0},IX={...IX0},ixUpd='επίσημοι δείκτες, ενημέρωση 10/12/2026';
 function ixLoad(){let o={};try{o=JSON.parse(localStorage.getItem('lb-idx2')||'{}')}catch(e){}IX={...IXB};for(const k in o){const v=parseFloat(o[k]);if(isFinite(v))IX[k]=v}}
-function ixFac(y,R){const a=IX[R-1],b=IX[y];if(a===undefined||b===undefined)return null;return y>=R-1?1:Math.max(1,a/b)}
+let OFF={};try{OFF=JSON.parse(localStorage.getItem('lb-off')||'{}')}catch(e){}
+function ixFac(y,R){if(OFF[R]&&OFF[R][y]!==undefined)return Math.max(1,OFF[R][y]);const a=IX[R-1],b=IX[y];if(a===undefined||b===undefined)return null;return y>=R-1?1:Math.max(1,a/b)}
 function ixDraw(){const ys=Object.keys(IX).map(Number).sort((a,b)=>a-b),R=(pdate($('#pn-r').value)||new Date()).getFullYear();let o={};try{o=JSON.parse(localStorage.getItem('lb-idx2')||'{}')}catch(e){}
   $('#ix-grid').innerHTML=ys.map(y=>{const f=ixFac(y,R);return`<label style="font-size:13px">${y}<input type="number" step="any" data-ix="${y}" value="${IX[y]}"><span class="note" style="font-size:12px">${f===null?'—':f.toFixed(9).replace('.',',')}</span></label>`}).join('');
-  $('#ix-src').textContent=ixUpd+(Object.keys(o).length?' + δικές σας αλλαγές':'')+` · σωρευτικός για αίτηση ${R}`}
+  $('#ix-src').textContent=(OFF[R]?`επίσημος πίνακας για αιτήσεις ${R}`:ixUpd+(Object.keys(o).length?' + δικές σας αλλαγές':''))+` · σωρευτικός για αίτηση ${R}`}
+function ixParse(txt){const out={};const re=/\b((?:19[7-9]|20[0-9])\d)\b[^\d\n-]*(-?\d{1,2}[.,]\d)?[^\d\n]*?((?:0|1|2)[.,]\d{3,10})/g;let m;while((m=re.exec(txt))){const y=+m[1],v=parseFloat(m[3].replace(',','.'));if(v>0.5&&v<20&&!(y in out))out[y]=v}return out}
+$('#ix-ry').value=new Date().getFullYear();
+$('#ix-file').addEventListener('change',async()=>{const f=$('#ix-file').files[0];if(!f)return;const R=parseInt($('#ix-ry').value,10);$('#ix-msg').textContent='Ανάγνωση…';
+  try{let t='';if(/\.pdf$/i.test(f.name))t=await pdfText(f);else if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer());t=wb.SheetNames.map(n=>XLSX.utils.sheet_to_csv(wb.Sheets[n],{FS:' '})).join('\n')}else t=await f.text();
+    const mR=/έτος\s*(20\d\d)/i.exec(t);const RR=isFinite(R)?R:(mR?+mR[1]:new Date().getFullYear());
+    const tab=ixParse(t),n=Object.keys(tab).length;if(n<5)throw new Error('few');
+    OFF[RR]=tab;try{localStorage.setItem('lb-off',JSON.stringify(OFF))}catch(e){}
+    $('#ix-msg').textContent=`Εισήχθησαν ${n} σωρευτικοί δείκτες (${Math.min(...Object.keys(tab))}–${Math.max(...Object.keys(tab))}) για αιτήσεις ${RR}. Ελέγξτε μερικές τιμές με το έγγραφο.`;ixDraw();pen()}
+  catch(e){$('#ix-msg').textContent='Δεν βρέθηκε πίνακας σωρευτικών δεικτών στο αρχείο (χρειάζεται κείμενο, όχι σκαναρισμένη εικόνα).'}
+  $('#ix-file').value=''});
 $('#ix-grid').addEventListener('change',e=>{const i=e.target.closest('[data-ix]');if(!i)return;let o={};try{o=JSON.parse(localStorage.getItem('lb-idx2')||'{}')}catch(x){}const v=parseFloat(i.value);if(isFinite(v))o[i.dataset.ix]=v;else delete o[i.dataset.ix];try{localStorage.setItem('lb-idx2',JSON.stringify(o))}catch(x){}ixLoad();ixDraw();pen()});
 $('#ix-add').addEventListener('click',()=>{const ys=Object.keys(IX).map(Number);const y=Math.max(...ys)+1;let o={};try{o=JSON.parse(localStorage.getItem('lb-idx2')||'{}')}catch(x){}o[y]=IX[y-1]||0;try{localStorage.setItem('lb-idx2',JSON.stringify(o))}catch(x){}ixLoad();ixDraw();pen()});
 $('#pn-r').addEventListener('change',()=>ixDraw());
-$('#ix-reset').addEventListener('click',()=>{try{localStorage.removeItem('lb-idx2')}catch(x){}ixLoad();ixDraw();pen()});
+$('#ix-reset').addEventListener('click',()=>{try{localStorage.removeItem('lb-idx2');localStorage.removeItem('lb-off')}catch(x){}OFF={};ixLoad();ixDraw();pen()});
 ixLoad();ixDraw();
 fetch('indices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.levels)return;const c={};for(const k in j.levels){const v=parseFloat(j.levels[k]);if(/^\d{4}$/.test(k)&&isFinite(v)&&v>0)c[k]=v}IXB=c;ixUpd='επίσημοι δείκτες, ενημέρωση '+String(j.updated||'').slice(0,10);ixLoad();ixDraw();pen()}).catch(()=>{});
 $('#pn-r').value=ymd(new Date());
@@ -619,9 +667,9 @@ function pnReport(){
   const perTab=P.periods&&P.periods.length?`<h3>Περίοδοι ασφάλισης</h3><table class="g"><thead><tr><th>Από</th><th>Έως</th><th style="text-align:left">Φορέας</th><th>Ασφαλιστέες / μήνα</th><th>Ημέρες</th><th>Επικουρική</th><th>Παράλληλη</th></tr></thead><tbody>${P.periods.map(p=>`<tr><td>${esc(d(pdate(p.a)))}</td><td>${esc(d(pdate(p.b)))}</td><td style="text-align:left">${esc(p.f)}</td><td>${f(p.me)}</td><td>${p.d}</td><td>${p.x?'Ναι':'Όχι'}</td><td>${p.p?'Ναι ('+esc(String(p.pc))+'%)':'—'}</td></tr>`).join('')}<tr style="font-weight:700"><td colspan="4" style="text-align:left">Σύνολο χρόνου (χωρίς παράλληλη)</td><td>${P.days}</td><td></td><td></td></tr></tbody></table><p class="n">Ημέρες: 25 ανά μήνα, αναλογικά για μερικούς μήνες. Για τα έτη από το 2002 οι αποδοχές ανά έτος προκύπτουν από τις περιόδους${$('#pn-bon').checked?' (μισθωτοί: μισθός × 14/12)':''}.</p>`:'';
   return `<div class="rep"><img src="logo-pk.png" width="64" height="64" style="float:right;border-radius:50%" alt=""><style>.rep{font:12px/1.45 Georgia,serif;color:#111;background:#fff;padding:0;width:700px}.rep h1{font-size:22px;margin:0 0 2px}.rep h3{font-size:14px;margin:16px 0 6px;color:#0b4f8a;border-bottom:1px solid #0b4f8a;padding-bottom:2px}.rep table{width:100%;border-collapse:collapse}.rep td,.rep th{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}.rep .g td,.rep .g th{text-align:right}.rep .g td:first-child,.rep .g th:first-child{text-align:left}.rep th{font-size:11px;color:#444}.rep .n{color:#555;font-size:11px}.rep .big{font-size:20px;font-weight:700;color:#0b4f8a}.rep tr{page-break-inside:avoid}</style>
   <h1>Υπολογισμός σύνταξης${P.name?' — '+esc(P.name):''}</h1>
-  <div class="n">${esc([P.office.n,P.office.c].filter(Boolean).join(' · '))}${P.office.a||P.office.p?'<br>'+esc([P.office.a,P.office.p&&'τηλ. '+P.office.p].filter(Boolean).join(' · ')):''}<br>Ημερομηνία υπολογισμού ${d(new Date())} · Λογιστικός Βοηθός v1.08 (build 20261210.1625) · by Lambros Kazan</div>
+  <div class="n">${esc([P.office.n,P.office.c].filter(Boolean).join(' · '))}${P.office.a||P.office.p?'<br>'+esc([P.office.a,P.office.p&&'τηλ. '+P.office.p].filter(Boolean).join(' · ')):''}<br>Ημερομηνία υπολογισμού ${d(new Date())} · Λογιστικός Βοηθός v1.09 (build 20261210.1640) · by Lambros Kazan</div>
   <h3>Στοιχεία ασφαλισμένου</h3><table>${P.amka?tr('ΑΜΚΑ',esc(P.amka)):''}${tr('Φύλο',P.g==='f'?'Γυναίκα':'Άνδρας')}${tr('Ημερομηνία γέννησης',d(P.b))}${tr('Ημερομηνία συνταξιοδότησης',d(P.r))}${tr('Ηλικία',`${Math.floor(P.ageM/12)} ετών και ${P.ageM%12} μηνών`)}${tr('Κατηγορία',P.t==='m'?'Μισθωτός':'Μη μισθωτός')}${tr('Ημέρες ασφάλισης',`${P.days} (${Math.floor(P.yrs)} έτη και ${Math.floor((P.days%300)/25)} μήνες)`)}${tr('Όριο ηλικίας πλήρους σύνταξης',String(P.fullAge).replace('.',',')+' έτη')}</table>
-  ${P.extraD||P.res<40?`<h3>Πρόσθετος χρόνος και διαμονή</h3><table>${P.fic?tr('Πλασματικά έτη χωρίς εξαγορά',String(P.fic).replace('.',',')):''}${P.buy?tr(`Έτη εξαγοράς (κόστος περίπου ${f(P.buyCost)})`,String(P.buy).replace('.',',')):''}${P.extraD?tr('Ημέρες από περιόδους + πρόσθετος χρόνος',`${P.baseD} + ${P.extraD} = ${P.days}`):''}${tr('Έτη διαμονής στην Ελλάδα',P.res+' / 40')}</table>`:''}
+  ${P.extraD||P.uD||P.res<40?`<h3>Πρόσθετος χρόνος, ανεργία και διαμονή</h3><table>${P.fic?tr('Άλλα πλασματικά χωρίς εξαγορά (έτη)',String(P.fic).replace('.',',')):''}${P.BX.filter(x=>x[1]).map(x=>tr('Εξαγορά: '+x[0]+' (μήνες)',x[1])).join('')}${P.bxM?tr(`Κόστος εξαγοράς ${P.bxM} μηνών × ${f(P.bxMonthly)}`,f(P.bxCost))+(P.bxDisc?tr(`Με έκπτωση εφάπαξ ${Math.round(P.bxDisc*100)}%`,f(P.bxCostD)):''):''}${P.uD?tr('Επιδοτούμενη ανεργία (ημέρες / προσμετρώνται)',`${P.uD} / ${P.uUsed}`):''}${tr('Ημέρες: περίοδοι + πρόσθετος χρόνος + ανεργία',`${P.baseD} + ${P.extraD} + ${P.uUsed} = ${P.days}`)}${P.calcD!==P.days?tr('Ημέρες για τον υπολογισμό του ποσού',P.calcD):''}${tr('Έτη διαμονής στην Ελλάδα',P.res+' / 40')}</table>`:''}
   <h3>Θεμελίωση</h3><table>${tr('Αποτέλεσμα',esc(P.st),1)}${tr('Πλήρης σύνταξη από',d(P.fullDate))}${P.days>=4500&&P.fullAge>62?tr('Μειωμένη σύνταξη από',d(P.redDate)):''}</table>
   ${perTab}${yrTab}
   <h3>Κύρια σύνταξη</h3><table>${tr('Εθνική σύνταξη',f(P.nat))}${tr(`Ανταποδοτική: ${f(P.avg)} × ${pc(P.rateT/100)}${P.rateT!==P.rate?` (έτη ${pc(P.rate/100)}${P.baeAdd?' + ΒΑΕ '+pc(P.baeAdd/100):''}${P.xr?' + πρόσθετο '+pc(P.xr/100):''})`:''}`,f(P.antBase))}${P.parInc?tr('Προσαύξηση παράλληλης ασφάλισης έως 2016',f(P.parInc)):''}${P.red?tr(`Μείωση πρόωρης ${pc(P.red)}`,'−'+f((P.nat+P.ant)*P.red)):''}${tr('Κύρια σύνταξη μικτή',f(P.mainG),1)}</table>
@@ -645,8 +693,8 @@ async function pnXls(btn){
   if(!PN)return;const P=PN,old=btn.textContent;btn.disabled=true;btn.textContent='Δημιουργία Excel…';
   try{if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
     const r2=x=>Math.round(x*100)/100,dd=x=>x?x.toLocaleDateString('el-GR'):'';
-    const sum=[['Υπολογισμός σύνταξης'],[[P.office.n,P.office.c].filter(Boolean).join(' · ')],[[P.office.a,P.office.p].filter(Boolean).join(' · ')],['Λογιστικός Βοηθός v1.08 (build 20261210.1625) · by Lambros Kazan'],['Ημερομηνία υπολογισμού',dd(new Date())],[],
-      ['Ονοματεπώνυμο',P.name],['ΑΜΚΑ',P.amka],['Φύλο',P.g==='f'?'Γυναίκα':'Άνδρας'],['Έτη διαμονής',P.res],['Πλασματικά έτη',P.fic],['Έτη εξαγοράς',P.buy],['Κόστος εξαγοράς',r2(P.buyCost)],['Ημερομηνία γέννησης',dd(P.b)],['Ημερομηνία συνταξιοδότησης',dd(P.r)],['Ηλικία',`${Math.floor(P.ageM/12)} έτη ${P.ageM%12} μήνες`],['Κατηγορία',P.t==='m'?'Μισθωτός':'Μη μισθωτός'],['Ημέρες ασφάλισης',P.days],['Έτη ασφάλισης',r2(P.yrs)],['Όριο ηλικίας πλήρους',P.fullAge],[],
+    const sum=[['Υπολογισμός σύνταξης'],[[P.office.n,P.office.c].filter(Boolean).join(' · ')],[[P.office.a,P.office.p].filter(Boolean).join(' · ')],['Λογιστικός Βοηθός v1.09 (build 20261210.1640) · by Lambros Kazan'],['Ημερομηνία υπολογισμού',dd(new Date())],[],
+      ['Ονοματεπώνυμο',P.name],['ΑΜΚΑ',P.amka],['Φύλο',P.g==='f'?'Γυναίκα':'Άνδρας'],['Έτη διαμονής',P.res],['Πλασματικά έτη χωρίς εξαγορά',P.fic],...P.BX.filter(x=>x[1]).map(x=>['Εξαγορά: '+x[0]+' (μήνες)',x[1]]),['Μήνες εξαγοράς που μετρούν',P.bxM],['Κόστος εξαγοράς / μήνα',r2(P.bxMonthly)],['Κόστος εξαγοράς',r2(P.bxCost)],['Κόστος μετά την έκπτωση',r2(P.bxCostD)],['Επιδοτούμενη ανεργία ημέρες',P.uD],['Ανεργία που προσμετράται',P.uUsed],['Ημέρες για θεμελίωση',P.days],['Ημέρες για το ποσό',P.calcD],['Ημερομηνία γέννησης',dd(P.b)],['Ημερομηνία συνταξιοδότησης',dd(P.r)],['Ηλικία',`${Math.floor(P.ageM/12)} έτη ${P.ageM%12} μήνες`],['Κατηγορία',P.t==='m'?'Μισθωτός':'Μη μισθωτός'],['Ημέρες ασφάλισης',P.days],['Έτη ασφάλισης',r2(P.yrs)],['Όριο ηλικίας πλήρους',P.fullAge],[],
       ['Θεμελίωση',P.st],['Πλήρης σύνταξη από',dd(P.fullDate)],['Μειωμένη σύνταξη από',P.days>=4500&&P.fullAge>62?dd(P.redDate):''],[],
       ['Μέσες μηνιαίες αποδοχές',r2(P.avg)],['Ποσοστό αναπλήρωσης από έτη %',r2(P.rate)],['Πρόσθετο ΒΑΕ %',r2(P.baeAdd)],['Πρόσθετο ποσοστό %',r2(P.xr)],['Συνολικό ποσοστό %',r2(P.rateT)],['Εθνική σύνταξη',r2(P.nat)],['Ανταποδοτική',r2(P.antBase)],['Προσαύξηση παράλληλης ασφάλισης',r2(P.parInc)],['Μείωση πρόωρης %',r2(P.red*100)],['Κύρια σύνταξη μικτή',r2(P.mainG)],
       ['Επικουρική τμήμα Α',r2(P.auxA)],['Επικουρική τμήμα Β',r2(P.auxB)],['Επικουρική μικτή',r2(P.aux)],['Κράτηση υγείας 6%',r2(P.health)],['Παρακράτηση φόρου / μήνα',r2(P.mtax)],['Καθαρό / μήνα',r2(P.net)],['Καθαρό / έτος (×12)',r2(P.net*12)],...(P.R0?[[],['Σημερινή εκτίμηση: ημέρες',P.R0.days],['Σημερινή εκτίμηση: κύρια μικτή',r2(P.R0.mainG)],['Σημερινή εκτίμηση: καθαρό / μήνα',r2(P.R0.net)]]:[]),[],...P.warn.map(w=>['Έλεγχος',w]),...(P.notes?[['Σημειώσεις',P.notes]]:[]),[],

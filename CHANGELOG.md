@@ -24,6 +24,19 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.09 — build 20261210.1640 (10 Dec 2026)
+- Unemployment periods:
+  - new period types “Επιδοτούμενη ανεργία (ΔΥΠΑ/ΟΑΕΔ)” and “Βοήθημα ανεργίας μη μισθωτών”;
+  - recognised without buy-back up to 300 days;
+  - by default they count only when needed for eligibility; they can also be counted in the amount;
+  - they are included in the last-five-years check for a reduced pension.
+- Buy-back by category in months: military service, studies, children (12/24/24), gaps, unemployment, other.
+  - 7-year (84-month) limit;
+  - cost at 20% of the minimum wage, 20% of 25 unskilled daily wages, 20% of salary, or the monthly contribution of a category;
+  - optional lump-sum discount.
+- Import of the official cumulative CPI table from a ministry/e-ΕΦΚΑ PDF, Excel or CSV for a given application year. The official values then replace the computed ones.
+- Library: links to where new e-ΕΦΚΑ, ΑΑΔΕ, ministry and ΦΕΚ documents are published.
+
 ### 1.08 — build 20261210.1625 (10 Dec 2026)
 - The revaluation factor is now called “Σωρευτικός δείκτης” and is shown with 9 decimals, as in the ministry’s official tables.
 - It is computed exactly like the official table: the mean annual CPI of the year before the application divided by the mean annual CPI of each year, never below 1.
