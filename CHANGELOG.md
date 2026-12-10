@@ -24,6 +24,22 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.07 — build 20261210.1600 (10 Dec 2026)
+- Insured person: ΑΜΚΑ, gender and a minor child’s date of birth; checks for transitional rules use them.
+- Practitioner details (name, capacity, address, phone): kept in the browser and printed on the PDF and Excel reports. Notes for each case are printed as well.
+- Each period amount can be monthly earnings, a monthly pension contribution (÷ 0.20) or annual net income of the self-employed (2017–2019).
+- Future scenario:
+  - continues insurance with a chosen fund and earnings up to the retirement date;
+  - shows a comparison with today’s estimate (days, rate, gross, net).
+- Supplementary items:
+  - years of residence, which scale the national pension (x/40; none below 15);
+  - fictitious years and buy-back years, which add to the time, with the buy-back cost;
+  - heavy and unhealthy work (ΒΑΕ) at 0.075% per extra contribution point per year, plus an extra replacement rate.
+- Checks:
+  - more than 300 days in a year (capped at 300), overlapping periods and periods without earnings;
+  - missing days for eligibility, the last five years for a reduced pension, and transitional rules (insured before 1993, mothers).
+- Case files keep all fields (older case files still open).
+
 ### 1.06 — build 20261210.1520 (10 Dec 2026)
 - Insurance periods from–to:
   - each period has a date range, a fund (ΙΚΑ-ΕΤΑΜ, ΟΑΕΕ, ΟΓΑ, ΕΤΑΑ, Δημόσιο, ΝΑΤ, ΤΑΠ and others), monthly earnings, optional actual days and supplementary insurance;
