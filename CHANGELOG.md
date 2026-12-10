@@ -24,6 +24,15 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.05 — build 20261210.1500 (10 Dec 2026)
+- The pension tab now opens first.
+- Year-by-year earnings are revalued with the cumulative consumer price index (ν.4387/2016 art. 8 §2a, circular 15726/605/2017):
+  - each year is multiplied by the product of the later yearly changes up to the year before retirement, never below 1;
+  - the index figures for 2003–2025 are in `indices.json`;
+  - they can be edited or extended in the form, and the edits are saved in the browser.
+- PDF export of the pension calculation: personal details, eligibility, a year-by-year table (earnings, days, coefficient, revalued earnings, monthly average), main and supplementary pension, deductions, net amount and legal basis.
+- Added the PK Accounting logo to the header and the PDF report.
+
 ### 1.04 — build 20261210.1440 (10 Dec 2026)
 - New pension tab with a full form:
   - date of birth and retirement date, category, an optional special age limit, insurance days;
