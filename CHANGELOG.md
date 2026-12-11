@@ -2,6 +2,9 @@
 
 ## Home page
 
+### 11 Dec 2026
+- Added Όπως Είσαι · As You Are (#0Filter) to the catalog.
+
 ### 10 Dec 2026
 - Added Λογιστικός Βοηθός to the catalog.
 

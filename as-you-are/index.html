@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Όπως Είσαι · As You Are</title>
+<meta name="claude:search" content="A playful mobile web app against beauty filters: the user uploads a selfie, watches a fake AI beautifying scan, and gets the same unchanged photo with the message that they are beautiful as they are. Dark warm design, before/after slider and a shareable story card. Also called #0Filter.">
+<meta name="description" content="Ανέβασε μια φωτογραφία σου και δες τι αλλάζει. #0Filter">
+<meta name="version" content="1.02 · build 20261211.2311">
+<meta name="theme-color" content="#16130f">
+<style>
+:root{--bg:#16130f;--ink:#f4ede2;--mute:#a89d8c;--line:#3a332a;--acc:#e8b27a;--acc2:#d98c6a;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#2a221a 0%,var(--bg) 60%);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+html[lang=el] .en,html[lang=en] .el{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 20px 8px}
+.brand{font:500 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.brand b{color:var(--acc);font-weight:600}
+.lang{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:.3rem .75rem;font:600 .7rem var(--sans);letter-spacing:.12em;cursor:pointer}
+main{flex:1;display:flex;flex-direction:column;align-items:center;width:min(480px,100%);margin:0 auto;padding:12px 22px 24px}
+.screen{display:none;width:100%;flex-direction:column;align-items:center;text-align:center;animation:fade .6s ease}
+.screen.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font:400 clamp(2.2rem,9vw,3rem)/1.08 var(--serif);margin:5vh 0 1rem;letter-spacing:-.01em}
+h1 em{color:var(--acc);font-style:italic}
+.lead{color:var(--mute);font-size:1.02rem;max-width:30ch;margin:0 auto 2rem}
+.drop{width:100%;aspect-ratio:4/5;border:1.5px dashed #5a4e3f;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;cursor:pointer;background:rgba(255,255,255,.02);transition:.2s}
+.drop:hover,.drop:focus-visible{border-color:var(--acc);background:rgba(232,178,122,.05);outline:none}
+.drop svg{width:54px;height:54px;stroke:var(--acc)}
+.drop b{font:500 1.05rem var(--sans)}
+.drop small{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:99px;padding:1rem 1.6rem;font:600 1rem var(--sans);cursor:pointer;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#1d150d;width:100%;margin-top:1rem}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.privacy{display:flex;gap:.5rem;align-items:center;justify-content:center;color:var(--mute);font-size:.82rem;margin-top:1.2rem}
+.privacy svg{width:15px;height:15px;stroke:var(--mute);flex:none}
+/* processing */
+.frame{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#000;margin-top:3vh;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.scan{position:absolute;inset:0;pointer-events:none}
+.scan .line{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 18px 4px rgba(232,178,122,.55);animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{0%{top:4%}50%{top:94%}100%{top:4%}}
+.scan .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(232,178,122,.5) 1px,transparent 1.5px);background-size:22px 22px;opacity:.25;mask:radial-gradient(60% 50% at 50% 42%,#000 30%,transparent 75%);-webkit-mask:radial-gradient(60% 50% at 50% 42%,#000 30%,transparent 75%)}
+.scan .box{position:absolute;left:22%;right:22%;top:16%;bottom:30%;border:1px solid rgba(232,178,122,.7);border-radius:46% 46% 42% 42%;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);opacity:.6}}
+.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);opacity:0;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{40%,60%{opacity:1}}
+.status{margin-top:1.6rem;min-height:3.4em;width:100%}
+.step{font:500 1.02rem var(--sans);transition:opacity .3s}
+.step .val{color:var(--acc);font-style:italic;font-family:var(--serif);font-size:1.12rem}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:1rem}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s ease}
+.pct{color:var(--mute);font-size:.78rem;margin-top:.4rem;letter-spacing:.08em}
+/* result */
+.compare{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;margin-top:3vh;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .after{clip-path:inset(0 0 0 50%)}
+.compare .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.compare .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:#16130f;display:grid;place-items:center;font-size:1.1rem}
+.tag{position:absolute;top:12px;padding:.25rem .6rem;border-radius:99px;background:rgba(0,0,0,.55);font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.tag.l{left:12px}.tag.r{right:12px}
+.zero{display:flex;justify-content:center;gap:1.2rem;margin:1.2rem 0 .2rem;color:var(--mute);font-size:.8rem;letter-spacing:.06em;flex-wrap:wrap}
+.zero b{color:var(--acc);font-weight:600}
+.verdict{font:400 clamp(1.9rem,8vw,2.5rem)/1.12 var(--serif);margin:1.4rem 0 .8rem}
+.verdict em{color:var(--acc)}
+.why{color:var(--mute);max-width:32ch;margin:0 auto}
+.actions{width:100%;margin-top:1.4rem}
+.cta{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--mute);font-size:.86rem;width:100%}
+.cta a{color:var(--acc)}
+.care{color:var(--mute);font-size:.8rem;margin-top:1rem}
+footer{text-align:center;color:#6f6556;font-size:.7rem;padding:10px 0 calc(14px + env(safe-area-inset-bottom));letter-spacing:.04em}
+footer b{font-weight:500;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><b>#0Filter</b> · <span class="el">Όπως Είσαι</span><span class="en">As You Are</span></span>
+  <button class="lang" id="lang" aria-label="English">EN</button>
+</header>
+<main>
+  <!-- 1. upload -->
+  <section class="screen on" id="s-up">
+    <h1><span class="el">Θα σε κάνουμε <em>τέλειο/α.</em></span><span class="en">We'll make you <em>perfect.</em></span></h1>
+    <p class="lead"><span class="el">Ανέβασε μια φωτογραφία σου. Η τεχνητή νοημοσύνη μας θα τη βελτιώσει σε λίγα δευτερόλεπτα.</span><span class="en">Upload a photo of yourself. Our AI will enhance it in a few seconds.</span></p>
+    <label class="drop" tabindex="0" id="drop">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg>
+      <b><span class="el">Επίλεξε ή τράβηξε φωτογραφία</span><span class="en">Choose or take a photo</span></b>
+      <small><span class="el">Selfie ή πορτραίτο</span><span class="en">Selfie or portrait</span></small>
+      <input type="file" accept="image/*" id="file" class="sr">
+    </label>
+    <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="el">Η φωτογραφία μένει στο κινητό σου. Δεν ανεβαίνει πουθενά.</span><span class="en">Your photo stays on your phone. It is never uploaded.</span></p>
+  </section>
+
+  <!-- 2. processing -->
+  <section class="screen" id="s-proc" aria-live="polite">
+    <div class="frame"><img id="pimg" alt=""><div class="scan"><div class="grid"></div><div class="box"></div><div class="line"></div><div id="dots"></div></div></div>
+    <div class="status"><p class="step" id="step"></p><div class="bar"><i id="bar"></i></div><p class="pct" id="pct">0%</p></div>
+  </section>
+
+  <!-- 3. result -->
+  <section class="screen" id="s-res">
+    <div class="compare" id="cmp">
+      <img id="before" alt="">
+      <img id="after" class="after" alt="">
+      <span class="tag l"><span class="el">Πριν</span><span class="en">Before</span></span>
+      <span class="tag r"><span class="el">Μετά</span><span class="en">After</span></span>
+      <div class="handle" id="hdl" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Before / After"></div>
+    </div>
+    <div class="zero"><span><span class="el">Αλλαγές</span><span class="en">Changes</span>: <b>0%</b></span><span><span class="el">Φίλτρα</span><span class="en">Filters</span>: <b>0</b></span><span><span class="el">Ρετούς</span><span class="en">Retouch</span>: <b><span class="el">κανένα</span><span class="en">none</span></b></span></div>
+    <h2 class="verdict"><span class="el">Είσαι <em>όμορφος/η</em><br>όπως είσαι.</span><span class="en">You are <em>beautiful</em><br>as you are.</span></h2>
+    <p class="why" id="why"></p>
+    <div class="actions">
+      <button class="btn" id="share"><span class="el">Μοιράσου το · #0Filter</span><span class="en">Share it · #0Filter</span></button>
+      <button class="btn ghost" id="again"><span class="el">Δοκίμασε άλλη φωτογραφία</span><span class="en">Try another photo</span></button>
+    </div>
+    <p class="care"><span class="el">Ξέρεις κάποιον που πρέπει να το ακούσει;</span><span class="en">Know someone who needs to hear this?</span></p>
+    <button class="btn ghost" id="friend" style="margin-top:.6rem"><span class="el">Στείλ' το σε έναν φίλο</span><span class="en">Send it to a friend</span></button>
+    <p class="care" id="copied" style="display:none"><span class="el">Ο σύνδεσμος αντιγράφηκε.</span><span class="en">Link copied.</span></p>
+    <p class="cta"><span class="el">Θέλεις ένα πορτραίτο που δείχνει ποιος είσαι, όχι ποιος «θα έπρεπε» να είσαι;</span><span class="en">Want a portrait that shows who you are, not who you "should" be?</span> <a href="https://www.lambroskazan.com" target="_blank" rel="noopener">Lambros Kazan →</a></p>
+  </section>
+</main>
+<footer><span class="el">Όπως Είσαι</span><span class="en">As You Are</span> · <b>by Lambros Kazan</b> · v1.02 · build 20261211.2311</footer>
+<canvas id="cv" hidden></canvas>
+<div id="ov" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,.94);z-index:9;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px" role="dialog" aria-modal="true">
+  <img id="ovimg" alt="#0Filter" style="max-height:72vh;max-width:100%;border-radius:14px">
+  <p style="color:var(--ink);text-align:center;font-size:.95rem"><span class="el">Πάτα παρατεταμένα την εικόνα για να την αποθηκεύσεις.</span><span class="en">Press and hold the image to save it.</span></p>
+  <button class="btn ghost" id="ovx" style="max-width:320px"><span class="el">Κλείσιμο</span><span class="en">Close</span></button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let L=(navigator.language||'el').toLowerCase().startsWith('el')?'el':'en';
+const q=new URLSearchParams(location.search).get('lang');if(q==='el'||q==='en')L=q;
+const T={el:'Όπως Είσαι · As You Are',en:'As You Are · #0Filter'};
+function setLang(l){L=l;document.documentElement.lang=l;document.title=T[l];$('lang').textContent=l==='el'?'EN':'ΕΛ';$('lang').setAttribute('aria-label',l==='el'?'English':'Ελληνικά');if(lastWhy)$('why').textContent=lastWhy[l]}
+$('lang').onclick=()=>setLang(L==='el'?'en':'el');
+
+const STEPS={
+ el:[["Ανάλυση προσώπου…","100%"],["Λείανση επιδερμίδας…","δεν χρειάζεται"],["Διόρθωση μύτης…","καμία αλλαγή"],["Αφαίρεση ρυτίδων…","είναι γέλια που έζησες"],["Λεύκανση δοντιών…","το χαμόγελο είναι ήδη φωτεινό"],["Αδυνάτισμα προσώπου…","ακύρωση"],["Μεγέθυνση ματιών…","βλέπουν ήδη αρκετά"],["Κάλυψη σημαδιών…","είναι κομμάτι της ιστορίας σου"],["Αλλαγή χρώματος δέρματος…","άρνηση"],["Σύγκριση με «πρότυπα ομορφιάς»…","τα πρότυπα είναι λάθος"],["Προσθήκη ομορφιάς…","ήταν ήδη εκεί"]],
+ en:[["Analysing face…","100%"],["Smoothing skin…","not needed"],["Fixing nose…","no changes"],["Removing wrinkles…","those are laughs you lived"],["Whitening teeth…","your smile is already bright"],["Slimming face…","cancelled"],["Enlarging eyes…","they already see enough"],["Hiding marks…","they're part of your story"],["Changing skin tone…","refused"],["Comparing to 'beauty standards'…","the standards are wrong"],["Adding beauty…","it was already there"]]};
+const WHY=[
+ {el:"Το πρόσωπό σου κουβαλά την ιστορία σου. Κανένα φίλτρο δεν την έχει.",en:"Your face carries your story. No filter has it."},
+ {el:"Δεν υπάρχει τίποτα να διορθωθεί. Υπάρχει μόνο κάποιος να φανεί.",en:"There was nothing to fix. Only someone to be seen."},
+ {el:"Οι άνθρωποι που σε αγαπούν δεν βλέπουν «ατέλειες». Βλέπουν εσένα.",en:"The people who love you don't see 'flaws'. They see you."},
+ {el:"Τα φίλτρα αλλάζουν φωτογραφίες. Εσύ δεν είσαι φωτογραφία.",en:"Filters change photos. You are not a photo."},
+ {el:"Κανείς άλλος στον κόσμο δεν έχει αυτό το πρόσωπο. Αυτό είναι το θέμα.",en:"No one else in the world has this face. That's the point."},
+ {el:"Η ομορφιά δεν προστίθεται. Φαίνεται, όταν σταματάς να την κρύβεις.",en:"Beauty isn't added. It shows when you stop hiding it."}];
+let lastWhy=null,src=null,timers=[];
+
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+$('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>start(r.result);r.readAsDataURL(f);e.target.value=''};
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(data){
+ src=data;$('pimg').src=data;$('before').src=data;$('after').src=data;show('s-proc');
+ const d=$('dots');d.innerHTML='';for(let i=0;i<14;i++){const s=document.createElement('span');s.className='dot';s.style.left=(28+Math.random()*44)+'%';s.style.top=(20+Math.random()*44)+'%';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}
+ const first=0,last=STEPS.el.length-1;const mid=shuffle([...Array(last).keys()].slice(1)).slice(0,4);
+ const order=[first,...mid,last];const per=1500;
+ order.forEach((k,i)=>{timers.push(setTimeout(()=>{
+   const s=STEPS[L][k];$('step').innerHTML='';const a=document.createElement('span');a.textContent=s[0]+' ';const b=document.createElement('span');b.className='val';b.textContent=s[1];$('step').append(a,b);
+   const p=Math.round((i+1)/order.length*100);$('bar').style.width=p+'%';$('pct').textContent=p+'%';
+ },i*per))});
+ timers.push(setTimeout(()=>{lastWhy=WHY[Math.random()*WHY.length|0];$('why').textContent=lastWhy[L];setPos(50);show('s-res')},order.length*per+700));
+}
+$('again').onclick=()=>{timers.forEach(clearTimeout);timers=[];$('bar').style.width='0';$('pct').textContent='0%';show('s-up')};
+
+/* before/after slider */
+function setPos(p){p=Math.max(0,Math.min(100,p));$('after').style.clipPath=`inset(0 0 0 ${p}%)`;$('hdl').style.left=p+'%';$('hdl').setAttribute('aria-valuenow',Math.round(p))}
+let drag=false;const cmp=$('cmp');
+const mv=e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);mv(e)});
+cmp.addEventListener('pointermove',mv);cmp.addEventListener('pointerup',()=>drag=false);
+$('hdl').addEventListener('keydown',e=>{const v=+$('hdl').getAttribute('aria-valuenow');if(e.key==='ArrowLeft')setPos(v-5);if(e.key==='ArrowRight')setPos(v+5)});
+
+/* share card 1080x1920 */
+function loadImg(s){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s})}
+function cover(ctx,img,x,y,w,h){const s=Math.max(w/img.width,h/img.height);const sw=w/s,sh=h/s;ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h)}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+async function card(){
+ const c=$('cv');c.width=1080;c.height=1920;const x=c.getContext('2d');const img=await loadImg(src);
+ const g=x.createRadialGradient(540,0,100,540,600,1500);g.addColorStop(0,'#2a221a');g.addColorStop(1,'#16130f');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ const serif='"Iowan Old Style",Palatino,Georgia,serif',sans='-apple-system,"Segoe UI",Roboto,sans-serif';
+ x.fillStyle='#e8b27a';x.font=`600 34px ${sans}`;x.textAlign='center';x.fillText('#0Filter',540,150);
+ const w=440,h=560,y=260;
+ [[80,L==='el'?'ΠΡΙΝ':'BEFORE'],[560,L==='el'?'ΜΕΤΑ':'AFTER']].forEach(([px,lab])=>{x.save();rr(x,px,y,w,h,32);x.clip();cover(x,img,px,y,w,h);x.restore();
+  x.fillStyle='rgba(0,0,0,.55)';rr(x,px+20,y+20,150,46,23);x.fill();x.fillStyle='#f4ede2';x.font=`600 22px ${sans}`;x.fillText(lab,px+95,y+51)});
+ x.fillStyle='#a89d8c';x.font=`500 30px ${sans}`;x.fillText(L==='el'?'Αλλαγές: 0%  ·  Φίλτρα: 0  ·  Ρετούς: κανένα':'Changes: 0%  ·  Filters: 0  ·  Retouch: none',540,y+h+80);
+ x.fillStyle='#f4ede2';x.font=`400 92px ${serif}`;
+ const l1=L==='el'?'Είσαι όμορφος/η':'You are beautiful',l2=L==='el'?'όπως είσαι.':'as you are.';
+ x.fillText(l1,540,1110);x.fillStyle='#e8b27a';x.font=`italic 400 92px ${serif}`;x.fillText(l2,540,1220);
+ x.fillStyle='#a89d8c';x.font=`400 38px ${serif}`;wrap(x,lastWhy[L],540,1340,860,54);
+ x.strokeStyle='#e8b27a';x.lineWidth=3;x.beginPath();x.arc(540,1620,130,0,Math.PI*2);x.stroke();x.beginPath();x.arc(540,1620,116,0,Math.PI*2);x.stroke();
+ x.fillStyle='#e8b27a';x.font=`700 22px ${sans}`;x.fillText(L==='el'?'ΠΙΣΤΟΠΟΙΗΜΕΝΗ':'CERTIFIED',540,1598);x.fillText(L==='el'?'ΦΥΣΙΚΗ ΟΜΟΡΦΙΑ':'NATURAL BEAUTY',540,1630);
+ x.font=`500 18px ${sans}`;x.fillStyle='#a89d8c';x.fillText(new Date().toLocaleDateString(L==='el'?'el-GR':'en-GB'),540,1664);
+ x.fillStyle='#6f6556';x.font=`500 26px ${sans}`;x.fillText((L==='el'?'Όπως Είσαι':'As You Are')+' · by Lambros Kazan',540,1840);
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+}
+function wrap(x,t,cx,y,max,lh){const w=t.split(' ');let line='';for(const word of w){const test=line?line+' '+word:word;if(x.measureText(test).width>max&&line){x.fillText(line,cx,y);line=word;y+=lh}else line=test}x.fillText(line,cx,y)}
+$('share').onclick=async()=>{
+ const blob=await card();const file=new File([blob],'0filter.jpg',{type:'image/jpeg'});
+ const text=L==='el'?'Είμαι όμορφος/η όπως είμαι. #0Filter #ΌπωςΕίμαι':'I am beautiful as I am. #0Filter #AsYouAre';
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
+ $('ovimg').src=URL.createObjectURL(blob);$('ov').style.display='flex';$('ovx').focus();
+};
+$('friend').onclick=async()=>{const url=location.href.split('?')[0].split('#')[0];const text=L==='el'?'Δοκίμασε αυτό. Θα σε κάνει «τέλειο/α» σε λίγα δευτερόλεπτα 😉':'Try this. It will make you "perfect" in a few seconds 😉';
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+' '+url);$('copied').style.display='block'}catch(e){$('copied').style.display='block';$('copied').textContent=url}};
+$('ovx').onclick=()=>{$('ov').style.display='none';URL.revokeObjectURL($('ovimg').src)};
+setLang(L);
+</script>
+</body>
+</html>
