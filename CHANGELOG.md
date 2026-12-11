@@ -2,6 +2,9 @@
 
 ## Home page
 
+### 12 Dec 2026
+- Added Ο Πόντος μου · My Pontus to the catalog.
+
 ### 11 Dec 2026
 - Added Όπως Είσαι · As You Are (#0Filter) to the catalog.
 
@@ -22,6 +25,19 @@
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
+
+## Ο Πόντος μου
+
+Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.01 — build 20261212.0120 (12 Dec 2026)
+- First test version.
+- Words: 27 picture cards in four themes (family, home and food, nature and animals, phrases) with a listen button.
+- Games: “Τι σημαίνει;” quiz, “Άκου και βρες” listening game and a memory game.
+- Six illustrated stories with a “read to me” button.
+- Map of the Pontic coast with six places.
+- Stars and nine passport stamps, saved in the browser.
+- Words and texts are drafts, to be checked by a folklorist; the voice is a temporary synthetic Greek voice.
 
 ## Λογιστικός Βοηθός
 

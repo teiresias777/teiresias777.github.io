@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ο Πόντος μου: οδηγίες</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f26);--ink:light-dark(#10142e,#eef0ff);--mut:light-dark(#555b78,#a7acd0);--line:light-dark(#e1e4f0,#252c5a);--soft:light-dark(#f3f5ff,#141a3d);--blue:#0d5578;--red:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:#c43d00}
+header{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+header a{color:#fff}
+.wrap{max-width:720px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,46px)/1.05 Commissioner,sans-serif;margin:8px 0 10px}
+h2{font:800 22px/1.2 Commissioner,sans-serif;margin:36px 0 8px}
+main{padding:8px max(5vw,16px) 40px}
+li{margin-bottom:6px}
+.box{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:12px}
+.btn{display:inline-block;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 18px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:24px 16px 40px}
+.morelink{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;font:600 14px Inter,system-ui,sans-serif;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px -6px #0006}
+#run:not(.hidden)~.morelink,body.running .morelink{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← Όλες οι εφαρμογές</a>
+  <h1><img src="logo.svg" alt="" width="44" height="44" style="vertical-align:-8px;border-radius:10px;margin-right:10px">Ο Πόντος μου: οδηγίες</h1>
+  <p style="margin:0">Έκδοση 1.01 · build 20261212.0120 · by Lambros Kazan</p>
+  <a class="btn" href="./">Άνοιξε την εφαρμογή</a>
+</div></header>
+<main><div class="wrap">
+<h2>Τι είναι</h2>
+<p>Το «Ο Πόντος μου» είναι μια δωρεάν εφαρμογή για παιδιά. Μαθαίνουν παίζοντας λέξεις της ποντιακής διαλέκτου και την ιστορία του Πόντου. Λειτουργεί σε κινητό και υπολογιστή, χωρίς λογαριασμό και χωρίς διαφημίσεις.</p>
+<h2>Ενότητες</h2>
+<ul>
+  <li><strong>Λέξεις:</strong> κάρτες με εικόνα, την ποντιακή λέξη, τη σημασία της και κουμπί «Άκου», σε τέσσερα θέματα: οικογένεια, σπίτι και φαγητά, φύση και ζώα, φράσεις.</li>
+  <li><strong>Παιχνίδια:</strong>
+    <ul>
+      <li><em>Τι σημαίνει;</em>: βλέπεις την ποντιακή λέξη και διαλέγεις τη σημασία της·</li>
+      <li><em>Άκου και βρες</em>: ακούς τη λέξη και πατάς τη σωστή εικόνα·</li>
+      <li><em>Μνήμη</em>: ταιριάζεις κάθε λέξη με την εικόνα της.</li>
+    </ul></li>
+  <li><strong>Ιστορίες:</strong> έξι μικρές εικονογραφημένες ιστορίες (η Αργώ, οι πόλεις στις ακτές, η αυτοκρατορία της Τραπεζούντας, η Παναγία Σουμελά, το μεγάλο ταξίδι, λύρα και χορός), με κουμπί «Διάβασέ μου».</li>
+  <li><strong>Χάρτης:</strong> πατάς μια πόλη του Πόντου και ακούς για αυτήν.</li>
+  <li><strong>Διαβατήριο:</strong> αστέρια και εννέα σφραγίδες για κάθε ενότητα που τελειώνεις.</li>
+</ul>
+<h2>Σημαντικό</h2>
+<div class="box">Δοκιμαστική έκδοση. Οι ποντιακές λέξεις και τα κείμενα είναι πρόχειρα και θα τα ελέγξει λαογράφος, γιατί η διάλεκτος διαφέρει από περιοχή σε περιοχή. Η φωνή είναι η συνθετική ελληνική φωνή της συσκευής, όχι ποντιακή προφορά· θα αντικατασταθεί από αληθινές ηχογραφήσεις.</div>
+<h2>Απόρρητο</h2>
+<p>Τα αστέρια και οι σφραγίδες αποθηκεύονται μόνο στον browser σου. Δεν στέλνεται τίποτα πουθενά.</p>
+<p style="margin-top:28px"><a href="help.html">Help in English</a></p>
+</div></main>
+<footer>Ο Πόντος μου 1.01 · build 20261212.0120 · by Lambros Kazan</footer>
+<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
+</body>
+</html>

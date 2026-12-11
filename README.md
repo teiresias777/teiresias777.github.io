@@ -14,6 +14,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | Foodfoto Cam | 1.04 (build 20261206.0255) | Menu-ready food photos with a phone: live angle, light and colour guidance, faithful auto fix, background change, crops for delivery apps, menus and Instagram (English and Greek). Hosted at foodfoto.gr | [Open](https://www.foodfoto.gr/cam/) · [Help](https://www.foodfoto.gr/cam/help-en.html) |
 | Studio Light Lab | 1.16 (build 20261206.2137) | 3D studio lighting simulator: up to five flash heads (100–1000 Ws, 1/1 to 1/128) with softboxes, octas, strips, dishes and umbrellas around a full-body model; live shadows, softness and meter readings; twelve classic setups and 17 lessons in 5 sections (English and Greek) | [Open](https://teiresias777.github.io/studio-light-lab/) · [Help](https://teiresias777.github.io/studio-light-lab/help.html) |
 | Λογιστικός Βοηθός | 1.11 (build 20261210.1710) | Reference tool for accountants in Greece (Greek): AI answers from official sources via a Cloudflare Worker, a document library, calculators for payroll, severance, income tax, self-employed contributions and a detailed pension form, and a deadline calendar | [Open](https://teiresias777.github.io/logistis/) · [Help](https://teiresias777.github.io/logistis/help.html) |
+| Ο Πόντος μου | 1.01 (build 20261212.0120) | For children (Greek): Pontic Greek words with pictures and sound, three games (quiz, listen and find, memory), six illustrated stories on the history of Pontus, a map of the Pontic coast and a passport of stamps. Test version: words to be checked by a folklorist | [Open](https://teiresias777.github.io/pontos-kids/) · [Help](https://teiresias777.github.io/pontos-kids/help.html) |
 
 ## Structure
 
@@ -49,6 +50,10 @@ logistis/
   logo-pk.png         logo of PK Accounting (shown in the app and the PDF report)
   indices.json        mean annual consumer price index (2020=100) used for the cumulative index (σωρευτικός δείκτης)
   worker/worker.js    Cloudflare Worker for the AI answers (setup in worker/README.md)
+pontos-kids/
+  index.html          the app (Greek, single file)
+  help.html, help-el.html  user guide in English and Greek
+  logo.svg            app icon
 CHANGELOG.md          release notes for every app
 ```
 
