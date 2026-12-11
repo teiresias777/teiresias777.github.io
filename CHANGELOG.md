@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- Ο Πόντος μου card: version 1.02, ages 6–9 and 10–12.
 - Added Ο Πόντος μου · My Pontus to the catalog.
 
 ### 11 Dec 2026
@@ -29,6 +30,16 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.02 — build 20261212.0135 (12 Dec 2026)
+- New age switch at the top: 6–9 and 10–12.
+- Ages 10–12:
+  - six longer stories with a “Did you know?” fact (Xenophon, Mithridates VI, Trebizond on the Silk Road, the Pontic dialect, mountains and diaspora, the uprooting and the new home);
+  - history quiz with 20 questions and explanations;
+  - timeline game;
+  - 16 more Pontic words, checked against published sources;
+  - four new passport stamps.
+- The lyra is now drawn as the Pontic lyra (kemenche), not a violin.
 
 ### 1.01 — build 20261212.0120 (12 Dec 2026)
 - First test version.
