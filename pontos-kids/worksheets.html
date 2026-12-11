@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ο Πόντος μου – Φύλλα εργασίας</title>
+<meta name="description" content="Εκτυπώσιμα φύλλα εργασίας για εκπαιδευτικούς: ποντιακές λέξεις και ιστορία του Πόντου. Φύλλα εργασίας 1.01">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--soft:#666;--acc:#9b4f26;--acc2:#1f6f8b;--line:#bbb;--bg:#efe9e1}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,.ttl{font-family:Comfortaa,"Noto Sans",system-ui,sans-serif}
+/* ---------- toolbar ---------- */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--acc);padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.bar h1{font-size:1.15rem;margin:0 0 8px;color:var(--acc)}
+.bar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar label{font-size:.85rem;color:var(--soft);display:flex;align-items:center;gap:6px}
+.bar select,.bar button{font:inherit;font-size:.95rem;padding:8px 10px;border-radius:10px;border:1px solid #ccc;background:#fff;color:var(--ink);min-height:40px}
+.bar button{cursor:pointer;font-weight:600}
+.bar button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar .back{font-size:.9rem;color:var(--acc2);text-decoration:none;font-weight:600;margin-right:auto}
+.bar .chk{color:var(--ink);font-size:.95rem}
+.bar .chk input{width:20px;height:20px}
+.bar .note{font-size:.78rem;color:var(--soft);margin:6px 0 0}
+.bar .by{font-size:.7rem;color:var(--soft)}
+/* ---------- sheets on screen ---------- */
+#out{padding:14px 8px 40px}
+.sheet{background:#fff;width:100%;max-width:182mm;margin:0 auto 18px;padding:16px 14px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.head{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;margin-bottom:6px}
+.head .f{flex:1 1 140px;white-space:nowrap;display:flex;align-items:flex-end;gap:4px;min-width:0}
+.head .f span{flex:1;min-width:20px;border-bottom:1px solid #444;height:1em}
+.ttl{font-size:1.35rem;font-weight:700;margin:8px 0 2px;color:var(--acc);display:flex;align-items:center;gap:8px}
+.ttl .lvl{font-family:"Noto Sans",sans-serif;font-size:.7rem;font-weight:600;color:#fff;background:var(--acc2);border-radius:20px;padding:2px 9px;margin-left:auto;white-space:nowrap}
+.instr{font-size:.92rem;margin:2px 0 12px;padding:6px 10px;border-left:4px solid var(--acc);background:#fbf5ef}
+.body{flex:1}
+.foot{margin-top:14px;padding-top:6px;border-top:1px solid #ddd;font-size:7.5pt;color:#777;text-align:center}
+.em{font-size:1.1em;margin-right:4px}
+/* matching */
+.match{display:grid;grid-template-columns:1fr minmax(30px,1fr) 1fr;row-gap:10px}
+.match .it{border:1.5px solid #999;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:1rem;min-height:40px}
+.match .l{grid-column:1;font-weight:700}
+.match .r{grid-column:3}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ink);flex:none}
+.match .l .dot{margin-left:auto}
+.match .r .dot{margin-right:4px}
+/* draw */
+.draw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.draw .box{border:1.5px solid #999;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;min-height:170px}
+.draw .w{font-weight:700;font-size:1.15rem;color:var(--acc)}
+.draw .m{font-size:.85rem;color:var(--soft)}
+.draw .sp{flex:1;border-top:1px dashed #ccc;margin-top:6px}
+/* fill */
+.fill{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fill li{display:flex;align-items:flex-end;gap:10px;font-size:1rem;flex-wrap:wrap}
+.fill .n{font-weight:700;color:var(--acc2);min-width:1.6em}
+.fill .mn{min-width:9em}
+.fill .ans{flex:1;min-width:150px;display:flex;align-items:flex-end;gap:2px}
+.fill .hint{font-weight:700;font-size:1.15rem;color:var(--acc)}
+.fill .ln{flex:1;border-bottom:1.5px solid #555;height:1.4em}
+.fill .cnt{font-size:.75rem;color:var(--soft);white-space:nowrap}
+/* quiz */
+.quiz{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.quiz .q{font-weight:600;font-size:.95rem;margin-bottom:4px}
+.quiz .q b{color:var(--acc2);margin-right:4px}
+.quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;font-size:.88rem;padding-left:1.4em}
+.cb{display:inline-block;width:13px;height:13px;border:1.5px solid #333;border-radius:2px;margin-right:6px;vertical-align:-2px;flex:none}
+.opt{display:flex;align-items:flex-start}
+.opt .cb{margin-top:3px}
+/* timeline */
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.tl li{display:flex;align-items:center;gap:12px;font-size:1rem;border:1.5px solid #bbb;border-radius:10px;padding:8px 10px}
+.tl .nb{width:38px;height:38px;border:2px solid var(--acc);border-radius:8px;flex:none}
+.tl .yr{font-weight:700;color:var(--acc2);min-width:7.5em}
+/* wordsearch */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);border:2px solid #333;width:100%;max-width:132mm;margin:0 auto;aspect-ratio:1/1}
+.grid div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(12px,3.6vw,15pt);border-right:1px solid #ddd;border-bottom:1px solid #ddd;font-family:"Noto Sans",Arial,sans-serif}
+.grid div.hl{background:#f3d9c4;color:#000}
+.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:14px;font-size:.95rem}
+.wl div{display:flex;align-items:center;gap:2px 6px;flex-wrap:wrap}
+.wl b{letter-spacing:.02em}
+.wl i{font-style:normal;color:var(--soft);font-size:.85rem}
+/* answers */
+.akey{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.95rem}
+.akey li{border-bottom:1px dotted #ccc;padding-bottom:4px}
+.akey b{color:var(--acc)}
+.akey .why{display:block;font-size:.8rem;color:var(--soft)}
+.ans-sheet .ttl{color:var(--acc2)}
+@media (max-width:480px){
+  .sheet{padding:12px 10px}
+  .match{grid-template-columns:1fr 24px 1fr;row-gap:8px}
+  .match .it{font-size:.88rem;padding:6px 7px}
+  .draw .box{min-height:140px}
+  .quiz .opts{grid-template-columns:1fr}
+  .tl .yr{min-width:auto}
+  .wl{grid-template-columns:1fr}
+}
+/* ---------- print ---------- */
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  html,body{background:#fff}
+  .bar{display:none!important}
+  #out{padding:0}
+  .sheet{box-shadow:none;border-radius:0;margin:0;padding:0;max-width:none;width:182mm;height:268mm;overflow:hidden;break-after:page;page-break-after:always;font-size:11.5pt}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .head{font-size:10.5pt}
+  .ttl{font-size:18pt}
+  .instr{font-size:11pt}
+  .match{grid-template-columns:70mm 1fr 70mm;row-gap:10mm;margin-top:4mm}
+  .match .it{font-size:12.5pt;min-height:12mm}
+  .lvl10 .match{row-gap:7mm}
+  .lvl10 .match .it{min-height:11mm;font-size:12pt}
+  .draw{gap:5mm}
+  .draw .box{height:69mm}
+  .fill{gap:12mm;margin-top:4mm}
+  .lvl10 .fill{gap:8mm}
+  .fill li{font-size:12.5pt;flex-wrap:nowrap}
+  .fill .mn{width:62mm;flex:none}
+  .quiz{gap:6.5mm}
+  .quiz .q{font-size:12pt}
+  .quiz .opts{font-size:11.5pt;gap:1.5mm 6mm}
+  .tl{gap:5mm;margin-top:2mm}
+  .tl li{font-size:12pt;padding:3mm}
+  .grid div{font-size:15pt}
+  .wl{font-size:11.5pt}
+  .akey{font-size:11pt;gap:2.5mm}
+  .akey .why{font-size:9pt}
+  .ans-sheet .grid{max-width:110mm}
+  .ans-sheet .grid div{font-size:12pt}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="row">
+    <a class="back" href="./">← Πίσω στην εφαρμογή</a>
+    <span class="by">Φύλλα εργασίας 1.01 · by Lambros Kazan</span>
+  </div>
+  <h1>Ο Πόντος μου – Φύλλα εργασίας</h1>
+  <div class="row">
+    <label>Ηλικία
+      <select id="lvl">
+        <option value="6">6–9 ετών</option>
+        <option value="10">10–12 ετών</option>
+      </select>
+    </label>
+    <label>Φύλλο
+      <select id="type">
+        <option value="match">1. Αντιστοίχιση</option>
+        <option value="draw">2. Ζωγράφισε τη λέξη</option>
+        <option value="fill">3. Συμπλήρωσε</option>
+        <option value="quiz">4. Κουίζ ιστορίας (10–12)</option>
+        <option value="tl">5. Χρονολόγιο (10–12)</option>
+        <option value="ws">6. Κρυπτόλεξο</option>
+      </select>
+    </label>
+    <label class="chk"><input type="checkbox" id="sol"> Λύσεις</label>
+    <button id="shuffle" type="button">🔀 Νέο φύλλο</button>
+    <button id="print" type="button" class="pri">🖨️ Εκτύπωση</button>
+  </div>
+  <p class="note" id="note">Τα φύλλα «Κουίζ ιστορίας» και «Χρονολόγιο» είναι για ηλικίες 10–12. Εκτύπωση σε A4.</p>
+</header>
+<main id="out"></main>
+<script>
+(function(){
+"use strict";
+const VERSION='1.01', BUILD='20261212.0215';
+const FOOT='Ο Πόντος μου · Φύλλα εργασίας '+VERSION+' · build '+BUILD+' · by Lambros Kazan · teiresias777.github.io/pontos-kids';
+/* Data copied from index.html (const W and const OLD) – no new words or facts */
+const DATA={"W": [{"p": "μάνα", "g": "μητέρα", "e": "👩"}, {"p": "κύρης", "g": "πατέρας", "e": "👨"}, {"p": "καλομάνα", "g": "γιαγιά", "e": "👵"}, {"p": "πάππος", "g": "παππούς", "e": "👴"}, {"p": "κοπέλ'", "g": "αγόρι", "e": "👦"}, {"p": "κορίτσ'", "g": "κορίτσι", "e": "👧"}, {"p": "παιδόπον", "g": "παιδάκι", "e": "🧒"}, {"p": "οσπίτ'", "g": "σπίτι", "e": "🏠"}, {"p": "ψωμίν", "g": "ψωμί", "e": "🍞"}, {"p": "νερόν", "g": "νερό", "e": "💧"}, {"p": "γάλαν", "g": "γάλα", "e": "🥛"}, {"p": "τυρίν", "g": "τυρί", "e": "🧀"}, {"p": "χαψία", "g": "γαύροι (αντζούγιες)", "e": "🐟"}, {"p": "πισία", "g": "τηγανητές πίτες", "e": "🥯"}, {"p": "θάλασσαν", "g": "θάλασσα", "e": "🌊"}, {"p": "ραχίν", "g": "βουνοπλαγιά", "e": "⛰️"}, {"p": "χιόν'", "g": "χιόνι", "e": "❄️"}, {"p": "σκύλον", "g": "σκύλος", "e": "🐕"}, {"p": "άλογον", "g": "άλογο", "e": "🐴"}, {"p": "πουλίν", "g": "πουλί", "e": "🐦"}, {"p": "δέντρον", "g": "δέντρο", "e": "🌳"}, {"p": "Καλημέρα!", "g": "Καλημέρα!", "e": "☀️"}, {"p": "Ντο εφτάς;", "g": "Τι κάνεις;", "e": "🙂"}, {"p": "Καλώς εέρθες!", "g": "Καλώς ήρθες!", "e": "🤗"}, {"p": "Αγαπώ σε", "g": "Σ' αγαπώ", "e": "❤️"}, {"p": "Όι", "g": "Όχι", "e": "🙅"}, {"p": "Ναι", "g": "Ναι", "e": "👍"}], "words": [{"p": "ντο;", "g": "τι;", "e": "❓"}, {"p": "’κί", "g": "δεν", "e": "🚫"}, {"p": "κορτσόπον", "g": "κοριτσάκι", "e": "👧"}, {"p": "πουλόπον", "g": "πουλάκι", "e": "🐦"}, {"p": "ωβόν", "g": "αυγό", "e": "🥚"}, {"p": "ωτίν", "g": "αυτί", "e": "👂"}, {"p": "φέγγος", "g": "φεγγάρι", "e": "🌙"}, {"p": "ξύγαλαν", "g": "γιαούρτι", "e": "🥣"}, {"p": "λεφτοκάριν", "g": "φουντούκι", "e": "🌰"}, {"p": "λώμα", "g": "ρούχο", "e": "👕"}, {"p": "χάταλον", "g": "μωρό", "e": "👶"}, {"p": "τ’ εμέτερον", "g": "το δικό μας", "e": "🏡"}, {"p": "ριγώ", "g": "κρυώνω", "e": "🥶"}, {"p": "λαχτίζω", "g": "κλοτσώ", "e": "⚽"}, {"p": "τσαντζαρεύω", "g": "σκαρφαλώνω", "e": "🧗"}, {"p": "έκ’σα", "g": "άκουσα", "e": "🎧"}], "quiz": [{"q": "Ποιο ήταν το αρχαίο όνομα της Μαύρης Θάλασσας;", "o": ["Αιγαίο Πέλαγος", "Εύξεινος Πόντος", "Ιόνιο Πέλαγος", "Μεσόγειος"], "a": 1, "why": "Οι αρχαίοι Έλληνες την έλεγαν Εύξεινο Πόντο, δηλαδή «φιλόξενη θάλασσα»."}, {"q": "Πώς ονόμαζαν οι Έλληνες τη Μαύρη Θάλασσα πριν τη λένε «Εύξεινο»;", "o": ["Άξεινος, δηλαδή αφιλόξενος", "Μεγάλη Λίμνη", "Γαλάζιος Κόλπος", "Θάλασσα του Ποσειδώνα"], "a": 0, "why": "Το «Άξεινος» θεωρήθηκε κακός οιωνός και άλλαξε στο αντίθετό του, «Εύξεινος»."}, {"q": "Πού ταξίδεψαν οι Αργοναύτες με την Αργώ για να βρουν το χρυσόμαλλο δέρας;", "o": ["Στην Κρήτη", "Στην Αίγυπτο", "Στην Κολχίδα", "Στη Σικελία"], "a": 2, "why": "Σύμφωνα με τον μύθο, η Αργώ έπλευσε στην Κολχίδα, στην ανατολική άκρη του Εύξεινου Πόντου."}, {"q": "Ποια πόλη ίδρυσε τη Σινώπη;", "o": ["Η Αθήνα", "Η Σπάρτη", "Η Κόρινθος", "Η Μίλητος"], "a": 3, "why": "Τη Σινώπη την ίδρυσαν Ίωνες άποικοι από τη Μίλητο."}, {"q": "Από πού πήρε το όνομά της η Τραπεζούντα;", "o": ["Από έναν βασιλιά", "Από έναν λόφο σε σχήμα τραπεζιού", "Από ένα ποτάμι", "Από ένα νησί"], "a": 1, "why": "Το όνομα προέρχεται από τον επίπεδο λόφο της πόλης, που έμοιαζε με τραπέζι."}, {"q": "Τι φώναξαν οι Μύριοι όταν είδαν τον Εύξεινο Πόντο από το όρος Θήχης;", "o": ["«Νίκη! Νίκη!»", "«Πατρίδα! Πατρίδα!»", "«Θάλαττα! Θάλαττα!»", "«Νερό! Νερό!»"], "a": 2, "why": "Η φωνή «Θάλαττα! Θάλαττα!» σήμαινε ότι πλησίαζαν σε ελληνικές πόλεις και στη σωτηρία."}, {"q": "Ποιος έγραψε την ιστορία των Μυρίων στο βιβλίο «Κύρου Ανάβασις»;", "o": ["Ο Ηρόδοτος", "Ο Ξενοφών", "Ο Όμηρος", "Ο Πλάτων"], "a": 1, "why": "Ο Αθηναίος Ξενοφών ήταν ένας από τους Μυρίους και έγραψε την περιπέτειά τους."}, {"q": "Ποια ήταν η πρώτη ελληνική πόλη που συνάντησαν οι Μύριοι στον Πόντο;", "o": ["Η Τραπεζούντα", "Η Αμισός", "Η Κερασούντα", "Η Ρίζα"], "a": 0, "why": "Οι Μύριοι έφτασαν πρώτα στην Τραπεζούντα, όπου ξεκουράστηκαν και έκαναν αγώνες."}, {"q": "Σε ποια πόλη γεννήθηκε ο βασιλιάς Μιθριδάτης ΣΤ΄ Ευπάτωρ;", "o": ["Στη Ρώμη", "Στην Αθήνα", "Στη Σινώπη", "Στην Τραπεζούντα"], "a": 2, "why": "Ο Μιθριδάτης γεννήθηκε στη Σινώπη και αργότερα την έκανε πρωτεύουσα του βασιλείου του."}, {"q": "Ποιος Ρωμαίος στρατηγός νίκησε τελικά τον Μιθριδάτη;", "o": ["Ο Ιούλιος Καίσαρας", "Ο Πομπήιος", "Ο Αννίβας", "Ο Μάρκος Αντώνιος"], "a": 1, "why": "Ο Πομπήιος νίκησε τον Μιθριδάτη το 66 π.Χ., στον τρίτο Μιθριδατικό Πόλεμο."}, {"q": "Ποια χρονιά ιδρύθηκε η Αυτοκρατορία της Τραπεζούντας;", "o": ["1054", "1204", "1453", "1821"], "a": 1, "why": "Ιδρύθηκε το 1204 από τους αδελφούς Αλέξιο και Δαβίδ Κομνηνό."}, {"q": "Ποια βασίλισσα της Γεωργίας βοήθησε τους αδελφούς Κομνηνούς;", "o": ["Η Θάμαρ", "Η Κλεοπάτρα", "Η Θεοδώρα", "Η Ειρήνη"], "a": 0, "why": "Η βασίλισσα Θάμαρ, συγγενής τους, τους έδωσε στρατό από τη Γεωργία."}, {"q": "Πώς λέγονταν τα ασημένια νομίσματα της Τραπεζούντας;", "o": ["Δραχμές", "Φλουριά", "Άσπρα", "Οβολοί"], "a": 2, "why": "Ο αυτοκράτορας Μανουήλ Α΄ έκοψε πρώτος ασημένια νομίσματα που λέγονταν «άσπρα»."}, {"q": "Ποιος σοφός από την Τραπεζούντα δώρισε τη βιβλιοθήκη του στη Βενετία;", "o": ["Ο Βησσαρίων", "Ο Πλήθων", "Ο Ψελλός", "Ο Φώτιος"], "a": 0, "why": "Ο καρδινάλιος Βησσαρίων δώρισε τα βιβλία του στη Βενετία το 1468."}, {"q": "Ποιος ήταν ο τελευταίος αυτοκράτορας της Τραπεζούντας, που παρέδωσε την πόλη το 1461;", "o": ["Ο Αλέξιος", "Ο Μανουήλ", "Ο Ιωάννης", "Ο Δαβίδ"], "a": 3, "why": "Ο Δαβίδ Μέγας Κομνηνός παρέδωσε την πόλη στον σουλτάνο Μωάμεθ Β΄ το 1461."}, {"q": "Ποιοι, σύμφωνα με την παράδοση, ίδρυσαν τη Μονή Παναγίας Σουμελά;", "o": ["Ο Κύριλλος και ο Μεθόδιος", "Ο Βαρνάβας και ο Σωφρόνιος", "Ο Πέτρος και ο Παύλος", "Ο Κοσμάς και ο Δαμιανός"], "a": 1, "why": "Η παράδοση λέει ότι τη μονή ίδρυσαν δύο μοναχοί από την Αθήνα, ο Βαρνάβας και ο Σωφρόνιος."}, {"q": "Πώς λέγεται στα Ποντιακά «τι;»;", "o": ["«Ντο;»", "«Πού;»", "«Ίντα;»", "«Ποιο;»"], "a": 0, "why": "Στα Ποντιακά η ερώτηση «τι λες;» γίνεται «ντο λες;»."}, {"q": "Ποια αρχαία γραμματική μορφή κράτησαν τα «ρωμαίικα» της Τραπεζούντας, ενώ χάθηκε από τις άλλες νεοελληνικές διαλέκτους;", "o": ["Τη δοτική", "Το απαρέμφατο", "Τον δυικό αριθμό", "Την ευκτική"], "a": 1, "why": "Λέξεις όπως «φαγίνι» (να φάει κανείς) είναι αρχαία απαρέμφατα που ζουν ακόμη."}, {"q": "Ποιο είναι το πιο αγαπημένο όργανο της ποντιακής μουσικής;", "o": ["Το μπουζούκι", "Το κλαρίνο", "Η λύρα (κεμεντζές)", "Το σαντούρι"], "a": 2, "why": "Η ποντιακή λύρα, ο κεμεντζές, είναι το πιο γνωστό όργανο των Ποντίων."}, {"q": "Γιατί η 19η Μαΐου είναι Ημέρα Μνήμης για τους Έλληνες του Πόντου;", "o": ["Τότε ιδρύθηκε η Τραπεζούντα", "Τότε υπογράφηκε η ανταλλαγή πληθυσμών", "Τότε, το 1919, ο Μουσταφά Κεμάλ αποβιβάστηκε στη Σαμψούντα", "Τότε χτίστηκε η Σουμελά"], "a": 2, "why": "Η Βουλή, με νόμο του 1994, διάλεξε τη μέρα που ο Κεμάλ έφτασε στη Σαμψούντα το 1919."}], "timeline": [{"y": "7ος αι. π.Χ.", "sort": -650, "t": "Άποικοι από τη Μίλητο ιδρύουν τη Σινώπη"}, {"y": "περ. 400 π.Χ.", "sort": -400, "t": "Οι Μύριοι του Ξενοφώντα φτάνουν στην Τραπεζούντα"}, {"y": "120 π.Χ.", "sort": -120, "t": "Ο Μιθριδάτης ΣΤ΄ γίνεται βασιλιάς του Πόντου"}, {"y": "63 π.Χ.", "sort": -63, "t": "Θάνατος του Μιθριδάτη, τέλος του βασιλείου"}, {"y": "περ. 386 μ.Χ.", "sort": 386, "t": "Ίδρυση της Μονής Παναγίας Σουμελά (κατά την παράδοση)"}, {"y": "1204", "sort": 1204, "t": "Ιδρύεται η Αυτοκρατορία της Τραπεζούντας"}, {"y": "1461", "sort": 1461, "t": "Η Τραπεζούντα περνά στους Οθωμανούς"}, {"y": "1878", "sort": 1878, "t": "Το Καρς στη Ρωσία, εγκατάσταση Ποντίων"}, {"y": "1923", "sort": 1923, "t": "Ανταλλαγή πληθυσμών, Πόντιοι στη Μακεδονία"}, {"y": "1994", "sort": 1994, "t": "Η 19η Μαΐου γίνεται Ημέρα Μνήμης"}]};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+// words where the Pontic form differs from the modern Greek
+const YOUNG=DATA.W.filter(w=>w.p!==w.g);
+const OLDW=DATA.words.filter(w=>w.p!==w.g);
+function pool(lvl,n){
+  if(lvl==='6') return shuffle(YOUNG).slice(0,n);
+  // 10–12: mostly the harder words, topped up with the basic ones
+  const a=shuffle(OLDW), b=shuffle(YOUNG);
+  const take=Math.min(a.length,Math.ceil(n*0.6));
+  return shuffle(a.slice(0,take).concat(b.slice(0,n-take)));
+}
+const NAMES={match:'Αντιστοίχιση',draw:'Ζωγράφισε τη λέξη',fill:'Συμπλήρωσε',quiz:'Κουίζ ιστορίας',tl:'Χρονολόγιο',ws:'Κρυπτόλεξο'};
+function sheet(lvl,title,instr,body,isAns){
+  return '<section class="sheet lvl'+lvl+(isAns?' ans-sheet':'')+'">'+
+    '<div class="head"><div class="f">Όνομα: <span></span></div><div class="f" style="flex:0 1 150px">Ημερομηνία: <span></span></div></div>'+
+    '<div class="ttl">'+esc(title)+'<span class="lvl">'+(lvl==='6'?'6–9 ετών':'10–12 ετών')+'</span></div>'+
+    (instr?'<div class="instr">'+instr+'</div>':'')+
+    '<div class="body">'+body+'</div>'+
+    '<div class="foot">'+esc(FOOT)+'</div></section>';
+}
+function firstLetter(p){const m=p.match(/[\p{L}]/u);return m?m[0]:p[0];}
+function letterCount(p){return (p.match(/\p{L}/gu)||[]).length;}
+const norm=p=>p.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^Α-Ω]/g,'');
+
+/* ---------- 1. matching ---------- */
+function mkMatch(lvl){
+  const n=lvl==='6'?8:10, ws=pool(lvl,n), rs=shuffle(ws);
+  let h='<div class="match">';
+  for(let i=0;i<n;i++){
+    h+='<div class="it l" style="grid-row:'+(i+1)+'">'+(lvl==='6'?'<span class="em">'+ws[i].e+'</span>':'')+esc(ws[i].p)+'<span class="dot"></span></div>';
+    h+='<div class="it r" style="grid-row:'+(i+1)+'"><span class="dot"></span>'+String.fromCharCode(945+i)+'. '+esc(rs[i].g)+'</div>';
+  }
+  h+='</div>';
+  const keyArr=ws.map(w=>'<li><b>'+esc(w.p)+'</b> → '+String.fromCharCode(945+rs.indexOf(w))+'. '+esc(w.g)+'</li>');
+  return [sheet(lvl,'Αντιστοίχιση','Ένωσε με μια γραμμή κάθε <b>ποντιακή λέξη</b> (αριστερά) με τη σημασία της (δεξιά).',h),
+          sheet(lvl,'Λύσεις – Αντιστοίχιση','',"<ul class='akey'>"+keyArr.join('')+'</ul>',true)];
+}
+/* ---------- 2. draw ---------- */
+function mkDraw(lvl){
+  const ws=pool(lvl,6);
+  const h='<div class="draw">'+ws.map(w=>'<div class="box"><div class="w">'+esc(w.p)+'</div><div class="m">= '+esc(w.g)+'</div><div class="sp"></div></div>').join('')+'</div>';
+  return [sheet(lvl,'Ζωγράφισε τη λέξη','Διάβασε την <b>ποντιακή λέξη</b> και τη σημασία της. Ζωγράφισε στο κουτί τι σημαίνει!',h),null];
+}
+/* ---------- 3. fill ---------- */
+function mkFill(lvl){
+  const n=lvl==='6'?8:12, ws=pool(lvl,n);
+  const h='<ol class="fill">'+ws.map((w,i)=>'<li><span class="n">'+(i+1)+'.</span><span class="mn">'+(lvl==='6'?'<span class="em">'+w.e+'</span>':'')+esc(w.g)+' =</span><span class="ans"><span class="hint">'+esc(firstLetter(w.p))+'</span><span class="ln"></span>'+(lvl==='6'?'<span class="cnt">('+letterCount(w.p)+' γράμματα)</span>':'')+'</span></li>').join('')+'</ol>';
+  const key='<ul class="akey">'+ws.map((w,i)=>'<li>'+(i+1)+'. '+esc(w.g)+' = <b>'+esc(w.p)+'</b></li>').join('')+'</ul>';
+  return [sheet(lvl,'Συμπλήρωσε','Γράψε την <b>ποντιακή λέξη</b> για κάθε σημασία. Σε βοηθά το πρώτο γράμμα!',h),
+          sheet(lvl,'Λύσεις – Συμπλήρωσε','',key,true)];
+}
+/* ---------- 4. quiz ---------- */
+function mkQuiz(lvl){
+  const qs=shuffle(DATA.quiz).slice(0,8);
+  const h='<ol class="quiz">'+qs.map((q,i)=>'<li><div class="q"><b>'+(i+1)+'.</b>'+esc(q.q)+'</div><div class="opts">'+q.o.map(o=>'<div class="opt"><span class="cb"></span><span>'+esc(o)+'</span></div>').join('')+'</div></li>').join('')+'</ol>';
+  const key='<ul class="akey">'+qs.map((q,i)=>'<li>'+(i+1)+'. '+esc(q.q)+' → <b>'+esc(q.o[q.a])+'</b><span class="why">'+esc(q.why)+'</span></li>').join('')+'</ul>';
+  return [sheet(lvl,'Κουίζ ιστορίας','Βάλε ✓ στο κουτάκι της σωστής απάντησης. Μόνο μία απάντηση είναι σωστή.',h),
+          sheet(lvl,'Λύσεις – Κουίζ ιστορίας','',key,true)];
+}
+/* ---------- 5. timeline ---------- */
+function mkTl(lvl){
+  const ev=shuffle(DATA.timeline);
+  const h='<ol class="tl">'+ev.map(e=>'<li><span class="nb"></span><span>'+esc(e.t)+'</span></li>').join('')+'</ol>';
+  const sorted=DATA.timeline.slice().sort((a,b)=>a.sort-b.sort);
+  const key='<ol class="tl">'+sorted.map((e,i)=>'<li><b>'+(i+1)+'</b><span class="yr">'+esc(e.y)+'</span><span>'+esc(e.t)+'</span></li>').join('')+'</ol>';
+  return [sheet(lvl,'Χρονολόγιο','Βάλε τα γεγονότα στη σειρά που έγιναν: γράψε στο κουτάκι <b>1</b> για το πιο παλιό, <b>2</b> για το επόμενο… ως το <b>'+ev.length+'</b>.',h),
+          sheet(lvl,'Λύσεις – Χρονολόγιο','',key,true)];
+}
+/* ---------- 6. word search ---------- */
+const ABC='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+function buildGrid(words,dirs){
+  const N=12;
+  for(let attempt=0;attempt<200;attempt++){
+    const g=Array.from({length:N},()=>Array(N).fill('')), pos=[];
+    let ok=true;
+    for(const w of words){
+      const s=w.n; let placed=false;
+      for(let t=0;t<300&&!placed;t++){
+        const [dr,dc]=dirs[Math.floor(Math.random()*dirs.length)];
+        const r0=Math.floor(Math.random()*N), c0=Math.floor(Math.random()*N);
+        const r1=r0+dr*(s.length-1), c1=c0+dc*(s.length-1);
+        if(r1<0||r1>=N||c1<0||c1>=N) continue;
+        let fit=true;
+        for(let k=0;k<s.length;k++){const ch=g[r0+dr*k][c0+dc*k];if(ch&&ch!==s[k]){fit=false;break;}}
+        if(!fit) continue;
+        const cells=[];
+        for(let k=0;k<s.length;k++){g[r0+dr*k][c0+dc*k]=s[k];cells.push((r0+dr*k)*N+c0+dc*k);}
+        pos.push(cells); placed=true;
+      }
+      if(!placed){ok=false;break;}
+    }
+    if(!ok) continue;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(!g[r][c]) g[r][c]=ABC[Math.floor(Math.random()*ABC.length)];
+    return {g,pos};
+  }
+  return null;
+}
+function gridHtml(g,hl){
+  let h='<div class="grid">';
+  g.forEach((row,r)=>row.forEach((ch,c)=>{h+='<div'+(hl&&hl.has(r*12+c)?' class="hl"':'')+'>'+ch+'</div>';}));
+  return h+'</div>';
+}
+function mkWs(lvl){
+  const src=lvl==='6'?YOUNG:OLDW.concat(YOUNG);
+  const seen=new Set(), cand=[];
+  for(const w of shuffle(src)){
+    const n=norm(w.p);
+    if(n.length<3||n.length>(lvl==='6'?8:11)||seen.has(n)) continue;
+    seen.add(n); cand.push({p:w.p,g:w.g,n});
+    if(cand.length===8) break;
+  }
+  cand.sort((a,b)=>b.n.length-a.n.length);
+  const dirs=lvl==='6'?[[0,1],[1,0]]:[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0]];
+  const res=buildGrid(cand,dirs);
+  const list=cand.slice().sort((a,b)=>a.n.localeCompare(b.n,'el'));
+  const wl='<div class="wl">'+list.map(w=>'<div><span class="cb"></span><b>'+esc(w.n)+'</b><i>('+esc(w.p)+' = '+esc(w.g)+')</i></div>').join('')+'</div>';
+  const instr=lvl==='6'?'Βρες τις 8 ποντιακές λέξεις στο πλέγμα. Είναι γραμμένες <b>οριζόντια →</b> ή <b>κάθετα ↓</b>.'
+                       :'Βρες τις 8 ποντιακές λέξεις. Μπορεί να είναι οριζόντια, κάθετα, διαγώνια ή και ανάποδα!';
+  const all=new Set(); res.pos.forEach(p=>p.forEach(x=>all.add(x)));
+  return [sheet(lvl,'Κρυπτόλεξο',instr,gridHtml(res.g)+wl),
+          sheet(lvl,'Λύσεις – Κρυπτόλεξο','',gridHtml(res.g,all)+wl,true)];
+}
+const MK={match:mkMatch,draw:mkDraw,fill:mkFill,quiz:mkQuiz,tl:mkTl,ws:mkWs};
+function render(){
+  const lvl=$('#lvl').value, type=$('#type').value;
+  const [a,b]=MK[type](lvl);
+  $('#out').innerHTML=a+($('#sol').checked&&b?b:'');
+  $('#sol').parentElement.title=b?'':'Δεν υπάρχουν λύσεις για αυτό το φύλλο';
+  document.title='Ο Πόντος μου – '+NAMES[type];
+}
+function syncLevel(src){
+  const hist=['quiz','tl'];
+  if(src==='type'&&hist.includes($('#type').value)) $('#lvl').value='10';
+  if(src==='lvl'&&$('#lvl').value==='6'&&hist.includes($('#type').value)) $('#type').value='match';
+  [...$('#type').options].forEach(o=>{if(hist.includes(o.value)) o.textContent=o.textContent.replace(/ ?\(10–12\)$/,'')+' (10–12)';});
+}
+$('#lvl').addEventListener('change',()=>{syncLevel('lvl');render();});
+$('#type').addEventListener('change',()=>{syncLevel('type');render();});
+$('#sol').addEventListener('change',render);
+$('#shuffle').addEventListener('click',render);
+$('#print').addEventListener('click',()=>window.print());
+render();
+})();
+</script>
+</body>
+</html>

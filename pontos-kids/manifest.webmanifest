@@ -1,0 +1,16 @@
+{
+  "name": "Ο Πόντος μου",
+  "short_name": "Ο Πόντος μου",
+  "description": "Μαθαίνω παίζοντας ποντιακές λέξεις και την ιστορία του Πόντου. by Lambros Kazan",
+  "lang": "el",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf3d8",
+  "theme_color": "#0d5578",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

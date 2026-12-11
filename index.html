@@ -33,6 +33,8 @@ h1 em{display:block;font-style:italic;font-size:.36em;line-height:1.3;margin-top
 .facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
 .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
 main{padding:clamp(24px,4vw,40px) 0 0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.cats a{border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 14px;text-decoration:none;color:inherit;font-weight:600;font-size:14px;min-height:40px}.cats a span{color:var(--mut);font-weight:400;margin-left:4px}
+.cat{margin-bottom:44px;scroll-margin-top:16px}
 .sect{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
 .sect h2{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0}
 .sect span{font-size:13px;color:var(--mut)}
@@ -93,16 +95,18 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   <ul class="facts"><li>Nothing to install</li><li>No account needed</li><li>Free</li></ul>
 </div></header>
 <main><div class="wrap">
-  <div class="sect"><h2>Free apps</h2><span>7 apps</span></div>
+  <nav class="cats" aria-label="Categories"><a href="#photo">Photography <span>5</span></a><a href="#learn">Learning &amp; culture <span>1</span></a><a href="#work">Everyday &amp; work <span>2</span></a></nav>
+  <section class="cat" id="photo" aria-labelledby="photo-h">
+  <div class="sect"><h2 id="photo-h">Photography</h2><span>Learn, plan and shoot · 5 apps</span></div>
   <ol class="apps">
     <li class="app">
-      <div class="top"><img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64"><span class="num">01</span></div>
+      <div class="top"><img class="logo" src="photography/logo.svg" alt="" width="64" height="64"><span class="num">01</span></div>
       <div class="body">
-        <h3><a href="pocket-coach/">Pocket Coach</a></h3>
-        <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
-      <div class="meta"><span class="tag">v1.02</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
+        <h3><a href="photography/">Photography 0→100</a></h3>
+        <p>A free photography course in 100 lessons and seven levels, from your first photo to professional work, with simulators you can try in the page. In English and Greek. New lessons are added level by level.</p>
+      <div class="meta"><span class="tag">v1.38</span><span class="tag">Photography</span><span class="tag">Course</span></div>
       </div>
-      <div class="acts"><a class="open" href="pocket-coach/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pocket-coach/help.html">Help</a></div>
+      <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
     </li>
     <li class="app">
       <div class="top"><img class="logo" src="dof-lab/logo.svg" alt="" width="64" height="64"><span class="num">02</span></div>
@@ -114,13 +118,13 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       <div class="acts"><a class="open" href="dof-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="dof-lab/help.html">Help</a></div>
     </li>
     <li class="app">
-      <div class="top"><img class="logo" src="photography/logo.svg" alt="" width="64" height="64"><span class="num">03</span></div>
+      <div class="top"><img class="logo" src="studio-light-lab/logo.svg" alt="" width="64" height="64"><span class="num">03</span></div>
       <div class="body">
-        <h3><a href="photography/">Photography 0→100</a></h3>
-        <p>A free photography course in 100 lessons and seven levels, from your first photo to professional work, with simulators you can try in the page. In English and Greek. New lessons are added level by level.</p>
-      <div class="meta"><span class="tag">v1.38</span><span class="tag">Photography</span><span class="tag">Course</span></div>
+        <h3><a href="studio-light-lab/">Studio Light Lab</a></h3>
+        <p>A 3D photo studio in your browser. Place up to five flash heads around a full-body model, choose modifiers and power, and watch shadows, softness and exposure change as you move them. Twelve classic setups and 17 lessons included. In English and Greek.</p>
+      <div class="meta"><span class="tag">v1.06</span><span class="tag">Photography</span><span class="tag">Studio lighting</span></div>
       </div>
-      <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
+      <div class="acts"><a class="open" href="studio-light-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="studio-light-lab/help.html">Help</a></div>
     </li>
     <li class="app">
       <div class="top"><img class="logo" src="foodfoto-cam/logo.svg" alt="" width="64" height="64"><span class="num">04</span></div>
@@ -132,25 +136,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       <div class="acts"><a class="open" href="https://www.foodfoto.gr/cam/">Open app <span aria-hidden="true">→</span></a><a class="help" href="https://www.foodfoto.gr/cam/help-en.html">Help</a></div>
     </li>
     <li class="app">
-      <div class="top"><img class="logo" src="studio-light-lab/logo.svg" alt="" width="64" height="64"><span class="num">05</span></div>
-      <div class="body">
-        <h3><a href="studio-light-lab/">Studio Light Lab</a></h3>
-        <p>A 3D photo studio in your browser. Place up to five flash heads around a full-body model, choose modifiers and power, and watch shadows, softness and exposure change as you move them. Twelve classic setups and 17 lessons included. In English and Greek.</p>
-      <div class="meta"><span class="tag">v1.06</span><span class="tag">Photography</span><span class="tag">Studio lighting</span></div>
-      </div>
-      <div class="acts"><a class="open" href="studio-light-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="studio-light-lab/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="logistis/logo.svg" alt="" width="64" height="64"><span class="num">06</span></div>
-      <div class="body">
-        <h3><a href="logistis/">Λογιστικός Βοηθός</a></h3>
-        <p>A reference tool for accountants in Greece, in Greek. An AI answers questions on labour law, pensions, income tax, bookkeeping, VAT and myDATA from official sources. It includes payroll, severance and tax calculators, a detailed pension calculator and a deadline calendar.</p>
-      <div class="meta"><span class="tag">v1.11</span><span class="tag">Accounting</span><span class="tag">Greek</span></div>
-      </div>
-      <div class="acts"><a class="open" href="logistis/">Open app <span aria-hidden="true">→</span></a><a class="help" href="logistis/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="as-you-are/logo.svg" alt="" width="64" height="64"><span class="num">07</span></div>
+      <div class="top"><img class="logo" src="as-you-are/logo.svg" alt="" width="64" height="64"><span class="num">05</span></div>
       <div class="body">
         <h3><a href="https://www.lambroskazan.com/0filter/">#0Filter · Perfect Portrait</a></h3>
         <p>Your perfect portrait, in seconds. Upload a selfie and let our <em>real</em> intelligence do the rest. Then send it to a friend. Your photo never leaves your phone.</p>
@@ -158,16 +144,45 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       </div>
       <div class="acts"><a class="open" href="https://www.lambroskazan.com/0filter/">Open app <span aria-hidden="true">→</span></a><a class="help" href="https://www.lambroskazan.com/0filter/help.html">Help</a></div>
     </li>
+  </ol>
+  </section>
+  <section class="cat" id="learn" aria-labelledby="learn-h">
+  <div class="sect"><h2 id="learn-h">Learning &amp; culture</h2><span>For kids, schools and families · 1 app</span></div>
+  <ol class="apps">
     <li class="app">
-      <div class="top"><img class="logo" src="pontos-kids/logo.svg" alt="" width="64" height="64"><span class="num">08</span></div>
+      <div class="top"><img class="logo" src="pontos-kids/logo.svg" alt="" width="64" height="64"><span class="num">06</span></div>
       <div class="body">
         <h3><a href="pontos-kids/">Ο Πόντος μου · My Pontus</a></h3>
-        <p>For children: learn words of the Pontic Greek dialect and the history of Pontus by playing. Picture cards with sound, three games, illustrated stories, a map of the Pontic coast and a passport of stamps. Two levels: ages 6–9 and 10–12, with a history quiz and a timeline game. In Greek.</p>
-      <div class="meta"><span class="tag">v1.02</span><span class="tag">For kids</span><span class="tag">Greek</span></div>
+        <p>For children: learn words of the Pontic Greek dialect and the history of Pontus by playing. Picture cards with sound, three games, illustrated stories, a voyage of the Argo, dress-up, recipes, dances, colouring and printable worksheets for teachers. Two levels: ages 6–9 and 10–12. Installs on your phone. In Greek.</p>
+      <div class="meta"><span class="tag">v1.04</span><span class="tag">For kids</span><span class="tag">Greek</span></div>
       </div>
       <div class="acts"><a class="open" href="pontos-kids/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pontos-kids/help.html">Help</a></div>
     </li>
   </ol>
+  </section>
+  <section class="cat" id="work" aria-labelledby="work-h">
+  <div class="sect"><h2 id="work-h">Everyday &amp; work</h2><span>Fitness and office tools · 2 apps</span></div>
+  <ol class="apps">
+    <li class="app">
+      <div class="top"><img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64"><span class="num">07</span></div>
+      <div class="body">
+        <h3><a href="pocket-coach/">Pocket Coach</a></h3>
+        <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
+      <div class="meta"><span class="tag">v1.02</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
+      </div>
+      <div class="acts"><a class="open" href="pocket-coach/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pocket-coach/help.html">Help</a></div>
+    </li>
+    <li class="app">
+      <div class="top"><img class="logo" src="logistis/logo.svg" alt="" width="64" height="64"><span class="num">08</span></div>
+      <div class="body">
+        <h3><a href="logistis/">Λογιστικός Βοηθός</a></h3>
+        <p>A reference tool for accountants in Greece, in Greek. An AI answers questions on labour law, pensions, income tax, bookkeeping, VAT and myDATA from official sources. It includes payroll, severance and tax calculators, a detailed pension calculator and a deadline calendar.</p>
+      <div class="meta"><span class="tag">v1.11</span><span class="tag">Accounting</span><span class="tag">Greek</span></div>
+      </div>
+      <div class="acts"><a class="open" href="logistis/">Open app <span aria-hidden="true">→</span></a><a class="help" href="logistis/help.html">Help</a></div>
+    </li>
+  </ol>
+  </section>
   <section class="pro" aria-labelledby="pro-h">
     <div class="sect"><h2 id="pro-h">Pro tools</h2><span>For working photographers</span></div>
     <div class="procard">

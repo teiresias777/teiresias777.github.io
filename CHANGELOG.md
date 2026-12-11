@@ -3,6 +3,8 @@
 ## Home page
 
 ### 12 Dec 2026
+- Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.04, new description.
 - Ο Πόντος μου card: version 1.02, ages 6–9 and 10–12.
 - Added Ο Πόντος μου · My Pontus to the catalog.
 
@@ -30,6 +32,22 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.04 — build 20261212.0230 (12 Dec 2026)
+- Games: hangman, word search (bigger grid with diagonals for ages 10–12) and a drum rhythm game.
+- Culture tab: colouring (lyra, Argo, dancer), calendar of customs (12 customs), proverbs to match and riddles.
+- “Μικρός Πόντιος” diploma after 12 stamps, with the child’s name.
+- Install on the phone (icon, manifest) and offline use.
+- Printable worksheets for teachers (worksheets.html, 1.01): six sheet types, both ages, answers page.
+- Four new passport stamps.
+
+### 1.03 — build 20261212.0200 (12 Dec 2026)
+- Δελφίνα, a dolphin mascot who greets and cheers the child.
+- Word of the day with a streak counter.
+- Voyage of the Argo on the map, with a question at each stop.
+- Stories can be read as comics.
+- New Πολιτισμός tab: costume dress-up (7 men’s and 7 women’s pieces), three recipes, three dances step by step, 12 “ask your grandparents” missions.
+- Five new passport stamps; bottom bar with six tabs.
 
 ### 1.02 — build 20261212.0135 (12 Dec 2026)
 - New age switch at the top: 6–9 and 10–12.
