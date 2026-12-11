@@ -6,7 +6,7 @@
 <title>Όπως Είσαι · As You Are</title>
 <meta name="claude:search" content="A playful mobile web app against beauty filters: the user uploads a selfie, watches a fake AI beautifying scan, and gets the same unchanged photo with the message that they are beautiful as they are. Dark warm design, before/after slider and a shareable story card. Also called #0Filter.">
 <meta name="description" content="Ανέβασε μια φωτογραφία σου και δες τι αλλάζει. #0Filter">
-<meta name="version" content="1.03 · build 20261211.2316">
+<meta name="version" content="1.04 · build 20261211.2319">
 <meta name="theme-color" content="#16130f">
 <style>
 :root{--bg:#16130f;--ink:#f4ede2;--mute:#a89d8c;--line:#3a332a;--acc:#e8b27a;--acc2:#d98c6a;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif}
@@ -45,9 +45,9 @@ h1 em{color:var(--acc);font-style:italic}
 @keyframes pulse{50%{transform:scale(1.03);opacity:.6}}
 .dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);opacity:0;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{40%,60%{opacity:1}}
-.status{margin-top:1.8rem;min-height:7.5em;width:100%}
-.step{font:500 clamp(1.25rem,5.2vw,1.5rem)/1.3 var(--sans)}
-.step .val{display:block;margin-top:.5rem;color:var(--acc);font-style:italic;font-family:var(--serif);font-size:clamp(1.7rem,7.5vw,2.2rem);line-height:1.15;opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.status{margin-top:1.6rem;min-height:9em;width:100%}
+.step{font:500 clamp(1.05rem,4.4vw,1.25rem)/1.3 var(--sans);color:var(--mute)}
+.step .val{display:block;margin-top:.5rem;color:var(--acc);font-style:italic;font-family:var(--serif);font-size:clamp(1.45rem,6.2vw,1.85rem);line-height:1.25;opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
 .step .val.on{opacity:1;transform:none}
 .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:1rem}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s ease}
@@ -69,6 +69,12 @@ h1 em{color:var(--acc);font-style:italic}
 .cta{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--mute);font-size:.86rem;width:100%}
 .cta a{color:var(--acc)}
 .care{color:var(--mute);font-size:.8rem;margin-top:1rem}
+.quotes{width:100%;margin-top:2.2rem;padding:1.6rem 1.2rem 1.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;min-height:12.5rem;display:flex;flex-direction:column;justify-content:center}
+.quotes .ql{font:500 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:.9rem}
+.quotes blockquote{font:italic 400 clamp(1.25rem,5.4vw,1.5rem)/1.35 var(--serif);transition:opacity .6s}
+.quotes cite{display:block;margin-top:.7rem;font:500 .85rem var(--sans);font-style:normal;color:var(--acc);transition:opacity .6s}
+.qdots{display:flex;gap:6px;justify-content:center;margin-top:1rem}.qdots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.qdots i.on{background:var(--acc)}
+.fadeq{opacity:0}
 footer{text-align:center;color:#6f6556;font-size:.7rem;padding:10px 0 calc(14px + env(safe-area-inset-bottom));letter-spacing:.04em}
 footer b{font-weight:500;color:var(--mute)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -117,13 +123,18 @@ footer b{font-weight:500;color:var(--mute)}
       <button class="btn" id="share"><span class="el">Μοιράσου το · #0Filter</span><span class="en">Share it · #0Filter</span></button>
       <button class="btn ghost" id="again"><span class="el">Δοκίμασε άλλη φωτογραφία</span><span class="en">Try another photo</span></button>
     </div>
-    <p class="care"><span class="el">Ξέρεις κάποιον που πρέπει να το ακούσει;</span><span class="en">Know someone who needs to hear this?</span></p>
-    <button class="btn ghost" id="friend" style="margin-top:.6rem"><span class="el">Στείλ' το σε έναν φίλο</span><span class="en">Send it to a friend</span></button>
+    <div class="quotes" id="quotes" role="region" aria-live="polite" tabindex="0">
+      <p class="ql"><span class="el">Λόγια για να κρατήσεις</span><span class="en">Words to keep</span></p>
+      <blockquote id="qt"></blockquote><cite id="qa"></cite>
+      <div class="qdots" id="qd"></div>
+    </div>
+    <p class="care"><span class="el">Στείλ' το σε έναν φίλο ή μια φίλη, για να του/της πεις ότι είναι τέλειος/α όπως είναι!</span><span class="en">Send it to a friend, to tell them they're perfect just as they are!</span></p>
+    <button class="btn ghost" id="friend" style="margin-top:.6rem"><span class="el">Στείλ' το σε φίλο / φίλη</span><span class="en">Send it to a friend</span></button>
     <p class="care" id="copied" style="display:none"><span class="el">Ο σύνδεσμος αντιγράφηκε.</span><span class="en">Link copied.</span></p>
     <p class="cta"><span class="el">Θέλεις ένα πορτραίτο που δείχνει ποιος είσαι, όχι ποιος «θα έπρεπε» να είσαι;</span><span class="en">Want a portrait that shows who you are, not who you "should" be?</span> <a href="https://www.lambroskazan.com" target="_blank" rel="noopener">Lambros Kazan →</a></p>
   </section>
 </main>
-<footer><span class="el">Όπως Είσαι</span><span class="en">As You Are</span> · <b>by Lambros Kazan</b> · v1.03 · build 20261211.2316</footer>
+<footer><span class="el">Όπως Είσαι</span><span class="en">As You Are</span> · <b>by Lambros Kazan</b> · v1.04 · build 20261211.2319</footer>
 <canvas id="cv" hidden></canvas>
 <div id="ov" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,.94);z-index:9;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px" role="dialog" aria-modal="true">
   <img id="ovimg" alt="#0Filter" style="max-height:72vh;max-width:100%;border-radius:14px">
@@ -135,12 +146,34 @@ const $=id=>document.getElementById(id);
 let L=(navigator.language||'el').toLowerCase().startsWith('el')?'el':'en';
 const q=new URLSearchParams(location.search).get('lang');if(q==='el'||q==='en')L=q;
 const T={el:'Όπως Είσαι · As You Are',en:'As You Are · #0Filter'};
-function setLang(l){L=l;document.documentElement.lang=l;document.title=T[l];$('lang').textContent=l==='el'?'EN':'ΕΛ';$('lang').setAttribute('aria-label',l==='el'?'English':'Ελληνικά');if(lastWhy)$('why').textContent=lastWhy[l]}
+function setLang(l){L=l;document.documentElement.lang=l;document.title=T[l];$('lang').textContent=l==='el'?'EN':'ΕΛ';$('lang').setAttribute('aria-label',l==='el'?'English':'Ελληνικά');if(lastWhy)$('why').textContent=lastWhy[l];if(qorder.length)qshow()}
 $('lang').onclick=()=>setLang(L==='el'?'en':'el');
 
 const STEPS={
- el:[["Ανάλυση προσώπου…","100%"],["Λείανση επιδερμίδας…","δεν χρειάζεται"],["Διόρθωση μύτης…","καμία αλλαγή"],["Αφαίρεση ρυτίδων…","είναι γέλια που έζησες"],["Λεύκανση δοντιών…","το χαμόγελο είναι ήδη φωτεινό"],["Αδυνάτισμα προσώπου…","ακύρωση"],["Μεγέθυνση ματιών…","βλέπουν ήδη αρκετά"],["Κάλυψη σημαδιών…","είναι κομμάτι της ιστορίας σου"],["Αλλαγή χρώματος δέρματος…","άρνηση"],["Σύγκριση με «πρότυπα ομορφιάς»…","τα πρότυπα είναι λάθος"],["Προσθήκη ομορφιάς…","ήταν ήδη εκεί"]],
- en:[["Analysing face…","100%"],["Smoothing skin…","not needed"],["Fixing nose…","no changes"],["Removing wrinkles…","those are laughs you lived"],["Whitening teeth…","your smile is already bright"],["Slimming face…","cancelled"],["Enlarging eyes…","they already see enough"],["Hiding marks…","they're part of your story"],["Changing skin tone…","refused"],["Comparing to 'beauty standards'…","the standards are wrong"],["Adding beauty…","it was already there"]]};
+ el:[["Ανάλυση προσώπου…","Τι ωραίο πρόσωπο! Ας δούμε τι θέλει διόρθωση…"],
+ ["Διόρθωση μύτης…","Ωωω, η μύτη σου είναι τέλεια όπως είναι."],
+ ["Λείανση επιδερμίδας…","Η επιδερμίδα σου είναι αληθινή. Δεν την αγγίζουμε."],
+ ["Αφαίρεση ρυτίδων…","Αυτές είναι γέλια που έζησες. Μένουν."],
+ ["Λεύκανση δοντιών…","Το χαμόγελό σου φωτίζει ήδη την εικόνα."],
+ ["Αδυνάτισμα προσώπου…","Όχι. Το πρόσωπό σου είναι υπέροχο έτσι."],
+ ["Μεγέθυνση ματιών…","Τα μάτια σου είναι ήδη όμορφα. Και λένε πολλά."],
+ ["Κάλυψη σημαδιών…","Κάθε σημάδι είναι κομμάτι της ιστορίας σου. Είναι όμορφο."],
+ ["Αλλαγή χρώματος δέρματος…","Ποτέ. Το χρώμα σου είναι πανέμορφο."],
+ ["Διόρθωση φρυδιών…","Είναι μοναδικά. Σου ταιριάζουν απόλυτα."],
+ ["Σύγκριση με «πρότυπα ομορφιάς»…","Τα πρότυπα κάνουν λάθος. Εσύ όχι."],
+ ["Τελικός έλεγχος…","Δεν βρέθηκε τίποτα να διορθωθεί."]],
+ en:[["Analysing your face…","What a lovely face! Let's see what needs fixing…"],
+ ["Fixing your nose…","Oh wow, your nose is perfect just as it is."],
+ ["Smoothing your skin…","Your skin is real. We're not touching it."],
+ ["Removing wrinkles…","Those are laughs you've lived. They stay."],
+ ["Whitening teeth…","Your smile already lights up the picture."],
+ ["Slimming your face…","No. Your face is wonderful as it is."],
+ ["Enlarging your eyes…","Your eyes are already beautiful. And they say a lot."],
+ ["Hiding marks…","Every mark is part of your story. It's beautiful."],
+ ["Changing your skin tone…","Never. Your colour is gorgeous."],
+ ["Reshaping eyebrows…","They're one of a kind. They suit you perfectly."],
+ ["Comparing to 'beauty standards'…","The standards are wrong. You're not."],
+ ["Final check…","Nothing was found that needs fixing."]]};
 const WHY=[
  {el:"Το πρόσωπό σου κουβαλά την ιστορία σου. Κανένα φίλτρο δεν την έχει.",en:"Your face carries your story. No filter has it."},
  {el:"Δεν υπάρχει τίποτα να διορθωθεί. Υπάρχει μόνο κάποιος να φανεί.",en:"There was nothing to fix. Only someone to be seen."},
@@ -159,15 +192,32 @@ function start(data){
  src=data;$('pimg').src=data;$('before').src=data;$('after').src=data;show('s-proc');
  const d=$('dots');d.innerHTML='';for(let i=0;i<14;i++){const s=document.createElement('span');s.className='dot';s.style.left=(28+Math.random()*44)+'%';s.style.top=(20+Math.random()*44)+'%';s.style.animationDelay=(Math.random()*1.4)+'s';d.appendChild(s)}
  const first=0,last=STEPS.el.length-1;const mid=shuffle([...Array(last).keys()].slice(1)).slice(0,4);
- const order=[first,...mid,last];const per=3200;
+ const order=[first,...mid,last];const per=3800;
  order.forEach((k,i)=>{timers.push(setTimeout(()=>{
    const s=STEPS[L][k];$('step').innerHTML='';const a=document.createElement('span');a.textContent=s[0];const b=document.createElement('span');b.className='val';b.textContent=s[1];$('step').append(a,b);
    const p0=Math.round(i/order.length*100),p=Math.round((i+1)/order.length*100);$('bar').style.transition='width 2.6s ease';$('bar').style.width=p+'%';
    let t=0;const iv=setInterval(()=>{t++;$('pct').textContent=Math.min(p,Math.round(p0+(p-p0)*t/20))+'%';if(t>=20)clearInterval(iv)},120);timers.push(iv);
-   timers.push(setTimeout(()=>b.classList.add('on'),1300));
+   timers.push(setTimeout(()=>b.classList.add('on'),1200));
  },i*per))});
- timers.push(setTimeout(()=>{lastWhy=WHY[Math.random()*WHY.length|0];$('why').textContent=lastWhy[L];setPos(50);show('s-res')},order.length*per+900));
+ timers.push(setTimeout(()=>{lastWhy=WHY[Math.random()*WHY.length|0];$('why').textContent=lastWhy[L];setPos(50);qstart();show('s-res')},order.length*per+900));
 }
+const QUOTES=[
+ {el:"Το να αγαπάς τον εαυτό σου είναι η αρχή ενός ειδυλλίου που κρατά μια ζωή.",en:"To love oneself is the beginning of a lifelong romance.",a:{el:"Όσκαρ Ουάιλντ",en:"Oscar Wilde"}},
+ {el:"Γνῶθι σαυτόν. Γνώρισε τον εαυτό σου.",en:"Know thyself.",a:{el:"Επιγραφή στους Δελφούς",en:"Inscription at Delphi"}},
+ {el:"Πάνω απ' όλα: να είσαι αληθινός με τον εαυτό σου.",en:"This above all: to thine own self be true.",a:{el:"Σαίξπηρ, Άμλετ",en:"Shakespeare, Hamlet"}},
+ {el:"Η ομορφιά βρίσκεται στο μάτι εκείνου που κοιτάζει.",en:"Beauty is in the eye of the beholder.",a:{el:"Μάργκαρετ Γ. Χάνγκερφορντ",en:"Margaret W. Hungerford"}},
+ {el:"Ελάχιστα χρειάζονται για μια ευτυχισμένη ζωή. Όλα είναι μέσα σου, στον τρόπο που σκέφτεσαι.",en:"Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",a:{el:"Μάρκος Αυρήλιος",en:"Marcus Aurelius"}},
+ {el:"Γιορτάζω τον εαυτό μου.",en:"I celebrate myself.",a:{el:"Γουόλτ Γουίτμαν",en:"Walt Whitman"}},
+ {el:"Ο ωραίος είναι ωραίος όσο τον κοιτάς. Ο καλός θα γίνει αμέσως και ωραίος.",en:"Who is fair is fair to look on; who is good will soon be fair as well.",a:{el:"Σαπφώ",en:"Sappho"}},
+ {el:"Δεν χρειάζεται να γίνεις κάποιος άλλος για να αξίζεις αγάπη.",en:"You don't need to become someone else to deserve love.",a:{el:"Όπως Είσαι",en:"As You Are"}},
+ {el:"Να μιλάς στον εαυτό σου όπως θα μιλούσες σε κάποιον που αγαπάς.",en:"Speak to yourself the way you'd speak to someone you love.",a:{el:"Όπως Είσαι",en:"As You Are"}},
+ {el:"Ένα πορτραίτο δεν δείχνει ένα πρόσωπο. Δείχνει έναν άνθρωπο.",en:"A portrait doesn't show a face. It shows a person.",a:{el:"Λάμπρος Καζάν",en:"Lambros Kazan"}}];
+let qi=0,qtimer=null,qorder=[];
+function qshow(){const q=QUOTES[qorder[qi]];$('qt').textContent='«'+q[L]+'»';$('qa').textContent='— '+q.a[L];[...$('qd').children].forEach((d,i)=>d.classList.toggle('on',i===qi))}
+function qnext(){$('qt').classList.add('fadeq');$('qa').classList.add('fadeq');setTimeout(()=>{qi=(qi+1)%qorder.length;qshow();$('qt').classList.remove('fadeq');$('qa').classList.remove('fadeq')},600)}
+function qstart(){qorder=shuffle([...QUOTES.keys()]);qi=0;$('qd').innerHTML=qorder.map(()=>'<i></i>').join('');qshow();clearInterval(qtimer);qtimer=setInterval(qnext,7000)}
+$('quotes').onclick=()=>{clearInterval(qtimer);qnext();qtimer=setInterval(qnext,7000)};
+$('quotes').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();$('quotes').click()}});
 $('again').onclick=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];$('bar').style.width='0';$('pct').textContent='0%';show('s-up')};
 
 /* before/after slider */
@@ -208,7 +258,7 @@ $('share').onclick=async()=>{
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});return}catch(e){if(e.name==='AbortError')return}}
  $('ovimg').src=URL.createObjectURL(blob);$('ov').style.display='flex';$('ovx').focus();
 };
-$('friend').onclick=async()=>{const url=location.href.split('?')[0].split('#')[0];const text=L==='el'?'Δοκίμασε αυτό. Θα σε κάνει «τέλειο/α» σε λίγα δευτερόλεπτα 😉':'Try this. It will make you "perfect" in a few seconds 😉';
+$('friend').onclick=async()=>{const url=location.href.split('?')[0].split('#')[0];const text=L==='el'?'Δοκίμασε αυτό. Θα σε κάνει «τέλειο/α» σε λίγα δευτερόλεπτα 😉 (Ξέρω τι θα βγει: είσαι ήδη.)':'Try this. It will make you "perfect" in a few seconds 😉 (I know the result: you already are.)';
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+' '+url);$('copied').style.display='block'}catch(e){$('copied').style.display='block';$('copied').textContent=url}};
 $('ovx').onclick=()=>{$('ov').style.display='none';URL.revokeObjectURL($('ovimg').src)};
