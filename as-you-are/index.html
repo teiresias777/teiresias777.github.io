@@ -6,7 +6,7 @@
 <title>Όπως Είσαι · As You Are</title>
 <meta name="claude:search" content="A playful mobile web app against beauty filters: the user uploads a selfie, watches a fake AI beautifying scan, and gets the same unchanged photo with the message that they are beautiful as they are. Dark warm design, before/after slider and a shareable story card. Also called #0Filter.">
 <meta name="description" content="Ανέβασε μια φωτογραφία σου και δες τι αλλάζει. #0Filter">
-<meta name="version" content="1.04 · build 20261211.2319">
+<meta name="version" content="1.05 · build 20261211.2324">
 <meta name="theme-color" content="#16130f">
 <style>
 :root{--bg:#16130f;--ink:#f4ede2;--mute:#a89d8c;--line:#3a332a;--acc:#e8b27a;--acc2:#d98c6a;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif}
@@ -134,7 +134,7 @@ footer b{font-weight:500;color:var(--mute)}
     <p class="cta"><span class="el">Θέλεις ένα πορτραίτο που δείχνει ποιος είσαι, όχι ποιος «θα έπρεπε» να είσαι;</span><span class="en">Want a portrait that shows who you are, not who you "should" be?</span> <a href="https://www.lambroskazan.com" target="_blank" rel="noopener">Lambros Kazan →</a></p>
   </section>
 </main>
-<footer><span class="el">Όπως Είσαι</span><span class="en">As You Are</span> · <b>by Lambros Kazan</b> · v1.04 · build 20261211.2319</footer>
+<footer><span class="el">Όπως Είσαι</span><span class="en">As You Are</span> · <b>by Lambros Kazan</b> · v1.05 · build 20261211.2324</footer>
 <canvas id="cv" hidden></canvas>
 <div id="ov" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,.94);z-index:9;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px" role="dialog" aria-modal="true">
   <img id="ovimg" alt="#0Filter" style="max-height:72vh;max-width:100%;border-radius:14px">
@@ -150,30 +150,30 @@ function setLang(l){L=l;document.documentElement.lang=l;document.title=T[l];$('l
 $('lang').onclick=()=>setLang(L==='el'?'en':'el');
 
 const STEPS={
- el:[["Ανάλυση προσώπου…","Τι ωραίο πρόσωπο! Ας δούμε τι θέλει διόρθωση…"],
- ["Διόρθωση μύτης…","Ωωω, η μύτη σου είναι τέλεια όπως είναι."],
- ["Λείανση επιδερμίδας…","Η επιδερμίδα σου είναι αληθινή. Δεν την αγγίζουμε."],
- ["Αφαίρεση ρυτίδων…","Αυτές είναι γέλια που έζησες. Μένουν."],
- ["Λεύκανση δοντιών…","Το χαμόγελό σου φωτίζει ήδη την εικόνα."],
- ["Αδυνάτισμα προσώπου…","Όχι. Το πρόσωπό σου είναι υπέροχο έτσι."],
- ["Μεγέθυνση ματιών…","Τα μάτια σου είναι ήδη όμορφα. Και λένε πολλά."],
- ["Κάλυψη σημαδιών…","Κάθε σημάδι είναι κομμάτι της ιστορίας σου. Είναι όμορφο."],
- ["Αλλαγή χρώματος δέρματος…","Ποτέ. Το χρώμα σου είναι πανέμορφο."],
- ["Διόρθωση φρυδιών…","Είναι μοναδικά. Σου ταιριάζουν απόλυτα."],
- ["Σύγκριση με «πρότυπα ομορφιάς»…","Τα πρότυπα κάνουν λάθος. Εσύ όχι."],
- ["Τελικός έλεγχος…","Δεν βρέθηκε τίποτα να διορθωθεί."]],
- en:[["Analysing your face…","What a lovely face! Let's see what needs fixing…"],
- ["Fixing your nose…","Oh wow, your nose is perfect just as it is."],
- ["Smoothing your skin…","Your skin is real. We're not touching it."],
- ["Removing wrinkles…","Those are laughs you've lived. They stay."],
- ["Whitening teeth…","Your smile already lights up the picture."],
- ["Slimming your face…","No. Your face is wonderful as it is."],
- ["Enlarging your eyes…","Your eyes are already beautiful. And they say a lot."],
- ["Hiding marks…","Every mark is part of your story. It's beautiful."],
- ["Changing your skin tone…","Never. Your colour is gorgeous."],
- ["Reshaping eyebrows…","They're one of a kind. They suit you perfectly."],
- ["Comparing to 'beauty standards'…","The standards are wrong. You're not."],
- ["Final check…","Nothing was found that needs fixing."]]};
+ el:[["Ανάλυση προσώπου…","Τι ωραίο πρόσωπο! Πάμε να το «φτιάξουμε»…"],
+ ["Τώρα φτιάχνουμε το χαμόγελό σου…","Χμμμ… είναι τέλειο όπως είναι. Δεν χρειάζεται καμία αλλαγή."],
+ ["Τώρα φτιάχνουμε τη μύτη σου…","Ωωω… είναι τέλεια όπως είναι. Δεν την αγγίζουμε."],
+ ["Τώρα φτιάχνουμε τα μάτια σου…","Χμμμ… είναι τέλεια όπως είναι. Καμία αλλαγή."],
+ ["Τώρα φτιάχνουμε την επιδερμίδα σου…","Χμμμ… είναι τέλεια όπως είναι. Δεν χρειάζεται τίποτα."],
+ ["Τώρα φτιάχνουμε τα φρύδια σου…","Ααα… είναι τέλεια όπως είναι. Δεν χρειάζεται καμία αλλαγή."],
+ ["Τώρα φτιάχνουμε τα χείλη σου…","Χμμμ… είναι τέλεια όπως είναι. Τα αφήνουμε έτσι."],
+ ["Τώρα φτιάχνουμε τα μαλλιά σου…","Ωωω… είναι τέλεια όπως είναι. Καμία αλλαγή."],
+ ["Τώρα φτιάχνουμε τις ρυτίδες σου…","Χμμμ… είναι γέλια που έζησες. Τέλειες όπως είναι."],
+ ["Τώρα φτιάχνουμε το σχήμα του προσώπου…","Χμμμ… είναι τέλειο όπως είναι. Δεν χρειάζεται καμία αλλαγή."],
+ ["Τώρα φτιάχνουμε το χρώμα του δέρματος…","Ποτέ. Είναι τέλειο όπως είναι."],
+ ["Τελικός έλεγχος…","Είσαι τέλειος/α όπως είσαι. Δεν χρειάζεται καμία αλλαγή."]],
+ en:[["Analysing your face…","What a lovely face! Let's 'fix' it…"],
+ ["Now fixing your smile…","Hmm… it's perfect as it is. No change needed."],
+ ["Now fixing your nose…","Oh wow… it's perfect as it is. We won't touch it."],
+ ["Now fixing your eyes…","Hmm… they're perfect as they are. No change."],
+ ["Now fixing your skin…","Hmm… it's perfect as it is. Nothing needed."],
+ ["Now fixing your eyebrows…","Ahh… they're perfect as they are. No change needed."],
+ ["Now fixing your lips…","Hmm… they're perfect as they are. We'll leave them."],
+ ["Now fixing your hair…","Oh wow… it's perfect as it is. No change."],
+ ["Now fixing your wrinkles…","Hmm… those are laughs you've lived. Perfect as they are."],
+ ["Now fixing your face shape…","Hmm… it's perfect as it is. No change needed."],
+ ["Now fixing your skin tone…","Never. It's perfect as it is."],
+ ["Final check…","You are perfect as you are. No change needed."]]};
 const WHY=[
  {el:"Το πρόσωπό σου κουβαλά την ιστορία σου. Κανένα φίλτρο δεν την έχει.",en:"Your face carries your story. No filter has it."},
  {el:"Δεν υπάρχει τίποτα να διορθωθεί. Υπάρχει μόνο κάποιος να φανεί.",en:"There was nothing to fix. Only someone to be seen."},

@@ -1,5 +1,9 @@
 # Changelog · Όπως Είσαι / As You Are
 
+## 1.05 · build 20261211.2324
+- Each step now says what it is 'fixing' ("Now fixing your smile…") and answers with the same warm refrain: "Hmm… it's perfect as it is. No change needed."
+- Teeth whitening removed; smile, nose, eyes, skin, eyebrows, lips, hair, wrinkles and face shape.
+
 ## 1.04 · build 20261211.2319
 - Processing now says kind, clear words (e.g. "Oh wow, your nose is perfect just as it is."), so it never looks like a broken app.
 - Slightly slower steps (about 22 seconds in all).
