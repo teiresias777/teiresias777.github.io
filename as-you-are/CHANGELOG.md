@@ -1,5 +1,9 @@
 # Changelog · Όπως Είσαι / As You Are
 
+## 1.06 · build 20261211.2329
+- Start screen: "Our real intelligence will enhance it" (a play on 'artificial intelligence') 🙂
+- A few smileys in the processing answers.
+
 ## 1.05 · build 20261211.2324
 - Each step now says what it is 'fixing' ("Now fixing your smile…") and answers with the same warm refrain: "Hmm… it's perfect as it is. No change needed."
 - Teeth whitening removed; smile, nose, eyes, skin, eyebrows, lips, hair, wrinkles and face shape.
