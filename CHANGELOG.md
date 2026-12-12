@@ -92,6 +92,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.08 — build 20261212.0900 (12 Dec 2026)
+- Fix: on iPhone a long tuning name (e.g. the low lyra tuning) widened the page and made everything look smaller. Drop-downs now stay inside the screen and long names are shortened.
+
 ### 1.07 — build 20261212.0830 (12 Dec 2026)
 - Greek language: EN / ΕΛ switch (English default, choice remembered) for the whole app and help page; Greek note names (Ντο, Ρε, Μι…) in Greek mode.
 

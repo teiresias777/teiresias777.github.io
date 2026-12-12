@@ -44,6 +44,7 @@ select option{background:#12141b}
 td.n{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>select,input{min-width:0;max-width:100%}.row label select,.row label input{width:100%}select{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}html,body{overflow-x:hidden}</style>
 </head>
 <body>
 
@@ -205,7 +206,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 <style>
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
-.row label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--mut);flex:1 1 150px}
+.row label{min-width:0;display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--mut);flex:1 1 150px}
 .strings{display:grid;gap:8px;margin-top:14px}
 .strings:empty{display:none}
 .str{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(0,0,0,.2);border:1px solid var(--hair);border-radius:16px;padding:10px 10px 10px 14px;cursor:pointer;min-height:68px;text-align:start;transition:background .2s,border-color .25s,box-shadow .25s,transform .12s}
@@ -403,7 +404,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a:hover{color:var(--gold);border-color:rgba(242,196,109,.4)}
 </style>
 </main>
-<footer><span class="ver"><b data-i18n="name">Pythagoras · Tuner</b> 1.07 · build 20261212.0830 · by Lambros Kazan</span><nav><a href="help.html" data-i18n="help">Help</a><a href="https://teiresias777.github.io/" data-i18n="more">More free apps →</a></nav></footer>
+<footer><span class="ver"><b data-i18n="name">Pythagoras · Tuner</b> 1.08 · build 20261212.0900 · by Lambros Kazan</span><nav><a href="help.html" data-i18n="help">Help</a><a href="https://teiresias777.github.io/" data-i18n="more">More free apps →</a></nav></footer>
 
 <script>
 {
@@ -539,7 +540,7 @@ const nm=m=>NN[((m%12)+12)%12];
 /* instruments: [name,[ [variant name, notes low→high, default ref index, note] ]] — names/notes are {en,el} */
 const INST=[
 [bi('Piano','Πιάνο'),[[bi('Equal temperament (modern piano)','Ισοσυγκερασμός (σύγχρονο πιάνο)'),[],0,''],[bi('Pythagorean (wolf G♯–E♭)','Πυθαγόρειο (λύκος Σολ♯–Μι♭)'),[],0,''],[bi('¼-comma meantone','Μεσότονο ¼ κόμματος'),[],0,''],['Werckmeister III (1691)',[],0,''],['Kirnberger III (1779)',[],0,''],['Vallotti',[],0,''],[bi('Just in C','Φυσικό σε Ντο'),[],0,'']]],
-[bi('Pontic lyra','Λύρα ποντιακή'),[[bi('B – E – A (standard)','Σι – Μι – Λα (κανονικό)'),['B3','E4','A4'],2,bi('The strings are a pure fourth apart. Tune the A first, then the others in pure 4ths.','Οι χορδές απέχουν μεταξύ τους καθαρή τετάρτη. Κούρδισε πρώτα το Λα και μετά τις άλλες σε καθαρές 4ες.')],[bi('A – D – G (a tone lower)','Λα – Ρε – Σολ (ένα τόνο χαμηλότερα)'),['A3','D4','G4'],1,bi('A lower tuning used by some lyra players.','Χαμηλότερο κούρδισμα που χρησιμοποιούν κάποιοι λυράρηδες.')]]],
+[bi('Pontic lyra','Λύρα ποντιακή'),[[bi('B – E – A (standard)','Σι – Μι – Λα (κανονικό)'),['B3','E4','A4'],2,bi('The strings are a pure fourth apart. Tune the A first, then the others in pure 4ths.','Οι χορδές απέχουν μεταξύ τους καθαρή τετάρτη. Κούρδισε πρώτα το Λα και μετά τις άλλες σε καθαρές 4ες.')],[bi('A – D – G (low)','Λα – Ρε – Σολ (χαμηλό)'),['A3','D4','G4'],1,bi('A lower tuning used by some lyra players.','Χαμηλότερο κούρδισμα που χρησιμοποιούν κάποιοι λυράρηδες.')]]],
 [bi('Bouzouki (3-course)','Μπουζούκι τρίχορδο'),[[bi('D – A – D','Ρε – Λα – Ρε'),['D3','A3','D4'],1,bi('The double courses of D and A also have a string an octave higher; tune it a pure octave.','Τα διπλά χορδίσματα του Ρε και του Λα έχουν και μία χορδή μία οκτάβα ψηλότερα· κούρδισέ την σε καθαρή οκτάβα.')]]],
 [bi('Bouzouki (4-course)','Μπουζούκι τετράχορδο'),[[bi('C – F – A – D','Ντο – Φα – Λα – Ρε'),['C3','F3','A3','D4'],2,bi('The 4-course bouzouki is tuned like the 4 highest strings of the guitar, a tone lower.','Το τετράχορδο μπουζούκι κουρδίζεται όπως οι 4 ψηλότερες χορδές της κιθάρας, ένα τόνο χαμηλότερα.')]]],
 [bi('Baglamas','Μπαγλαμάς'),[[bi('D – A – D','Ρε – Λα – Ρε'),['D4','A4','D5'],1,bi('Like the 3-course bouzouki, an octave higher.','Όπως το τρίχορδο μπουζούκι, μία οκτάβα ψηλότερα.')]]],
