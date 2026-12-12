@@ -4,6 +4,7 @@
 
 ### 12 Dec 2026
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.09, new description.
 - Ο Πόντος μου card: version 1.08.
 - Ο Πόντος μου card: version 1.07, 680 quiz questions.
 - Ο Πόντος μου card: version 1.06, new description.
@@ -35,6 +36,13 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.09 — build 20261212.0500 (12 Dec 2026)
+- “Ο χορευτής μου” on the home screen: stars unlock the Pontic costume piece by piece and then a lyra (8 unlocks); boy or girl, with a name.
+- Duel: two players on one tablet, 6 questions each, any category, rematch.
+- Adventure with the Argo: 8 ports (one per quiz category), two guards and a boss at each, 3 lives, ports unlock in order; wrong answers return later.
+- New stamps: Περιπετειώδης, Μονομάχος.
+- The music category icon is now a drum (🥁) instead of a violin.
 
 ### 1.08 — build 20261212.0435 (12 Dec 2026)
 - The animated dancer wears the traditional Pontic men’s costume (πασλούκ, καμίς, γιλέκ’ with watch chain, ταραπουλούζ, ζίπκα, μέστια, τσάπουλας); the moving foot is marked with a red outline.
