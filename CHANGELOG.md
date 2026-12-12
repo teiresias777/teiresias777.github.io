@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- Photography 0→100 card: new icon, and it now says that the first 20 lessons are free.
 - Music: new premium design for the three tuners, with new icons.
 - Music: the three tuners are now in English.
 - Music: added Guitar Tuner and Piano Tuner.
