@@ -40,6 +40,11 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.02 — build 20261212.0450 (12 Dec 2026)
+- Microphone fixed for iPhone/Safari: the audio graph is now connected to a silent output so the browser processes it, and the audio context is resumed explicitly.
+- Faster pitch detection (limited search range, about 20 analyses per second) for phones; lower input threshold for quiet instruments.
+- New input level bar and clearer messages when permission is missing or the sound is too quiet.
+
 ### 1.01 — build 20261212.0445 (12 Dec 2026)
 - First version.
 - Science tab: harmonics in Hz with distance from the piano keys; pure, Pythagorean and equal intervals with sound, cents and beats; 12 fifths step by step and the Pythagorean comma; why the lyra and the piano differ; scale table in Hz.

@@ -58,6 +58,7 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
 .mic{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .mic .go{background:var(--gold);color:#1a1405;font-weight:800;padding:10px 20px}
 .mic .go.on{background:var(--red);color:#fff}
+.lvl{height:8px;max-width:320px;margin:10px auto 0;background:#0d111a;border-radius:4px;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fd39a,#e8b64c,#ff6b5b);transition:width .05s}
 .msg{margin-top:8px;min-height:1.4em;font-size:14px;color:var(--mut)}
 .test{display:none;margin-top:10px;background:#0d111a;border-radius:14px;padding:10px}
 .test.on{display:block}
@@ -81,6 +82,7 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
   </div>
   <div class="hz" id="hz">Πάτα «Μικρόφωνο» και παίξε μια νότα.</div>
   <div class="mic"><button class="go" id="micBtn">🎤 Μικρόφωνο</button><button id="testBtn">🔊 Τόνος δοκιμής</button></div>
+  <div class="lvl" id="lvl" aria-label="Στάθμη μικροφώνου"><i></i></div>
   <div class="msg" id="msg"></div>
   <div class="test" id="test"><label class="sm" for="testF">Συχνότητα τόνου δοκιμής: <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="60" max="1200" step="0.1" value="440"></div>
 </section>
@@ -220,7 +222,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 16px 40px}
 footer a{color:var(--gold)}
 </style>
 </main>
-<footer>Πυθαγόρας · Κουρδιστήρι 1.01 · build 20261212.0445 · by Lambros Kazan<br><a href="help.html">Οδηγίες</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Πυθαγόρας · Κουρδιστήρι 1.02 · build 20261212.0450 · by Lambros Kazan<br><a href="help.html">Οδηγίες</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 
 <script>
 {
@@ -258,18 +260,21 @@ const INAME=[];
 let AC=null;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
 function tone(f,gain=.15){const a=ac(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=Math.min(6000,f*8);g.gain.value=0;g.gain.linearRampToValueAtTime(gain,a.currentTime+.05);o.connect(lp);o2.connect(lp);lp.connect(g).connect(a.destination);o.start();o2.start();return ()=>{g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.1);o.stop(a.currentTime+.12);o2.stop(a.currentTime+.12)}}
 /* pitch detection (YIN) */
-function yin(buf,sr){const n=buf.length,half=n>>1,d=new Float32Array(half);let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<.008)return null;
-for(let t=1;t<half;t++){let s=0;for(let i=0;i<half;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
+let lastRms=0;
+function yin(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);lastRms=rms;if(rms<.0015)return null;
+const half=Math.min(n>>1,Math.ceil(sr/48)+2),W=n-half,d=new Float32Array(half);
+for(let t=1;t<half;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
 let run=0;d[0]=1;for(let t=1;t<half;t++){run+=d[t];d[t]=d[t]*t/(run||1)}
-const tmin=Math.floor(sr/1500);let tau=-1;for(let t=tmin;t<half;t++){if(d[t]<.12){while(t+1<half&&d[t+1]<d[t])t++;tau=t;break}}if(tau<0)return null;
+const tmin=Math.floor(sr/1500);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.15){while(t+1<half&&d[t+1]<d[t])t++;tau=t;break}}if(tau<0)return null;
 const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
 let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
-async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;src.connect(an);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Σταμάτα';$('#msg').textContent='Ακούω… παίξε μια νότα, μία χορδή τη φορά.';loop()}catch(e){$('#msg').textContent='Το μικρόφωνο δεν επιτρέπεται εδώ. Άνοιξε τη σελίδα teiresias777.github.io/tuner στον browser σου και δώσε άδεια, ή δοκίμασε τον «Τόνο δοκιμής».'}}
+async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Σταμάτα';$('#msg').textContent='Ακούω… παίξε μια νότα, μία χορδή τη φορά.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα. ':'')+'Το μικρόφωνο δεν επιτρέπεται εδώ. Άνοιξε τη σελίδα teiresias777.github.io/tuner στον browser σου και δώσε άδεια, ή δοκίμασε τον «Τόνο δοκιμής».'}}
 function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Μικρόφωνο';$('#testBtn').textContent='🔊 Τόνος δοκιμής';$('#test').classList.remove('on')}
 $('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
-$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=.0001;an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Σταμάτα τον τόνο';$('#test').classList.add('on');$('#msg').textContent='Ο τόνος δοκιμής «παίζει» σιωπηλά μέσα στην εφαρμογή· κούνησε τη μπάρα και δες τη βελόνα.';loop()};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=.0001;an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Σταμάτα τον τόνο';$('#test').classList.add('on');$('#msg').textContent='Ο τόνος δοκιμής «παίζει» σιωπηλά μέσα στην εφαρμογή· κούνησε τη μπάρα και δες τη βελόνα.';raf=requestAnimationFrame(loop)};
 $('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
-function loop(){if(!an)return;const buf=new Float32Array(an.fftSize);an.getFloatTimeDomainData(buf);const f=yin(buf,ac().sampleRate);if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}raf=requestAnimationFrame(loop)}
+let lastT=0;const BUF=new Float32Array(4096);
+function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<50)return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Ακούω… παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.'}}
 /* targets */
 const curInst=()=>INST[S.inst],curVar=()=>{const v=curInst()[1][S.vr]||curInst()[1][0];if(S.inst===INST.length-1&&S.custom){try{const ns=S.custom.trim().split(/\s+/);ns.forEach(pm);return [v[0],ns,Math.min(v[2],ns.length-1),v[3]]}catch(e){}}return v};
 function targets(){const v=curVar(),mids=v[1].map(pm),ri=S.ref!=null&&S.ref<mids.length?S.ref:v[2],rf=mf(mids[ri]);return mids.map((m,i)=>({m,et:mf(m),py:rf*ratio('py',m-mids[ri]),ju:rf*ratio('ju',m-mids[ri]),ref:i===ri}))}
