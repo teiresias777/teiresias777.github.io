@@ -4,6 +4,7 @@
 
 ### 12 Dec 2026
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.08.
 - Ο Πόντος μου card: version 1.07, 680 quiz questions.
 - Ο Πόντος μου card: version 1.06, new description.
 - Ο Πόντος μου card: version 1.04, new description.
@@ -34,6 +35,10 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.08 — build 20261212.0435 (12 Dec 2026)
+- The animated dancer wears the traditional Pontic men’s costume (πασλούκ, καμίς, γιλέκ’ with watch chain, ταραπουλούζ, ζίπκα, μέστια, τσάπουλας); the moving foot is marked with a red outline.
+- The costumed dancer replaces the 💃 icon in the dance list, the culture tab and the “Χορευτής” stamp.
 
 ### 1.07 — build 20261212.0420 (12 Dec 2026)
 - History quiz bank: 680 questions in 8 categories (Antiquity and myths 92, Byzantium and Trebizond 88, Modern times 74, Diaspora 76, Pontic dialect 84, Places of Pontus 93, Music and dances 90, Customs, food and costumes 83), each checked against sources; 241 for ages 6–9 and 439 for ages 10–12.
