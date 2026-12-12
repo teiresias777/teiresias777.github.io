@@ -92,6 +92,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.09 — build 20261212.0915 (12 Dec 2026)
+- Drawing of the selected instrument (piano, Pontic lyra, bouzouki, baglamas, laouto, oud, guitar, violin/viola, cello, ukulele, tuning fork for custom) beside the Hz readout and the tuning heading.
+
 ### 1.08 — build 20261212.0900 (12 Dec 2026)
 - Fix: on iPhone a long tuning name (e.g. the low lyra tuning) widened the page and made everything look smaller. Drop-downs now stay inside the screen and long names are shortened.
 
