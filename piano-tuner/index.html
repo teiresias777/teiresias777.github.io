@@ -125,7 +125,7 @@ header.hero h1 span{background:var(--gold);-webkit-background-clip:text;backgrou
   </div></div>
   <div style="flex:1 1 380px;max-width:520px">
     <p class="value" style="margin:0 0 12px">A precision electronic tuning device in your browser — historical temperaments, stretch, partial measurement and beat-rate tables for every key of the 88.</p>
-    <div class="chips"><span class="chip"><i></i>On-device analysis</span><span class="chip">7 temperaments</span><span class="chip">±0.5 ¢ tolerance</span></div>
+    <div class="chips"><span class="chip"><i></i>On-device analysis</span><span class="chip">18 temperaments</span><span class="chip">±0.5 ¢ tolerance</span></div>
   </div>
 </header>
 <section class="card kbcard">
@@ -306,7 +306,7 @@ footer nav a:hover{text-decoration:none;border-color:rgba(233,207,148,.4);color:
 <section class="panel" id="v-offs" hidden><h3>Offsets from equal temperament</h3><p class="sm" style="margin:6px 0 0">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
 <section class="panel" id="v-listen" hidden><h3>Hear the temperament</h3><p class="sm" style="margin:6px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
 <section class="panel" id="v-sess" hidden><h3>Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="csv">📄 Copy as CSV</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0">Data stays on this device only.</p></section>
-<footer><div class="fv"><b>Piano Tuner 1.04</b> · build 20261212.0745 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+<footer><div class="fv"><b>Piano Tuner 1.05</b> · build 20261212.1130 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
 </div>
 <script>
 {
@@ -384,7 +384,7 @@ function pianoNoteOLD(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{con
 function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${c[0]}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
 function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Measured <b>${K.length}</b> of 88 keys · within ±${S.tol}¢ tolerance: <b>${ok}</b>`;
 $('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
-$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.04 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.05 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
 $('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ New session';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Sure? Tap again'}};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
 /* settings */

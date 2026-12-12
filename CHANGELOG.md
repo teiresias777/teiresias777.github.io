@@ -67,6 +67,9 @@
 
 ## Piano Tuner
 
+### 1.05 — build 20261212.1130 (12 Dec 2026)
+- Header chip updated from “7 temperaments” to “18 temperaments” (and the Settings section of the help page updated to list all 18).
+
 ### 1.04 — build 20261212.0745 (12 Dec 2026)
 - 18 temperaments, defined by their 12 fifths and checked against published tables: equal, Werckmeister III/IV/V, Kirnberger II/III, Vallotti, Young No.1/No.2, Kellner, Bach–Lehman 2005, Neidhardt Große Stadt 1724, meantone ¼, ⅕, ⅙ (Silbermann), 2/7 (Zarlino), Pythagorean, just in C. Saved settings are mapped to the new list.
 - Strobe band under the key name; larger cents and key readouts; scale labels on the gauge.
