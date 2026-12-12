@@ -15,6 +15,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | Studio Light Lab | 1.16 (build 20261206.2137) | 3D studio lighting simulator: up to five flash heads (100–1000 Ws, 1/1 to 1/128) with softboxes, octas, strips, dishes and umbrellas around a full-body model; live shadows, softness and meter readings; twelve classic setups and 17 lessons in 5 sections (English and Greek) | [Open](https://teiresias777.github.io/studio-light-lab/) · [Help](https://teiresias777.github.io/studio-light-lab/help.html) |
 | Λογιστικός Βοηθός | 1.11 (build 20261210.1710) | Reference tool for accountants in Greece (Greek): AI answers from official sources via a Cloudflare Worker, a document library, calculators for payroll, severance, income tax, self-employed contributions and a detailed pension form, and a deadline calendar | [Open](https://teiresias777.github.io/logistis/) · [Help](https://teiresias777.github.io/logistis/help.html) |
 | Ο Πόντος μου | 1.11 (build 20261212.0400) | For children (Greek), ages 6–9 and 10–12: Pontic Greek words with pictures and sound; games (quiz, listen and find, memory, hangman, word search, drum with real Pontic rhythms, history quiz of 680 questions in 8 categories with medals and diploma, Argo adventure with bosses, two-player duel, “my dancer” costume unlocks, “my notebook” review, optional timer; answers page for parents and teachers, timeline); dances step by step with animated dancer and floor plan; twelve stories, also as comics; voyage of the Argo on a map; culture tab (costume dress-up, recipes, dances, ask-your-grandparents missions, playable lyra, customs calendar, proverbs and riddles); diploma; installable with offline use; printable worksheets for teachers | [Open](https://teiresias777.github.io/pontos-kids/) · [Help](https://teiresias777.github.io/pontos-kids/help.html) |
+| Πυθαγόρας · Tuner | 1.01 (build 20261212.0445) | Tuner and interval science (Greek): harmonics, pure vs equal-tempered intervals in Hz/cents with sound and beats, the Pythagorean comma, why lyra and piano differ; tunes 13 instruments in equal, Pythagorean or just intonation; piano in 7 temperaments (equal, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just) with optional stretch and beat-rate tables; microphone analysis on the device | [Open](https://teiresias777.github.io/tuner/) · [Help](https://teiresias777.github.io/tuner/help.html) |
 
 ## Structure
 
@@ -56,6 +57,10 @@ pontos-kids/
   answers.html        all quiz questions and answers for parents and teachers
   manifest.webmanifest, sw.js, icon-192.png, icon-512.png  install on phone and offline use
   help.html, help-el.html  user guide in English and Greek
+  logo.svg            app icon
+tuner/
+  index.html          the app (Greek, single file)
+  help.html           user guide (Greek and English)
   logo.svg            app icon
 CHANGELOG.md          release notes for every app
 ```

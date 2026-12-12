@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- New category Music with Πυθαγόρας · Tuner.
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
 - Ο Πόντος μου card: version 1.11.
 - Ο Πόντος μου card: version 1.10.
@@ -34,6 +35,18 @@
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
+
+## Πυθαγόρας · Tuner
+
+Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.01 — build 20261212.0445 (12 Dec 2026)
+- First version.
+- Science tab: harmonics in Hz with distance from the piano keys; pure, Pythagorean and equal intervals with sound, cents and beats; 12 fifths step by step and the Pythagorean comma; why the lyra and the piano differ; scale table in Hz.
+- Tuning tab: 13 instruments with variants (Pontic lyra, bouzouki 3- and 4-course, baglamas, laouto, Arabic and Turkish oud, guitar, violin, viola, cello, ukulele, custom); equal, Pythagorean or just intonation from a reference string; reference tones.
+- Piano: 7 temperaments computed from their definitions, keys A0–C8, optional average stretch curve, beat rates of 5ths, 4ths and major 3rds in F3–F4.
+- Chromatic tab for voice and fretless instruments, with a chosen tonic.
+- Microphone pitch detection (YIN) on the device; adjustable A4; test tone.
 
 ## Ο Πόντος μου
 
