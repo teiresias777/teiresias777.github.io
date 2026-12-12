@@ -4,6 +4,7 @@
 
 ### 12 Dec 2026
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.06, new description.
 - Ο Πόντος μου card: version 1.04, new description.
 - Ο Πόντος μου card: version 1.02, ages 6–9 and 10–12.
 - Added Ο Πόντος μου · My Pontus to the catalog.
@@ -32,6 +33,20 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.06 — build 20261212.0320 (12 Dec 2026)
+- History quiz rebuilt: rounds of 10 questions by category, for both ages.
+  - 8 correct = a win; 3 / 6 / 10 wins = bronze / silver / gold medal per category.
+  - Wrongly answered questions come back (up to 3 per round) until answered right; correctly answered ones are not repeated while new ones remain.
+  - Mixed round, and a 60-second quick round for ages 10–12.
+- Question of the day on the home screen.
+- Diploma now earned with a bronze medal in every quiz category; gold diploma with gold everywhere.
+- The large question bank (500+ questions in 8 categories) will follow in the next version.
+
+### 1.05 — build 20261212.0310 (12 Dec 2026)
+- Drum game rebuilt with 7 Pontic rhythms from sources (Tik 5/8, fast Tik 7/16, Omal of Trebizond 9/8, Embropis 9/8, Kotsari, Omal of Kars, Seranitsa 2/4), two sounds (beater and stick) and “listen and repeat” (2 bars, 4 for ages 10–12; the pattern is hidden while playing for ages 10–12).
+- Dance animator: slow Tik 9/8, Serra 7/16, Omal of Trebizond 9/8 and Kotsari 2/4 from sources; animated dancer, floor plan with feet and arrows, bar counter, the dance’s rhythm on the drum, slow/normal speed.
+- Timeline game ends with all events in order with their dates or centuries.
 
 ### 1.04 — build 20261212.0230 (12 Dec 2026)
 - Games: hangman, word search (bigger grid with diagonals for ages 10–12) and a drum rhythm game.
