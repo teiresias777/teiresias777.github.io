@@ -177,7 +177,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 </div><!-- /col main -->
 <div class="col">
 
-<section class="selc card"><h2>Instrument</h2>
+<section class="selc card"><div class="chips" id="chips" role="group" aria-label="Instrument"></div>
 <div class="sel"><select id="inst" aria-label="Instrument"></select><select id="tun" aria-label="Tuning"></select></div>
 </section>
 
@@ -218,19 +218,62 @@ footer a{color:var(--ink);text-decoration:none;font-weight:500;padding:6px 4px}
 footer a:hover{color:var(--a1)}
 footer .more{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
 </style>
-<section class="headc card"><h2>Strings</h2><div class="head" id="head"></div></section>
+<section class="headc card"><div class="head" id="head"></div></section>
 <div class="opts"><label>A4 <select id="a4"></select></label><label><input type="checkbox" id="auto" checked> <span id="autoL"></span></label></div>
 
 </div><!-- /col side -->
 </div><!-- /app -->
 
-<footer><span id="ver">Guitar Tuner 1.03 · build 20261212.0630 · by Lambros Kazan</span><br><a href="help.html" id="helpL">Help</a> · <a class="more" href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer><span id="ver">Guitar Tuner 1.04 · build 20261212.0700 · by Lambros Kazan</span><br><a href="help.html" id="helpL">Help</a> · <a class="more" href="https://teiresias777.github.io/">More free apps →</a></footer>
 </div>
+<style>
+/* ===== 1.04 one-screen layout ===== */
+html,body{height:100%}
+.wrap{max-width:920px;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:12px 0 8px!important;flex-wrap:nowrap!important}
+header .brand img{width:34px!important;height:34px!important;border-radius:9px}
+header h1{font-size:24px!important}
+.eyebrow{font-size:9.5px!important;margin:0 0 4px!important}
+.lang button{min-height:32px!important;min-width:40px!important;padding:2px 10px!important}
+.app{display:grid!important;grid-template-columns:minmax(0,1fr) 124px!important;grid-template-areas:"sel sel" "meter head" "act act" "opts opts";gap:10px!important;align-items:stretch!important;flex:1}
+.col{display:contents!important}
+.selc{grid-area:sel;padding:10px!important}
+.meter{grid-area:meter;padding:8px 6px 10px!important}
+.headc{grid-area:head;padding:6px 2px!important;display:flex;align-items:center}
+.headc .head{width:100%}
+.act{grid-area:act}.opts{grid-area:opts}
+#inst{display:none!important}
+.sel{grid-template-columns:minmax(0,1fr)!important;margin-top:8px}
+.sel select{min-height:40px;font-size:15px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:66px;min-height:62px;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mut);font:600 11.5px/1.1 var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset;transition:all .2s}
+.chip svg{width:34px;height:26px;display:block}
+.chip.on{color:#1a0c03;background:var(--grad);border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 8px 20px -8px rgba(255,122,61,.7)}
+.chip.on svg *{stroke:#1a0c03}
+.meter svg{max-height:min(30vh,240px);width:auto!important;max-width:100%!important}
+.big{margin-top:-14px!important}
+.big b{font-size:clamp(54px,15vw,96px)!important}
+.big span{font-size:17px!important}
+.dir{margin-top:4px!important;min-height:30px!important;font-size:15px!important}
+.hz{font-size:12px!important;margin-top:4px!important}
+.lvl{margin-top:8px!important}
+.peg{height:30px!important;min-height:30px!important;min-width:46px!important;padding:0 6px!important;font-size:13px!important;gap:3px!important}
+.peg small{min-width:14px!important;height:14px!important;font-size:9px!important}
+.peg.on{box-shadow:0 0 0 2px rgba(255,149,72,.3),0 0 14px -2px rgba(255,122,61,.75)!important}
+.ctrl{gap:8px!important}.ctrl .go{min-height:48px!important;padding:10px 26px!important}
+#testBtn,#test{display:none!important}
+#refBtn{min-height:48px!important}
+.opts{gap:8px!important}.opts label{min-height:40px!important;font-size:13px!important}
+footer{padding:10px 0 14px!important;font-size:11px!important;line-height:1.6!important}
+footer br{display:none}
+@media (min-width:700px){.app{grid-template-columns:minmax(0,1fr) 210px!important}.peg{height:38px!important;min-width:64px!important;font-size:16px!important}.meter svg{max-height:min(40vh,320px)}}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
-const L={el:{t1:'Κουρδιστήρι',t2:'κιθάρας',mic:'🎤 Ξεκίνα',stop:'⏹ Σταμάτα',test:'🔊 Τόνος δοκιμής',stoptest:'⏹ Σταμάτα τον τόνο',ref:'🎵 Άκου τη χορδή',listening:'Ακούω… παίξε μία χορδή τη φορά, ανοιχτή.',denied:'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα.',nomic:'Το μικρόφωνο δεν είναι διαθέσιμο εδώ. Άνοιξε τη σελίδα teiresias777.github.io/guitar στον browser σου, ή δοκίμασε τον «Τόνο δοκιμής».',testmsg:'Ακούγεται ο τόνος δοκιμής· κούνησε τη μπάρα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης.',quiet:'Παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.',nonote:'Ακούω ήχο αλλά όχι καθαρή νότα· παίξε μία ανοιχτή χορδή.',tighten:'⬆ Σφίξε',loosen:'⬇ Χαλάρωσε',ok:'✔ Κουρδισμένη!',all:'🎉 Όλες οι χορδές κουρδισμένες!',testF:'Συχνότητα:',auto:'Αυτόματη αναγνώριση χορδής',help:'Οδηγίες',name:'Κουρδιστήρι κιθάρας',pick:'Πάτα μια χορδή για να την κλειδώσεις.',strs:'χορδή',instH:'Όργανο',strH:'Χορδές',eyebrow:'Δωρεάν εργαλεία από τον',more:'Περισσότερες δωρεάν εφαρμογές →'},
-en:{t1:'Guitar',t2:'Tuner',mic:'🎤 Start',stop:'⏹ Stop',test:'🔊 Test tone',stoptest:'⏹ Stop tone',ref:'🎵 Hear the string',listening:'Listening… play one open string at a time.',denied:'Microphone permission denied. On iPhone: Settings › Safari › Microphone › Allow, then reload.',nomic:'The microphone isn’t available here. Open teiresias777.github.io/guitar in your browser, or try the test tone.',testmsg:'The test tone is playing; move the slider. No sound on iPhone? Turn off the silent switch.',quiet:'Play louder or closer to the microphone.',nonote:'I hear sound but no clear note; play one open string.',tighten:'⬆ Tighten',loosen:'⬇ Loosen',ok:'✔ In tune!',all:'🎉 All strings in tune!',testF:'Frequency:',auto:'Auto string detection',help:'Help',name:'Guitar Tuner',pick:'Tap a string to lock it.',strs:'string',instH:'Instrument',strH:'Strings',eyebrow:'Free tools by',more:'More free apps →'}};
+const L={el:{t1:'Κουρδιστήρι',t2:'κιθάρας',mic:'🎤 Ξεκίνα',stop:'⏹ Σταμάτα',test:'🔊 Τόνος δοκιμής',stoptest:'⏹ Σταμάτα τον τόνο',ref:'🎵 Άκου τη χορδή',listening:'',denied:'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα.',nomic:'Το μικρόφωνο δεν είναι διαθέσιμο εδώ. Άνοιξε τη σελίδα teiresias777.github.io/guitar στον browser σου, ή δοκίμασε τον «Τόνο δοκιμής».',testmsg:'Ακούγεται ο τόνος δοκιμής· κούνησε τη μπάρα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης.',quiet:'Παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.',nonote:'Ακούω ήχο αλλά όχι καθαρή νότα· παίξε μία ανοιχτή χορδή.',tighten:'⬆ Σφίξε',loosen:'⬇ Χαλάρωσε',ok:'✔ Κουρδισμένη!',all:'🎉 Όλες οι χορδές κουρδισμένες!',testF:'Συχνότητα:',auto:'Αυτόματη αναγνώριση χορδής',help:'Οδηγίες',name:'Κουρδιστήρι κιθάρας',pick:'Πάτα μια χορδή για να την κλειδώσεις.',strs:'χορδή',instH:'Όργανο',strH:'Χορδές',eyebrow:'Δωρεάν εργαλεία από τον',more:'Περισσότερες δωρεάν εφαρμογές →'},
+en:{t1:'Guitar',t2:'Tuner',mic:'🎤 Start',stop:'⏹ Stop',test:'🔊 Test tone',stoptest:'⏹ Stop tone',ref:'🎵 Hear the string',listening:'',denied:'Microphone permission denied. On iPhone: Settings › Safari › Microphone › Allow, then reload.',nomic:'The microphone isn’t available here. Open teiresias777.github.io/guitar in your browser, or try the test tone.',testmsg:'The test tone is playing; move the slider. No sound on iPhone? Turn off the silent switch.',quiet:'Play louder or closer to the microphone.',nonote:'I hear sound but no clear note; play one open string.',tighten:'⬆ Tighten',loosen:'⬇ Loosen',ok:'✔ In tune!',all:'🎉 All strings in tune!',testF:'Frequency:',auto:'Auto string detection',help:'Help',name:'Guitar Tuner',pick:'Tap a string to lock it.',strs:'string',instH:'Instrument',strH:'Strings',eyebrow:'Free tools by',more:'More free apps →'}};
 let S={lang:'en',inst:0,tun:0,a4:440,auto:true};try{Object.assign(S,JSON.parse(localStorage.getItem('guitar-tuner')||'{}'));if(!S.v2){S.lang='en';S.v2=1}}catch(e){}
 const save=()=>{try{localStorage.setItem('guitar-tuner',JSON.stringify(S))}catch(e){}};
 const T=k=>L[S.lang][k];
@@ -331,8 +374,8 @@ H.querySelectorAll('.peg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel=se
 function lang(){document.documentElement.lang=S.lang;$('#title').innerHTML=`${T('t1')} <span>${T('t2')}</span>`;document.title=T('name');
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
 $('#micBtn').textContent=stream?T('stop'):T('mic');$('#testBtn').textContent=testOsc?T('stoptest'):T('test');$('#refBtn').textContent=T('ref');$('#testL').textContent=T('testF');$('#autoL').textContent=T('auto');$('#helpL').textContent=T('help');
-$('.eyebrow').innerHTML=`${T('eyebrow')} <b>Lambros Kazan</b>`;$('.selc h2').textContent=T('instH');$('.headc h2').textContent=T('strH');$('footer .more').textContent=T('more');
-$('#ver').textContent=`${T('name')} 1.03 · build 20261212.0630 · by Lambros Kazan`;
+$('.eyebrow').innerHTML=`${T('eyebrow')} <b>Lambros Kazan</b>`;(document.querySelector('.selc h2')||{}).textContent=T('instH');(document.querySelector('.headc h2')||{}).textContent=T('strH');$('footer .more').textContent=T('more');
+$('#ver').textContent=`${T('name')} 1.04 · build 20261212.0700 · by Lambros Kazan`;
 $('#inst').innerHTML=INST.map((x,i)=>`<option value="${i}">${lab(x[0])}</option>`).join('');$('#inst').value=S.inst;
 $('#tun').innerHTML=INST[S.inst][1].map((x,i)=>`<option value="${i}">${lab(x[0])} · ${x[1].replace(/\d/g,'').replace(/#/g,'♯').replace(/([A-G])b/g,'$1♭')}</option>`).join('');$('#tun').value=S.tun;
 $('#a4').innerHTML=[430,432,435,438,439,440,441,442,443,444,445].map(v=>`<option ${v===S.a4?'selected':''}>${v}</option>`).join('');$('#auto').checked=S.auto;drawHead()}
@@ -348,6 +391,27 @@ $('#ticks').innerHTML=[...Array(51)].map((_,i)=>{const c=-50+i*2,a=c*1.62*Math.P
 lang();setTest(mf(strs()[0]));
 }
 
+</script>
+<style>
+.chip{min-height:52px!important;padding:4px 8px!important}.chip svg{height:22px!important}
+.sel{margin-top:6px!important}
+.peg{height:24px!important;min-height:24px!important;min-width:40px!important;font-size:12px!important;padding:0 5px!important}
+.peg small{display:none!important}
+.opts label{min-height:36px!important;padding-top:2px!important;padding-bottom:2px!important}
+footer{font-size:10.5px!important;line-height:1.5!important;padding:6px 0 10px!important}footer br{display:block!important}
+@media (min-width:700px){.peg{height:36px!important;min-width:60px!important;font-size:15px!important}.peg small{display:inline-grid!important}}
+</style>
+<script>
+{/* instrument chips (1.04) */
+const IC={g:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c0-3 2-4 4-4 1 0 2-2 4-2 3 0 4 3 3 5s1 3 0 5-4 3-7 2-4-3-4-6z"/><circle cx="8.5" cy="17.5" r="1.6"/><path d="M13 14l15-9M27 3l4-1-1 4z"/></svg>',
+b:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19c0-3 2-4 4-4 1 0 2-1.5 3.5-1.5 2.5 0 3.5 2.5 2.5 4s1 2.5 0 4.5-3.5 2.5-6 1.5S2 21 2 19z"/><path d="M11 16l19-12M29 2l3-.5-.5 3z"/></svg>',
+u:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17c0-2.5 1.6-3.5 3.2-3.5.9 0 1.7-1.4 3.4-1.4 2.4 0 3.2 2.4 2.4 4s.8 2.4 0 4-3.2 2.4-5.6 1.6S7 19.4 7 17z"/><circle cx="11.5" cy="17.4" r="1.3"/><path d="M15.5 14.5l10-6M25 7l3-1-1 3z"/></svg>'};
+const KIND=['g','g','b','b','u'],LBL={en:['Guitar','7-string','Bass 4','Bass 5','Ukulele'],el:['Κιθάρα','7 χορδών','Μπάσο 4','Μπάσο 5','Ουκουλέλε']};
+const sel=document.getElementById('inst'),box=document.getElementById('chips');
+function chips(){const L=LBL[document.documentElement.lang==='el'?'el':'en'];box.innerHTML=[...sel.options].map((o,i)=>`<button class="chip ${o.value===sel.value?'on':''}" data-ci="${o.value}" aria-pressed="${o.value===sel.value}">${IC[KIND[i]||'g']}<span>${L[i]||o.textContent}</span></button>`).join('');
+box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{sel.value=b.dataset.ci;sel.dispatchEvent(new Event('change'));chips()})}
+new MutationObserver(chips).observe(sel,{childList:true});chips();
+}
 </script>
 </body>
 </html>

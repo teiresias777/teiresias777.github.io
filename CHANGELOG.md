@@ -41,6 +41,12 @@
 
 ## Guitar Tuner
 
+### 1.04 — build 20261212.0700 (12 Dec 2026)
+- One-screen layout that fits a phone without scrolling.
+- Instrument buttons with icons (guitar, 7-string, bass 4, bass 5, ukulele) instead of a drop-down.
+- Small headstock beside the gauge showing the detected string.
+- Test tone and the “listening” message removed.
+
 ### 1.03 — build 20261212.0630 (12 Dec 2026)
 - New premium design: glass cards, precision gauge (2-cent ticks), illustrated headstock with metal tuners and strings, two-column desktop layout, new icon and help page.
 - The test tone follows the selected string, and the first string after an instrument or tuning change.
