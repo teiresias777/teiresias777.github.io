@@ -295,7 +295,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.12 · build 20261212.0725 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.13 · build 20261212.0730 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -589,23 +589,20 @@ const grpStarts=r=>{const s=new Set();let k=0;r.groups.forEach(g=>{s.add(k);k+=g
 const barHTML=(r,cls)=>{let k=0;return `<div class="bar ${cls||''}">${r.groups.map(g=>`<span class="grp">${[...Array(g)].map(()=>{const c=r.pattern[k]||'.',h=`<i data-p="${k}" class="pu ${c==='D'?'d':c==='T'?'t':c==='B'?'b':''}">${c==='D'?'Ν':c==='T'?'τ':c==='B'?'Ντ':''}</i>`;k++;return h}).join('')}</span>`).join('')}</div>`};
 /* rhythm game */
 function beat(ri){const L=rhyList();if(ri==null&&L.length>1){G.innerHTML=`<div class="qbox"><h3 style="font-size:22px">Νταούλι</h3><p class="sm">Διάλεξε ρυθμό. Κάθε ποντιακός χορός έχει το δικό του μέτρο.</p><div class="opts" style="grid-template-columns:minmax(0,1fr)">${L.map((r,i)=>`<button class="opt" data-ri="${i}" style="font-size:17px"><b>${r.name}</b> <span class="sm">${r.meter} · ${r.groups.join('+')}</span></button>`).join('')}</div><div class="row"><button class="btn alt" data-menu>Έξοδος</button></div></div>`;G.querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>beat(+b.dataset.ri));return}
-const r=L[ri||0],P=r.pattern.length,GS=grpStarts(r);let fast=false,mode=null,tm=null,cd=false,cdT=[],i=-1,t0=0,total=0,expect=0,hits=0,res={},half=0;const bars=S.lvl==='big'?4:2;
+const r=L[ri||0],P=r.pattern.length,GS=grpStarts(r);let fast=false,mode=null,tm=null,i=-1,t0=0,total=0,expect=0,hits=0,res={},half=0;const bars=S.lvl==='big'?4:2;
 const ms=()=>60000/(fast?r.pulse_bpm[1]:r.pulse_bpm[0]);
-G.innerHTML=`<div class="qbox"><h3 style="font-size:22px">${r.name} <span class="sm">${r.meter} · ${r.groups.join('+')}</span></h3><p class="sm" style="margin:4px 0 10px">${r.about||''}</p>${barHTML(r)}<p class="sm" style="margin:6px 0">Ν = κόπανος (βαθύς ήχος) · τ = ξυλάκι (λεπτός ήχος)</p><div class="pads"><button class="pad pd" id="pD">ΚΟΠΑΝΟΣ<br><small>Ντουμ</small></button><button class="pad pt" id="pT">ΞΥΛΑΚΙ<br><small>τακ</small></button></div><p class="sm" style="margin:8px 0 0">Πάτα «Άκου και επανάλαβε»: ακούς ${S.lvl==='big'?4:2} μέτρα, μετράμε 3-2-1 και μετά τα παίζεις εσύ.</p><p id="bmsg" style="min-height:1.5em;font-weight:700;margin:8px 0;font-size:18px"></p><div class="row"><button class="btn alt" id="bL">🔊 Άκου</button><button class="btn" id="bP">▶ Άκου και επανάλαβε</button><button class="btn alt" id="bS">🐢 Αργά</button></div><div class="row"><button class="btn alt" data-g="beat">‹ Ρυθμοί</button><button class="btn alt" data-menu>Έξοδος</button></div></div>`;
+G.innerHTML=`<div class="qbox"><h3 style="font-size:22px">${r.name} <span class="sm">${r.meter} · ${r.groups.join('+')}</span></h3><p class="sm" style="margin:4px 0 10px">${r.about||''}</p>${barHTML(r)}<p class="sm" style="margin:6px 0">Ν = κόπανος (βαθύς ήχος) · τ = ξυλάκι (λεπτός ήχος)</p><div class="pads"><button class="pad pd" id="pD">ΚΟΠΑΝΟΣ<br><small>Ντουμ</small></button><button class="pad pt" id="pT">ΞΥΛΑΚΙ<br><small>τακ</small></button></div><p class="sm" style="margin:8px 0 0">Πάτα «Άκου και επανάλαβε»: ακούς ${S.lvl==='big'?4:2} μέτρα και μετά τα παίζεις εσύ ίδια.</p><p id="bmsg" style="min-height:1.5em;font-weight:700;margin:8px 0;font-size:18px"></p><div class="row"><button class="btn alt" id="bL">🔊 Άκου</button><button class="btn" id="bP">▶ Άκου και επανάλαβε</button><button class="btn alt" id="bS">🐢 Αργά</button></div><div class="row"><button class="btn alt" data-g="beat">‹ Ρυθμοί</button><button class="btn alt" data-menu>Έξοδος</button></div></div>`;
 const cells=()=>G.querySelectorAll('.bar .pu');
-const stop=()=>{clearInterval(tm);tm=null;cdT.forEach(clearTimeout);cdT=[];const m0=$('#bmsg');if(m0)m0.style.fontSize='';cells().forEach(c=>c.classList.remove('now'))};
+const stop=()=>{clearInterval(tm);tm=null;cells().forEach(c=>c.classList.remove('now'))};
 const phase=k=>mode==='game'?(k<half?'listen':'play'):mode;
 const tick=()=>{if(phase(i)==='play'&&i>=0){const c=r.pattern[i%P];if(c!=='.'&&!res[i]){res[i]='miss';const e=cells()[i%P];e.classList.add('miss');setTimeout(()=>e.classList.remove('miss'),ms()*.9)}}
-if(mode==='game'&&i+1===half&&!cd){clearInterval(tm);tm=null;cells().forEach(c=>c.classList.remove('now'));const M=$('#bmsg');M.textContent='Τώρα εσύ! Ετοιμάσου… 🥁';const sl=fast?800:1000;
-const at=(t,f)=>cdT.push(setTimeout(f,t));['3','2','1'].forEach((n,k)=>at(1800+k*sl,()=>{M.style.fontSize='44px';M.textContent=n;drumHit('c',1.2)}));
-at(1800+3*sl,()=>{M.style.fontSize='';cd=true;tm=setInterval(tick,ms());tick()});return}
-i++;if(mode==='game'&&i===half){$('#bmsg').textContent='Πάμε! 🥁';G.querySelector('.bar').classList.toggle('hide',S.lvl==='big')}
+i++;if(mode==='game'&&i===half){$('#bmsg').textContent='Τώρα εσύ! 🥁';G.querySelector('.bar').classList.toggle('hide',S.lvl==='big')}
 if(mode==='game'&&i<half&&i%P===0)$('#bmsg').textContent=`Άκου… μέτρο ${i/P+1} από ${bars}`;
 if(mode==='game'&&i>=half&&(i-half)%P===0&&i>half)$('#bmsg').textContent=`Εσύ: μέτρο ${(i-half)/P+1} από ${bars}`;
 if(i>=total){stop();G.querySelector('.bar').classList.remove('hide');if(mode==='game'){const sc=Math.round(hits/Math.max(1,expect)*10);endGame('beat',sc,10)}return}
 cells().forEach((c,k)=>c.classList.toggle('now',k===i%P));t0=performance.now();const c=r.pattern[i%P];
 if(phase(i)==='listen'){if(c!=='.')drumHit(c,1);else drumHit('c',.6)}else{drumHit('c',GS.has(i%P)?1.2:.5)}};
-const start=m=>{stop();mode=m;cd=false;i=-1;hits=0;res={};half=m==='game'?P*bars:0;total=m==='listen'?P*2:P*bars*2;expect=0;for(let k=half;k<total;k++)if(r.pattern[k%P]!=='.')expect++;$('#bmsg').textContent=m==='game'?'Άκου προσεκτικά…':'';ac();tick();tm=setInterval(tick,ms())};
+const start=m=>{stop();mode=m;i=-1;hits=0;res={};half=m==='game'?P*bars:0;total=m==='listen'?P*2:P*bars*2;expect=0;for(let k=half;k<total;k++)if(r.pattern[k%P]!=='.')expect++;$('#bmsg').textContent=m==='game'?'Άκου προσεκτικά…':'';ac();tick();tm=setInterval(tick,ms())};
 const hit=k=>{drumHit(k,1);const pad=$(k==='D'?'#pD':'#pT');pad.classList.add('hit');setTimeout(()=>pad.classList.remove('hit'),90);if(mode!=='game'||!tm)return;
 const dt=performance.now()-t0,j=dt<ms()/2?i:i+1;if(j<half||j>=total||res[j])return;const want=r.pattern[j%P];if(want==='.'){$('#bmsg').textContent='Εδώ δεν έχει χτύπημα!';return}
 if(want===k||want==='B'){res[j]='ok';hits++;const e=cells()[j%P];e.classList.add('ok');setTimeout(()=>e.classList.remove('ok'),ms()*.9);$('#bmsg').textContent='Σωστά! 👏'}else{res[j]='bad';$('#bmsg').textContent=want==='D'?'Εδώ θέλει κόπανο!':'Εδώ θέλει ξυλάκι!'}};

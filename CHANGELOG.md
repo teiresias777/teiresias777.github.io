@@ -132,6 +132,9 @@ Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (d
 
 ## Ο Πόντος μου
 
+### 1.13 · build 20261212.0730
+- Drum: 3-2-1 countdown removed, back to the 1.11 behaviour.
+
 ### 1.12 · build 20261212.0725
 - Drum «Listen and repeat»: after listening, a pause and a 3-2-1 countdown with clicks, then «Πάμε!» — time for the child to get ready before playing.
 
