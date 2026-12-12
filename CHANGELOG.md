@@ -4,6 +4,7 @@
 
 ### 12 Dec 2026
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.11.
 - Ο Πόντος μου card: version 1.10.
 - Ο Πόντος μου card: version 1.09, new description.
 - Ο Πόντος μου card: version 1.08.
@@ -37,6 +38,10 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.11 — build 20261212.0400 (12 Dec 2026)
+- New “Παίξε λύρα”: three strings tuned in fourths (B–E–A), five positions each, bowed synth sound with vibrato while held, optional second string, davul accompaniment in any of the 7 rhythms; “Λυράρης” stamp after 30 notes.
+- Colouring removed (with its stamp).
 
 ### 1.10 — build 20261212.0345 (12 Dec 2026)
 - “Το τετράδιό μου”: review of every question met, with answer and explanation; “learned” and “to review” lists, search, category filter, progress counter. Unseen questions stay hidden.
