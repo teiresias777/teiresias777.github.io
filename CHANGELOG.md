@@ -40,6 +40,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.04 — build 20261212.0510 (12 Dec 2026)
+- The test tone is now audible (low volume), with a hint about the iPhone silent switch.
+
 ### 1.03 — build 20261212.0500 (12 Dec 2026)
 - Voice detection: more tolerant pitch detection for singing (breath and vibrato), with a fallback to the clearest period found.
 - Message when sound is heard but no steady note is found.
