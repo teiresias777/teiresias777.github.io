@@ -193,6 +193,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .chk{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--hair);cursor:pointer;min-height:48px}
 #tdesc{margin:14px 2px 0;line-height:1.55}
 </style>
+<style>
+#testBtn,#test{display:none!important}
+.cents{font-size:clamp(50px,13vw,72px)!important;font-weight:700!important}
+.slab{font-size:14px!important;font-weight:700!important;fill:rgba(255,255,255,.8)}
+#labs text{font:700 14px Inter Tight,Inter,sans-serif;fill:rgba(255,255,255,.8)}
+#kN{font-size:clamp(52px,13vw,80px)!important}
+.tg{font-size:14px!important}
+.strobe{height:22px;max-width:340px;margin:6px auto 0;border-radius:11px;overflow:hidden;position:relative;background:#050608;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.strobe i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(233,207,148,.85) 0 10px,transparent 10px 20px);opacity:.25;transition:opacity .2s}
+.strobe.on i{opacity:.9}.meter.good .strobe i{background:repeating-linear-gradient(90deg,rgba(75,227,160,.9) 0 10px,transparent 10px 20px)}
+#pnoDel{min-width:48px}
+</style>
 <div class="main">
 <section class="meter" id="meter" aria-live="polite">
   <div class="mtop"><span>Deviation · cents</span><span class="st"><i></i><b>In tune</b></span></div>
@@ -209,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="url(#arcG)" stroke-width="3" opacity=".55"/>
     <path id="zone" d="M142 20.3 A120 120 0 0 1 158 20.3" fill="none" stroke="#4BE3A0" stroke-width="12" filter="url(#glow)" opacity=".95"/>
     <g class="fine"><line x1="39.57" y1="116.04" x2="44.46" y2="117.10"/><line x1="41.10" y1="109.84" x2="45.92" y2="111.17"/><line x1="42.98" y1="103.73" x2="47.71" y2="105.34"/><line x1="45.20" y1="97.74" x2="49.84" y2="99.61"/><line x1="50.64" y1="86.19" x2="55.03" y2="88.57"/><line x1="53.84" y1="80.66" x2="58.09" y2="83.28"/><line x1="57.35" y1="75.32" x2="61.45" y2="78.18"/><line x1="61.15" y1="70.18" x2="65.08" y2="73.27"/><line x1="69.60" y1="60.60" x2="73.15" y2="64.11"/><line x1="74.21" y1="56.18" x2="77.57" y2="59.89"/><line x1="79.07" y1="52.03" x2="82.21" y2="55.93"/><line x1="84.16" y1="48.17" x2="87.07" y2="52.23"/><line x1="94.94" y1="41.32" x2="97.38" y2="45.69"/><line x1="100.61" y1="38.37" x2="102.79" y2="42.86"/><line x1="106.43" y1="35.74" x2="108.36" y2="40.35"/><line x1="112.39" y1="33.44" x2="114.06" y2="38.16"/><line x1="124.66" y1="29.88" x2="125.78" y2="34.75"/><line x1="130.92" y1="28.62" x2="131.77" y2="33.55"/><line x1="137.25" y1="27.72" x2="137.81" y2="32.69"/><line x1="143.61" y1="27.18" x2="143.90" y2="32.17"/><line x1="156.39" y1="27.18" x2="156.10" y2="32.17"/><line x1="162.75" y1="27.72" x2="162.19" y2="32.69"/><line x1="169.08" y1="28.62" x2="168.23" y2="33.55"/><line x1="175.34" y1="29.88" x2="174.22" y2="34.75"/><line x1="187.61" y1="33.44" x2="185.94" y2="38.16"/><line x1="193.57" y1="35.74" x2="191.64" y2="40.35"/><line x1="199.39" y1="38.37" x2="197.21" y2="42.86"/><line x1="205.06" y1="41.32" x2="202.62" y2="45.69"/><line x1="215.84" y1="48.17" x2="212.93" y2="52.23"/><line x1="220.93" y1="52.03" x2="217.79" y2="55.93"/><line x1="225.79" y1="56.18" x2="222.43" y2="59.89"/><line x1="230.40" y1="60.60" x2="226.85" y2="64.11"/><line x1="238.85" y1="70.18" x2="234.92" y2="73.27"/><line x1="242.65" y1="75.32" x2="238.55" y2="78.18"/><line x1="246.16" y1="80.66" x2="241.91" y2="83.28"/><line x1="249.36" y1="86.19" x2="244.97" y2="88.57"/><line x1="254.80" y1="97.74" x2="250.16" y2="99.61"/><line x1="257.02" y1="103.73" x2="252.29" y2="105.34"/><line x1="258.90" y1="109.84" x2="254.08" y2="111.17"/><line x1="260.43" y1="116.04" x2="255.54" y2="117.10"/></g>
-    <g id="ticks"></g>
+    <g id="ticks"></g><g id="labs"></g>
     <text x="150" y="12" text-anchor="middle" class="slab" style="fill:#4BE3A0">0</text>
     <g id="needleG" style="transition:transform .1s ease-out;transform-origin:150px 140px"><line x1="150" y1="152" x2="150" y2="26" stroke="url(#ndG)" stroke-width="2.6" stroke-linecap="round" filter="url(#nglow)"/></g>
     <circle cx="150" cy="140" r="10" fill="#0b0c10" stroke="rgba(255,255,255,.12)"/>
@@ -218,6 +230,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <text x="18" y="156" class="slab" id="sL">−10</text><text x="282" y="156" text-anchor="end" class="slab" id="sR">+10</text>
   </svg>
   <div class="kname"><button id="kPrev" aria-label="Previous key">◀</button><b id="kN">A4</b><button id="kNext" aria-label="Next key">▶</button></div>
+  <div class="strobe" id="strobe" aria-hidden="true"><i></i></div>
   <div class="cents" id="cents">—</div>
   <div class="tg" id="tg"></div>
   <div class="tg" id="hz"></div>
@@ -228,12 +241,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </section>
 <section class="panel set" style="margin-top:0">
   <h3>Tuning setup <small>Settings</small></h3>
+  <div class="row"><label>Piano / job<select id="pno"></select></label><button id="pnoNew" style="align-self:end">＋ New</button><button id="pnoDel" style="align-self:end" aria-label="Delete this piano">🗑</button></div>
+  <div class="row" id="pnoNewRow" style="display:none;margin-top:8px"><label>Name (e.g. client, model, place)<input id="pnoName" maxlength="40" style="background:var(--pan2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px"></label><button id="pnoOk" style="align-self:end">Create</button></div>
   <div class="row"><label>Temperament<select id="temp"></select></label><label style="flex:0 1 112px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
   <div class="row" style="margin-top:12px"><label>Stretch<select id="str"><option value="0">None</option><option value="0.75">Grand (light)</option><option value="1">Upright (medium)</option><option value="1.35">Spinet / small upright (heavy)</option><option value="c">Custom…</option></select></label><label id="strCL" style="flex:0 1 112px;display:none">Amount %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
   <p class="lab">Measure on partial</p><div class="seg" id="part"><button data-p="0">Auto</button><button data-p="1">1st</button><button data-p="2">2nd</button><button data-p="4">4th</button></div>
   <p class="lab">Needle scale</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
   <p class="lab">“In tune” tolerance</p><div class="seg" id="tol"><button data-t="0.5">±0.5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
   <label class="chk"><input type="checkbox" id="adv"> Auto-advance to the next key once in tune</label>
+  <p class="lab">Pitch raise (overpull)</p><div class="row"><label>Piano is flat by (¢)<input type="number" id="prFlat" min="0" max="300" step="1" value="0"></label><label>Overpull<select id="prPct"><option value="0">Off</option><option value="15">15 %</option><option value="20">20 %</option><option value="25">25 %</option><option value="30">30 %</option><option value="35">35 %</option></select></label></div>
+  <p class="sm" id="prInfo" style="margin:6px 0 0"></p>
   <p class="sm" id="tdesc"></p>
 </section>
 </div>
@@ -288,8 +305,8 @@ footer nav a:hover{text-decoration:none;border-color:rgba(233,207,148,.4);color:
 <section class="panel" id="v-beats"><h3>Beat rates in the F3–F4 temperament octave</h3><p class="sm" style="margin:6px 0 12px">Beats per second of the coincident partials, with the selected temperament and stretch (<span style="color:var(--ink)">+ wide</span>, <span style="color:var(--blu)">− narrow</span>, <span style="color:var(--ok)">≈ pure</span>). Useful for aural checks.</p><div class="scroll"><table id="bt"><thead><tr><th>From</th><th>P5 3:2</th><th>P4 4:3</th><th>M3 5:4</th><th>m3 6:5</th><th>M6 5:3</th><th>M10 5:2</th><th>M17 5:1</th></tr></thead><tbody></tbody></table></div></section>
 <section class="panel" id="v-offs" hidden><h3>Offsets from equal temperament</h3><p class="sm" style="margin:6px 0 0">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
 <section class="panel" id="v-listen" hidden><h3>Hear the temperament</h3><p class="sm" style="margin:6px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
-<section class="panel" id="v-sess" hidden><h3>Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0">Data stays on this device only.</p></section>
-<footer><div class="fv"><b>Piano Tuner 1.03</b> · build 20261212.0630 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+<section class="panel" id="v-sess" hidden><h3>Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="csv">📄 Copy as CSV</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0">Data stays on this device only.</p></section>
+<footer><div class="fv"><b>Piano Tuner 1.04</b> · build 20261212.0745 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
 </div>
 <script>
 {
@@ -297,28 +314,22 @@ const $=s=>document.querySelector(s);
 const NL=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],NG=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const oct=m=>Math.floor(m/12)-1,PN=m=>NL[((m%12)+12)%12]+oct(m),isB=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
 const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
-const TN=['Equal temperament (modern piano)','Pythagorean (wolf G♯–E♭)','¼-comma meantone','Werckmeister III (1691)','Kirnberger III (1779)','Vallotti','Just intonation in C'];
-const TD=['All semitones equal, 2^(1/12). The standard modern temperament.','11 pure fifths; G♯–E♭ absorbs the whole comma (wolf).','Pure major thirds in the near keys, fifths −5.4 ¢, wolf G♯–E♭.','C–G–D–A and B–F♯ narrowed by ¼ Pythagorean comma, the others pure.','C–G–D–A–E narrowed by ¼ syntonic comma, F♯–C♯ by a schisma, the others pure.','Six fifths (F–B) narrowed by 1/6 Pythagorean comma, six pure.','Pure thirds and fifths in C major; remote keys out of tune.'];
-let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('piano-tuner',JSON.stringify(S))}catch(e){}};
+const TN=new Proxy([],{get:(o,k)=>k==='length'?TEMPS.length:(k==='map'?((f)=>TEMPS.map((x,i)=>f(x.n,i))):(TEMPS[k]?TEMPS[k].n:undefined))});
+const TD=new Proxy([],{get:(o,k)=>TEMPS[k]?TEMPS[k].d:undefined});
+let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{},pr:0,prPct:0,pianos:{},cur:'My piano'};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'));if(!S.tv2){const M={0:0,1:16,2:15,3:1,4:5,5:6,6:17};S.temp=M[S.temp]??0;if(S.pianos)Object.values(S.pianos).forEach(P=>{P.temp=M[P.temp]??0});S.tv2=1}}catch(e){}
+const PK=['sess','temp','str','strC','a4','pr','prPct','key','part','tol'];
+const save=()=>{try{S.pianos=S.pianos||{};S.pianos[S.cur||'My piano']=JSON.parse(JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))));localStorage.setItem('piano-tuner',JSON.stringify(S))}catch(e){}};
 const mf=m=>S.a4*Math.pow(2,(m-69)/12);
 const PC=1200*Math.log2(Math.pow(1.5,12)/128),SC=1200*Math.log2(81/80),P5=1200*Math.log2(1.5);
 const FIFTHS=[0,7,2,9,4,11,6,1,8,3,10,5];/* C G D A E B F# C# G# D# A# F */
 function fromFifths(sz){const off=new Array(12).fill(0);let c=0;for(let i=1;i<12;i++){c+=sz[i-1];const pc=FIFTHS[i];off[pc]=c-700*i}return off.map(x=>((x%1200)+1200+600)%1200-600)}
-function tempOff(t){const pure=new Array(12).fill(P5);
-if(t===0)return new Array(12).fill(0);
-const wolf=x=>{const z=new Array(12).fill(x);z[8]=8400-11*x;return fromFifths(z)};
-if(t===1)return wolf(P5);
-if(t===2)return wolf(P5-SC/4);
-if(t===3){const z=pure.slice();[0,1,2,5].forEach(i=>z[i]=P5-PC/4);return fromFifths(z)}
-if(t===4){const z=pure.slice();[0,1,2,3].forEach(i=>z[i]=P5-SC/4);z[6]=P5-(PC-SC);return fromFifths(z)}
-if(t===5){const z=pure.slice();[11,0,1,2,3,4].forEach(i=>z[i]=P5-PC/6);return fromFifths(z)}
-if(t===6){return JU.map((r,i)=>1200*Math.log2(r)-100*i)}}
-
+const TEMPS=[{"n": "Equal temperament (modern piano)", "d": "All semitones equal, 2^(1/12). The standard modern temperament.", "f": null}, {"n": "Werckmeister III (1691)", "d": "Four fifths C-G, G-D, D-A and B-F# are narrowed by 1/4 Pythagorean comma (about 5.9 cents); the other eight are pure. Keys near C are smooth, remote keys brighter and more Pythagorean.", "f": [-5.865, -5.865, -5.865, 0, 0, -5.865, 0, 0, 0, 0, 0, 0]}, {"n": "Werckmeister IV (1691)", "d": "Five fifths (C-G, D-A, E-B, F#-C#, Bb-F) are narrowed by 1/3 Pythagorean comma (about 7.8 cents) and two (G#-D#, Eb-Bb) are widened by 1/3 comma; the rest are pure. Strongly contrasting key colours.", "f": [-7.82, 0, -7.82, 0, -7.82, 0, -7.82, 0, 7.82, 7.82, -7.82, 0]}, {"n": "Werckmeister V (1691)", "d": "Five fifths (D-A, A-E, F#-C#, C#-G#, F-C) are narrowed by 1/4 Pythagorean comma and G#-D# is widened by 1/4 comma; the others are pure. C-G and G-D are pure, so C major is less sweet than in Werckmeister III.", "f": [0, 0, -5.865, -5.865, 0, 0, -5.865, -5.865, 5.865, 0, 0, -5.865]}, {"n": "Kirnberger II (1771)", "d": "D-A and A-E are each narrowed by 1/2 syntonic comma (about 10.8 cents) and F#-C# by a schisma (about 2 cents); all other fifths are pure. Pure thirds C-E, G-B, D-F#; the D-A and A-E fifths sound rough.", "f": [0, 0, -10.753, -10.753, 0, 0, -1.954, 0, 0, 0, 0, 0]}, {"n": "Kirnberger III (1779)", "d": "C-G, G-D, D-A and A-E are narrowed by 1/4 syntonic comma (about 5.4 cents, as in meantone) and F#-C# by a schisma; the rest are pure. Pure C-E third; keys far from C become increasingly Pythagorean.", "f": [-5.377, -5.377, -5.377, -5.377, 0, 0, -1.952, 0, 0, 0, 0, 0]}, {"n": "Vallotti (c.1754, modern form)", "d": "The six fifths F-C-G-D-A-E-B are narrowed by 1/6 Pythagorean comma (about 3.9 cents); the six from B-F# to Bb-F are pure. A gentle, nearly symmetrical well temperament; Vallotti's own description used 1/6 syntonic comma plus a schisma, this is the standard modern form.", "f": [-3.91, -3.91, -3.91, -3.91, -3.91, 0, 0, 0, 0, 0, 0, -3.91]}, {"n": "Young No. 2 (1799)", "d": "The six fifths C-G-D-A-E-B-F# are narrowed by 1/6 Pythagorean comma (about 3.9 cents); the six from F#-C# to F-C are pure. Same shape as Vallotti but shifted one fifth so C major is sweetest.", "f": [-3.91, -3.91, -3.91, -3.91, -3.91, -3.91, 0, 0, 0, 0, 0, 0]}, {"n": "Young No. 1 (1800)", "d": "C-G, G-D, D-A, A-E are narrowed by 3/16 syntonic comma (about 4.0 cents); F#-C#, C#-G#, G#-Eb, Eb-Bb are pure; E-B, B-F#, Bb-F, F-C share the rest (about 1.8 cents narrow each). Smooth graded key colours.", "f": [-4.032, -4.032, -4.032, -4.032, -1.833, -1.833, 0, 0, 0, 0, -1.833, -1.833]}, {"n": "Kellner (1975)", "d": "Five fifths C-G, G-D, D-A, A-E and B-F# are narrowed by 1/5 Pythagorean comma (about 4.7 cents); the other seven are pure. Herbert Anton Kellner's reconstruction of a Bach temperament.", "f": [-4.692, -4.692, -4.692, -4.692, 0, -4.692, 0, 0, 0, 0, 0, 0]}, {"n": "Bach-Lehman (2005)", "d": "F-C, C-G, G-D, D-A, A-E are narrowed by 1/6 Pythagorean comma (about 3.9 cents); E-B, B-F#, F#-C# are pure; C#-G#, G#-D#, D#-A# are narrowed by 1/12 comma (about 2 cents); Bb-F is 1/12 comma wide. Bradley Lehman's reading of the loops on Bach's WTC title page.", "f": [-3.91, -3.91, -3.91, -3.91, 0, 0, 0, -1.955, -1.955, -1.955, 1.955, -3.91]}, {"n": "Neidhardt 'Grosse Stadt' (1724)", "d": "C-G, G-D, D-A are narrowed by 1/6 Pythagorean comma (about 3.9 cents); A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F by 1/12 comma (about 2 cents, equal-tempered); E-B, Ab-Eb and F-C are pure. A mild, nearly equal 'big city' well temperament.", "f": [-3.91, -3.91, -3.91, -1.955, 0, -1.955, -1.955, -1.955, 0, -1.955, -1.955, 0]}, {"n": "Silbermann 1/6-comma meantone (c.1740)", "d": "Eleven fifths narrowed by 1/6 syntonic comma (about 3.6 cents); the wolf G#-Eb is about 16.0 cents wide. Associated with the organ builder Gottfried Silbermann; milder thirds than 1/4-comma, usable in more keys.", "f": [-3.584, -3.584, -3.584, -3.584, -3.584, -3.584, -3.584, -3.584, 15.964, -3.584, -3.584, -3.584]}, {"n": "1/5-comma meantone", "d": "Eleven fifths narrowed by 1/5 syntonic comma (about 4.3 cents); the wolf G#-Eb is about 23.9 cents wide. Between 1/4- and 1/6-comma in character.", "f": [-4.301, -4.301, -4.301, -4.301, -4.301, -4.301, -4.301, -4.301, 23.851, -4.301, -4.301, -4.301]}, {"n": "2/7-comma meantone (Zarlino 1558)", "d": "Eleven fifths narrowed by 2/7 syntonic comma (about 6.1 cents), making thirds slightly narrow and minor thirds slightly wide; the wolf G#-Eb is about 44.1 cents wide. Described by Zarlino.", "f": [-6.145, -6.145, -6.145, -6.145, -6.145, -6.145, -6.145, -6.145, 44.135, -6.145, -6.145, -6.145]}, {"n": "1/4-comma meantone (Aaron 1523)", "d": "Eleven fifths narrowed by 1/4 syntonic comma (about 5.4 cents), giving eight pure major thirds; the wolf G#-Eb is about 35.7 cents wide. Very sweet in keys near C, unusable in remote keys.", "f": [-5.377, -5.377, -5.377, -5.377, -5.377, -5.377, -5.377, -5.377, 35.687, -5.377, -5.377, -5.377]}, {"n": "Pythagorean", "d": "Eleven pure fifths; the whole Pythagorean comma (23.5 cents) falls on the wolf G#-Eb. Major thirds are very wide (about 22 cents above pure), fifths perfectly still.", "f": [0, 0, 0, 0, 0, 0, 0, 0, -23.46, 0, 0, 0]}, {"n": "Just intonation in C", "d": "Pure thirds and fifths in C major; remote keys sound badly out of tune.", "f": "ju"}];
+function tempOff(t){const T=TEMPS[t]||TEMPS[0];if(!T.f)return new Array(12).fill(0);if(T.f==='ju')return JU.map((r,i)=>1200*Math.log2(r)-100*i);const off=new Array(12).fill(0);let c=0;for(let i=1;i<12;i++){c+=701.955+T.f[i-1];off[FIFTHS[i]]=c-700*i}return off.map(x=>((x%1200)+1200+600)%1200-600)}
 const sAmt=()=>S.str==='c'?S.strC/100:+S.str;
 const stretchC=m=>{const k=sAmt();if(!k)return 0;const d=m-69;return d>0?2.8*k*Math.pow(d/12,2):-1.9*k*Math.pow(d/12,2)};
 const pOff=m=>{const o=tempOff(S.temp);return o[((m%12)+12)%12]-o[9]};
-const pT=m=>mf(m)*Math.pow(2,(pOff(m)+stretchC(m))/1200);
+const prC=()=>S.prPct?(+S.pr||0)*S.prPct/100:0;
+const pT=m=>mf(m)*Math.pow(2,(pOff(m)+stretchC(m)+prC())/1200);
 const partOf=m=>S.part?S.part:(m<33?4:m<45?2:1);
 let MINF=40,MAXF=4600,bp=null;
 function setBP(){const m=S.key,p=partOf(m),f=pT(m)*p;MINF=Math.max(24,Math.min(60,f*.75));if(!bp)return;if(p>1){bp.type='bandpass';bp.frequency.value=f;bp.Q.value=p>=4?18:12}else{bp.type='allpass'}}
@@ -347,13 +358,14 @@ function drawKb(){const W=26,whites=[];let x=0;let h='';for(let m=21;m<=108;m++)
 x=0;for(let m=21;m<=108;m++){if(!isB(m)){x+=W;continue}const st=S.sess[m];h+=`<button class="kbk ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x-8}px;width:16px" aria-label="${PN(m)}"></button>`}
 $('#kbi').style.width=(whites.length*W)+'px';$('#kbi').innerHTML=h;$('#kbi').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setKey(+b.dataset.k));
 const el=$('#kbi').querySelector('.sel');if(el){const kb=$('#kb');const L=el.offsetLeft-kb.clientWidth/2;kb.scrollLeft=Math.max(0,L)}}
-function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}drawTop();drawKb()}
+function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(stopRef&&!refTm){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}drawTop();drawKb()}
 let good=0,stopRef=null;
 function syncTest(){const f=Math.max(25,Math.min(4200,pT(S.key)*partOf(S.key)));$('#testF').value=f.toFixed(1);$('#testV').textContent=f.toFixed(1);if(testOsc)testOsc.frequency.value=f}
-function drawTop(){const m=S.key,p=partOf(m);syncTest();$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
+function drawTop(){const m=S.key,p=partOf(m);syncTest();{const L=[-1,-.5,.5,1];$('#labs').innerHTML=L.map(v=>{const a=v*81*Math.PI/180,r=93;return `<text x="${(150+Math.sin(a)*r).toFixed(1)}" y="${(140-Math.cos(a)*r+5).toFixed(1)}" text-anchor="middle">${v>0?'+':'−'}${Math.abs(v*S.scale)}</text>`}).join('');$('#sL').style.display=$('#sR').style.display='none';$('#prInfo').textContent=prC()?`Overpull +${prC().toFixed(1)} ¢ added to every target (${S.prPct}% of ${S.pr} ¢). Tune again at normal pitch afterwards.`:'For a piano far below pitch: enter how flat it is and an overpull. Targets are raised so the piano settles near pitch.'}$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
 $('#sL').textContent='−'+S.scale;$('#sR').textContent='+'+S.scale;const z=Math.min(1,S.tol/S.scale)*81;const a=z*Math.PI/180;$('#zone').setAttribute('d',`M${150-Math.sin(a)*120} ${140-Math.cos(a)*120} A120 120 0 0 1 ${150+Math.sin(a)*120} ${140-Math.cos(a)*120}`)}
 const fmt=c=>(c>=0?'+':'')+c.toFixed(1)+'¢';
-function show(f){const m=S.key,p=partOf(m),t=pT(m)*p,c=1200*Math.log2(f/t);
+let stC=0,stT=0,stPos=0;(function sl(ts){requestAnimationFrame(sl);const e=document.querySelector('#strobe i');if(!e)return;const live=performance.now()-stT<400;document.getElementById('strobe').classList.toggle('on',live);if(live){stPos+=Math.max(-60,Math.min(60,stC))*0.25;e.style.backgroundPosition=stPos.toFixed(1)+'px 0'}})();
+function show(f){const m=S.key,p=partOf(m),t=pT(m)*p,c=1200*Math.log2(f/t);stC=c;stT=performance.now();
 $('#needleG').style.transform=`rotate(${Math.max(-1,Math.min(1,c/S.scale))*81}deg)`;$('#cents').textContent=Math.abs(c)>100?'—':fmt(c);
 $('#hz').textContent=Math.abs(c)>60?`${f.toFixed(2)} Hz · hearing ${PN(Math.round(69+12*Math.log2(f/p/S.a4)))}, not ${PN(m)}`:`${f.toFixed(2)} Hz${p>1?' ('+(f/p).toFixed(3)+' fundamental)':''}`;
 if(Math.abs(c)<=60){S.sess[m]={c:+c.toFixed(2),f:+(f/p).toFixed(3),t:+pT(m).toFixed(3)};}
@@ -363,11 +375,16 @@ function drawBeats(){const rows=[];const I=[[7,3,2],[5,4,3],[4,5,4],[3,6,5],[9,5
 function drawOffs(){const o=tempOff(S.temp),r=i=>o[i]-o[9];$('#offs').innerHTML=NL.map((n,i)=>{const v=r(i);return `<div><i style="height:${Math.min(30,Math.abs(v))*2}px;background:${v>=0?'var(--ok)':'var(--red)'}"></i><b>${n}</b><span>${v.toFixed(1)}</span></div>`}).join('');
 $('#ot tbody').innerHTML=NL.map((n,i)=>`<tr><td>${n}</td><td class="n">${fmt(r(i))}</td><td class="n">${(mf(60+i)*Math.pow(2,r(i)/1200)).toFixed(3)}</td></tr>`).join('');$('#tdesc').textContent=TD[S.temp]+' A stays at '+S.a4+' Hz.'}
 const CH=[['C major',[60,64,67,72]],['G major',[55,59,62,67]],['E major',[64,68,71,76]],['B major',[59,63,66,71]],['A♭ major (wolf)',[56,60,63,68]],['D♭ major',[61,65,68,73]],['F♯ major',[54,58,61,66]],['Chromatic scale',null]];
-function pianoNote(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=f*h*(1+.0004*h*h);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(g/(h*1.4),t0+.01);gg.gain.exponentialRampToValueAtTime(.0001,t0+dur/(1+i*.4));o.connect(gg).connect(a.destination);o.start(t0);o.stop(t0+dur)})}
+function pianoNote(f,t0,dur,g){const a=ac(),B=f<200?.0004:f<600?.0002:.00012,out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(12000,f*18),t0);lp.frequency.exponentialRampToValueAtTime(Math.min(6000,f*5),t0+dur*.6);out.gain.value=g;lp.connect(out).connect(a.destination);
+const H=f<150?14:f<500?10:f<1500?6:3;for(let h=1;h<=H;h++){const fh=f*h*Math.sqrt(1+B*h*h);if(fh>16000)break;const amp=(1/Math.pow(h,1.15))*(h===1?1:.9)*(f<120&&h===1?.55:1);const dk=dur*(1.6/(1+.35*(h-1)))*(f>1000?.5:1);
+[0,1.0006].forEach((dt,j)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=fh*(j?dt:1);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(amp*(j?.35:.65),t0+.004);gg.gain.setTargetAtTime(amp*(j?.35:.65)*.45,t0+.01,.08);gg.gain.setTargetAtTime(0,t0+.25,dk/4);o.connect(gg).connect(lp);o.start(t0);o.stop(t0+dur+.1)})}
+const nb=a.createBuffer(1,a.sampleRate*.03,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,3);const ns=a.createBufferSource(),nf=a.createBiquadFilter(),ng=a.createGain();ns.buffer=nb;nf.type='bandpass';nf.frequency.value=Math.min(4000,f*4);ng.gain.value=.25;ns.connect(nf).connect(ng).connect(lp);ns.start(t0);
+return ()=>{out.gain.setTargetAtTime(0,a.currentTime,.06)}}
+function pianoNoteOLD(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=f*h*(1+.0004*h*h);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(g/(h*1.4),t0+.01);gg.gain.exponentialRampToValueAtTime(.0001,t0+dur/(1+i*.4));o.connect(gg).connect(a.destination);o.start(t0);o.stop(t0+dur)})}
 function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${c[0]}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
 function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Measured <b>${K.length}</b> of 88 keys · within ±${S.tol}¢ tolerance: <b>${ok}</b>`;
 $('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
-$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.03 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.04 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
 $('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ New session';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Sure? Tap again'}};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
 /* settings */
@@ -379,9 +396,20 @@ $('#temp').onchange=e=>{S.temp=+e.target.value;all()};$('#a4').onchange=e=>{cons
 $('#str').onchange=e=>{S.str=e.target.value;all()};$('#strC').onchange=e=>{S.strC=Math.max(0,Math.min(250,+e.target.value));all()};$('#adv').onchange=e=>{S.adv=e.target.checked;save()};
 $('#part').onclick=e=>{const b=e.target.closest('button');if(b){S.part=+b.dataset.p;all()}};$('#scale').onclick=e=>{const b=e.target.closest('button');if(b){S.scale=+b.dataset.s;all()}};$('#tol').onclick=e=>{const b=e.target.closest('button');if(b){S.tol=+b.dataset.t;all();drawSess()}};
 $('#kPrev').onclick=()=>setKey(S.key-1);$('#kNext').onclick=()=>setKey(S.key+1);
-$('#refBtn').onclick=()=>{if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on');return}stopRef=tone(pT(S.key),.12);$('#refBtn').classList.add('on')};
+let refTm=null;$('#refBtn').onclick=()=>{if(refTm){clearInterval(refTm);refTm=null;if(stopRef){stopRef();stopRef=null}$('#refBtn').classList.remove('on');return}const go=()=>{if(stopRef)stopRef();const a=ac();stopRef=pianoNote(pT(S.key),a.currentTime+.02,3.2,.5)};go();refTm=setInterval(go,3000);$('#refBtn').classList.add('on')};
 $('#ticks').innerHTML=[...Array(11)].map((_,i)=>{const a=(-81+i*16.2)*Math.PI/180,r2=i%5?104:94;return `<line x1="${150+Math.sin(a)*112}" y1="${140-Math.cos(a)*112}" x2="${150+Math.sin(a)*r2}" y2="${140-Math.cos(a)*r2}" stroke="#5b606d" stroke-width="2"/>`}).join('');
-drawListen();all();
+drawListen();
+/* ===== pianos / jobs, pitch raise, CSV (1.04) ===== */
+function pnoDraw(){S.pianos=S.pianos||{};if(!S.cur)S.cur='My piano';if(!S.pianos[S.cur])save();$('#pno').innerHTML=Object.keys(S.pianos).map(n=>`<option ${n===S.cur?'selected':''}>${n.replace(/[&<>"]/g,'')}</option>`).join('');$('#prFlat').value=S.pr||0;$('#prPct').value=S.prPct||0}
+function pnoSwitch(n){save();const P=S.pianos[n];S.cur=n;if(P)PK.forEach(k=>{if(P[k]!==undefined)S[k]=JSON.parse(JSON.stringify(P[k]))});pnoDraw();all();drawSess()}
+$('#pno').onchange=e=>pnoSwitch(e.target.value);
+$('#pnoNew').onclick=()=>{const r=$('#pnoNewRow');r.style.display=r.style.display==='none'?'flex':'none';$('#pnoName').focus()};
+$('#pnoOk').onclick=()=>{const n=$('#pnoName').value.trim().slice(0,40);if(!n)return;save();S.pianos[n]={sess:{},temp:S.temp,str:S.str,strC:S.strC,a4:S.a4,pr:0,prPct:0,key:69,part:S.part,tol:S.tol};$('#pnoName').value='';$('#pnoNewRow').style.display='none';pnoSwitch(n)};
+$('#pnoDel').onclick=e=>{const b=e.currentTarget;if(Object.keys(S.pianos).length<2){b.textContent='—';setTimeout(()=>b.textContent='🗑',900);return}if(!b.dataset.c){b.dataset.c=1;b.textContent='Sure?';setTimeout(()=>{delete b.dataset.c;b.textContent='🗑'},2500);return}delete S.pianos[S.cur];delete b.dataset.c;b.textContent='🗑';pnoSwitch(Object.keys(S.pianos)[0])};
+$('#prFlat').onchange=e=>{S.pr=Math.max(0,Math.min(300,+e.target.value||0));all()};$('#prPct').onchange=e=>{S.prPct=+e.target.value;all()};
+$('#csv').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt='key,target_hz,measured_hz,offset_cents\n'+K.map(k=>{const s=S.sess[k];return `${PN(k)},${s.t},${s.f},${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#csv').textContent='✔ Copied',()=>$('#csv').textContent='Not allowed here')}catch(e){$('#csv').textContent='Not allowed here'}};
+pnoDraw();
+all();
 }
 </script>
 </body>

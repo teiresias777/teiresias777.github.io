@@ -65,6 +65,14 @@
 
 ## Piano Tuner
 
+### 1.04 — build 20261212.0745 (12 Dec 2026)
+- 18 temperaments, defined by their 12 fifths and checked against published tables: equal, Werckmeister III/IV/V, Kirnberger II/III, Vallotti, Young No.1/No.2, Kellner, Bach–Lehman 2005, Neidhardt Große Stadt 1724, meantone ¼, ⅕, ⅙ (Silbermann), 2/7 (Zarlino), Pythagorean, just in C. Saved settings are mapped to the new list.
+- Strobe band under the key name; larger cents and key readouts; scale labels on the gauge.
+- Natural piano sound for the reference tone and chords (hammer attack, inharmonic partials, decay); the reference repeats every 3 s and follows the selected key.
+- Pianos / jobs: separate session and settings per piano.
+- Pitch raise with overpull (15–35 % of how flat the piano is).
+- CSV export of the session. Test tone removed.
+
 ### 1.03 — build 20261212.0630 (12 Dec 2026)
 - New premium design: realistic 88-key keyboard with felt strip and glowing key states, precision gauge, segmented controls, refined tables and charts, new icon and help page.
 - The test tone follows the selected key (at the measured partial).
