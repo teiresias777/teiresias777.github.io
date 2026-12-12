@@ -41,6 +41,11 @@
 
 ## Guitar Tuner
 
+### 1.05 — build 20261212.0715 (12 Dec 2026)
+- Larger cents readout and gauge numbers.
+- Headstock enlarged to fill its panel.
+- “Hear the string” now plays a natural plucked-string sound (Karplus–Strong), repeating until stopped.
+
 ### 1.04 — build 20261212.0700 (12 Dec 2026)
 - One-screen layout that fits a phone without scrolling.
 - Instrument buttons with icons (guitar, 7-string, bass 4, bass 5, ukulele) instead of a drop-down.

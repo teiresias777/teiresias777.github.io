@@ -224,7 +224,7 @@ footer .more{background:var(--grad);-webkit-background-clip:text;background-clip
 </div><!-- /col side -->
 </div><!-- /app -->
 
-<footer><span id="ver">Guitar Tuner 1.04 · build 20261212.0700 · by Lambros Kazan</span><br><a href="help.html" id="helpL">Help</a> · <a class="more" href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer><span id="ver">Guitar Tuner 1.05 · build 20261212.0715 · by Lambros Kazan</span><br><a href="help.html" id="helpL">Help</a> · <a class="more" href="https://teiresias777.github.io/">More free apps →</a></footer>
 </div>
 <style>
 /* ===== 1.04 one-screen layout ===== */
@@ -344,8 +344,8 @@ if(inline){
   strings+=`<path d="M${nx.toFixed(1)} ${Hh} L${nx.toFixed(1)} ${nutY} L${(px-4).toFixed(1)} ${y+4}" fill="none" stroke="${sfill(i,n)}" stroke-width="${sw(i,n)}" stroke-linecap="round"/>`;
   keys+=`<rect x="232" y="${y-9}" width="22" height="18" rx="4" fill="url(#hmetal)" stroke="rgba(0,0,0,.45)" stroke-width=".8"/><rect x="252" y="${y-3}" width="26" height="6" rx="2" fill="url(#hmetal)"/>`;
   posts+=`<circle cx="${px.toFixed(1)}" cy="${y}" r="10" fill="rgba(0,0,0,.35)"/><circle cx="${px.toFixed(1)}" cy="${y}" r="8.5" fill="url(#hpost)"/><circle cx="${px.toFixed(1)}" cy="${y}" r="4.6" fill="none" stroke="${sfill(i,n)}" stroke-width="2.4"/><circle cx="${px.toFixed(1)}" cy="${y}" r="1.6" fill="#2b2e36"/>`;
-  pos[i]=[300/W*100,y/Hh*100]});
- svg=`<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true">${HDEFS}<rect x="134" y="${nutY}" width="64" height="${Hh-nutY}" fill="url(#hboard)"/><rect x="134" y="${nutY+44}" width="64" height="3" fill="url(#hmetal)" opacity=".85"/>
+  pos[i]=[(300-100)/234*100,y/Hh*100]});
+ svg=`<svg viewBox="100 0 234 ${Hh}" aria-hidden="true">${HDEFS}<rect x="134" y="${nutY}" width="64" height="${Hh-nutY}" fill="url(#hboard)"/><rect x="134" y="${nutY+44}" width="64" height="3" fill="url(#hmetal)" opacity=".85"/>
  <g filter="url(#hsh)">${keys}<path d="${shape}" fill="url(#hwood)"/></g>
  <clipPath id="hclip"><path d="${shape}"/></clipPath><g clip-path="url(#hclip)">${grain(108,246,top-30,nutY)}<path d="${shape}" fill="url(#hshade)"/></g>
  <path d="${shape}" fill="none" stroke="rgba(255,225,190,.25)" stroke-width="1"/>
@@ -375,7 +375,7 @@ function lang(){document.documentElement.lang=S.lang;$('#title').innerHTML=`${T(
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
 $('#micBtn').textContent=stream?T('stop'):T('mic');$('#testBtn').textContent=testOsc?T('stoptest'):T('test');$('#refBtn').textContent=T('ref');$('#testL').textContent=T('testF');$('#autoL').textContent=T('auto');$('#helpL').textContent=T('help');
 $('.eyebrow').innerHTML=`${T('eyebrow')} <b>Lambros Kazan</b>`;(document.querySelector('.selc h2')||{}).textContent=T('instH');(document.querySelector('.headc h2')||{}).textContent=T('strH');$('footer .more').textContent=T('more');
-$('#ver').textContent=`${T('name')} 1.04 · build 20261212.0700 · by Lambros Kazan`;
+$('#ver').textContent=`${T('name')} 1.05 · build 20261212.0715 · by Lambros Kazan`;
 $('#inst').innerHTML=INST.map((x,i)=>`<option value="${i}">${lab(x[0])}</option>`).join('');$('#inst').value=S.inst;
 $('#tun').innerHTML=INST[S.inst][1].map((x,i)=>`<option value="${i}">${lab(x[0])} · ${x[1].replace(/\d/g,'').replace(/#/g,'♯').replace(/([A-G])b/g,'$1♭')}</option>`).join('');$('#tun').value=S.tun;
 $('#a4').innerHTML=[430,432,435,438,439,440,441,442,443,444,445].map(v=>`<option ${v===S.a4?'selected':''}>${v}</option>`).join('');$('#auto').checked=S.auto;drawHead()}
@@ -383,11 +383,18 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dat
 $('#inst').onchange=e=>{S.inst=+e.target.value;S.tun=0;done={};sel=null;save();lang();testToSel()};
 $('#tun').onchange=e=>{S.tun=+e.target.value;done={};sel=null;save();drawHead();testToSel()};
 $('#a4').onchange=e=>{S.a4=+e.target.value;save()};$('#auto').onchange=e=>{S.auto=e.target.checked;save()};
-$('#refBtn').onclick=()=>{if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on');return}const M=strs(),i=sel!=null?sel:0;stopRef=tone(mf(M[i]));$('#refBtn').classList.add('on');setTimeout(()=>{if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}},2500)};
+function pluck(f){const a=ac(),sr=a.sampleRate,dur=Math.min(6,Math.max(2.5,700/f)),n=Math.floor(sr*dur),b=a.createBuffer(1,n,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f)),buf=new Float32Array(N);
+for(let i=0;i<N;i++)buf[i]=(Math.random()*2-1)*(0.5+0.5*Math.sin(Math.PI*i/N));let p=0,prev=0;const decay=f<100?.9975:f<200?.996:.994;
+for(let i=0;i<n;i++){const cur=buf[p],nx=buf[(p+1)%N];const v=decay*.5*(cur+nx);buf[p]=v;d[i]=cur*.5+prev*.5;prev=cur;p=(p+1)%N}
+const s=a.createBufferSource(),lp=a.createBiquadFilter(),bd=a.createBiquadFilter(),g=a.createGain();s.buffer=b;lp.type='lowpass';lp.frequency.value=Math.min(9000,f*14);bd.type='peaking';bd.frequency.value=110;bd.gain.value=4;bd.Q.value=.8;g.gain.value=.9;
+s.connect(lp).connect(bd).connect(g).connect(a.destination);s.start();return ()=>{try{g.gain.setTargetAtTime(0,a.currentTime,.05);s.stop(a.currentTime+.3)}catch(e){}}}
+let refTm=null;
+$('#refBtn').onclick=()=>{if(refTm){clearInterval(refTm);refTm=null;if(stopRef){stopRef();stopRef=null}$('#refBtn').classList.remove('on');return}
+const go=()=>{const M=strs(),i=sel!=null?sel:0;if(stopRef)stopRef();stopRef=pluck(mf(M[i]))};go();refTm=setInterval(go,2600);$('#refBtn').classList.add('on')};
 /* gauge ticks: every 2 cents, majors every 10, labels on majors (needle: 1.62°/cent, ±81°) */
 $('#ticks').innerHTML=[...Array(51)].map((_,i)=>{const c=-50+i*2,a=c*1.62*Math.PI/180,maj=c%10===0,mid=c===0,r1=126,r2=mid?108:maj?113:120,cx=160,cy=176;
  let s=`<line x1="${(cx+Math.sin(a)*r1).toFixed(2)}" y1="${(cy-Math.cos(a)*r1).toFixed(2)}" x2="${(cx+Math.sin(a)*r2).toFixed(2)}" y2="${(cy-Math.cos(a)*r2).toFixed(2)}" stroke="${mid?'#4BE3A0':maj?'rgba(255,255,255,.72)':'rgba(255,255,255,.26)'}" stroke-width="${mid?2.4:maj?1.6:1}" stroke-linecap="round"/>`;
- if(maj){const rt=99;s+=`<text x="${(cx+Math.sin(a)*rt).toFixed(2)}" y="${(cy-Math.cos(a)*rt+3.2).toFixed(2)}" text-anchor="middle" font-size="9" font-family="Inter,sans-serif" font-weight="500" fill="${mid?'#4BE3A0':'rgba(255,255,255,.42)'}">${c>0?'+'+c:c}</text>`}return s}).join('');
+ if(maj){const rt=93;s+=`<text x="${(cx+Math.sin(a)*rt).toFixed(2)}" y="${(cy-Math.cos(a)*rt+5).toFixed(2)}" text-anchor="middle" font-size="14" font-family="Inter Tight,Inter,sans-serif" font-weight="700" fill="${mid?'#4BE3A0':'rgba(255,255,255,.78)'}">${c>0?'+'+c:c}</text>`}return s}).join('');
 lang();setTest(mf(strs()[0]));
 }
 
@@ -400,6 +407,11 @@ lang();setTest(mf(strs()[0]));
 .opts label{min-height:36px!important;padding-top:2px!important;padding-bottom:2px!important}
 footer{font-size:10.5px!important;line-height:1.5!important;padding:6px 0 10px!important}footer br{display:block!important}
 @media (min-width:700px){.peg{height:36px!important;min-width:60px!important;font-size:15px!important}.peg small{display:inline-grid!important}}
+</style>
+<style>
+.big span{font-size:30px!important;font-weight:700!important;color:var(--ink)!important;opacity:.85}
+@media (max-width:699px){.app{grid-template-columns:minmax(0,1fr) 130px!important}.headc{padding:4px 0!important}}
+.peg{min-width:36px!important}
 </style>
 <script>
 {/* instrument chips (1.04) */
