@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- Music: new premium design for the three tuners, with new icons.
 - Music: the three tuners are now in English.
 - Music: added Guitar Tuner and Piano Tuner.
 - New category Music with Πυθαγόρας · Tuner.
@@ -40,6 +41,10 @@
 
 ## Guitar Tuner
 
+### 1.03 — build 20261212.0630 (12 Dec 2026)
+- New premium design: glass cards, precision gauge (2-cent ticks), illustrated headstock with metal tuners and strings, two-column desktop layout, new icon and help page.
+- The test tone follows the selected string, and the first string after an instrument or tuning change.
+
 ### 1.02 — build 20261212.0600 (12 Dec 2026)
 - Opens in English by default; Greek remains available with the ΕΛ button. Help page in English first, then Greek.
 
@@ -48,6 +53,10 @@
 - Automatic string detection, big needle, tighten/loosen hints, headstock with ticks per string, tap to lock a string, reference tone, A4 430–445 Hz, English and Greek.
 
 ## Piano Tuner
+
+### 1.03 — build 20261212.0630 (12 Dec 2026)
+- New premium design: realistic 88-key keyboard with felt strip and glowing key states, precision gauge, segmented controls, refined tables and charts, new icon and help page.
+- The test tone follows the selected key (at the measured partial).
 
 ### 1.02 — build 20261212.0600 (12 Dec 2026)
 - Translated to English (interface, temperament descriptions, report, help); English note names.
@@ -63,6 +72,10 @@
 ## Pythagoras · Tuner
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.06 — build 20261212.0630 (12 Dec 2026)
+- New premium design: glass cards, precision gauge with 1-cent ticks and glowing in-tune zone, sliding tab control, two-column desktop layout, refined tables and charts, new icon and help page.
+- The test tone follows the chosen string, piano key or chromatic tonic.
 
 ### 1.05 — build 20261212.0600 (12 Dec 2026)
 - Translated to English: interface, the five science sections, temperament descriptions and help; English note names (C, D, E…).

@@ -2,69 +2,221 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piano Tuner</title>
 <meta name="claude:search" content="Specialised piano tuner for professional tuners: microphone input, colour-coded 88-key keyboard, historical temperaments (Werckmeister, Kirnberger, Vallotti, meantone), adjustable stretch, measurement on the 2nd or 4th partial, fine ±10 cent scale, beat-rate tables and chord playback. Piano tuning app, ETD, electronic tuning device.">
+<meta name="theme-color" content="#07080c">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0d10;--pan:#17191f;--pan2:#20232b;--ink:#f1f1ee;--mut:#a4a7b0;--acc:#d9b86c;--ok:#55d48f;--red:#ff6457;--blu:#79a8ff;--line:#2b2f3a}
+:root{color-scheme:dark;
+--bg:#07080c;--ink:#f4f1ea;--mut:#9a9ca6;--mut2:#6d707b;
+--acc:#E9CF94;--acc2:#C9A55A;--gold:linear-gradient(135deg,#F3DEAA 0%,#E9CF94 35%,#C9A55A 100%);
+--ok:#4BE3A0;--blu:#7AA7FF;--red:#FF7A6B;--amb:#F5B25B;
+--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.065);--line:rgba(255,255,255,.08);--hair:rgba(255,255,255,.06);
+--r:22px;--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -20px rgba(0,0,0,.7),0 12px 24px -12px rgba(0,0,0,.6);
+--fh:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh}
+body{position:relative}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(900px 520px at 12% -8%,rgba(233,207,148,.13),transparent 62%),
+ radial-gradient(760px 480px at 105% 8%,rgba(122,167,255,.08),transparent 60%),
+ radial-gradient(900px 600px at 50% 115%,rgba(201,165,90,.07),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+b,strong{font-weight:600}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
 button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 14px;background:var(--pan2)}
-button.on{background:var(--acc);color:#16120a}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-select,input[type=number]{background:var(--pan2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button{cursor:pointer;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:9px 18px;background:var(--glass2);font-weight:500;font-size:15px;letter-spacing:-.005em;
+ box-shadow:0 1px 0 rgba(255,255,255,.07) inset;transition:background .18s,border-color .18s,box-shadow .18s,transform .12s,color .18s;-webkit-tap-highlight-color:transparent}
+button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)}
+button:active{transform:scale(.98)}
+button.on{background:var(--gold);color:#1a1408;border-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button:focus:not(:focus-visible){outline:none}
+select,input[type=number]{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:10px 14px;font-size:16px;color:var(--ink);width:100%;
+ box-shadow:0 1px 0 rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.4);transition:border-color .18s}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23E9CF94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 15px center}
+select option{background:#15161c;color:var(--ink)}
+select:hover,input[type=number]:hover{border-color:rgba(255,255,255,.16)}
+input[type=number]{font-family:var(--fh);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc2);margin:0;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
 .sm{font-size:13px;color:var(--mut)}
-.panel{background:var(--pan);border-radius:18px;padding:14px;margin-top:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row label{display:grid;gap:4px;font-size:12px;color:var(--mut);flex:1 1 140px}
-table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mut);font-weight:600}td.n{font-variant-numeric:tabular-nums}
-.scroll{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.card,.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.panel{padding:22px;margin-top:14px}
+.panel h3{font-size:21px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row label{display:grid;gap:7px;font-size:12px;font-weight:500;color:var(--mut);flex:1 1 160px;letter-spacing:.02em}
+.lab{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:start;white-space:nowrap}
+th{color:var(--mut2);font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase;border-bottom-color:rgba(255,255,255,.12)}
+th:not(:first-child){text-align:end}
+td:first-child{font-family:var(--fh);font-weight:600;color:var(--ink)}
+td.n{font-family:var(--fh);font-weight:500;font-variant-numeric:tabular-nums;text-align:end;letter-spacing:.01em}
+tbody tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.025)}
+tbody tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <style>
-header{padding:16px 0 4px;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
-header h1{font-size:clamp(28px,6vw,40px)}header h1 span{color:var(--acc)}
-.kb{position:relative;height:120px;overflow-x:auto;overflow-y:hidden;background:#000;border-radius:12px;margin-top:10px;scroll-behavior:smooth}
-.kb .in{position:relative;height:100%}
-.kw{position:absolute;top:0;height:100%;background:#f3f1ea;border:1px solid #999;border-radius:0 0 5px 5px;cursor:pointer;padding:0;min-height:0}
-.kbk{position:absolute;top:0;height:62%;background:#15161a;border-radius:0 0 4px 4px;z-index:2;cursor:pointer;padding:0;min-height:0;border:1px solid #000}
-.kw.t{background:#bdf0d2}.kbk.t{background:#1f7a4a}.kw.o{background:#ffd9a8}.kbk.o{background:#9a5a1a}
-.kw.sel,.kbk.sel{box-shadow:inset 0 -8px 0 var(--acc)}
-.kw small{position:absolute;bottom:4px;left:0;right:0;font-size:9px;color:#555;text-align:center}
+/* ---------- hero ---------- */
+header.hero{padding:40px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{width:64px;height:64px;border-radius:17px;box-shadow:0 14px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 40px -6px rgba(233,207,148,.25);flex:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);opacity:.9;margin:0 0 8px}
+header.hero h1{font-size:clamp(36px,7.4vw,60px);font-weight:700;letter-spacing:-.035em}
+header.hero h1 span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.value{margin:12px 0 0;color:var(--mut);font-size:clamp(15px,2vw,17px);max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:500;color:var(--mut);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:7px;vertical-align:1px}
+/* ---------- keyboard ---------- */
+.kbcard{padding:14px 14px 12px;margin-top:6px}
+.kbhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 6px 12px;flex-wrap:wrap}
+.kbhead h2{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.case{border-radius:14px;padding:0 0 0;background:linear-gradient(#17130e,#0b0a08);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.6),0 18px 30px -18px rgba(0,0,0,.9);overflow:hidden;position:relative}
+.case::before{content:"";display:block;height:14px;background:linear-gradient(180deg,#1b1510 0,#120e0a 100%);border-bottom:1px solid rgba(233,207,148,.18)}
+.felt{height:7px;background:linear-gradient(180deg,#7a1622,#5a0d16 60%,#3c070d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);position:relative;z-index:3}
+.felt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.kb{position:relative;height:170px;overflow-x:auto;overflow-y:hidden;background:#050505;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(233,207,148,.35) transparent}
+.kb::-webkit-scrollbar-thumb{background:rgba(233,207,148,.3)}
+.kb .in{position:relative;height:calc(100% - 4px)}
+.kw{position:absolute;top:0;height:100%;padding:0;min-height:0;cursor:pointer;border:0;border-radius:0 0 6px 6px;
+ background:linear-gradient(180deg,#d9d3c4 0,#f7f3e8 6%,#fdfaf2 55%,#f1ebdc 90%,#e3dac6 100%);
+ box-shadow:inset -1px 0 0 rgba(0,0,0,.22),inset 1px 0 0 rgba(255,255,255,.8),inset 0 -5px 0 rgba(160,140,100,.22),0 3px 4px rgba(0,0,0,.45);
+ transition:background .2s,box-shadow .2s,transform .08s}
+.kw:hover{background:linear-gradient(180deg,#d9d3c4 0,#fffdf6 8%,#fffdf7 60%,#f5efe1 100%);border:0}
+.kw:active{transform:translateY(1px);box-shadow:inset -1px 0 0 rgba(0,0,0,.22),inset 0 -2px 0 rgba(160,140,100,.25),0 1px 2px rgba(0,0,0,.4)}
+.kbk{position:absolute;top:0;height:62%;z-index:2;padding:0;min-height:0;cursor:pointer;border:0;border-radius:0 0 4px 4px;
+ background:linear-gradient(90deg,#000 0,#26272c 18%,#1a1b1f 50%,#0c0c0e 82%,#000 100%);
+ box-shadow:inset 0 -9px 0 -2px #2c2d33,inset 0 -10px 0 -1px #000,0 4px 6px rgba(0,0,0,.65),2px 2px 3px rgba(0,0,0,.45);
+ transition:box-shadow .2s,background .2s,transform .08s}
+.kbk::after{content:"";position:absolute;left:3px;right:3px;top:0;height:62%;border-radius:0 0 2px 2px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.13) 70%,rgba(255,255,255,.02));pointer-events:none}
+.kbk:hover{background:linear-gradient(90deg,#000 0,#33343a 18%,#24252a 50%,#111114 82%,#000 100%);border:0}
+.kbk:active{transform:translateY(1px)}
+.kw.t{background:linear-gradient(180deg,#b9dccb 0,#e3f8ec 8%,#d2f6e3 60%,#a9ecc9 100%);box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -26px 26px -14px rgba(75,227,160,.75),0 3px 4px rgba(0,0,0,.45)}
+.kbk.t{background:linear-gradient(90deg,#03140c,#13563a 25%,#0f4a31 60%,#04170e);box-shadow:inset 0 -12px 14px -6px rgba(75,227,160,.85),0 0 10px rgba(75,227,160,.35),0 4px 6px rgba(0,0,0,.6)}
+.kw.o{background:linear-gradient(180deg,#d8c3a2 0,#fbecd2 8%,#fde4bd 60%,#f6c987 100%);box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -26px 26px -14px rgba(245,178,91,.85),0 3px 4px rgba(0,0,0,.45)}
+.kbk.o{background:linear-gradient(90deg,#170c02,#5b3510 25%,#4a2a0c 60%,#170c02);box-shadow:inset 0 -12px 14px -6px rgba(245,178,91,.85),0 4px 6px rgba(0,0,0,.6)}
+.kw.sel{z-index:1;box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -6px 0 #C9A55A,inset 0 -40px 34px -18px rgba(233,207,148,.95),0 0 18px 2px rgba(233,207,148,.55)}
+.kbk.sel{z-index:3;box-shadow:inset 0 -6px 0 #E9CF94,inset 0 -22px 18px -8px rgba(233,207,148,.7),0 0 16px 3px rgba(233,207,148,.55)}
+.kw small{position:absolute;bottom:9px;left:0;right:0;font:600 9px/1 var(--fh);color:#8a826f;text-align:center;letter-spacing:.02em}
+.kw.sel small{color:#6b5320}
+.hint{margin:10px 6px 0;font-size:12px;color:var(--mut2)}
 </style>
-<header><h1>Piano <span>Tuner</span></h1><span class="sm">For piano tuners · <a href="https://teiresias777.github.io/" style="color:var(--acc)">More free apps →</a></span></header>
-<div class="kb" id="kb" aria-label="88-key keyboard"><div class="in" id="kbi"></div></div>
-<p class="sm" style="margin:4px 0 0">Tap a key to select it · green = in tune, orange = measured outside tolerance.</p>
+<header class="hero">
+  <div class="brand"><img src="logo.svg" alt="" width="64" height="64"><div>
+    <p class="eyebrow">Free tools by Lambros Kazan · for piano tuners</p>
+    <h1>Piano <span>Tuner</span></h1>
+  </div></div>
+  <div style="flex:1 1 380px;max-width:520px">
+    <p class="value" style="margin:0 0 12px">A precision electronic tuning device in your browser — historical temperaments, stretch, partial measurement and beat-rate tables for every key of the 88.</p>
+    <div class="chips"><span class="chip"><i></i>On-device analysis</span><span class="chip">7 temperaments</span><span class="chip">±0.5 ¢ tolerance</span></div>
+  </div>
+</header>
+<section class="card kbcard">
+  <div class="kbhead"><h2>Keyboard · A0–C8</h2><div class="legend"><span><i style="background:#4BE3A0;box-shadow:0 0 8px #4BE3A0"></i>In tune</span><span><i style="background:#F5B25B"></i>Out of tolerance</span><span><i style="background:#E9CF94;box-shadow:0 0 8px #E9CF94"></i>Selected</span></div></div>
+  <div class="case"><div class="felt"></div><div class="kb" id="kb" aria-label="88-key keyboard"><div class="in" id="kbi"></div></div></div>
+  <p class="hint">Tap a key to select it · scroll sideways for the full range.</p>
+</section>
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
-@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}}
-.meter{background:radial-gradient(ellipse at 50% 100%,#262a35 0,#121419 70%);border-radius:18px;padding:12px;text-align:center}
-.meter.good{box-shadow:0 0 0 3px var(--ok)}
-.meter svg{width:100%;max-width:480px;display:block;margin:0 auto}
-.kname{display:flex;justify-content:center;align-items:center;gap:10px}
-.kname b{font-family:"Noto Serif",serif;font-size:clamp(46px,12vw,72px);line-height:1}
-.kname button{min-width:48px;font-size:20px}
-.cents{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
-.tg{color:var(--mut);font-size:14px}.tg b{color:var(--acc)}
-.lvl{height:7px;max-width:300px;margin:8px auto 0;background:#000;border-radius:4px;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#55d48f,#d9b86c,#ff6457)}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.ctl .go{background:var(--acc);color:#16120a;font-weight:800}.ctl .go.on{background:var(--red);color:#fff}
-.msg{font-size:13px;color:var(--mut);min-height:1.3em;margin-top:6px}
-.test{display:none;margin-top:8px}.test.on{display:block}.test input{width:100%}
-.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{flex:1 1 auto;padding:6px 8px;min-height:40px;font-size:14px}
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.meter{position:relative;overflow:hidden;background:
+ radial-gradient(120% 80% at 50% 0%,rgba(233,207,148,.08),transparent 55%),
+ radial-gradient(90% 70% at 50% 100%,rgba(255,255,255,.03),transparent 70%),rgba(255,255,255,.035);
+ border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 22px 20px;text-align:center;transition:box-shadow .35s,border-color .35s}
+.meter::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 55% at 50% 38%,rgba(75,227,160,.16),transparent 70%);opacity:0;transition:opacity .35s}
+.meter.good{border-color:rgba(75,227,160,.45);box-shadow:0 0 0 1px rgba(75,227,160,.25),0 0 60px -6px rgba(75,227,160,.35),var(--shadow)}
+.meter.good::before{opacity:1}
+.meter > *{position:relative}
+.mtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-bottom:4px}
+.mtop .st{display:inline-flex;align-items:center;gap:7px;opacity:0;transition:opacity .3s}.meter.good .mtop .st{opacity:1}
+.mtop .st i{width:7px;height:7px;border-radius:50%;background:var(--mut2)}
+.meter.good .mtop .st i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.meter.good .mtop .st b{color:var(--ok)}
+.mtop .st b{font-weight:600;color:var(--mut)}
+.meter svg{width:100%;max-width:520px;display:block;margin:0 auto}
+#ticks line{stroke:rgba(255,255,255,.55);stroke-width:1.6}
+.fine line{stroke:rgba(255,255,255,.2);stroke-width:1}
+.slab{font:600 11px var(--fh);fill:#7d808b;font-variant-numeric:tabular-nums}
+.kname{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:-6px}
+.kname b{font-family:var(--fh);font-weight:700;font-size:clamp(56px,13vw,92px);line-height:1;letter-spacing:-.04em;min-width:2.2em;
+ background:linear-gradient(180deg,#fffaf0,#e7dcc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kname button{width:48px;height:48px;min-height:48px;padding:0;font-size:14px;color:var(--acc);display:grid;place-items:center}
+.cents{font-family:var(--fh);font-size:clamp(34px,7vw,46px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;margin-top:4px;color:var(--ink);transition:color .25s;text-shadow:0 0 0 transparent}
+.meter.good .cents{color:var(--ok);text-shadow:0 0 24px rgba(75,227,160,.45)}
+.tg{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:6px;font-variant-numeric:tabular-nums}
+.tg b{color:var(--acc);font-family:var(--fh);font-weight:600}
+#hz{min-height:1.5em;margin-top:2px;color:var(--mut2)}
+.lvl{height:4px;max-width:280px;margin:14px auto 0;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.lvl i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#4BE3A0,#E9CF94 65%,#FF7A6B);transition:width .08s}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ctl button{flex:0 1 auto}
+.ctl .go{background:var(--gold);color:#1a1408;font-weight:600;border-color:transparent;padding:11px 24px;
+ box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 10px 30px -8px rgba(233,207,148,.55),0 0 0 1px rgba(201,165,90,.5)}
+.ctl .go:hover{filter:brightness(1.06)}
+.ctl .go.on{background:linear-gradient(135deg,#ff9384,#e8584a);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 30px -8px rgba(255,122,107,.6)}
+#refBtn.on,#testBtn.on{background:rgba(233,207,148,.14);color:var(--acc);border-color:rgba(233,207,148,.4)}
+.msg{font-size:13px;color:var(--mut);min-height:1.3em;margin-top:12px;max-width:52ch;margin-left:auto;margin-right:auto}
+.test{display:none;margin:14px auto 0;max-width:420px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}.test.on{display:block}
+.test label b{font-family:var(--fh);color:var(--acc);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:32px;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#C9A55A,#E9CF94);opacity:.9}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#C9A55A,#E9CF94)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-9px;background:#fbf6ea;border:0;box-shadow:0 0 0 4px rgba(233,207,148,.25),0 2px 6px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fbf6ea;border:0;box-shadow:0 0 0 4px rgba(233,207,148,.25),0 2px 6px rgba(0,0,0,.6)}
+/* settings */
+.set{padding:22px}
+.set h3{font-size:17px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.set h3 small{font:500 11px var(--fb);color:var(--mut2);letter-spacing:.12em;text-transform:uppercase}
+.seg{display:flex;gap:3px;padding:4px;border-radius:15px;background:rgba(0,0,0,.32);border:1px solid var(--hair);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.seg button{flex:1 1 0;padding:6px 6px;min-height:40px;font-size:14px;font-weight:500;border-radius:11px;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--mut);font-family:var(--fh);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.seg button.on{background:linear-gradient(180deg,rgba(233,207,148,.24),rgba(201,165,90,.14));color:#F6E3B4;border-color:rgba(233,207,148,.35);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 4px 14px -4px rgba(233,207,148,.35)}
+.chk{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--hair);cursor:pointer;min-height:48px}
+#tdesc{margin:14px 2px 0;line-height:1.55}
 </style>
 <div class="main">
 <section class="meter" id="meter" aria-live="polite">
-  <svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="#2b2f3a" stroke-width="16" stroke-linecap="round"/><path id="zone" d="M142 20.3 A120 120 0 0 1 158 20.3" fill="none" stroke="#55d48f" stroke-width="16"/><g id="ticks"></g><g id="needleG" style="transition:transform .1s ease-out;transform-origin:150px 140px"><line x1="150" y1="140" x2="150" y2="28" stroke="#d9b86c" stroke-width="4" stroke-linecap="round"/></g><circle cx="150" cy="140" r="8" fill="#d9b86c"/><text x="24" y="134" fill="#a4a7b0" font-size="11" id="sL">−10</text><text x="256" y="134" fill="#a4a7b0" font-size="11" id="sR">+10</text></svg>
+  <div class="mtop"><span>Deviation · cents</span><span class="st"><i></i><b>In tune</b></span></div>
+  <svg viewBox="0 0 300 158" aria-hidden="true">
+    <defs>
+      <linearGradient id="arcG" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#7AA7FF"/><stop offset=".42" stop-color="#9fb9e8" stop-opacity=".55"/><stop offset=".5" stop-color="#4BE3A0"/><stop offset=".58" stop-color="#f0a99c" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A6B"/></linearGradient>
+      <linearGradient id="ndG" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="24"><stop offset="0" stop-color="#C9A55A"/><stop offset=".7" stop-color="#F3DEAA"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+      <radialGradient id="hubG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3d2"/><stop offset=".45" stop-color="#E9CF94"/><stop offset="1" stop-color="#8d7036"/></radialGradient>
+      <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="158"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="nglow" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="158"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="M22 140 A128 128 0 0 1 278 140" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+    <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="12"/>
+    <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="url(#arcG)" stroke-width="3" opacity=".55"/>
+    <path id="zone" d="M142 20.3 A120 120 0 0 1 158 20.3" fill="none" stroke="#4BE3A0" stroke-width="12" filter="url(#glow)" opacity=".95"/>
+    <g class="fine"><line x1="39.57" y1="116.04" x2="44.46" y2="117.10"/><line x1="41.10" y1="109.84" x2="45.92" y2="111.17"/><line x1="42.98" y1="103.73" x2="47.71" y2="105.34"/><line x1="45.20" y1="97.74" x2="49.84" y2="99.61"/><line x1="50.64" y1="86.19" x2="55.03" y2="88.57"/><line x1="53.84" y1="80.66" x2="58.09" y2="83.28"/><line x1="57.35" y1="75.32" x2="61.45" y2="78.18"/><line x1="61.15" y1="70.18" x2="65.08" y2="73.27"/><line x1="69.60" y1="60.60" x2="73.15" y2="64.11"/><line x1="74.21" y1="56.18" x2="77.57" y2="59.89"/><line x1="79.07" y1="52.03" x2="82.21" y2="55.93"/><line x1="84.16" y1="48.17" x2="87.07" y2="52.23"/><line x1="94.94" y1="41.32" x2="97.38" y2="45.69"/><line x1="100.61" y1="38.37" x2="102.79" y2="42.86"/><line x1="106.43" y1="35.74" x2="108.36" y2="40.35"/><line x1="112.39" y1="33.44" x2="114.06" y2="38.16"/><line x1="124.66" y1="29.88" x2="125.78" y2="34.75"/><line x1="130.92" y1="28.62" x2="131.77" y2="33.55"/><line x1="137.25" y1="27.72" x2="137.81" y2="32.69"/><line x1="143.61" y1="27.18" x2="143.90" y2="32.17"/><line x1="156.39" y1="27.18" x2="156.10" y2="32.17"/><line x1="162.75" y1="27.72" x2="162.19" y2="32.69"/><line x1="169.08" y1="28.62" x2="168.23" y2="33.55"/><line x1="175.34" y1="29.88" x2="174.22" y2="34.75"/><line x1="187.61" y1="33.44" x2="185.94" y2="38.16"/><line x1="193.57" y1="35.74" x2="191.64" y2="40.35"/><line x1="199.39" y1="38.37" x2="197.21" y2="42.86"/><line x1="205.06" y1="41.32" x2="202.62" y2="45.69"/><line x1="215.84" y1="48.17" x2="212.93" y2="52.23"/><line x1="220.93" y1="52.03" x2="217.79" y2="55.93"/><line x1="225.79" y1="56.18" x2="222.43" y2="59.89"/><line x1="230.40" y1="60.60" x2="226.85" y2="64.11"/><line x1="238.85" y1="70.18" x2="234.92" y2="73.27"/><line x1="242.65" y1="75.32" x2="238.55" y2="78.18"/><line x1="246.16" y1="80.66" x2="241.91" y2="83.28"/><line x1="249.36" y1="86.19" x2="244.97" y2="88.57"/><line x1="254.80" y1="97.74" x2="250.16" y2="99.61"/><line x1="257.02" y1="103.73" x2="252.29" y2="105.34"/><line x1="258.90" y1="109.84" x2="254.08" y2="111.17"/><line x1="260.43" y1="116.04" x2="255.54" y2="117.10"/></g>
+    <g id="ticks"></g>
+    <text x="150" y="12" text-anchor="middle" class="slab" style="fill:#4BE3A0">0</text>
+    <g id="needleG" style="transition:transform .1s ease-out;transform-origin:150px 140px"><line x1="150" y1="152" x2="150" y2="26" stroke="url(#ndG)" stroke-width="2.6" stroke-linecap="round" filter="url(#nglow)"/></g>
+    <circle cx="150" cy="140" r="10" fill="#0b0c10" stroke="rgba(255,255,255,.12)"/>
+    <circle cx="150" cy="140" r="6.5" fill="url(#hubG)"/>
+    <circle cx="150" cy="140" r="1.8" fill="#2a2214"/>
+    <text x="18" y="156" class="slab" id="sL">−10</text><text x="282" y="156" text-anchor="end" class="slab" id="sR">+10</text>
+  </svg>
   <div class="kname"><button id="kPrev" aria-label="Previous key">◀</button><b id="kN">A4</b><button id="kNext" aria-label="Next key">▶</button></div>
   <div class="cents" id="cents">—</div>
   <div class="tg" id="tg"></div>
@@ -74,29 +226,70 @@ header h1{font-size:clamp(28px,6vw,40px)}header h1 span{color:var(--acc)}
   <div class="msg" id="msg"></div>
   <div class="test" id="test"><label class="sm" for="testF">Test tone <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
 </section>
-<section class="panel" style="margin-top:0">
-  <div class="row"><label>Temperament<select id="temp"></select></label><label style="flex:0 1 100px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
-  <div class="row" style="margin-top:8px"><label>Stretch<select id="str"><option value="0">None</option><option value="0.75">Grand (light)</option><option value="1">Upright (medium)</option><option value="1.35">Spinet / small upright (heavy)</option><option value="c">Custom…</option></select></label><label id="strCL" style="flex:0 1 110px;display:none">Amount %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
-  <p class="sm" style="margin:10px 0 4px">Measure on partial</p><div class="seg" id="part"><button data-p="0">Auto</button><button data-p="1">1st</button><button data-p="2">2nd</button><button data-p="4">4th</button></div>
-  <p class="sm" style="margin:10px 0 4px">Needle scale</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
-  <p class="sm" style="margin:10px 0 4px">“In tune” tolerance</p><div class="seg" id="tol"><button data-t="0.5">±0.5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
-  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="adv"> Auto-advance to the next key once in tune</label>
-  <p class="sm" style="margin:8px 0 0" id="tdesc"></p>
+<section class="panel set" style="margin-top:0">
+  <h3>Tuning setup <small>Settings</small></h3>
+  <div class="row"><label>Temperament<select id="temp"></select></label><label style="flex:0 1 112px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
+  <div class="row" style="margin-top:12px"><label>Stretch<select id="str"><option value="0">None</option><option value="0.75">Grand (light)</option><option value="1">Upright (medium)</option><option value="1.35">Spinet / small upright (heavy)</option><option value="c">Custom…</option></select></label><label id="strCL" style="flex:0 1 112px;display:none">Amount %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
+  <p class="lab">Measure on partial</p><div class="seg" id="part"><button data-p="0">Auto</button><button data-p="1">1st</button><button data-p="2">2nd</button><button data-p="4">4th</button></div>
+  <p class="lab">Needle scale</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
+  <p class="lab">“In tune” tolerance</p><div class="seg" id="tol"><button data-t="0.5">±0.5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
+  <label class="chk"><input type="checkbox" id="adv"> Auto-advance to the next key once in tune</label>
+  <p class="sm" id="tdesc"></p>
 </section>
 </div>
 
 <style>
-.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto}.tabs button{flex:none}
-.offs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;text-align:center;font-size:11px;height:90px}.offs div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.offs i{display:block;margin:2px auto;width:70%;border-radius:3px;min-height:2px}.offs span{color:var(--mut);font-size:10px}
-.chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:8px}
-footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 0 40px}footer a{color:var(--acc)}
+/* ---------- tabs & panels ---------- */
+.tabs{display:inline-flex;gap:3px;margin-top:28px;padding:4px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(0,0,0,.4);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--mut);padding:8px 18px;min-height:44px;font-size:14px}
+.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tabs button.on{background:var(--gold);color:#1a1408;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 18px -6px rgba(233,207,148,.55)}
+.tabs + .panel,.tabs ~ .panel{margin-top:12px}
+.panel > .sm:first-of-type{margin-top:6px!important}
+.panel h3 + p.sm{max-width:72ch}
+#bt td.n{font-weight:600}
+/* offsets chart */
+.offs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;text-align:center;font-size:11px;height:150px;margin:16px 0 6px;padding:12px 8px 8px;border-radius:16px;background:
+ linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)) 0 calc(100% - 46px)/100% 1px no-repeat,rgba(0,0,0,.22);border:1px solid var(--hair)}
+.offs div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.offs i{display:block;margin:2px auto 6px;width:min(70%,26px);border-radius:6px 6px 3px 3px;min-height:3px}
+.offs i[style*="--ok"]{background:linear-gradient(180deg,#8ff0c4,#4BE3A0 45%,#1f9e69)!important;box-shadow:0 0 14px -2px rgba(75,227,160,.55)}
+.offs i[style*="--red"]{background:linear-gradient(180deg,#ffb0a5,#FF7A6B 45%,#c24a3d)!important;box-shadow:0 0 14px -2px rgba(255,122,107,.5)}
+.offs b{font:600 13px var(--fh);color:var(--ink)}
+.offs span{color:var(--mut);font:500 10.5px var(--fh);font-variant-numeric:tabular-nums}
+/* chords */
+.chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.chords button{border-radius:16px;min-height:64px;text-align:start;padding:14px 16px;font-family:var(--fh);font-weight:600;font-size:15px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 20px -14px rgba(0,0,0,.8)}
+.chords button:hover{border-color:rgba(233,207,148,.35);background:linear-gradient(180deg,rgba(233,207,148,.1),rgba(233,207,148,.03));color:#F6E3B4}
+#sum{font-size:15px;color:var(--mut)}#sum b{font-family:var(--fh);color:var(--acc);font-size:18px;font-variant-numeric:tabular-nums}
+#v-sess .row{margin:12px 0 4px}
+#copy{background:var(--gold);color:#1a1408;font-weight:600;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 24px -8px rgba(233,207,148,.5)}
+footer{color:var(--mut2);font-size:13px;text-align:center;padding:44px 0 calc(44px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);margin-top:40px;font-variant-numeric:tabular-nums}
+footer .fv{color:var(--mut)}footer .fv b{font-family:var(--fh);color:var(--ink)}
+footer nav{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-weight:500}
+footer nav a:hover{text-decoration:none;border-color:rgba(233,207,148,.4);color:var(--acc)}
+@media(max-width:520px){
+ header.hero{padding-top:26px}
+ .brand{gap:14px}.brand img{width:52px;height:52px;border-radius:14px}
+ .eyebrow{font-size:10.5px;letter-spacing:.1em}
+ .panel,.set,.meter{padding:18px 16px}
+ .kbcard{padding:12px 10px 10px}
+ .kb{height:150px}
+ .ctl button{padding:9px 14px;font-size:14px}
+ .ctl .go{flex-basis:100%}
+ th,td{padding:9px 9px}
+ .offs{gap:3px;padding:10px 4px 6px}
+ .offs b{font-size:11px}.offs span{font-size:9px}
+}
 </style>
 <nav class="tabs" id="tabs"><button data-v="beats" class="on">Beats</button><button data-v="offs">Offsets</button><button data-v="listen">Chords</button><button data-v="sess">Session &amp; report</button></nav>
-<section class="panel" id="v-beats"><h3 style="font-size:20px">Beat rates in the F3–F4 temperament octave</h3><p class="sm" style="margin:4px 0 8px">Beats per second of the coincident partials, with the selected temperament and stretch (+ wide, − narrow). Useful for aural checks.</p><div class="scroll"><table id="bt"><thead><tr><th>From</th><th>P5 3:2</th><th>P4 4:3</th><th>M3 5:4</th><th>m3 6:5</th><th>M6 5:3</th><th>M10 5:2</th><th>M17 5:1</th></tr></thead><tbody></tbody></table></div></section>
-<section class="panel" id="v-offs" hidden><h3 style="font-size:20px">Offsets from equal temperament</h3><p class="sm" style="margin:4px 0 8px">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
-<section class="panel" id="v-listen" hidden><h3 style="font-size:20px">Hear the temperament</h3><p class="sm" style="margin:4px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
-<section class="panel" id="v-sess" hidden><h3 style="font-size:20px">Tuning session</h3><p id="sum" style="margin:6px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm">Data stays on this device only.</p></section>
-<footer>Piano Tuner 1.02 · build 20261212.0600 · by Lambros Kazan<br><a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<section class="panel" id="v-beats"><h3>Beat rates in the F3–F4 temperament octave</h3><p class="sm" style="margin:6px 0 12px">Beats per second of the coincident partials, with the selected temperament and stretch (<span style="color:var(--ink)">+ wide</span>, <span style="color:var(--blu)">− narrow</span>, <span style="color:var(--ok)">≈ pure</span>). Useful for aural checks.</p><div class="scroll"><table id="bt"><thead><tr><th>From</th><th>P5 3:2</th><th>P4 4:3</th><th>M3 5:4</th><th>m3 6:5</th><th>M6 5:3</th><th>M10 5:2</th><th>M17 5:1</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-offs" hidden><h3>Offsets from equal temperament</h3><p class="sm" style="margin:6px 0 0">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-listen" hidden><h3>Hear the temperament</h3><p class="sm" style="margin:6px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
+<section class="panel" id="v-sess" hidden><h3>Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0">Data stays on this device only.</p></section>
+<footer><div class="fv"><b>Piano Tuner 1.03</b> · build 20261212.0630 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
 </div>
 <script>
 {
@@ -150,13 +343,14 @@ let lastT=0;const BUF=new Float32Array(4096);
 function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<(MINF<45?80:50))return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>MINF&&f<MAXF){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Listening… play louder or closer to the microphone.'}else if(stream){$('#hz').textContent='Sound detected but no clear pitch; strike the key again.'}}
 
 /* keyboard */
-function drawKb(){const W=22,whites=[];let x=0;let h='';for(let m=21;m<=108;m++){if(!isB(m)){whites.push(m);const st=S.sess[m];h+=`<button class="kw ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x}px;width:${W}px" aria-label="${PN(m)}">${m%12===0?`<small>C${oct(m)}</small>`:''}</button>`;x+=W}}
-x=0;for(let m=21;m<=108;m++){if(!isB(m)){x+=W;continue}const st=S.sess[m];h+=`<button class="kbk ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x-7}px;width:14px" aria-label="${PN(m)}"></button>`}
+function drawKb(){const W=26,whites=[];let x=0;let h='';for(let m=21;m<=108;m++){if(!isB(m)){whites.push(m);const st=S.sess[m];h+=`<button class="kw ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x}px;width:${W}px" aria-label="${PN(m)}">${m%12===0?`<small>C${oct(m)}</small>`:''}</button>`;x+=W}}
+x=0;for(let m=21;m<=108;m++){if(!isB(m)){x+=W;continue}const st=S.sess[m];h+=`<button class="kbk ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x-8}px;width:16px" aria-label="${PN(m)}"></button>`}
 $('#kbi').style.width=(whites.length*W)+'px';$('#kbi').innerHTML=h;$('#kbi').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setKey(+b.dataset.k));
 const el=$('#kbi').querySelector('.sel');if(el){const kb=$('#kb');const L=el.offsetLeft-kb.clientWidth/2;kb.scrollLeft=Math.max(0,L)}}
 function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}drawTop();drawKb()}
 let good=0,stopRef=null;
-function drawTop(){const m=S.key,p=partOf(m);$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
+function syncTest(){const f=Math.max(25,Math.min(4200,pT(S.key)*partOf(S.key)));$('#testF').value=f.toFixed(1);$('#testV').textContent=f.toFixed(1);if(testOsc)testOsc.frequency.value=f}
+function drawTop(){const m=S.key,p=partOf(m);syncTest();$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
 $('#sL').textContent='−'+S.scale;$('#sR').textContent='+'+S.scale;const z=Math.min(1,S.tol/S.scale)*81;const a=z*Math.PI/180;$('#zone').setAttribute('d',`M${150-Math.sin(a)*120} ${140-Math.cos(a)*120} A120 120 0 0 1 ${150+Math.sin(a)*120} ${140-Math.cos(a)*120}`)}
 const fmt=c=>(c>=0?'+':'')+c.toFixed(1)+'¢';
 function show(f){const m=S.key,p=partOf(m),t=pT(m)*p,c=1200*Math.log2(f/t);
@@ -173,7 +367,7 @@ function pianoNote(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{const 
 function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${c[0]}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
 function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Measured <b>${K.length}</b> of 88 keys · within ±${S.tol}¢ tolerance: <b>${ok}</b>`;
 $('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
-$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.02 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.03 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
 $('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ New session';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Sure? Tap again'}};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
 /* settings */

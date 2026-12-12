@@ -2,34 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080c">
 <title>Pythagoras · Tuner – help</title>
 <link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#11151f;color:#eef1f7;font:16px/1.6 "Noto Sans",system-ui,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}a{color:#e8b64c}h1{font:600 34px/1.1 "Noto Serif",Georgia,serif;margin:12px 0}h2{font:600 22px/1.2 "Noto Serif",Georgia,serif;color:#e8b64c;margin:28px 0 6px}
-.sm{font-size:13px;color:#a3adc2}.box{background:#1a2030;border-radius:14px;padding:12px 14px}
-.morelink{position:fixed;right:12px;bottom:12px;background:#ff4b2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;font-weight:600}
+:root{color-scheme:dark;--bg:#07080c;--ink:#f3f4f8;--mut:#9aa1b3;--mut2:#6c7385;--glass:rgba(255,255,255,.04);--line:rgba(255,255,255,.08);--hair:rgba(255,255,255,.06);--gold:#F2C46D;--et:#7AA7FF;--py:#F2C46D;--ju:#5EE6C8;--fh:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;--fb:"Inter",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(800px 480px at 50% -160px,rgba(242,196,109,.13),transparent 70%),radial-gradient(600px 500px at 100% 40%,rgba(94,230,200,.05),transparent 70%)}
+.wrap{max-width:740px;margin:0 auto;padding:22px 16px 56px}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--mut);text-decoration:none;font-weight:500;font-size:14px;transition:color .2s,border-color .2s}
+.back:hover{color:var(--ink);border-color:rgba(255,255,255,.16)}
+.hero{display:flex;align-items:center;gap:16px;margin:28px 0 8px}
+.hero img{width:64px;height:64px;border-radius:15px;box-shadow:0 12px 30px -8px rgba(242,196,109,.35),0 0 0 1px rgba(255,255,255,.06)}
+.eyebrow{font:600 11.5px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:700 clamp(30px,7vw,42px)/1.08 var(--fh);letter-spacing:-.03em;margin:8px 0 0}
+.ver{font-size:12.5px;color:var(--mut2);font-variant-numeric:tabular-nums;margin:6px 0 0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px -8px rgba(0,0,0,.55);padding:20px 22px;margin-top:16px}
+h2{font:700 19px/1.2 var(--fh);letter-spacing:-.015em;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:6px;border-radius:1.5px;background:var(--gold);box-shadow:0 0 10px var(--gold);transform:rotate(45deg);flex:none}
+p{margin:0;color:#c9cdd8}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+li{color:#c9cdd8;padding-left:16px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--c,var(--gold))}
+li b{color:#fff;font-weight:600}
+.note{border-left:2px solid rgba(242,196,109,.6)}
+footer{text-align:center;color:var(--mut2);font-size:12.5px;margin-top:40px;font-variant-numeric:tabular-nums}
+footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--mut);text-decoration:none;font-weight:500}
+footer a:hover{color:var(--gold);border-color:rgba(242,196,109,.4)}
 </style>
 </head>
 <body><div class="wrap">
-<a href="./">← Open the app</a>
-<h1><img src="logo.svg" alt="" width="40" height="40" style="vertical-align:-8px;border-radius:9px;margin-right:8px">Pythagoras · Tuner</h1>
-<p class="sm">Version 1.05 · build 20261212.0600 · by Lambros Kazan</p>
-<h2>What it does</h2>
+<a class="back" href="./">← Open the app</a>
+<div class="hero"><img src="logo.svg" alt=""><div><div class="eyebrow">Help</div><h1>Pythagoras · Tuner</h1><p class="ver">Version 1.06 · build 20261212.0630 · by Lambros Kazan</p></div></div>
+<section class="card"><h2>What it does</h2>
 <ul>
-<li><b>The science:</b> harmonics in Hz, pure and equal-tempered intervals with sound and beats, why temperament exists (the Pythagorean comma), why the lyra and the piano never quite match, and a scale table in Hz.</li>
-<li><b>Tune:</b> with the microphone, for Pontic lyra, bouzouki, baglamas, laouto, oud, guitar, violin, viola, cello, ukulele or your own custom tuning, in equal-tempered, Pythagorean or just intonation. The string marked ★ is the reference (press and hold a string to change it).</li>
-<li><b>Piano:</b> equal temperament, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just in C; keys A0–C8, optional stretch (average Railsback curve) and a table of beat rates for 5ths, 4ths and 3rds in the octave F3–F4.</li>
-<li><b>Chromatic:</b> for voice and fretless instruments; shows the deviation from the tonic in all three systems.</li>
-</ul>
-<h2>Sound on iPhone</h2>
-<p>If you cannot hear the tones, flip the silent (ring/silent) switch on the side of the iPhone: in silent mode Safari plays no sound from web pages.</p>
-<h2>Microphone</h2>
-<p>Your browser will ask for permission to use the microphone; the bar under the buttons shows whether it is hearing anything. If it does not move on iPhone: Settings › Safari › Microphone › Allow, then reload the page. Audio is analysed only on your device and is never stored or sent anywhere. Play one string at a time, close to the phone, in a quiet room.</p>
-<h2>Important for piano tuners</h2>
-<div class="box">The stretch is an average estimate; every piano has its own string stiffness (inharmonicity), which is not measured here. The historical temperaments are calculated from their definitions (sizes of the fifths) and normalised so that A stays at the frequency you set.</div>
-<p class="sm">Pythagoras · Tuner 1.05 · build 20261212.0600 · by Lambros Kazan</p>
-</div>
-<a href="https://teiresias777.github.io/" class="morelink">More free apps →</a>
-</body></html>
+<li style="--c:var(--et)"><b>The science:</b> harmonics in Hz, pure and equal-tempered intervals with sound and beats, why temperament exists (the Pythagorean comma), why the lyra and the piano never quite match, and a scale table in Hz.</li>
+<li style="--c:var(--py)"><b>Tune:</b> with the microphone, for Pontic lyra, bouzouki, baglamas, laouto, oud, guitar, violin, viola, cello, ukulele or your own custom tuning, in equal-tempered, Pythagorean or just intonation. The string marked ★ is the reference (press and hold a string to change it).</li>
+<li style="--c:var(--py)"><b>Piano:</b> equal temperament, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just in C; keys A0–C8, optional stretch (average Railsback curve) and a table of beat rates for 5ths, 4ths and 3rds in the octave F3–F4.</li>
+<li style="--c:var(--ju)"><b>Chromatic:</b> for voice and fretless instruments; shows the deviation from the tonic in all three systems.</li>
+<li><b>Test tone:</b> follows the note you choose: the selected string, the piano key or the chromatic tonic. Move the slider to hear and see how the needle reacts.</li>
+</ul></section>
+<section class="card"><h2>Sound on iPhone</h2><p>If you cannot hear the tones, flip the silent (ring/silent) switch on the side of the iPhone: in silent mode Safari plays no sound from web pages.</p></section>
+<section class="card"><h2>Microphone</h2><p>Your browser will ask for permission to use the microphone; the bar under the buttons shows whether it is hearing anything. If it does not move on iPhone: Settings › Safari › Microphone › Allow, then reload the page. Audio is analysed only on your device and is never stored or sent anywhere. Play one string at a time, close to the phone, in a quiet room.</p></section>
+<section class="card note"><h2>Important for piano tuners</h2><p>The stretch is an average estimate; every piano has its own string stiffness (inharmonicity), which is not measured here. The historical temperaments are calculated from their definitions (sizes of the fifths) and normalised so that A stays at the frequency you set.</p></section>
+<footer>Pythagoras · Tuner 1.06 · build 20261212.0630 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+</div></body></html>
