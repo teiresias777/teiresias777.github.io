@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Πυθαγόρας · Κουρδιστήρι</title>
-<meta name="claude:search" content="Κουρδιστήρι με μικρόφωνο που κουρδίζει ελληνικά και παραδοσιακά όργανα όπως λύρα, μπουζούκι, λαούτο, ούτι και κιθάρα, είτε συγκερασμένα σαν το πιάνο είτε σε καθαρά πυθαγόρεια ή φυσικά διαστήματα. Δείχνει απόκλιση σε cents από κάθε σύστημα και εξηγεί με ήχο τη διαφορά καθαρής και συγκερασμένης πέμπτης, τετάρτης και τρίτης. Σκούρο φόντο με χρυσό, βελόνα κουρδίσματος. Tuner, intonation, just intonation, Pythagorean tuning.">
+<title>Pythagoras · Tuner</title>
+<meta name="claude:search" content="Microphone tuner for Greek and traditional instruments such as lyra, bouzouki, laouto, oud and guitar, either in equal temperament like the piano or in pure Pythagorean or just intervals. Shows the deviation in cents from each system and explains with sound the difference between pure and tempered fifths, fourths and thirds. Dark background with gold, tuning needle. Tuner, intonation, just intonation, Pythagorean tuning.">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -36,10 +36,10 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
 .panel p{max-width:70ch}html{scroll-padding-top:12px}
 </style>
 <header class="wrap">
-  <div class="top"><span class="sm">Κουρδιστήρι για παραδοσιακά και κλασικά όργανα</span><a class="sm" href="https://teiresias777.github.io/" style="color:var(--gold)">More free apps →</a></div>
-  <h1>Πυθαγόρας <span>·</span> Κουρδιστήρι</h1>
-  <p>Γιατί η λύρα και το πιάνο δεν «ταιριάζουν» ποτέ απόλυτα; Τα διαστήματα με αριθμούς, Hz και ήχο, και ένα κουρδιστήρι για συγκερασμένο, πυθαγόρειο ή φυσικό κούρδισμα.</p>
-  <nav class="tabs" id="tabs"><a href="#learn">🔬 Η επιστήμη</a><a href="#tune">🎚️ Κούρδισμα</a><a href="#chroma">🎵 Χρωματικό</a></nav>
+  <div class="top"><span class="sm">Tuner for traditional and classical instruments</span><a class="sm" href="https://teiresias777.github.io/" style="color:var(--gold)">More free apps →</a></div>
+  <h1>Pythagoras <span>·</span> Tuner</h1>
+  <p>Why do the lyra and the piano never quite “match”? Intervals explained with numbers, Hz and sound, plus a tuner for equal-tempered, Pythagorean or just tuning.</p>
+  <nav class="tabs" id="tabs"><a href="#learn">🔬 The science</a><a href="#tune">🎚️ Tune</a><a href="#chroma">🎵 Chromatic</a></nav>
 </header>
 
 <style>
@@ -76,15 +76,15 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
   </svg>
   <div class="note" id="noteName">—<small id="noteOct"></small></div>
   <div class="read" id="read">
-    <div class="et" data-sys="et"><span>Συγκερασμένο</span><b id="cEt">—</b></div>
-    <div class="py" data-sys="py"><span>Πυθαγόρειο</span><b id="cPy">—</b></div>
-    <div class="ju" data-sys="ju"><span>Φυσικό (καθαρό)</span><b id="cJu">—</b></div>
+    <div class="et" data-sys="et"><span>Equal-tempered</span><b id="cEt">—</b></div>
+    <div class="py" data-sys="py"><span>Pythagorean</span><b id="cPy">—</b></div>
+    <div class="ju" data-sys="ju"><span>Just (pure)</span><b id="cJu">—</b></div>
   </div>
-  <div class="hz" id="hz">Πάτα «Μικρόφωνο» και παίξε μια νότα.</div>
-  <div class="mic"><button class="go" id="micBtn">🎤 Μικρόφωνο</button><button id="testBtn">🔊 Τόνος δοκιμής</button></div>
-  <div class="lvl" id="lvl" aria-label="Στάθμη μικροφώνου"><i></i></div>
+  <div class="hz" id="hz">Tap “Microphone” and play a note.</div>
+  <div class="mic"><button class="go" id="micBtn">🎤 Microphone</button><button id="testBtn">🔊 Test tone</button></div>
+  <div class="lvl" id="lvl" aria-label="Microphone level"><i></i></div>
   <div class="msg" id="msg"></div>
-  <div class="test" id="test"><label class="sm" for="testF">Συχνότητα τόνου δοκιμής: <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="60" max="1200" step="0.1" value="440"></div>
+  <div class="test" id="test"><label class="sm" for="testF">Test tone frequency: <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="60" max="1200" step="0.1" value="440"></div>
 </section>
 
 <style>
@@ -106,13 +106,13 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
 </style>
 <section class="view" id="tune">
   <div class="panel">
-    <h2 style="font-size:24px">Κούρδισμα οργάνου</h2>
+    <h2 style="font-size:24px">Tune an instrument</h2>
     <div class="row" style="margin-top:10px">
-      <label>Όργανο<select id="inst"></select></label>
-      <label>Κούρδισμα<select id="var"></select></label>
-      <label style="flex:0 1 120px">Λα (A4) σε Hz<input type="number" id="a4" min="400" max="480" step="0.5" value="440"></label>
+      <label>Instrument<select id="inst"></select></label>
+      <label>Tuning<select id="var"></select></label>
+      <label style="flex:0 1 120px">A4 in Hz<input type="number" id="a4" min="400" max="480" step="0.5" value="440"></label>
     </div>
-    <div class="sys" id="sys"><button class="et" data-s="et">Συγκερασμένο<br><span class="sm">όπως το πιάνο</span></button><button class="py" data-s="py">Πυθαγόρειο<br><span class="sm">καθαρές 4ες και 5ες</span></button><button class="ju" data-s="ju">Φυσικό<br><span class="sm">καθαρές και οι 3ες</span></button></div>
+    <div class="sys" id="sys"><button class="et" data-s="et">Equal-tempered<br><span class="sm">like the piano</span></button><button class="py" data-s="py">Pythagorean<br><span class="sm">pure 4ths and 5ths</span></button><button class="ju" data-s="ju">Just<br><span class="sm">pure 3rds as well</span></button></div>
     <div class="strings" id="strings"></div>
     <div id="piano"></div>
     <div class="hint" id="hint"></div>
@@ -132,10 +132,10 @@ header p{margin:6px 0 0;color:var(--mut);max-width:44em}
 </style>
 <section class="view" id="chroma">
   <div class="panel">
-    <h2 style="font-size:24px">Χρωματικό · για φωνή και άταστα όργανα</h2>
-    <p class="sm" style="margin:6px 0 0">Διάλεξε τονική (τη «βάση» του κομματιού ή το ίσο). Η βελόνα δείχνει την απόκλιση από το σύστημα που διαλέγεις, και ο πίνακας κάτω πόσο απέχει κάθε βαθμίδα στα τρία συστήματα.</p>
+    <h2 style="font-size:24px">Chromatic · for voice and fretless instruments</h2>
+    <p class="sm" style="margin:6px 0 0">Choose a tonic (the “home” note of the piece, or the drone). The needle shows the deviation from the system you choose, and the table below shows how far each scale degree lies in the three systems.</p>
     <div class="tonic" id="tonic"></div>
-    <div class="sys" id="sys2"><button class="et" data-s="et">Συγκερασμένο</button><button class="py" data-s="py">Πυθαγόρειο</button><button class="ju" data-s="ju">Φυσικό</button></div>
+    <div class="sys" id="sys2"><button class="et" data-s="et">Equal-tempered</button><button class="py" data-s="py">Pythagorean</button><button class="ju" data-s="ju">Just</button></div>
     <div class="deg" id="deg"></div>
   </div>
 </section>
@@ -159,61 +159,61 @@ td.n{font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
 </style>
 <section class="view" id="learn">
-  <nav class="tabs" style="margin-top:14px"><a href="#s-harm" class="jump">1 · Αρμονικές</a><a href="#s-iv" class="jump">2 · Καθαρά διαστήματα</a><a href="#s-circ" class="jump">3 · Γιατί συγκερασμός</a><a href="#s-lyra" class="jump">4 · Πιάνο και λύρα</a><a href="#s-tab" class="jump">5 · Η κλίμακα σε Hz</a></nav>
+  <nav class="tabs" style="margin-top:14px"><a href="#s-harm" class="jump">1 · Harmonics</a><a href="#s-iv" class="jump">2 · Pure intervals</a><a href="#s-circ" class="jump">3 · Why temperament</a><a href="#s-lyra" class="jump">4 · Piano and lyra</a><a href="#s-tab" class="jump">5 · The scale in Hz</a></nav>
   <div class="panel" id="s-harm">
-    <h2 style="font-size:24px">1 · Από πού έρχονται τα διαστήματα</h2>
-    <p>Μια χορδή δεν δίνει μία μόνο συχνότητα. Μαζί με τη βασική (θεμελιώδη) δονούνται και τα μισά της, τα τρίτα της, τα τέταρτά της… Έτσι ακούγονται ταυτόχρονα οι <b>αρμονικές</b>: 1×, 2×, 3×, 4×, 5×… της βασικής συχνότητας. Οι λόγοι ανάμεσά τους είναι τα «καθαρά» διαστήματα: 2:1 οκτάβα, 3:2 πέμπτη, 4:3 τετάρτη, 5:4 μεγάλη τρίτη.</p>
-    <div class="row"><label style="flex:0 1 200px">Βασική νότα<select id="hBase"></select></label></div>
-    <div class="scroll"><table id="htab"><thead><tr><th>Αρμονική</th><th>Hz</th><th>Πλησιέστερο πλήκτρο πιάνου</th><th>Hz πιάνου</th><th>Διαφορά</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">Η 3η αρμονική (πέμπτη) πέφτει σχεδόν πάνω στο πιάνο, η 5η (μεγάλη τρίτη) 14 cents χαμηλότερα, η 7η 31 cents χαμηλότερα: το πιάνο απλά δεν έχει αυτές τις νότες.</p>
-    <button id="hPlay">▶ Άκου τις 8 πρώτες αρμονικές μία-μία</button>
+    <h2 style="font-size:24px">1 · Where intervals come from</h2>
+    <p>A string does not produce just one frequency. Along with the fundamental, its halves, thirds, quarters… vibrate too. So you hear the <b>harmonics</b> at the same time: 1×, 2×, 3×, 4×, 5×… the fundamental frequency. The ratios between them are the “pure” intervals: 2:1 octave, 3:2 fifth, 4:3 fourth, 5:4 major third.</p>
+    <div class="row"><label style="flex:0 1 200px">Fundamental<select id="hBase"></select></label></div>
+    <div class="scroll"><table id="htab"><thead><tr><th>Harmonic</th><th>Hz</th><th>Nearest piano key</th><th>Piano Hz</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm">The 3rd harmonic (the fifth) lands almost exactly on a piano key, the 5th (major third) 14 cents lower, the 7th 31 cents lower: the piano simply does not have these notes.</p>
+    <button id="hPlay">▶ Hear the first 8 harmonics one by one</button>
   </div>
   <div class="panel" id="s-iv">
-    <h2 style="font-size:24px">2 · Άκου τη διαφορά</h2>
-    <p class="sm" style="margin:6px 0 0">Διάλεξε διάστημα και παίξε το σε κάθε σύστημα. Στα συγκερασμένα θα ακούσεις έναν αργό «κυματισμό» (παλμούς)· στα καθαρά ο ήχος «κλειδώνει» και ηρεμεί.</p>
-    <div class="row" style="margin-top:10px"><label style="flex:0 1 160px">Βάση<select id="lBase"></select></label></div>
+    <h2 style="font-size:24px">2 · Hear the difference</h2>
+    <p class="sm" style="margin:6px 0 0">Choose an interval and play it in each system. In equal temperament you will hear a slow “wobble” (beats); in pure tuning the sound “locks” and settles.</p>
+    <div class="row" style="margin-top:10px"><label style="flex:0 1 160px">Base<select id="lBase"></select></label></div>
     <div class="ivs" id="ivs"></div>
     <div class="bars" id="bars"></div>
-    <div class="plays" id="plays"><button class="et" data-p="et"><span>▶ Συγκερασμένο</span></button><button class="py" data-p="py"><span>▶ Πυθαγόρειο</span></button><button class="ju" data-p="ju"><span>▶ Φυσικό</span></button></div>
+    <div class="plays" id="plays"><button class="et" data-p="et"><span>▶ Equal-tempered</span></button><button class="py" data-p="py"><span>▶ Pythagorean</span></button><button class="ju" data-p="ju"><span>▶ Just</span></button></div>
     <div class="beat" id="beat"></div>
     <div class="txt">
-      <h3>Τι είναι το «καθαρό» διάστημα</h3>
-      <p>Δύο νότες ακούγονται «καθαρές» όταν οι συχνότητές τους είναι σε απλό λόγο. Η καθαρή πέμπτη είναι 3:2 (π.χ. Λα 440 και Μι 660), η καθαρή τετάρτη 4:3, η φυσική μεγάλη τρίτη 5:4. Τότε οι αρμονικές των δύο νοτών συμπίπτουν και ο ήχος δεν «κυματίζει».</p>
-      <h3>Πυθαγόρειο κούρδισμα</h3>
-      <p>Ο Πυθαγόρας έχτισε την κλίμακα μόνο με καθαρές πέμπτες (3:2). Οι 4ες και οι 5ες βγαίνουν τέλειες, όμως οι μεγάλες τρίτες βγαίνουν φαρδιές (81:64, περίπου 408 cents). Αν ανέβεις 12 καθαρές πέμπτες, δεν ξαναγυρνάς ακριβώς στην ίδια νότα: περισσεύει το <b>πυθαγόρειο κόμμα</b>, περίπου 23,5 cents.</p>
-      <h3>Φυσικό κούρδισμα</h3>
-      <p>Κρατά τις καθαρές 4ες και 5ες και κάνει καθαρές και τις τρίτες (5:4 και 6:5). Ακούγεται πολύ γλυκό σε έναν τόνο, αλλά αν αλλάξεις τόνο κάποια διαστήματα χαλάνε. Η διαφορά της πυθαγόρειας από τη φυσική τρίτη λέγεται <b>συντονικό κόμμα</b>, περίπου 21,5 cents.</p>
-      <h3>Συγκερασμένο (όπως το πιάνο)</h3>
-      <p>Χωρίζει την οκτάβα σε 12 ακριβώς ίσα ημιτόνια των 100 cents. Έτσι παίζεις σε όλους τους τόνους το ίδιο, αλλά κανένα διάστημα εκτός από την οκτάβα δεν είναι απολύτως καθαρό: η πέμπτη είναι 2 cents στενή, η τετάρτη 2 cents φαρδιά και η μεγάλη τρίτη 14 cents φαρδιά από τη φυσική. Τα τάστα της κιθάρας και του μπουζουκιού είναι συγκερασμένα.</p>
-      <h3>Τι σημαίνει για τα παραδοσιακά όργανα</h3>
-      <p>Τα άταστα όργανα, όπως η λύρα, το βιολί και το ούτι, κουρδίζονται συνήθως με καθαρές 4ες ή 5ες με το αυτί, και ο μουσικός διαλέγει το ύψος κάθε νότας με το δάχτυλο. Στα ταστιέρα όργανα, αν κουρδίσεις τις ανοιχτές χορδές καθαρές, οι συγχορδίες με τάστα μπορεί να ακουστούν λίγο «ξεκούρδιστες». Γι' αυτό εδώ διαλέγεις σύστημα.</p>
-      <h3>Τι είναι τα cents</h3>
-      <p>Το cent είναι το 1/100 του συγκερασμένου ημιτονίου: 1200 cents σε μια οκτάβα. Υπολογίζεται από δύο συχνότητες f₁, f₂ ως 1200 × log₂(f₂/f₁). Ένα καλό αυτί ξεχωρίζει διαφορές περίπου 5 cents σε διαδοχικές νότες, πολύ λιγότερο όταν οι νότες ακούγονται μαζί, γιατί τότε ακούγονται οι παλμοί.</p>
-      <h3>Τα cents με μια ματιά</h3>
-      <div class="scroll"><table id="ctab"><thead><tr><th>Διάστημα</th><th>Συγκερ.</th><th>Πυθαγόρειο</th><th>Φυσικό</th></tr></thead><tbody></tbody></table></div>
+      <h3>What is a “pure” interval?</h3>
+      <p>Two notes sound “pure” together when their frequencies are in a simple ratio. The pure fifth is 3:2 (e.g. A 440 and E 660), the pure fourth 4:3, the just major third 5:4. Then the harmonics of the two notes coincide and the sound does not “wobble”.</p>
+      <h3>Pythagorean tuning</h3>
+      <p>Pythagoras built the scale from pure fifths (3:2) alone. The 4ths and 5ths come out perfect, but the major thirds come out wide (81:64, about 408 cents). If you go up 12 pure fifths you do not land exactly on the same note again: what is left over is the <b>Pythagorean comma</b>, about 23.5 cents.</p>
+      <h3>Just intonation</h3>
+      <p>It keeps the pure 4ths and 5ths and makes the thirds pure too (5:4 and 6:5). It sounds very sweet in one key, but if you change key some intervals go sour. The difference between the Pythagorean and the just third is called the <b>syntonic comma</b>, about 21.5 cents.</p>
+      <h3>Equal temperament (like the piano)</h3>
+      <p>It divides the octave into 12 exactly equal semitones of 100 cents. That way every key plays the same, but no interval except the octave is perfectly pure: the fifth is 2 cents narrow, the fourth 2 cents wide and the major third 14 cents wider than the just one. The frets of the guitar and the bouzouki are equal-tempered.</p>
+      <h3>What this means for traditional instruments</h3>
+      <p>Fretless instruments such as the lyra, the violin and the oud are usually tuned by ear in pure 4ths or 5ths, and the player chooses the pitch of each note with the finger. On fretted instruments, if you tune the open strings pure, fretted chords may sound slightly “out of tune”. That is why you choose a system here.</p>
+      <h3>What are cents?</h3>
+      <p>A cent is 1/100 of an equal-tempered semitone: 1200 cents to the octave. From two frequencies f₁, f₂ it is calculated as 1200 × log₂(f₂/f₁). A good ear can tell apart differences of about 5 cents between successive notes, and much smaller ones when the notes sound together, because then you hear the beats.</p>
+      <h3>Cents at a glance</h3>
+      <div class="scroll"><table id="ctab"><thead><tr><th>Interval</th><th>Equal</th><th>Pythagorean</th><th>Just</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
   <div class="panel" id="s-circ">
-    <h2 style="font-size:24px">3 · Γιατί υπάρχει ο συγκερασμός</h2>
-    <p>Ξεκίνα από ένα Ντο και ανέβαινε <b>12 καθαρές πέμπτες</b> (× 3/2 κάθε φορά): Ντο → Σολ → Ρε → Λα → Μι → Σι → Φα♯ → … → Σι♯. Το Σι♯ θα έπρεπε να είναι το ίδιο Ντο, 7 οκτάβες ψηλότερα (× 2⁷ = 128). Όμως (3/2)¹² = 129,746, όχι 128. Η διαφορά, 1,0136 φορές ή <b>23,46 cents</b>, είναι το <b>πυθαγόρειο κόμμα</b>: ο κύκλος των πεμπτών «δεν κλείνει».</p>
-    <div class="scroll"><table id="circ"><thead><tr><th>Βήμα</th><th>Νότα</th><th>Καθαρές 5ες (Hz)</th><th>Πιάνο (Hz)</th><th>Διαφορά</th></tr></thead><tbody></tbody></table></div>
-    <p>Το πιάνο έχει μόνο 12 πλήκτρα στην οκτάβα και πρέπει να παίζει σε όλους τους τόνους. Αν οι πέμπτες ήταν καθαρές, κάποια πέμπτη θα έβγαινε «λύκος», ξεκούρδιστη κατά 23 cents. Ο <b>ισοσυγκερασμός</b> μοιράζει το κόμμα και στις 12 πέμπτες: καθεμία στενεύει κατά 23,46/12 ≈ <b>1,96 cents</b>. Έτσι κάθε ημιτόνιο γίνεται ακριβώς 2^(1/12) = 1,05946 φορές, και όλοι οι τόνοι ακούγονται το ίδιο, με ελάχιστα «ξεκούρδιστες» πέμπτες και αισθητά φαρδιές τρίτες (+13,7 cents).</p>
-    <p class="sm">Ιστορικά υπήρξαν και ενδιάμεσες λύσεις (μεσότονο, «καλά» συγκερασμένα κουρδίσματα του Μπαχ), όπου κάθε τόνος είχε το δικό του χρώμα.</p>
+    <h2 style="font-size:24px">3 · Why temperament exists</h2>
+    <p>Start from a C and climb <b>12 pure fifths</b> (× 3/2 each time): C → G → D → A → E → B → F♯ → … → B♯. That B♯ ought to be the same C, 7 octaves higher (× 2⁷ = 128). But (3/2)¹² = 129.746, not 128. The difference, a factor of 1.0136 or <b>23.46 cents</b>, is the <b>Pythagorean comma</b>: the circle of fifths “does not close”.</p>
+    <div class="scroll"><table id="circ"><thead><tr><th>Step</th><th>Note</th><th>Pure 5ths (Hz)</th><th>Piano (Hz)</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+    <p>The piano has only 12 keys per octave and must play in every key. If the fifths were pure, one fifth would come out as a “wolf”, out of tune by 23 cents. <b>Equal temperament</b> spreads the comma over all 12 fifths: each one is narrowed by 23.46/12 ≈ <b>1.96 cents</b>. So every semitone becomes exactly a factor of 2^(1/12) = 1.05946, and all keys sound the same, with fifths only very slightly “out of tune” and noticeably wide thirds (+13.7 cents).</p>
+    <p class="sm">Historically there were also in-between solutions (meantone, the “well-tempered” tunings of Bach’s time), in which each key had its own colour.</p>
   </div>
   <div class="panel" id="s-lyra">
-    <h2 style="font-size:24px">4 · Γιατί η λύρα και το πιάνο δεν ταιριάζουν απόλυτα</h2>
-    <p>Ο λυράρης κουρδίζει με το αυτί: παίρνει το Λα και κουρδίζει τις άλλες χορδές σε <b>καθαρές τετάρτες</b> (4:3), μέχρι να σβήσουν οι παλμοί. Το πιάνο έχει συγκερασμένες τετάρτες, 2 cents φαρδύτερες. Ήδη στις ανοιχτές χορδές τα Hz διαφέρουν:</p>
-    <div class="scroll"><table id="lyt"><thead><tr><th>Χορδή</th><th>Λύρα (καθαρές 4ες)</th><th>Πιάνο</th><th>Διαφορά Hz</th><th>Cents</th><th>Παλμοί/δευτ.*</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">*Παλμοί όταν ακουστούν μαζί, από τη διαφορά των συχνοτήτων (και των αρμονικών τους).</p>
-    <div class="plays"><button class="py" id="lyBoth"><span>▶ Μι της λύρας + Μι του πιάνου</span></button><button class="ju" id="lyThird"><span>▶ Καθαρή τρίτη 5:4 + τρίτη πιάνου</span></button></div>
-    <p>Το μεγαλύτερο θέμα όμως είναι οι <b>μελωδικές νότες</b>. Στη λύρα δεν υπάρχουν τάστα: το δάχτυλο μπορεί να σταθεί σε οποιοδήποτε ύψος. Οι λυράρηδες, όπως οι περισσότεροι παραδοσιακοί μουσικοί, παίζουν τις τρίτες και τις έκτες κοντά στις καθαρές (5:4, 6:5) ή σε διαστήματα που δεν υπάρχουν στο πιάνο (μικροδιαστήματα), ανάλογα με τον δρόμο και το ύφος. Το πιάνο έχει 12 σταθερά ύψη στην οκτάβα. Έτσι, όταν παίζουν μαζί, κάποιες νότες «συγκρούονται» κατά 10–30 cents, που ακούγονται σαν ελαφρύ ξεκούρδισμα ή κυματισμός.</p>
-    <p>Γι' αυτό σε ορχήστρες με πιάνο, αρμόνιο ή πλήκτρα οι μουσικοί προσαρμόζουν το παίξιμό τους στο συγκερασμένο, και σε καθαρά παραδοσιακά σύνολα (λύρα, νταούλι, φωνή) κρατούν τα δικά τους διαστήματα.</p>
+    <h2 style="font-size:24px">4 · Why the lyra and the piano never quite match</h2>
+    <p>The lyra player tunes by ear: takes the A and tunes the other strings in <b>pure fourths</b> (4:3) until the beats disappear. The piano has equal-tempered fourths, 2 cents wider. Already on the open strings the Hz differ:</p>
+    <div class="scroll"><table id="lyt"><thead><tr><th>String</th><th>Lyra (pure 4ths)</th><th>Piano</th><th>Difference Hz</th><th>Cents</th><th>Beats/sec*</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm">*Beats when played together, from the difference between the frequencies (and their harmonics).</p>
+    <div class="plays"><button class="py" id="lyBoth"><span>▶ Lyra E + piano E</span></button><button class="ju" id="lyThird"><span>▶ Pure third 5:4 + piano third</span></button></div>
+    <p>The bigger issue, though, is the <b>melody notes</b>. The lyra has no frets: the finger can stop at any pitch. Lyra players, like most traditional musicians, play thirds and sixths close to pure (5:4, 6:5) or in intervals that do not exist on the piano (microtones), depending on the mode (dromos) and style. The piano has 12 fixed pitches per octave. So when they play together, some notes “clash” by 10–30 cents, which sounds like slight mistuning or a wobble.</p>
+    <p>That is why, in bands with piano, harmonium or keyboards, musicians adapt their playing to equal temperament, while in purely traditional ensembles (lyra, daouli drum, voice) they keep their own intervals.</p>
   </div>
   <div class="panel" id="s-tab">
-    <h2 style="font-size:24px">5 · Η κλίμακα σε Hz</h2>
-    <div class="row"><label style="flex:0 1 200px">Τονική<select id="tTon"></select></label></div>
-    <div class="scroll"><table id="stab"><thead><tr><th>Βαθμίδα</th><th>Συγκερ. Hz</th><th>Πυθαγόρειο Hz</th><th>Φυσικό Hz</th><th>Π − Σ</th><th>Φ − Σ</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">Οι συχνότητες υπολογίζονται με το Λα που έχεις ορίσει στο Κούρδισμα (τώρα <span id="a4now"></span> Hz).</p>
+    <h2 style="font-size:24px">5 · The scale in Hz</h2>
+    <div class="row"><label style="flex:0 1 200px">Tonic<select id="tTon"></select></label></div>
+    <div class="scroll"><table id="stab"><thead><tr><th>Degree</th><th>Equal Hz</th><th>Pythagorean Hz</th><th>Just Hz</th><th>P − E</th><th>J − E</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm">Frequencies are calculated from the A you set in Tune (currently <span id="a4now"></span> Hz).</p>
   </div>
 </section>
 
@@ -222,12 +222,12 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 16px 40px}
 footer a{color:var(--gold)}
 </style>
 </main>
-<footer>Πυθαγόρας · Κουρδιστήρι 1.04 · build 20261212.0510 · by Lambros Kazan<br><a href="help.html">Οδηγίες</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Pythagoras · Tuner 1.05 · build 20261212.0600 · by Lambros Kazan<br><a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const NN=['Ντο','Ντο♯','Ρε','Μι♭','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Σι♭','Σι'];
+const NN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 const NNL=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 const PY=[1,256/243,9/8,32/27,81/64,4/3,729/512,3/2,128/81,27/16,16/9,243/128];
 const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
@@ -241,20 +241,20 @@ const pm=n=>{const m=n.match(/^([A-G])(#|b)?(-?\d)$/);const b={C:0,D:2,E:4,F:5,G
 const nm=m=>NN[((m%12)+12)%12];
 /* instruments: [name,[ [variant name, notes low→high, default ref index, note] ]] */
 const INST=[
-['Πιάνο',[['Ισοσυγκερασμός (σύγχρονο πιάνο)',[],0,''],['Πυθαγόρειο (λύκος Σολ♯–Μι♭)',[],0,''],['Μεσότονο ¼ κόμματος',[],0,''],['Werckmeister III (1691)',[],0,''],['Kirnberger III (1779)',[],0,''],['Vallotti',[],0,''],['Φυσικό σε Ντο',[],0,'']]],
-['Λύρα ποντιακή',[['Σι – Μι – Λα (συνηθισμένο)',['B3','E4','A4'],2,'Οι χορδές απέχουν καθαρή τετάρτη. Κούρδισε πρώτα το Λα και μετά τις άλλες με καθαρές 4ες.'],['Λα – Ρε – Σολ (ένα τόνο χαμηλότερα)',['A3','D4','G4'],1,'Πιο χαμηλό κούρδισμα που χρησιμοποιούν κάποιοι λυράρηδες.']]],
-['Μπουζούκι τρίχορδο',[['Ρε – Λα – Ρε',['D3','A3','D4'],1,'Τα διπλά χορδίσματα του Ρε και του Λα έχουν και μια χορδή μια οκτάβα ψηλότερα· κούρδισέ τες καθαρή οκτάβα.']]],
-['Μπουζούκι τετράχορδο',[['Ντο – Φα – Λα – Ρε',['C3','F3','A3','D4'],2,'Το τετράχορδο κουρδίζεται σαν τις 4 ψηλές χορδές της κιθάρας, ένα τόνο χαμηλότερα.']]],
-['Μπαγλαμάς',[['Ρε – Λα – Ρε',['D4','A4','D5'],1,'Όπως το τρίχορδο μπουζούκι, μια οκτάβα ψηλότερα.']]],
-['Λαούτο',[['Ντο – Σολ – Ρε – Λα',['C3','G3','D4','A4'],3,'Το λαούτο κουρδίζεται σε πέμπτες. Εδώ οι καθαρές 5ες κάνουν μεγάλη διαφορά από το πιάνο.']]],
-['Ούτι αραβικό',[['Ντο – Φα – Λα – Ρε – Σολ – Ντο',['C2','F2','A2','D3','G3','C4'],3,'Το πιο συνηθισμένο αραβικό κούρδισμα· υπάρχουν πολλές παραλλαγές.']]],
-['Ούτι τουρκικό',[['Λα – Σι – Μι – Λα – Ρε – Σολ',['A2','B2','E3','A3','D4','G4'],3,'Το τουρκικό ούτι κουρδίζεται συνήθως ένα τόνο ψηλότερα από το αραβικό.']]],
-['Κιθάρα',[['Κανονικό (Μι – Λα – Ρε – Σολ – Σι – Μι)',['E2','A2','D3','G3','B3','E4'],1,'Η κιθάρα έχει τάστα: για συγχορδίες προτίμησε το συγκερασμένο.'],['Drop D',['D2','A2','D3','G3','B3','E4'],1,''],['DADGAD',['D2','A2','D3','G3','A3','D4'],1,''],['Open G',['D2','G2','D3','G3','B3','D4'],3,'']]],
-['Βιολί',[['Σολ – Ρε – Λα – Μι',['G3','D4','A4','E5'],2,'Το βιολί κουρδίζεται σε καθαρές πέμπτες από το Λα.']]],
-['Βιόλα',[['Ντο – Σολ – Ρε – Λα',['C3','G3','D4','A4'],3,'']]],
-['Τσέλο',[['Ντο – Σολ – Ρε – Λα',['C2','G2','D3','A3'],3,'']]],
-['Ουκουλέλε',[['Σολ – Ντο – Μι – Λα',['G4','C4','E4','A4'],3,'']]],
-['Δικό μου κούρδισμα',[['Γράψε νότες, π.χ. D3 A3 D4',['D3','A3','D4'],1,'Γράψε τις νότες με αγγλικά ονόματα και οκτάβα (C4 = μεσαίο Ντο), χωρισμένες με κενό.']]]];
+['Piano',[['Equal temperament (modern piano)',[],0,''],['Pythagorean (wolf G♯–E♭)',[],0,''],['¼-comma meantone',[],0,''],['Werckmeister III (1691)',[],0,''],['Kirnberger III (1779)',[],0,''],['Vallotti',[],0,''],['Just in C',[],0,'']]],
+['Pontic lyra',[['B – E – A (standard)',['B3','E4','A4'],2,'The strings are a pure fourth apart. Tune the A first, then the others in pure 4ths.'],['A – D – G (a tone lower)',['A3','D4','G4'],1,'A lower tuning used by some lyra players.']]],
+['Bouzouki (3-course)',[['D – A – D',['D3','A3','D4'],1,'The double courses of D and A also have a string an octave higher; tune it a pure octave.']]],
+['Bouzouki (4-course)',[['C – F – A – D',['C3','F3','A3','D4'],2,'The 4-course bouzouki is tuned like the 4 highest strings of the guitar, a tone lower.']]],
+['Baglamas',[['D – A – D',['D4','A4','D5'],1,'Like the 3-course bouzouki, an octave higher.']]],
+['Laouto',[['C – G – D – A',['C3','G3','D4','A4'],3,'The laouto is tuned in fifths. Here pure 5ths make a big difference from the piano.']]],
+['Oud (Arabic)',[['C – F – A – D – G – C',['C2','F2','A2','D3','G3','C4'],3,'The most common Arabic tuning; there are many variants.']]],
+['Oud (Turkish)',[['A – B – E – A – D – G',['A2','B2','E3','A3','D4','G4'],3,'The Turkish oud is usually tuned a tone higher than the Arabic one.']]],
+['Guitar',[['Standard (E – A – D – G – B – E)',['E2','A2','D3','G3','B3','E4'],1,'The guitar has frets: for chords, prefer equal temperament.'],['Drop D',['D2','A2','D3','G3','B3','E4'],1,''],['DADGAD',['D2','A2','D3','G3','A3','D4'],1,''],['Open G',['D2','G2','D3','G3','B3','D4'],3,'']]],
+['Violin',[['G – D – A – E',['G3','D4','A4','E5'],2,'The violin is tuned in pure fifths from the A.']]],
+['Viola',[['C – G – D – A',['C3','G3','D4','A4'],3,'']]],
+['Cello',[['C – G – D – A',['C2','G2','D3','A3'],3,'']]],
+['Ukulele',[['G – C – E – A',['G4','C4','E4','A4'],3,'']]],
+['Custom tuning',[['Type notes, e.g. D3 A3 D4',['D3','A3','D4'],1,'Type the notes as letter names with octave numbers (C4 = middle C), separated by spaces.']]]];
 const INAME=[];
 /* audio */
 let AC=null;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
@@ -269,13 +269,13 @@ const tmin=Math.floor(sr/1500);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.
 if(tau<0){let mi=1e9;for(let t=tmin;t<half-1;t++)if(d[t]<mi){mi=d[t];tau=t}if(mi>.45)return null}
 const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
 let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
-async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Σταμάτα';$('#msg').textContent='Ακούω… παίξε μια νότα, μία χορδή τη φορά.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα. ':'')+'Το μικρόφωνο δεν επιτρέπεται εδώ. Άνοιξε τη σελίδα teiresias777.github.io/tuner στον browser σου και δώσε άδεια, ή δοκίμασε τον «Τόνο δοκιμής».'}}
-function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Μικρόφωνο';$('#testBtn').textContent='🔊 Τόνος δοκιμής';$('#test').classList.remove('on')}
+async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Stop';$('#msg').textContent='Listening… play a note, one string at a time.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Microphone permission was not given. On iPhone: Settings › Safari › Microphone › Allow, then reload the page. ':'')+'The microphone is not allowed here. Open teiresias777.github.io/tuner in your browser and grant permission, or try the “Test tone”.'}}
+function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Microphone';$('#testBtn').textContent='🔊 Test tone';$('#test').classList.remove('on')}
 $('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
-$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Σταμάτα τον τόνο';$('#test').classList.add('on');$('#msg').textContent='Ακούγεται ο τόνος δοκιμής· κούνησε τη μπάρα και δες τη βελόνα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης στο πλάι (να μη φαίνεται το πορτοκαλί).';raf=requestAnimationFrame(loop)};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Stop the tone';$('#test').classList.add('on');$('#msg').textContent='The test tone is playing; move the slider and watch the needle. If you hear nothing on iPhone, flip the silent switch on the side (so the orange is not showing).';raf=requestAnimationFrame(loop)};
 $('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
 let lastT=0;const BUF=new Float32Array(4096);
-function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<50)return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Ακούω… παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.'}else if(stream){$('#hz').textContent='Ακούω ήχο αλλά όχι καθαρή νότα· κράτα μια σταθερή νότα, π.χ. «ααα».'}}
+function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<50)return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Listening… play louder or closer to the microphone.'}else if(stream){$('#hz').textContent='I hear sound but not a clear note; hold a steady note, e.g. “aaah”.'}}
 /* targets */
 const curInst=()=>INST[S.inst],curVar=()=>{const v=curInst()[1][S.vr]||curInst()[1][0];if(S.inst===INST.length-1&&S.custom){try{const ns=S.custom.trim().split(/\s+/);ns.forEach(pm);return [v[0],ns,Math.min(v[2],ns.length-1),v[3]]}catch(e){}}return v};
 function targets(){const v=curVar(),mids=v[1].map(pm),ri=S.ref!=null&&S.ref<mids.length?S.ref:v[2],rf=mf(mids[ri]);return mids.map((m,i)=>({m,et:mf(m),py:rf*ratio('py',m-mids[ri]),ju:rf*ratio('ju',m-mids[ri]),ref:i===ri}))}
@@ -288,10 +288,10 @@ document.querySelectorAll('#deg div').forEach(d=>d.classList.toggle('hit',+d.dat
 else if(isPiano()){const m=S.lock?S.key:Math.round(69+12*Math.log2(f/S.a4)),t=pTarget(m),c=cents(f,t);if(!S.lock&&m!==S.key&&m>=21&&m<=108){S.key=m;drawPiano()}res={name:nm(m),oct:oct(m),et:cents(f,mf(m)),py:cents(f,mf(m)*Math.pow(2,pOff(m)/1200)),ju:c,sel:'ju'}}
 else{const T=targets();let best=0,bd=1e9;T.forEach((t,i)=>{const d=Math.abs(cents(f,t.et));if(d<bd){bd=d;best=i}});const k=S.sel!=null&&S.sel<T.length?S.sel:best,t=T[k];
 document.querySelectorAll('.str').forEach((e,i)=>e.classList.toggle('on',i===k));res={name:nm(t.m),oct:Math.floor(t.m/12)-1,et:cents(f,t.et),py:cents(f,t.py),ju:cents(f,t.ju),sel:S.sys}}
-const lb=document.querySelectorAll('#read span');if(isPiano()&&v!=='chroma'){lb[0].textContent='Από ισοσυγκερ.';lb[1].textContent='Από το κούρδισμα';lb[2].textContent='Στόχος'+(S.stretch?' (με τέντωμα)':'')}else{lb[0].textContent='Συγκερασμένο';lb[1].textContent='Πυθαγόρειο';lb[2].textContent='Φυσικό (καθαρό)'}
+const lb=document.querySelectorAll('#read span');if(isPiano()&&v!=='chroma'){lb[0].textContent='From equal temp.';lb[1].textContent='From the tuning';lb[2].textContent='Target'+(S.stretch?' (with stretch)':'')}else{lb[0].textContent='Equal-tempered';lb[1].textContent='Pythagorean';lb[2].textContent='Just (pure)'}
 $('#noteName').firstChild.textContent=res.name;$('#noteOct').textContent=res.oct;$('#cEt').textContent=fmt(res.et);$('#cPy').textContent=fmt(res.py);$('#cJu').textContent=fmt(res.ju);
 const c=res[res.sel];needle(c);document.querySelectorAll('#read div').forEach(d=>d.classList.toggle('sel',d.dataset.sys===res.sel));
-$('#hz').textContent=`${f.toFixed(2)} Hz · ${Math.abs(c)<3?'✅ Κουρδισμένο':c<0?'⬆️ Σφίξε λίγο (χαμηλά)':'⬇️ Χαλάρωσε λίγο (ψηλά)'}`}
+$('#hz').textContent=`${f.toFixed(2)} Hz · ${Math.abs(c)<3?'✅ In tune':c<0?'⬆️ Tighten a little (flat)':'⬇️ Loosen a little (sharp)'}`}
 
 /* ===== piano: temperaments, stretch, beats ===== */
 const PC=1200*Math.log2(Math.pow(1.5,12)/128),SC=1200*Math.log2(81/80),P5=1200*Math.log2(1.5);
@@ -315,12 +315,12 @@ function drawPiano(){const box=$('#piano');if(!isPiano()){box.innerHTML='';retur
 S.key=S.key||69;const m=S.key,o=tempOff(S.vr),rel=i=>o[i]-o[9];
 const beat=(f1,f2,p,q)=>q*f2-p*f1;/* coinciding partial difference */
 let beats='';for(let k=53;k<=65;k++){const f=pTarget(k);const b5=beat(f,pTarget(k+7),3,2),b4=beat(f,pTarget(k+5),4,3),b3=beat(f,pTarget(k+4),5,4);beats+=`<tr><td>${nm(k)}${oct(k)}</td><td class="n">${b5.toFixed(2)}</td><td class="n">${b4.toFixed(2)}</td><td class="n">${b3.toFixed(2)}</td></tr>`}
-box.innerHTML=`<div class="pkey"><button id="kPrev" aria-label="Προηγούμενο πλήκτρο">◀</button><div><span class="sm">Πλήκτρο</span><b>${nm(m)}<span class="sm">${oct(m)}</span> <span class="sm">(${PN(m)})</span></b><span class="pt">${pTarget(m).toFixed(3)} Hz</span><span class="sm">${fmt(pOff(m))} κούρδισμα ${S.stretch?'· '+fmt(stretchC(m))+' τέντωμα':''} από το συγκερασμένο (${mf(m).toFixed(3)} Hz)</span></div><button id="kNext" aria-label="Επόμενο πλήκτρο">▶</button></div>
-<div class="row" style="margin-top:8px"><label style="flex:0 1 110px">Νότα<select id="kN">${NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label style="flex:0 1 110px">Οκτάβα<select id="kO">${[0,1,2,3,4,5,6,7,8].map(o=>`<option>${o}</option>`).join('')}</select></label><button id="kTone" style="align-self:end">🔊 Τόνος</button><button id="kStr" class="${S.stretch?'on':''}" style="align-self:end">↔ Τέντωμα: ${S.stretch?'ΝΑΙ':'ΟΧΙ'}</button></div>
-<div class="hint">${['<b>Ισοσυγκερασμός:</b> όλα τα ημιτόνια ίσα (2^(1/12)). Το κανονικό σύγχρονο κούρδισμα.','<b>Πυθαγόρειο:</b> 11 καθαρές πέμπτες· η Σολ♯–Μι♭ μαζεύει όλο το κόμμα (−23,5 cents, «λύκος»).','<b>Μεσότονο ¼ κόμματος</b> (16ος–17ος αι.): καθαρές μεγάλες τρίτες 5:4 στους κοντινούς τόνους· οι πέμπτες στενεύουν 5,4 cents· λύκος Σολ♯–Μι♭.','<b>Werckmeister III:</b> οι πέμπτες Ντο–Σολ–Ρε–Λα και Σι–Φα♯ στενεύουν ¼ πυθαγόρειου κόμματος, οι άλλες καθαρές. Όλοι οι τόνοι παίζονται, ο καθένας με δικό του χρώμα.','<b>Kirnberger III:</b> Ντο–Σολ–Ρε–Λα–Μι στενεύουν ¼ συντονικού κόμματος (καθαρή τρίτη Ντο–Μι), Φα♯–Ντο♯ κατά ένα σχίσμα, οι άλλες καθαρές.','<b>Vallotti:</b> έξι πέμπτες (Φα έως Σι) στενεύουν 1/6 πυθαγόρειου κόμματος, οι άλλες έξι καθαρές. Δημοφιλές σε μπαρόκ ορχήστρες.','<b>Φυσικό σε Ντο:</b> καθαρές τρίτες και πέμπτες στον Ντο ματζόρε· οι μακρινοί τόνοι ακούγονται πολύ ξεκούρδιστοι.'][S.vr]} Όλα κανονικοποιούνται ώστε το Λα να μένει στα ${S.a4} Hz.${S.stretch?'<br><b>Τέντωμα:</b> οι χορδές του πιάνου έχουν ακαμψία, οπότε οι αρμονικές τους είναι λίγο ψηλότερες από τα ακέραια πολλαπλάσια (inharmonicity). Οι κουρδιστές «τεντώνουν» τις οκτάβες: μπάσα χαμηλότερα, πρίμα ψηλότερα. Εδώ χρησιμοποιείται μια μέση καμπύλη (περίπου −30 cents στο A0, +30 στο C8)· κάθε πιάνο θέλει τη δική του.':''}</div>
-<h3 style="font-size:18px;margin:14px 0 4px">Αποκλίσεις από το συγκερασμένο (cents)</h3><div class="offs">${NN.map((n,i)=>{const v=rel(i);return `<div><b>${n}</b><i style="height:${Math.min(28,Math.abs(v))*1.6}px;background:${v>=0?'var(--ju)':'var(--red)'}"></i><span>${fmt(v)}</span></div>`}).join('')}</div>
-<h3 style="font-size:18px;margin:14px 0 4px">Παλμοί για κούρδισμα με το αυτί (F3–F4)</h3><p class="sm" style="margin:0">Παλμοί ανά δευτερόλεπτο ανάμεσα στις αρμονικές που συμπίπτουν (+ = φαρδύ, − = στενό διάστημα)· με ${S.stretch?'':'χωρίς '}τέντωμα.</p>
-<div class="scroll"><table><thead><tr><th>Από</th><th>5η (3:2)</th><th>4η (4:3)</th><th>Μ3 (5:4)</th></tr></thead><tbody>${beats}</tbody></table></div>`;
+box.innerHTML=`<div class="pkey"><button id="kPrev" aria-label="Previous key">◀</button><div><span class="sm">Key</span><b>${nm(m)}<span class="sm">${oct(m)}</span></b><span class="pt">${pTarget(m).toFixed(3)} Hz</span><span class="sm">${fmt(pOff(m))} tuning ${S.stretch?'· '+fmt(stretchC(m))+' stretch':''} from equal temperament (${mf(m).toFixed(3)} Hz)</span></div><button id="kNext" aria-label="Next key">▶</button></div>
+<div class="row" style="margin-top:8px"><label style="flex:0 1 110px">Note<select id="kN">${NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label style="flex:0 1 110px">Octave<select id="kO">${[0,1,2,3,4,5,6,7,8].map(o=>`<option>${o}</option>`).join('')}</select></label><button id="kTone" style="align-self:end">🔊 Tone</button><button id="kStr" class="${S.stretch?'on':''}" style="align-self:end">↔ Stretch: ${S.stretch?'ON':'OFF'}</button></div>
+<div class="hint">${['<b>Equal temperament:</b> all semitones equal (2^(1/12)). The standard modern tuning.','<b>Pythagorean:</b> 11 pure fifths; G♯–E♭ absorbs the whole comma (−23.5 cents, the “wolf”).','<b>¼-comma meantone</b> (16th–17th c.): pure 5:4 major thirds in the nearby keys; the fifths are narrowed by 5.4 cents; wolf G♯–E♭.','<b>Werckmeister III:</b> the fifths C–G–D–A and B–F♯ are narrowed by ¼ of the Pythagorean comma, the others are pure. Every key is playable, each with its own colour.','<b>Kirnberger III:</b> C–G–D–A–E are narrowed by ¼ of the syntonic comma (pure third C–E), F♯–C♯ by a schisma, the others are pure.','<b>Vallotti:</b> six fifths (F to B) are narrowed by 1/6 of the Pythagorean comma, the other six are pure. Popular with baroque ensembles.','<b>Just in C:</b> pure thirds and fifths in C major; distant keys sound badly out of tune.'][S.vr]} Everything is normalised so that A stays at ${S.a4} Hz.${S.stretch?'<br><b>Stretch:</b> piano strings are stiff, so their harmonics are slightly higher than exact whole-number multiples (inharmonicity). Tuners “stretch” the octaves: bass lower, treble higher. An average curve is used here (about −30 cents at A0, +30 at C8); every piano needs its own.':''}</div>
+<h3 style="font-size:18px;margin:14px 0 4px">Deviations from equal temperament (cents)</h3><div class="offs">${NN.map((n,i)=>{const v=rel(i);return `<div><b>${n}</b><i style="height:${Math.min(28,Math.abs(v))*1.6}px;background:${v>=0?'var(--ju)':'var(--red)'}"></i><span>${fmt(v)}</span></div>`}).join('')}</div>
+<h3 style="font-size:18px;margin:14px 0 4px">Beats for tuning by ear (F3–F4)</h3><p class="sm" style="margin:0">Beats per second between coinciding harmonics (+ = wide, − = narrow interval); ${S.stretch?'with':'without'} stretch.</p>
+<div class="scroll"><table><thead><tr><th>From</th><th>5th (3:2)</th><th>4th (4:3)</th><th>M3 (5:4)</th></tr></thead><tbody>${beats}</tbody></table></div>`;
 $('#kN').value=((m%12)+12)%12;$('#kO').value=oct(m);
 const setK=k=>{S.key=Math.max(21,Math.min(108,k));save();if(stopRef){stopRef();stopRef=null}drawPiano()};
 $('#kPrev').onclick=()=>setK(m-1);$('#kNext').onclick=()=>setK(m+1);$('#kN').onchange=$('#kO').onchange=()=>setK(12*(+$('#kO').value+1)+(+$('#kN').value));
@@ -334,8 +334,8 @@ function drawTune(){$('#inst').value=S.inst;const I=curInst();$('#var').innerHTM
 document.querySelectorAll('#sys button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.sys));
 if(isPiano()){$('#strings').innerHTML='';$('#sys').style.display='none';$('#hint').style.display='none';drawPiano();return}$('#sys').style.display='';$('#hint').style.display='';$('#piano').innerHTML='';
 const T=targets(),v=curVar();
-$('#strings').innerHTML=(S.inst===INST.length-1?`<label class="sm" style="display:grid;gap:4px">Νότες χορδών (χαμηλή → ψηλή)<input id="cust" value="${(S.custom||'D3 A3 D4').replace(/"/g,'')}" style="background:var(--pan2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;font-size:16px"></label>`:'')+T.map((t,i)=>{const tf=t[S.sys];return `<div class="str ${S.sel===i?'on':''} ${t.ref?'ref':''}" data-i="${i}" role="button" tabindex="0"><span class="nm">${nm(t.m)}<span class="sm">${Math.floor(t.m/12)-1}</span></span><span class="fq">Στόχος: <b>${tf.toFixed(2)} Hz</b><br>${S.sys==='et'?'':`διαφορά από πιάνο: ${fmt(cents(tf,t.et))}`}${t.ref?' · χορδή αναφοράς':''}</span><button class="tone" data-t="${i}" aria-label="Τόνος αναφοράς">🔊</button></div>`}).join('');
-$('#hint').innerHTML=`${S.sys==='et'?'<b>Συγκερασμένο:</b> κάθε χορδή κουρδίζεται στη συχνότητα του πιάνου. Καλό για όργανα με τάστα και για παίξιμο με πιάνο ή πλήκτρα.':`<b>${S.sys==='py'?'Πυθαγόρειο':'Φυσικό'}:</b> κούρδισε πρώτα τη χορδή αναφοράς (★)· οι άλλες κουρδίζονται σε καθαρά διαστήματα από αυτήν. Για να αλλάξεις χορδή αναφοράς, πάτα παρατεταμένα πάνω της.`} ${v[3]?'<br>'+v[3]:''}<br><span class="sm">Πάτα μια χορδή για να την «κλειδώσεις» στη βελόνα· πάτα ξανά για αυτόματη αναγνώριση.</span>`;
+$('#strings').innerHTML=(S.inst===INST.length-1?`<label class="sm" style="display:grid;gap:4px">String notes (low → high)<input id="cust" value="${(S.custom||'D3 A3 D4').replace(/"/g,'')}" style="background:var(--pan2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;font-size:16px"></label>`:'')+T.map((t,i)=>{const tf=t[S.sys];return `<div class="str ${S.sel===i?'on':''} ${t.ref?'ref':''}" data-i="${i}" role="button" tabindex="0"><span class="nm">${nm(t.m)}<span class="sm">${Math.floor(t.m/12)-1}</span></span><span class="fq">Target: <b>${tf.toFixed(2)} Hz</b><br>${S.sys==='et'?'':`difference from piano: ${fmt(cents(tf,t.et))}`}${t.ref?' · reference string':''}</span><button class="tone" data-t="${i}" aria-label="Reference tone">🔊</button></div>`}).join('');
+$('#hint').innerHTML=`${S.sys==='et'?'<b>Equal-tempered:</b> each string is tuned to the piano frequency. Good for fretted instruments and for playing with piano or keyboards.':`<b>${S.sys==='py'?'Pythagorean':'Just'}:</b> tune the reference string (★) first; the others are tuned in pure intervals from it. To change the reference string, press and hold it.`} ${v[3]?'<br>'+v[3]:''}<br><span class="sm">Tap a string to “lock” it to the needle; tap again for automatic detection.</span>`;
 document.querySelectorAll('.str').forEach(e=>{let tm;e.onclick=ev=>{if(ev.target.closest('.tone'))return;const i=+e.dataset.i;S.sel=S.sel===i?null:i;save();drawTune()};e.onpointerdown=()=>{tm=setTimeout(()=>{S.ref=+e.dataset.i;save();drawTune()},650)};e.onpointerup=e.onpointerleave=()=>clearTimeout(tm)});
 document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');if(stopRef){stopRef();stopRef=null}document.querySelectorAll('.tone').forEach(x=>x.classList.remove('on'));if(was)return;stopRef=tone(T[+b.dataset.t][S.sys]);b.classList.add('on')});
 const c=$('#cust');if(c)c.onchange=()=>{try{c.value.trim().split(/\s+/).forEach(pm);S.custom=c.value.trim();S.ref=null;save();drawTune()}catch(e){c.style.borderColor='var(--red)'}}}
@@ -346,23 +346,23 @@ $('#sys').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sys=b.dataset
 /* chroma tab */
 function drawChroma(){$('#tonic').innerHTML=NN.map((n,i)=>`<button data-t="${i}" class="${i===S.tonic?'on':''}">${n}</button>`).join('');
 document.querySelectorAll('#sys2 button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.sys2));
-const DN=['1 τονική','♭2','2','♭3 μικρή 3η','3 μεγάλη 3η','4 τετάρτη','♯4','5 πέμπτη','♭6','6','♭7','7'];
-$('#deg').innerHTML=DN.map((d,i)=>`<div data-i="${i}"><b>${NN[(S.tonic+i)%12]}</b>${d}<br><span style="color:var(--py)">Π ${fmt(cents(ratio('py',i),ratio('et',i)))}</span> · <span style="color:var(--ju)">Φ ${fmt(cents(ratio('ju',i),ratio('et',i)))}</span></div>`).join('');
+const DN=['1 tonic','♭2','2','♭3 minor 3rd','3 major 3rd','4 fourth','♯4','5 fifth','♭6','6','♭7','7'];
+$('#deg').innerHTML=DN.map((d,i)=>`<div data-i="${i}"><b>${NN[(S.tonic+i)%12]}</b>${d}<br><span style="color:var(--py)">P ${fmt(cents(ratio('py',i),ratio('et',i)))}</span> · <span style="color:var(--ju)">J ${fmt(cents(ratio('ju',i),ratio('et',i)))}</span></div>`).join('');
 document.querySelectorAll('#tonic button').forEach(b=>b.onclick=()=>{S.tonic=+b.dataset.t;save();drawChroma()})}
 $('#sys2').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sys2=b.dataset.s;save();drawChroma()}};
 /* learn tab */
-const IVS=[[7,'Καθαρή 5η'],[5,'Καθαρή 4η'],[4,'Μεγάλη 3η'],[3,'Μικρή 3η'],[9,'Μεγάλη 6η'],[2,'Μεγάλος τόνος'],[10,'Μικρή 7η'],[12,'Οκτάβα']];
+const IVS=[[7,'Perfect 5th'],[5,'Perfect 4th'],[4,'Major 3rd'],[3,'Minor 3rd'],[9,'Major 6th'],[2,'Major tone'],[10,'Minor 7th'],[12,'Octave']];
 let stopL=[];
 function drawLearn(){$('#lBase').innerHTML=[57,60,62,64,67,69].map(m=>`<option value="${m}">${nm(m)}${Math.floor(m/12)-1} (${mf(m).toFixed(1)} Hz)</option>`).join('');$('#lBase').value=S.lb>12?S.lb:57;if(!$('#lBase').value)$('#lBase').value=57;
 $('#ivs').innerHTML=IVS.map(([n,t])=>`<button data-iv="${n}" class="${n===S.iv?'on':''}">${t}</button>`).join('');
 const n=S.iv,vals={et:1200*Math.log2(ratio('et',n)),py:1200*Math.log2(ratio('py',n)),ju:1200*Math.log2(ratio('ju',n))};
-const lab={et:'Συγκερασμένο',py:'Πυθαγόρειο',ju:'Φυσικό'},col={et:'var(--et)',py:'var(--py)',ju:'var(--ju)'};
-$('#bars').innerHTML=`<p class="sm" style="margin:0">Απόκλιση από το συγκερασμένο (κέντρο), κλίμακα ±25 cents</p>`+['et','py','ju'].map(k=>{const d=vals[k]-vals.et;return `<div class="bar"><span style="color:${col[k]}">${lab[k]}</span><div class="tr"><span class="z"></span><i style="left:calc(${50+Math.max(-25,Math.min(25,d))*2}% - 3px);background:${col[k]}"></i></div><span>${vals[k].toFixed(1)}¢ <span class="sm">(${fmt(d)})</span></span></div>`}).join('');
+const lab={et:'Equal-tempered',py:'Pythagorean',ju:'Just'},col={et:'var(--et)',py:'var(--py)',ju:'var(--ju)'};
+$('#bars').innerHTML=`<p class="sm" style="margin:0">Deviation from equal temperament (centre), scale ±25 cents</p>`+['et','py','ju'].map(k=>{const d=vals[k]-vals.et;return `<div class="bar"><span style="color:${col[k]}">${lab[k]}</span><div class="tr"><span class="z"></span><i style="left:calc(${50+Math.max(-25,Math.min(25,d))*2}% - 3px);background:${col[k]}"></i></div><span>${vals[k].toFixed(1)}¢ <span class="sm">(${fmt(d)})</span></span></div>`}).join('');
 const fb=mf(+$('#lBase').value),R={et:ratio('et',n),py:ratio('py',n),ju:ratio('ju',n)},rat={et:'2^('+n+'/12)',py:{7:'3:2',5:'4:3',4:'81:64',3:'32:27',9:'27:16',2:'9:8',10:'16:9',12:'2:1'}[n],ju:{7:'3:2',5:'4:3',4:'5:4',3:'6:5',9:'5:3',2:'9:8',10:'9:5',12:'2:1'}[n]};
 /* beats: nearest coinciding partials p*f1 ≈ q*f2 using the just ratio p/q */
 const jr={7:[3,2],5:[4,3],4:[5,4],3:[6,5],9:[5,3],2:[9,8],10:[9,5],12:[2,1]}[n];
 const beat=k=>Math.abs(jr[0]*fb-jr[1]*fb*R[k]);
-$('#beat').innerHTML=['et','py','ju'].map(k=>`<span style="color:${col[k]}">${lab[k]}</span>: λόγος ${rat[k]}, ${fb.toFixed(1)} + ${(fb*R[k]).toFixed(2)} Hz → <b>${beat(k)<.05?'χωρίς παλμούς':beat(k).toFixed(2)+' παλμοί/δευτ.'}</b>`).join('<br>');
+$('#beat').innerHTML=['et','py','ju'].map(k=>`<span style="color:${col[k]}">${lab[k]}</span>: ratio ${rat[k]}, ${fb.toFixed(1)} + ${(fb*R[k]).toFixed(2)} Hz → <b>${beat(k)<.05?'no beats':beat(k).toFixed(2)+' beats/sec'}</b>`).join('<br>');
 document.querySelectorAll('#ivs button').forEach(b=>b.onclick=()=>{S.iv=+b.dataset.iv;save();stopPl();drawLearn()});
 const T=$('#ctab tbody');T.innerHTML=IVS.map(([n,t])=>`<tr><td>${t}</td><td class="n">${(100*n).toFixed(0)}</td><td class="n">${(1200*Math.log2(ratio('py',n))).toFixed(1)}</td><td class="n">${(1200*Math.log2(ratio('ju',n))).toFixed(1)}</td></tr>`).join('')}
 function stopPl(){stopL.forEach(s=>s());stopL=[];document.querySelectorAll('#plays button').forEach(b=>b.classList.remove('on'))}
@@ -374,12 +374,12 @@ function drawSci(){
 const hb=$('#hBase');if(!hb.options.length){hb.innerHTML=[33,36,38,40,45,48].map(m=>`<option value="${m}">${nm(m)}${oct(m)} (${mf(m).toFixed(2)} Hz)</option>`).join('');hb.value=S.hb||45}
 const b=+hb.value,fb=mf(b);$('#htab tbody').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12,16].map(k=>{const f=fb*k,m=Math.round(b+12*Math.log2(k)),pf=mf(m),d=cents(f,pf);return `<tr><td>${k}×</td><td class="n">${f.toFixed(2)}</td><td>${nm(m)}${oct(m)}</td><td class="n">${pf.toFixed(2)}</td><td class="n" style="color:${Math.abs(d)<3?'var(--ju)':Math.abs(d)<15?'var(--py)':'var(--red)'}">${fmt(d)}</td></tr>`}).join('');
 /* circle of fifths from C */
-const c0=mf(48);let f=c0,rows='';const names=['Ντο','Σολ','Ρε','Λα','Μι','Σι','Φα♯','Ντο♯','Σολ♯','Ρε♯','Λα♯','Μι♯','Σι♯'];
+const c0=mf(48);let f=c0,rows='';const names=['C','G','D','A','E','B','F♯','C♯','G♯','D♯','A♯','E♯','B♯'];
 for(let i=0;i<=12;i++){const m=48+7*i,pf=mf(m);rows+=`<tr><td>${i}</td><td>${names[i]}${oct(m)}</td><td class="n">${f.toFixed(2)}</td><td class="n">${pf.toFixed(2)}</td><td class="n" style="color:${i===12?'var(--red)':'var(--py)'}">${fmt(cents(f,pf))}</td></tr>`;f*=1.5}
-$('#circ tbody').innerHTML=rows+`<tr><td colspan="5" class="sm">Μετά από 12 πέμπτες: ${(c0*Math.pow(1.5,12)).toFixed(2)} Hz αντί για ${(c0*128).toFixed(2)} Hz → πυθαγόρειο κόμμα ${(1200*Math.log2(Math.pow(1.5,12)/128)).toFixed(2)} cents</td></tr>`;
+$('#circ tbody').innerHTML=rows+`<tr><td colspan="5" class="sm">After 12 fifths: ${(c0*Math.pow(1.5,12)).toFixed(2)} Hz instead of ${(c0*128).toFixed(2)} Hz → Pythagorean comma ${(1200*Math.log2(Math.pow(1.5,12)/128)).toFixed(2)} cents</td></tr>`;
 /* lyra vs piano */
-const A=mf(69),Ly=[['Λα (αναφορά)',A,69],['Μι',A*3/4,64],['Σι',A*9/16,59]];
-$('#lyt tbody').innerHTML=Ly.map(([n,f,m])=>{const p=mf(m),d=f-p;return `<tr><td>${n}</td><td class="n">${f.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${(d>=0?'+':'')+d.toFixed(2)}</td><td class="n">${fmt(cents(f,p))}</td><td class="n">${Math.abs(d)<.005?'0':Math.abs(d).toFixed(2)}</td></tr>`}).join('')+(()=>{const tf=A*5/4,p=mf(73),d=tf-p;return `<tr><td>Ντο♯ (καθαρή 3η πάνω από Λα)</td><td class="n">${tf.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${d.toFixed(2)}</td><td class="n" style="color:var(--red)">${fmt(cents(tf,p))}</td><td class="n">${Math.abs(d).toFixed(2)}</td></tr>`})();
+const A=mf(69),Ly=[['A (reference)',A,69],['E',A*3/4,64],['B',A*9/16,59]];
+$('#lyt tbody').innerHTML=Ly.map(([n,f,m])=>{const p=mf(m),d=f-p;return `<tr><td>${n}</td><td class="n">${f.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${(d>=0?'+':'')+d.toFixed(2)}</td><td class="n">${fmt(cents(f,p))}</td><td class="n">${Math.abs(d)<.005?'0':Math.abs(d).toFixed(2)}</td></tr>`}).join('')+(()=>{const tf=A*5/4,p=mf(73),d=tf-p;return `<tr><td>C♯ (pure 3rd above A)</td><td class="n">${tf.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${d.toFixed(2)}</td><td class="n" style="color:var(--red)">${fmt(cents(tf,p))}</td><td class="n">${Math.abs(d).toFixed(2)}</td></tr>`})();
 /* scale table */
 const tt=$('#tTon');if(!tt.options.length){tt.innerHTML=NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');tt.value=S.tt!=null?S.tt:2}
 const t0=60+(+tt.value),DN=['1','♭2','2','♭3','3','4','♯4','5','♭6','6','♭7','7','8'];

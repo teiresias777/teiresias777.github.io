@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- Music: the three tuners are now in English.
 - Music: added Guitar Tuner and Piano Tuner.
 - New category Music with Πυθαγόρας · Tuner.
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
@@ -39,11 +40,17 @@
 
 ## Guitar Tuner
 
+### 1.02 — build 20261212.0600 (12 Dec 2026)
+- Opens in English by default; Greek remains available with the ΕΛ button. Help page in English first, then Greek.
+
 ### 1.01 — build 20261212.0530 (12 Dec 2026)
 - First version: 6-string guitar (Standard, Drop D, half and whole step down, Drop C, DADGAD, Open G/D/E/C), 7-string guitar, 4- and 5-string bass, ukulele (standard, low G, baritone).
 - Automatic string detection, big needle, tighten/loosen hints, headstock with ticks per string, tap to lock a string, reference tone, A4 430–445 Hz, English and Greek.
 
 ## Piano Tuner
+
+### 1.02 — build 20261212.0600 (12 Dec 2026)
+- Translated to English (interface, temperament descriptions, report, help); English note names.
 
 ### 1.01 — build 20261212.0545 (12 Dec 2026)
 - First version: 88-key map coloured by result, keys selectable on the keyboard or step by step, auto-advance.
@@ -53,9 +60,12 @@
 - ±10 / ±50 cent scale, tolerance ±0.5 / ±1 / ±2 cents.
 - Beat-rate table (5th, 4th, M3, m3, M6, M10, M17) for F3–F4; offsets table; chord playback per temperament; session report to copy.
 
-## Πυθαγόρας · Tuner
+## Pythagoras · Tuner
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.05 — build 20261212.0600 (12 Dec 2026)
+- Translated to English: interface, the five science sections, temperament descriptions and help; English note names (C, D, E…).
 
 ### 1.04 — build 20261212.0510 (12 Dec 2026)
 - The test tone is now audible (low volume), with a hint about the iPhone silent switch.

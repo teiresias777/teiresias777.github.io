@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Κουρδιστήρι πιάνου</title>
-<meta name="claude:search" content="Εξειδικευμένο κουρδιστήρι πιάνου για κουρδιστές, με μικρόφωνο, πληκτρολόγιο 88 πλήκτρων που χρωματίζεται, ιστορικά κουρδίσματα (Werckmeister, Kirnberger, Vallotti, μεσότονο), ρυθμιζόμενο τέντωμα, μέτρηση σε 2η ή 4η αρμονική, λεπτή κλίμακα ±10 cents, πίνακες παλμών και ήχο συγχορδιών. Piano tuning app, ETD, electronic tuning device.">
+<title>Piano Tuner</title>
+<meta name="claude:search" content="Specialised piano tuner for professional tuners: microphone input, colour-coded 88-key keyboard, historical temperaments (Werckmeister, Kirnberger, Vallotti, meantone), adjustable stretch, measurement on the 2nd or 4th partial, fine ±10 cent scale, beat-rate tables and chord playback. Piano tuning app, ETD, electronic tuning device.">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -40,9 +40,9 @@ header h1{font-size:clamp(28px,6vw,40px)}header h1 span{color:var(--acc)}
 .kw.sel,.kbk.sel{box-shadow:inset 0 -8px 0 var(--acc)}
 .kw small{position:absolute;bottom:4px;left:0;right:0;font-size:9px;color:#555;text-align:center}
 </style>
-<header><h1>Κουρδιστήρι <span>πιάνου</span></h1><span class="sm">Για κουρδιστές · <a href="https://teiresias777.github.io/" style="color:var(--acc)">More free apps →</a></span></header>
-<div class="kb" id="kb" aria-label="Πληκτρολόγιο 88 πλήκτρων"><div class="in" id="kbi"></div></div>
-<p class="sm" style="margin:4px 0 0">Πάτα πλήκτρο για να το διαλέξεις · πράσινο = κουρδισμένο, πορτοκαλί = μετρήθηκε εκτός ορίου.</p>
+<header><h1>Piano <span>Tuner</span></h1><span class="sm">For piano tuners · <a href="https://teiresias777.github.io/" style="color:var(--acc)">More free apps →</a></span></header>
+<div class="kb" id="kb" aria-label="88-key keyboard"><div class="in" id="kbi"></div></div>
+<p class="sm" style="margin:4px 0 0">Tap a key to select it · green = in tune, orange = measured outside tolerance.</p>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
@@ -65,22 +65,22 @@ header h1{font-size:clamp(28px,6vw,40px)}header h1 span{color:var(--acc)}
 <div class="main">
 <section class="meter" id="meter" aria-live="polite">
   <svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="#2b2f3a" stroke-width="16" stroke-linecap="round"/><path id="zone" d="M142 20.3 A120 120 0 0 1 158 20.3" fill="none" stroke="#55d48f" stroke-width="16"/><g id="ticks"></g><g id="needleG" style="transition:transform .1s ease-out;transform-origin:150px 140px"><line x1="150" y1="140" x2="150" y2="28" stroke="#d9b86c" stroke-width="4" stroke-linecap="round"/></g><circle cx="150" cy="140" r="8" fill="#d9b86c"/><text x="24" y="134" fill="#a4a7b0" font-size="11" id="sL">−10</text><text x="256" y="134" fill="#a4a7b0" font-size="11" id="sR">+10</text></svg>
-  <div class="kname"><button id="kPrev" aria-label="Προηγούμενο πλήκτρο">◀</button><b id="kN">A4</b><button id="kNext" aria-label="Επόμενο πλήκτρο">▶</button></div>
+  <div class="kname"><button id="kPrev" aria-label="Previous key">◀</button><b id="kN">A4</b><button id="kNext" aria-label="Next key">▶</button></div>
   <div class="cents" id="cents">—</div>
   <div class="tg" id="tg"></div>
   <div class="tg" id="hz"></div>
   <div class="lvl" id="lvl"><i></i></div>
-  <div class="ctl"><button class="go" id="micBtn">🎤 Μικρόφωνο</button><button id="testBtn">🔊 Τόνος δοκιμής</button><button id="refBtn">🎵 Τόνος στόχου</button></div>
+  <div class="ctl"><button class="go" id="micBtn">🎤 Microphone</button><button id="testBtn">🔊 Test tone</button><button id="refBtn">🎵 Reference tone</button></div>
   <div class="msg" id="msg"></div>
-  <div class="test" id="test"><label class="sm" for="testF">Τόνος δοκιμής <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
+  <div class="test" id="test"><label class="sm" for="testF">Test tone <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
 </section>
 <section class="panel" style="margin-top:0">
-  <div class="row"><label>Κούρδισμα<select id="temp"></select></label><label style="flex:0 1 100px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
-  <div class="row" style="margin-top:8px"><label>Τέντωμα (stretch)<select id="str"><option value="0">Κανένα</option><option value="0.75">Πιάνο με ουρά (ελαφρύ)</option><option value="1">Όρθιο (μέτριο)</option><option value="1.35">Μικρό όρθιο / spinet (έντονο)</option><option value="c">Δικό μου…</option></select></label><label id="strCL" style="flex:0 1 110px;display:none">Ένταση %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
-  <p class="sm" style="margin:10px 0 4px">Μέτρηση στην αρμονική</p><div class="seg" id="part"><button data-p="0">Αυτόματα</button><button data-p="1">1η</button><button data-p="2">2η</button><button data-p="4">4η</button></div>
-  <p class="sm" style="margin:10px 0 4px">Κλίμακα βελόνας</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
-  <p class="sm" style="margin:10px 0 4px">Όριο «κουρδισμένο»</p><div class="seg" id="tol"><button data-t="0.5">±0,5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
-  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="adv"> Αυτόματη μετάβαση στο επόμενο πλήκτρο όταν κουρδιστεί</label>
+  <div class="row"><label>Temperament<select id="temp"></select></label><label style="flex:0 1 100px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
+  <div class="row" style="margin-top:8px"><label>Stretch<select id="str"><option value="0">None</option><option value="0.75">Grand (light)</option><option value="1">Upright (medium)</option><option value="1.35">Spinet / small upright (heavy)</option><option value="c">Custom…</option></select></label><label id="strCL" style="flex:0 1 110px;display:none">Amount %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
+  <p class="sm" style="margin:10px 0 4px">Measure on partial</p><div class="seg" id="part"><button data-p="0">Auto</button><button data-p="1">1st</button><button data-p="2">2nd</button><button data-p="4">4th</button></div>
+  <p class="sm" style="margin:10px 0 4px">Needle scale</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
+  <p class="sm" style="margin:10px 0 4px">“In tune” tolerance</p><div class="seg" id="tol"><button data-t="0.5">±0.5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px"><input type="checkbox" id="adv"> Auto-advance to the next key once in tune</label>
   <p class="sm" style="margin:8px 0 0" id="tdesc"></p>
 </section>
 </div>
@@ -91,21 +91,21 @@ header h1{font-size:clamp(28px,6vw,40px)}header h1 span{color:var(--acc)}
 .chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:8px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 0 40px}footer a{color:var(--acc)}
 </style>
-<nav class="tabs" id="tabs"><button data-v="beats" class="on">Παλμοί</button><button data-v="offs">Αποκλίσεις κουρδίσματος</button><button data-v="listen">Άκου συγχορδίες</button><button data-v="sess">Συνεδρία & αναφορά</button></nav>
-<section class="panel" id="v-beats"><h3 style="font-size:20px">Παλμοί στην οκτάβα κουρδίσματος F3–F4</h3><p class="sm" style="margin:4px 0 8px">Παλμοί/δευτ. των αρμονικών που συμπίπτουν, με το κούρδισμα και το τέντωμα που διάλεξες (+ φαρδύ, − στενό). Χρήσιμο για έλεγχο με το αυτί.</p><div class="scroll"><table id="bt"><thead><tr><th>Από</th><th>5η 3:2</th><th>4η 4:3</th><th>Μ3 5:4</th><th>μ3 6:5</th><th>Μ6 5:3</th><th>Μ10 5:2</th><th>Μ17 5:1</th></tr></thead><tbody></tbody></table></div></section>
-<section class="panel" id="v-offs" hidden><h3 style="font-size:20px">Αποκλίσεις από τον ισοσυγκερασμό</h3><p class="sm" style="margin:4px 0 8px">Cents ανά νότα, με το Λα στο 0. Ίδιες σε κάθε οκτάβα (χωρίς το τέντωμα).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Νότα</th><th>Cents</th><th>Hz στην 4η οκτάβα</th></tr></thead><tbody></tbody></table></div></section>
-<section class="panel" id="v-listen" hidden><h3 style="font-size:20px">Άκου το κούρδισμα</h3><p class="sm" style="margin:4px 0 0">Ίδιες συγχορδίες, στο κούρδισμα που διάλεξες. Άλλαξε κούρδισμα και άκου ξανά.</p><div class="chords" id="chords"></div></section>
-<section class="panel" id="v-sess" hidden><h3 style="font-size:20px">Συνεδρία κουρδίσματος</h3><p id="sum" style="margin:6px 0"></p><div class="row"><button id="copy">📋 Αντιγραφή αναφοράς</button><button id="reset">🗑️ Νέα συνεδρία</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Πλήκτρο</th><th>Στόχος Hz</th><th>Μετρήθηκε</th><th>Απόκλιση</th></tr></thead><tbody></tbody></table></div><p class="sm">Τα στοιχεία μένουν μόνο σε αυτή τη συσκευή.</p></section>
-<footer>Κουρδιστήρι πιάνου 1.01 · build 20261212.0545 · by Lambros Kazan<br><a href="help.html">Οδηγίες</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<nav class="tabs" id="tabs"><button data-v="beats" class="on">Beats</button><button data-v="offs">Offsets</button><button data-v="listen">Chords</button><button data-v="sess">Session &amp; report</button></nav>
+<section class="panel" id="v-beats"><h3 style="font-size:20px">Beat rates in the F3–F4 temperament octave</h3><p class="sm" style="margin:4px 0 8px">Beats per second of the coincident partials, with the selected temperament and stretch (+ wide, − narrow). Useful for aural checks.</p><div class="scroll"><table id="bt"><thead><tr><th>From</th><th>P5 3:2</th><th>P4 4:3</th><th>M3 5:4</th><th>m3 6:5</th><th>M6 5:3</th><th>M10 5:2</th><th>M17 5:1</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-offs" hidden><h3 style="font-size:20px">Offsets from equal temperament</h3><p class="sm" style="margin:4px 0 8px">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-listen" hidden><h3 style="font-size:20px">Hear the temperament</h3><p class="sm" style="margin:4px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
+<section class="panel" id="v-sess" hidden><h3 style="font-size:20px">Tuning session</h3><p id="sum" style="margin:6px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm">Data stays on this device only.</p></section>
+<footer>Piano Tuner 1.02 · build 20261212.0600 · by Lambros Kazan<br><a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 </div>
 <script>
 {
 const $=s=>document.querySelector(s);
-const NL=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],NG=['Ντο','Ντο♯','Ρε','Μι♭','Μι','Φα','Φα♯','Σολ','Λα♭','Λα','Σι♭','Σι'];
+const NL=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],NG=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const oct=m=>Math.floor(m/12)-1,PN=m=>NL[((m%12)+12)%12]+oct(m),isB=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
 const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
-const TN=['Ισοσυγκερασμός (σύγχρονο πιάνο)','Πυθαγόρειο (λύκος Σολ♯–Μι♭)','Μεσότονο ¼ κόμματος','Werckmeister III (1691)','Kirnberger III (1779)','Vallotti','Φυσικό σε Ντο'];
-const TD=['Όλα τα ημιτόνια ίσα, 2^(1/12). Το κανονικό σύγχρονο κούρδισμα.','11 καθαρές πέμπτες· η Σολ♯–Μι♭ μαζεύει όλο το κόμμα (λύκος).','Καθαρές μεγάλες τρίτες στους κοντινούς τόνους, πέμπτες −5,4 ¢, λύκος Σολ♯–Μι♭.','Ντο–Σολ–Ρε–Λα και Σι–Φα♯ στενεύουν ¼ πυθαγόρειου κόμματος, οι άλλες καθαρές.','Ντο–Σολ–Ρε–Λα–Μι στενεύουν ¼ συντονικού κόμματος, Φα♯–Ντο♯ ένα σχίσμα, οι άλλες καθαρές.','Έξι πέμπτες (Φα–Σι) στενεύουν 1/6 πυθαγόρειου κόμματος, έξι καθαρές.','Καθαρές τρίτες και πέμπτες στον Ντο ματζόρε· οι μακρινοί τόνοι ξεκούρδιστοι.'];
+const TN=['Equal temperament (modern piano)','Pythagorean (wolf G♯–E♭)','¼-comma meantone','Werckmeister III (1691)','Kirnberger III (1779)','Vallotti','Just intonation in C'];
+const TD=['All semitones equal, 2^(1/12). The standard modern temperament.','11 pure fifths; G♯–E♭ absorbs the whole comma (wolf).','Pure major thirds in the near keys, fifths −5.4 ¢, wolf G♯–E♭.','C–G–D–A and B–F♯ narrowed by ¼ Pythagorean comma, the others pure.','C–G–D–A–E narrowed by ¼ syntonic comma, F♯–C♯ by a schisma, the others pure.','Six fifths (F–B) narrowed by 1/6 Pythagorean comma, six pure.','Pure thirds and fifths in C major; remote keys out of tune.'];
 let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('piano-tuner',JSON.stringify(S))}catch(e){}};
 const mf=m=>S.a4*Math.pow(2,(m-69)/12);
@@ -141,13 +141,13 @@ const tmin=Math.floor(sr/MAXF);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.
 if(tau<0){let mi=1e9;for(let t=tmin;t<half-1;t++)if(d[t]<mi){mi=d[t];tau=t}if(mi>.45)return null}
 const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
 let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
-async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;bp=a.createBiquadFilter();bp.type='allpass';src.connect(bp);bp.connect(an);setBP();an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Σταμάτα';$('#msg').textContent='Ακούω… χτύπα το πλήκτρο που διάλεξες, σταθερά.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα. ':'')+'Το μικρόφωνο δεν επιτρέπεται εδώ. Άνοιξε τη σελίδα teiresias777.github.io/piano-tuner στον browser σου και δώσε άδεια, ή δοκίμασε τον «Τόνο δοκιμής».'}}
-function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Μικρόφωνο';$('#testBtn').textContent='🔊 Τόνος δοκιμής';$('#test').classList.remove('on')}
+async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;bp=a.createBiquadFilter();bp.type='allpass';src.connect(bp);bp.connect(an);setBP();an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Stop';$('#msg').textContent='Listening… strike the selected key firmly.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Microphone permission was not granted. On iPhone: Settings › Safari › Microphone › Allow, then reload the page. ':'')+'The microphone is not allowed here. Open teiresias777.github.io/piano-tuner in your browser and grant permission, or try the “Test tone”.'}}
+function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Microphone';$('#testBtn').textContent='🔊 Test tone';$('#test').classList.remove('on')}
 $('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
-$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Σταμάτα τον τόνο';$('#test').classList.add('on');$('#msg').textContent='Ακούγεται ο τόνος δοκιμής· κούνησε τη μπάρα και δες τη βελόνα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης στο πλάι (να μη φαίνεται το πορτοκαλί).';raf=requestAnimationFrame(loop)};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Stop tone';$('#test').classList.add('on');$('#msg').textContent='Test tone playing; move the slider and watch the needle. If you hear nothing on iPhone, flip the silent switch on the side (so the orange is not showing).';raf=requestAnimationFrame(loop)};
 $('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
 let lastT=0;const BUF=new Float32Array(4096);
-function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<(MINF<45?80:50))return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>MINF&&f<MAXF){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Ακούω… παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.'}else if(stream){$('#hz').textContent='Ακούω ήχο αλλά όχι καθαρή νότα· χτύπα ξανά το πλήκτρο.'}}
+function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<(MINF<45?80:50))return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>MINF&&f<MAXF){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Listening… play louder or closer to the microphone.'}else if(stream){$('#hz').textContent='Sound detected but no clear pitch; strike the key again.'}}
 
 /* keyboard */
 function drawKb(){const W=22,whites=[];let x=0;let h='';for(let m=21;m<=108;m++){if(!isB(m)){whites.push(m);const st=S.sess[m];h+=`<button class="kw ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x}px;width:${W}px" aria-label="${PN(m)}">${m%12===0?`<small>C${oct(m)}</small>`:''}</button>`;x+=W}}
@@ -156,25 +156,25 @@ $('#kbi').style.width=(whites.length*W)+'px';$('#kbi').innerHTML=h;$('#kbi').que
 const el=$('#kbi').querySelector('.sel');if(el){const kb=$('#kb');const L=el.offsetLeft-kb.clientWidth/2;kb.scrollLeft=Math.max(0,L)}}
 function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}drawTop();drawKb()}
 let good=0,stopRef=null;
-function drawTop(){const m=S.key,p=partOf(m);$('#kN').textContent=PN(m);$('#tg').innerHTML=`Στόχος <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · μέτρηση στην ${p}η αρμονική (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>${NG[((m%12)+12)%12]}${oct(m)} · κούρδισμα ${fmt(pOff(m))} · τέντωμα ${fmt(stretchC(m))}`;
+function drawTop(){const m=S.key,p=partOf(m);$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
 $('#sL').textContent='−'+S.scale;$('#sR').textContent='+'+S.scale;const z=Math.min(1,S.tol/S.scale)*81;const a=z*Math.PI/180;$('#zone').setAttribute('d',`M${150-Math.sin(a)*120} ${140-Math.cos(a)*120} A120 120 0 0 1 ${150+Math.sin(a)*120} ${140-Math.cos(a)*120}`)}
 const fmt=c=>(c>=0?'+':'')+c.toFixed(1)+'¢';
 function show(f){const m=S.key,p=partOf(m),t=pT(m)*p,c=1200*Math.log2(f/t);
 $('#needleG').style.transform=`rotate(${Math.max(-1,Math.min(1,c/S.scale))*81}deg)`;$('#cents').textContent=Math.abs(c)>100?'—':fmt(c);
-$('#hz').textContent=Math.abs(c)>60?`${f.toFixed(2)} Hz · ακούγεται ${PN(Math.round(69+12*Math.log2(f/p/S.a4)))}, όχι ${PN(m)}`:`${f.toFixed(2)} Hz${p>1?' ('+(f/p).toFixed(3)+' θεμελιώδης)':''}`;
+$('#hz').textContent=Math.abs(c)>60?`${f.toFixed(2)} Hz · hearing ${PN(Math.round(69+12*Math.log2(f/p/S.a4)))}, not ${PN(m)}`:`${f.toFixed(2)} Hz${p>1?' ('+(f/p).toFixed(3)+' fundamental)':''}`;
 if(Math.abs(c)<=60){S.sess[m]={c:+c.toFixed(2),f:+(f/p).toFixed(3),t:+pT(m).toFixed(3)};}
 if(Math.abs(c)<=S.tol){good++;$('#meter').classList.add('good');if(good===12){save();drawKb();if(S.adv&&m<108){setTimeout(()=>setKey(m+1),400)}}}else{good=0;$('#meter').classList.remove('good');if(Math.random()<.1){save();drawKb()}}}
 /* panels */
 function drawBeats(){const rows=[];const I=[[7,3,2],[5,4,3],[4,5,4],[3,6,5],[9,5,3],[16,5,2],[28,5,1]];for(let k=53;k<=65;k++){const f=pT(k);rows.push(`<tr><td>${PN(k)}</td>${I.map(([n,a,b])=>{const v=b*pT(k+n)-a*f;return `<td class="n" style="color:${Math.abs(v)<.3?'var(--ok)':v>0?'var(--ink)':'var(--blu)'}">${v.toFixed(2)}</td>`}).join('')}</tr>`)}$('#bt tbody').innerHTML=rows.join('')}
 function drawOffs(){const o=tempOff(S.temp),r=i=>o[i]-o[9];$('#offs').innerHTML=NL.map((n,i)=>{const v=r(i);return `<div><i style="height:${Math.min(30,Math.abs(v))*2}px;background:${v>=0?'var(--ok)':'var(--red)'}"></i><b>${n}</b><span>${v.toFixed(1)}</span></div>`}).join('');
-$('#ot tbody').innerHTML=NL.map((n,i)=>`<tr><td>${n} · ${NG[i]}</td><td class="n">${fmt(r(i))}</td><td class="n">${(mf(60+i)*Math.pow(2,r(i)/1200)).toFixed(3)}</td></tr>`).join('');$('#tdesc').textContent=TD[S.temp]+' Το Λα μένει στα '+S.a4+' Hz.'}
-const CH=[['Ντο ματζόρε',[60,64,67,72]],['Σολ ματζόρε',[55,59,62,67]],['Μι ματζόρε',[64,68,71,76]],['Σι ματζόρε',[59,63,66,71]],['Λα♭ ματζόρε (λύκος)',[56,60,63,68]],['Ρε♭ ματζόρε',[61,65,68,73]],['Φα♯ ματζόρε',[54,58,61,66]],['Χρωματική κλίμακα',null]];
+$('#ot tbody').innerHTML=NL.map((n,i)=>`<tr><td>${n}</td><td class="n">${fmt(r(i))}</td><td class="n">${(mf(60+i)*Math.pow(2,r(i)/1200)).toFixed(3)}</td></tr>`).join('');$('#tdesc').textContent=TD[S.temp]+' A stays at '+S.a4+' Hz.'}
+const CH=[['C major',[60,64,67,72]],['G major',[55,59,62,67]],['E major',[64,68,71,76]],['B major',[59,63,66,71]],['A♭ major (wolf)',[56,60,63,68]],['D♭ major',[61,65,68,73]],['F♯ major',[54,58,61,66]],['Chromatic scale',null]];
 function pianoNote(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=f*h*(1+.0004*h*h);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(g/(h*1.4),t0+.01);gg.gain.exponentialRampToValueAtTime(.0001,t0+dur/(1+i*.4));o.connect(gg).connect(a.destination);o.start(t0);o.stop(t0+dur)})}
 function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${c[0]}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
-function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Μετρήθηκαν <b>${K.length}</b> από 88 πλήκτρα · μέσα στο όριο ±${S.tol}¢: <b>${ok}</b>`;
+function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Measured <b>${K.length}</b> of 88 keys · within ±${S.tol}¢ tolerance: <b>${ok}</b>`;
 $('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
-$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Κουρδιστήρι πιάνου 1.01 · ${new Date().toLocaleString('el-GR')}\nΚούρδισμα: ${TN[S.temp]} · A4=${S.a4} Hz · τέντωμα: ${$('#str').selectedOptions[0].textContent}\n\nΠλήκτρο\tΣτόχος Hz\tΜετρήθηκε Hz\tΑπόκλιση ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Αντιγράφηκε',()=>$('#copy').textContent='Δεν επιτρέπεται εδώ')}catch(e){$('#copy').textContent='Δεν επιτρέπεται εδώ'}};
-$('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ Νέα συνεδρία';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Σίγουρα; Πάτα ξανά'}};
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.02 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
+$('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ New session';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Sure? Tap again'}};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
 /* settings */
 $('#temp').innerHTML=TN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
