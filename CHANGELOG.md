@@ -1,6 +1,7 @@
 # Changelog
 
 ## Home page
+- 2026-12-12 07:10 — My Pontus card: "Ages 6–12 — younger kids with a parent, grown-ups welcome", version tag fixed to v1.11.
 
 ### 12 Dec 2026
 - Photography 0→100 card: new icon, and it now says that the first 20 lessons are free.
