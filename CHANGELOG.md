@@ -40,6 +40,10 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.03 — build 20261212.0500 (12 Dec 2026)
+- Voice detection: more tolerant pitch detection for singing (breath and vibrato), with a fallback to the clearest period found.
+- Message when sound is heard but no steady note is found.
+
 ### 1.02 — build 20261212.0450 (12 Dec 2026)
 - Microphone fixed for iPhone/Safari: the audio graph is now connected to a silent output so the browser processes it, and the audio context is resumed explicitly.
 - Faster pitch detection (limited search range, about 20 analyses per second) for phones; lower input threshold for quiet instruments.
