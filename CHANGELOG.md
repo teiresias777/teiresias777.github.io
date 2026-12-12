@@ -3,6 +3,7 @@
 ## Home page
 
 ### 12 Dec 2026
+- Music: added Guitar Tuner and Piano Tuner.
 - New category Music with Πυθαγόρας · Tuner.
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
 - Ο Πόντος μου card: version 1.11.
@@ -35,6 +36,22 @@
 - New “Pro tools” section with Title Photo for Lightroom Classic (€19.99 on Gumroad).
 - Site icon for browser tabs, bookmarks and “Add to Home Screen” (iPhone and Android).
 
+
+## Guitar Tuner
+
+### 1.01 — build 20261212.0530 (12 Dec 2026)
+- First version: 6-string guitar (Standard, Drop D, half and whole step down, Drop C, DADGAD, Open G/D/E/C), 7-string guitar, 4- and 5-string bass, ukulele (standard, low G, baritone).
+- Automatic string detection, big needle, tighten/loosen hints, headstock with ticks per string, tap to lock a string, reference tone, A4 430–445 Hz, English and Greek.
+
+## Piano Tuner
+
+### 1.01 — build 20261212.0545 (12 Dec 2026)
+- First version: 88-key map coloured by result, keys selectable on the keyboard or step by step, auto-advance.
+- Seven temperaments (equal, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just in C) normalised to the chosen A4.
+- Stretch presets (grand, upright, spinet) or custom amount, based on an average Railsback-type curve.
+- Measurement on the 1st, 2nd or 4th partial through a narrow band-pass filter (automatic below A2).
+- ±10 / ±50 cent scale, tolerance ±0.5 / ±1 / ±2 cents.
+- Beat-rate table (5th, 4th, M3, m3, M6, M10, M17) for F3–F4; offsets table; chord playback per temperament; session report to copy.
 
 ## Πυθαγόρας · Tuner
 

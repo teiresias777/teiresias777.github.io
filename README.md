@@ -16,6 +16,8 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | Λογιστικός Βοηθός | 1.11 (build 20261210.1710) | Reference tool for accountants in Greece (Greek): AI answers from official sources via a Cloudflare Worker, a document library, calculators for payroll, severance, income tax, self-employed contributions and a detailed pension form, and a deadline calendar | [Open](https://teiresias777.github.io/logistis/) · [Help](https://teiresias777.github.io/logistis/help.html) |
 | Ο Πόντος μου | 1.11 (build 20261212.0400) | For children (Greek), ages 6–9 and 10–12: Pontic Greek words with pictures and sound; games (quiz, listen and find, memory, hangman, word search, drum with real Pontic rhythms, history quiz of 680 questions in 8 categories with medals and diploma, Argo adventure with bosses, two-player duel, “my dancer” costume unlocks, “my notebook” review, optional timer; answers page for parents and teachers, timeline); dances step by step with animated dancer and floor plan; twelve stories, also as comics; voyage of the Argo on a map; culture tab (costume dress-up, recipes, dances, ask-your-grandparents missions, playable lyra, customs calendar, proverbs and riddles); diploma; installable with offline use; printable worksheets for teachers | [Open](https://teiresias777.github.io/pontos-kids/) · [Help](https://teiresias777.github.io/pontos-kids/help.html) |
 | Πυθαγόρας · Tuner | 1.04 (build 20261212.0510) | Tuner and interval science (Greek): harmonics, pure vs equal-tempered intervals in Hz/cents with sound and beats, the Pythagorean comma, why lyra and piano differ; tunes 13 instruments in equal, Pythagorean or just intonation; piano in 7 temperaments (equal, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just) with optional stretch and beat-rate tables; microphone analysis on the device | [Open](https://teiresias777.github.io/tuner/) · [Help](https://teiresias777.github.io/tuner/help.html) |
+| Guitar Tuner · Κουρδιστήρι κιθάρας | 1.01 (build 20261212.0530) | Quick tuner (English and Greek) for 6- and 7-string guitar (10 tunings), 4- and 5-string bass and ukulele; automatic string detection, headstock view, reference tones, A4 430–445 | [Open](https://teiresias777.github.io/guitar/) · [Help](https://teiresias777.github.io/guitar/help.html) |
+| Piano Tuner · Κουρδιστήρι πιάνου | 1.01 (build 20261212.0545) | Piano tuning aid (Greek): 88-key map, 7 temperaments, adjustable stretch presets, measurement on the 1st/2nd/4th partial, ±10/±50 cent needle, tolerance and auto-advance, beat tables for F3–F4, chord playback, session report | [Open](https://teiresias777.github.io/piano-tuner/) · [Help](https://teiresias777.github.io/piano-tuner/help.html) |
 
 ## Structure
 
@@ -62,6 +64,12 @@ tuner/
   index.html          the app (Greek, single file)
   help.html           user guide (Greek and English)
   logo.svg            app icon
+guitar/
+  index.html          guitar tuner (English and Greek)
+  help.html, logo.svg
+piano-tuner/
+  index.html          piano tuner (Greek)
+  help.html, logo.svg
 CHANGELOG.md          release notes for every app
 ```
 

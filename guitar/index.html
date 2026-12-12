@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κουρδιστήρι κιθάρας</title>
+<meta name="claude:search" content="Δωρεάν κουρδιστήρι κιθάρας με μικρόφωνο, για κλασική, ακουστική και ηλεκτρική κιθάρα, μπάσο και ουκουλέλε. Αναγνωρίζει αυτόματα τη χορδή, δείχνει βελόνα και κεφαλή κιθάρας, έχει πολλά κουρδίσματα (Drop D, DADGAD, open) και τόνους αναφοράς. Ελληνικά και αγγλικά. Guitar tuner, bass tuner, ukulele tuner.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16110d;--pan:#231a14;--pan2:#2e231b;--ink:#f6efe7;--mut:#bba996;--acc:#ff8a3d;--ok:#4fd18b;--red:#ff5a4e;--line:#3b2e24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--pan2)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select{background:var(--pan2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;font-size:16px;width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.sm{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:16px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font:800 clamp(26px,7vw,38px)/1 "Noto Sans",sans-serif;margin:0;letter-spacing:-.01em}
+header h1 span{color:var(--acc)}
+.lang{display:flex;background:var(--pan);border-radius:999px;padding:3px}.lang button{min-height:36px;padding:4px 12px;border-radius:999px;background:none;font-weight:700}.lang button.on{background:var(--acc);color:#1b0e05}
+.sel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;margin-top:8px}
+</style>
+<div class="wrap">
+<header><h1 id="title">Κουρδιστήρι <span>κιθάρας</span></h1><div class="lang" role="group" aria-label="Language"><button data-l="el">ΕΛ</button><button data-l="en">EN</button></div></header>
+<div class="sel"><select id="inst" aria-label="Instrument"></select><select id="tun" aria-label="Tuning"></select></div>
+
+<style>
+.meter{position:relative;background:radial-gradient(ellipse at 50% 100%,#3a2a1e 0,#1d1510 70%);border-radius:24px;padding:16px 12px 14px;margin-top:12px;text-align:center;transition:box-shadow .3s}
+.meter.good{box-shadow:0 0 0 3px var(--ok),0 0 40px #4fd18b55}
+.meter svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.big{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:-8px}
+.big b{font:800 clamp(64px,22vw,110px)/1 "Noto Sans",sans-serif}
+.big span{font-size:22px;color:var(--mut)}
+.dir{font-size:22px;font-weight:800;min-height:1.5em;margin-top:4px}
+.dir.ok{color:var(--ok)}.dir.lo{color:var(--acc)}.dir.hi{color:var(--red)}
+.hz{color:var(--mut);font-size:14px;min-height:1.4em}
+.lvl{height:8px;max-width:300px;margin:10px auto 0;background:#0e0a07;border-radius:4px;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fd18b,#ff8a3d,#ff5a4e);transition:width .05s}
+</style>
+<section class="meter" id="meter" aria-live="polite">
+  <svg viewBox="0 0 300 150" aria-hidden="true">
+    <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="#3b2e24" stroke-width="18" stroke-linecap="round"/>
+    <path d="M139 20.5 A120 120 0 0 1 161 20.5" fill="none" stroke="#4fd18b" stroke-width="18"/>
+    <g id="ticks"></g>
+    <g id="needleG" style="transition:transform .12s ease-out;transform-origin:150px 140px"><line x1="150" y1="140" x2="150" y2="28" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/></g>
+    <circle cx="150" cy="140" r="9" fill="#ff8a3d"/>
+    <text x="30" y="134" fill="#bba996" font-size="12">♭</text><text x="262" y="134" fill="#bba996" font-size="12">♯</text>
+  </svg>
+  <div class="big"><b id="nn">—</b><span id="cc"></span></div>
+  <div class="dir" id="dir"></div>
+  <div class="hz" id="hz"></div>
+  <div class="lvl" id="lvl"><i></i></div>
+</section>
+
+<style>
+.head{position:relative;margin:14px auto 0;max-width:420px}
+.head svg{width:100%;display:block}
+.pegs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:10px 46%;padding:6% 2%}
+.peg{min-height:56px;border-radius:999px;background:#3b2e24;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;gap:6px;border:3px solid transparent;transition:background .2s}
+.peg.on{border-color:var(--acc);background:#4a3626}.peg.done{background:#1f4a33}.peg.lock{box-shadow:0 0 0 3px #fff4}
+.peg small{font-size:11px;font-weight:600;color:var(--mut)}
+.inline .pegs{grid-template-columns:1fr;gap:8px;padding:4% 0 4% 56%}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.ctrl .go{background:var(--acc);color:#1b0e05;font-weight:800;padding:10px 22px;font-size:18px}
+.ctrl .go.on{background:var(--red);color:#fff}
+.msg{margin-top:8px;min-height:1.4em;font-size:14px;color:var(--mut);text-align:center}
+.test{display:none;margin-top:10px;background:var(--pan);border-radius:14px;padding:10px}.test.on{display:block}.test input{width:100%}
+.opts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.opts label{display:flex;align-items:center;gap:6px;background:var(--pan);border-radius:12px;padding:6px 10px;font-size:14px}
+.opts select{width:auto;min-height:36px;padding:4px 8px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 0 40px}footer a{color:var(--acc)}
+</style>
+<div class="head" id="head"></div>
+<div class="ctrl"><button class="go" id="micBtn">🎤</button><button id="testBtn">🔊</button><button id="refBtn">🎵</button></div>
+<div class="msg" id="msg"></div>
+<div class="test" id="test"><label class="sm" for="testF"><span id="testL"></span> <b id="testV">82.4</b> Hz</label><input type="range" id="testF" min="30" max="700" step="0.1" value="82.4"></div>
+<div class="opts"><label>A4 <select id="a4"></select></label><label><input type="checkbox" id="auto" checked> <span id="autoL"></span></label></div>
+<footer><span id="ver">Κουρδιστήρι κιθάρας 1.01 · build 20261212.0530 · by Lambros Kazan</span><br><a href="help.html" id="helpL">Οδηγίες</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const L={el:{t1:'Κουρδιστήρι',t2:'κιθάρας',mic:'🎤 Ξεκίνα',stop:'⏹ Σταμάτα',test:'🔊 Τόνος δοκιμής',stoptest:'⏹ Σταμάτα τον τόνο',ref:'🎵 Άκου τη χορδή',listening:'Ακούω… παίξε μία χορδή τη φορά, ανοιχτή.',denied:'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται, και ξαναφόρτωσε τη σελίδα.',nomic:'Το μικρόφωνο δεν είναι διαθέσιμο εδώ. Άνοιξε τη σελίδα teiresias777.github.io/guitar στον browser σου, ή δοκίμασε τον «Τόνο δοκιμής».',testmsg:'Ακούγεται ο τόνος δοκιμής· κούνησε τη μπάρα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης.',quiet:'Παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.',nonote:'Ακούω ήχο αλλά όχι καθαρή νότα· παίξε μία ανοιχτή χορδή.',tighten:'⬆ Σφίξε',loosen:'⬇ Χαλάρωσε',ok:'✔ Κουρδισμένη!',all:'🎉 Όλες οι χορδές κουρδισμένες!',testF:'Συχνότητα:',auto:'Αυτόματη αναγνώριση χορδής',help:'Οδηγίες',name:'Κουρδιστήρι κιθάρας',pick:'Πάτα μια χορδή για να την κλειδώσεις.',strs:'χορδή'},
+en:{t1:'Guitar',t2:'Tuner',mic:'🎤 Start',stop:'⏹ Stop',test:'🔊 Test tone',stoptest:'⏹ Stop tone',ref:'🎵 Hear the string',listening:'Listening… play one open string at a time.',denied:'Microphone permission denied. On iPhone: Settings › Safari › Microphone › Allow, then reload.',nomic:'The microphone isn’t available here. Open teiresias777.github.io/guitar in your browser, or try the test tone.',testmsg:'The test tone is playing; move the slider. No sound on iPhone? Turn off the silent switch.',quiet:'Play louder or closer to the microphone.',nonote:'I hear sound but no clear note; play one open string.',tighten:'⬆ Tighten',loosen:'⬇ Loosen',ok:'✔ In tune!',all:'🎉 All strings in tune!',testF:'Frequency:',auto:'Auto string detection',help:'Help',name:'Guitar Tuner',pick:'Tap a string to lock it.',strs:'string'}};
+let S={lang:'el',inst:0,tun:0,a4:440,auto:true};try{Object.assign(S,JSON.parse(localStorage.getItem('guitar-tuner')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('guitar-tuner',JSON.stringify(S))}catch(e){}};
+const T=k=>L[S.lang][k];
+const NEL=['Ντο','Ντο♯','Ρε','Μι♭','Μι','Φα','Φα♯','Σολ','Λα♭','Λα','Σι♭','Σι'],NEN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const nn=m=>(S.lang==='el'?NEL:NEN)[((m%12)+12)%12];
+const pm=n=>{const m=n.match(/^([A-G])(#|b)?(-?\d)$/);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
+const INST=[
+[{el:'Κιθάρα (6 χορδές)',en:'Guitar (6-string)'},[['Standard','E2 A2 D3 G3 B3 E4'],['Drop D','D2 A2 D3 G3 B3 E4'],[{el:'Μισό τόνο κάτω (E♭)',en:'Half step down (E♭)'},'Eb2 Ab2 Db3 Gb3 Bb3 Eb4'],[{el:'Ένα τόνο κάτω (D)',en:'Whole step down (D)'},'D2 G2 C3 F3 A3 D4'],['Drop C','C2 G2 C3 F3 A3 D4'],['DADGAD','D2 A2 D3 G3 A3 D4'],['Open G','D2 G2 D3 G3 B3 D4'],['Open D','D2 A2 D3 F#3 A3 D4'],['Open E','E2 B2 E3 G#3 B3 E4'],['Open C','C2 G2 C3 G3 C4 E4']]],
+[{el:'Κιθάρα 7 χορδών',en:'7-string guitar'},[['Standard (B)','B1 E2 A2 D3 G3 B3 E4']]],
+[{el:'Μπάσο 4 χορδών',en:'Bass (4-string)'},[['Standard','E1 A1 D2 G2'],['Drop D','D1 A1 D2 G2']]],
+[{el:'Μπάσο 5 χορδών',en:'Bass (5-string)'},[['Standard (B)','B0 E1 A1 D2 G2']]],
+[{el:'Ουκουλέλε',en:'Ukulele'},[['Standard (G C E A)','G4 C4 E4 A4'],[{el:'Χαμηλό Σολ',en:'Low G'},'G3 C4 E4 A4'],['Baritone (D G B E)','D3 G3 B3 E4']]]];
+const lab=x=>typeof x==='string'?x:x[S.lang];
+let done={},sel=null,good=0,stopRef=null;
+const MINF=30;
+const mf=m=>S.a4*Math.pow(2,(m-69)/12);
+const strs=()=>INST[S.inst][1][S.tun][1].split(' ').map(pm);
+let AC=null;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,gain=.15){const a=ac(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=Math.min(6000,f*8);g.gain.value=0;g.gain.linearRampToValueAtTime(gain,a.currentTime+.05);o.connect(lp);o2.connect(lp);lp.connect(g).connect(a.destination);o.start();o2.start();return ()=>{g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.1);o.stop(a.currentTime+.12);o2.stop(a.currentTime+.12)}}
+/* pitch detection (YIN) */
+let lastRms=0;
+function yin(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);lastRms=rms;if(rms<.0015)return null;
+const half=Math.min(n>>1,Math.ceil(sr/MINF)+2),W=n-half,d=new Float32Array(half);
+for(let t=1;t<half;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
+let run=0;d[0]=1;for(let t=1;t<half;t++){run+=d[t];d[t]=d[t]*t/(run||1)}
+const tmin=Math.floor(sr/1500);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.25){while(t+1<half&&d[t+1]<d[t])t++;tau=t;break}}
+if(tau<0){let mi=1e9;for(let t=tmin;t<half-1;t++)if(d[t]<mi){mi=d[t];tau=t}if(mi>.45)return null}
+const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
+let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
+async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent=T('stop');$('#msg').textContent=T('listening');raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?T('denied')+' ':'')+T('nomic')}}
+function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent=T('mic');$('#testBtn').textContent=T('test');$('#test').classList.remove('on')}
+$('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent=T('stoptest');$('#test').classList.add('on');$('#msg').textContent=T('testmsg');raf=requestAnimationFrame(loop)};
+$('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
+let lastT=0;const BUF=new Float32Array(4096);
+function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<(MINF<45?80:50))return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>MINF&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent=T('quiet')}else if(stream){$('#hz').textContent=T('nonote')}}
+function needle(c){$('#needleG').style.transform=`rotate(${Math.max(-50,Math.min(50,c))*1.62}deg)`}
+function show(f){const M=strs();let k=sel;if(k==null||S.auto&&sel==null){let bd=1e9;M.forEach((m,i)=>{const d=Math.abs(1200*Math.log2(f/mf(m)));if(d<bd){bd=d;k=i}})}
+const m=M[k],c=1200*Math.log2(f/mf(m));needle(c);$('#nn').textContent=nn(m);$('#cc').textContent=(c>=0?'+':'')+c.toFixed(0)+'¢';$('#hz').textContent=`${f.toFixed(1)} Hz → ${mf(m).toFixed(1)} Hz`;
+const d=$('#dir');if(Math.abs(c)<=3){d.textContent=T('ok');d.className='dir ok';good++;if(good>6&&!done[k]){done[k]=1;drawHead();if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}$('#meter').classList.add('good')}else{good=0;d.textContent=c<0?T('tighten'):T('loosen');d.className='dir '+(c<0?'lo':'hi');$('#meter').classList.remove('good')}
+document.querySelectorAll('.peg').forEach(p=>p.classList.toggle('on',+p.dataset.i===k));if(M.every((_,i)=>done[i]))$('#msg').textContent=T('all')}
+function drawHead(){const M=strs(),n=M.length,six=n===6||n===7?false:true;const inline=n>=6;const H=$('#head');H.classList.toggle('inline',inline);
+const order=inline?M.map((_,i)=>i).reverse():(n===4?[1,2,0,3]:[1,2,0,3,4]);
+const svg=inline?`<svg viewBox="0 0 300 ${60+n*58}" aria-hidden="true"><path d="M40 10h120l20 ${30+n*58}H60z" fill="#5a3a22"/><path d="M50 18h104l16 ${18+n*58}H66z" fill="#6e4628"/></svg>`:`<svg viewBox="0 0 300 260" aria-hidden="true"><path d="M110 250V200c-30-10-50-60-50-120C60 30 100 8 150 8s90 22 90 72c0 60-20 110-50 120v50z" fill="#5a3a22"/><path d="M120 250V196c-22-10-44-56-44-116 0-42 32-62 74-62s74 20 74 62c0 60-22 106-44 116v54z" fill="#6e4628"/></svg>`;
+H.innerHTML=svg+`<div class="pegs">${(inline?M.map((m,i)=>i).reverse():M.map((m,i)=>i)).map(i=>`<button class="peg ${done[i]?'done':''} ${sel===i?'lock':''}" data-i="${i}" aria-label="${T('strs')} ${n-i}">${done[i]?'✔ ':''}${nn(M[i])}<small>${n-i}</small></button>`).join('')}</div>`;
+if(!inline){const P=H.querySelector('.pegs');P.style.gridTemplateColumns='1fr 1fr';const btns=[...P.children];const half=Math.ceil(n/2);P.innerHTML='';for(let r=0;r<half;r++){P.appendChild(btns[half-1-r]);if(btns[half+r])P.appendChild(btns[half+r]);else P.appendChild(document.createElement('span'))}}
+H.querySelectorAll('.peg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel=sel===i?null:i;good=0;drawHead();$('#msg').textContent=sel==null?'':T('pick')})}
+function lang(){document.documentElement.lang=S.lang;$('#title').innerHTML=`${T('t1')} <span>${T('t2')}</span>`;document.title=T('name');
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+$('#micBtn').textContent=stream?T('stop'):T('mic');$('#testBtn').textContent=testOsc?T('stoptest'):T('test');$('#refBtn').textContent=T('ref');$('#testL').textContent=T('testF');$('#autoL').textContent=T('auto');$('#helpL').textContent=T('help');
+$('#ver').textContent=`${T('name')} 1.01 · build 20261212.0530 · by Lambros Kazan`;
+$('#inst').innerHTML=INST.map((x,i)=>`<option value="${i}">${lab(x[0])}</option>`).join('');$('#inst').value=S.inst;
+$('#tun').innerHTML=INST[S.inst][1].map((x,i)=>`<option value="${i}">${lab(x[0])} · ${x[1].replace(/\d/g,'').replace(/#/g,'♯').replace(/([A-G])b/g,'$1♭')}</option>`).join('');$('#tun').value=S.tun;
+$('#a4').innerHTML=[430,432,435,438,439,440,441,442,443,444,445].map(v=>`<option ${v===S.a4?'selected':''}>${v}</option>`).join('');$('#auto').checked=S.auto;drawHead()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();lang()});
+$('#inst').onchange=e=>{S.inst=+e.target.value;S.tun=0;done={};sel=null;save();lang()};
+$('#tun').onchange=e=>{S.tun=+e.target.value;done={};sel=null;save();drawHead()};
+$('#a4').onchange=e=>{S.a4=+e.target.value;save()};$('#auto').onchange=e=>{S.auto=e.target.checked;save()};
+$('#refBtn').onclick=()=>{if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on');return}const M=strs(),i=sel!=null?sel:0;stopRef=tone(mf(M[i]));$('#refBtn').classList.add('on');setTimeout(()=>{if(stopRef){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}},2500)};
+$('#ticks').innerHTML=[...Array(11)].map((_,i)=>{const a=(-50+i*10)*1.62*Math.PI/180,r1=112,r2=i%5?104:94;return `<line x1="${150+Math.sin(a)*r1}" y1="${140-Math.cos(a)*r1}" x2="${150+Math.sin(a)*r2}" y2="${140-Math.cos(a)*r2}" stroke="#7a6654" stroke-width="2"/>`}).join('');
+lang();
+}
+
+</script>
+</body>
+</html>
