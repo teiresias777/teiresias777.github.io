@@ -243,6 +243,11 @@ ol.steps li.cur{background:light-dark(#fff1c2,#3a3315);font-weight:600}
 .cnt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.cnt span{min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-weight:800}.cnt span.on{background:var(--red);color:#fff}
 .bsep{color:var(--mute);align-self:center}
 .now{font-size:19px;font-weight:700;text-align:center;margin:6px 0 10px;min-height:2.6em}
+.nb input[type=search]{width:100%;font:16px "Noto Sans",sans-serif;padding:10px 12px;border-radius:12px;border:1px solid light-dark(#c9d6dd,#35505f);background:var(--sand);color:var(--ink);margin:6px 0 10px}
+.nbcount{font-size:18px;margin:6px 0 0}.nbcount b{font-size:26px;color:var(--red)}
+.nbi{display:grid;gap:3px;text-align:start;background:var(--sand);border-radius:14px;padding:10px 12px;margin-bottom:8px;border-left:5px solid var(--ok)}.nbi.bad{border-left-color:var(--red)}
+.nba{color:var(--ok);font-weight:800}
+.qtimer{position:relative;height:26px;border-radius:13px;background:light-dark(#dbe5ea,#2a4352);overflow:hidden;margin:6px 0 8px}.qtimer i{position:absolute;inset:0 auto 0 0;background:var(--ok);transition:width .2s linear}.qtimer.low i{background:var(--red)}.qtimer span{position:relative;font-weight:800;line-height:26px}
 .avcard{margin-top:14px;background:var(--card);border-radius:22px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 .avbig{width:120px;height:auto;display:block;background:light-dark(#e6f2f7,#0f2533);border-radius:16px}.avname{display:block;font-family:Comfortaa,sans-serif;font-size:22px}
 .avcard input{font:16px "Noto Sans",sans-serif;padding:8px;border-radius:10px;border:1px solid #c9d6dd;max-width:180px}
@@ -285,7 +290,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.09 · build 20261212.0500 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.10 · build 20261212.0345 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -358,8 +363,8 @@ addEventListener('keydown',e=>{if(!$('#words').classList.contains('on'))return;i
 
 /* games */
 let gameOn=false;const G=$('#gameArea');
-function gameMenu(){gameOn=false;const GL=[['quiz','🧠','Τι σημαίνει;','Δες την ποντιακή λέξη και βρες τι σημαίνει'],['listen','👂','Άκου και βρες','Άκου τη λέξη και πάτα τη σωστή εικόνα'],['mem','🃏','Μνήμη','Ταίριαξε τη λέξη με την εικόνα της']];GL.push(['hang','🔤','Κρεμάλα','Μάντεψε την ποντιακή λέξη γράμμα-γράμμα'],['ws','🔍','Κρυπτόλεξο','Βρες τις κρυμμένες λέξεις'],['beat','🥁','Νταούλι','Χτύπα στον ρυθμό']);GL.unshift(['adv','⛵','Περιπέτεια με την Αργώ','Νίκα φύλακες και αρχηγούς σε 8 λιμάνια'],['hq','📜','Κουίζ ιστορίας','Γύροι των 10, μετάλλια και δίπλωμα'],['duel','⚔️','Μονομαχία','Δύο παίκτες στο ίδιο tablet']);if(S.lvl==='big'&&OLD)GL.push(['time','⏳','Χρονολόγιο','Βάλε τα γεγονότα στη σωστή σειρά']);G.innerHTML=`<div class="grid">${GL.map(x=>`<button class="tile" data-g="${x[0]}"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></button>`).join('')}</div>`}
-G.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gameOn=true;(b.dataset.g==='beat'?beat():({quiz,listen,mem,hq,time,hang,ws,duel,adv:adventure})[b.dataset.g]())}const m=e.target.closest('[data-menu]');if(m)gameMenu()});
+function gameMenu(){gameOn=false;const GL=[['quiz','🧠','Τι σημαίνει;','Δες την ποντιακή λέξη και βρες τι σημαίνει'],['listen','👂','Άκου και βρες','Άκου τη λέξη και πάτα τη σωστή εικόνα'],['mem','🃏','Μνήμη','Ταίριαξε τη λέξη με την εικόνα της']];GL.push(['hang','🔤','Κρεμάλα','Μάντεψε την ποντιακή λέξη γράμμα-γράμμα'],['ws','🔍','Κρυπτόλεξο','Βρες τις κρυμμένες λέξεις'],['beat','🥁','Νταούλι','Χτύπα στον ρυθμό']);GL.unshift(['adv','⛵','Περιπέτεια με την Αργώ','Νίκα φύλακες και αρχηγούς σε 8 λιμάνια'],['hq','📜','Κουίζ ιστορίας','Γύροι των 10, μετάλλια και δίπλωμα'],['duel','⚔️','Μονομαχία','Δύο παίκτες στο ίδιο tablet'],['nb','📒','Το τετράδιό μου','Οι σωστές απαντήσεις που έχεις μάθει']);if(S.lvl==='big'&&OLD)GL.push(['time','⏳','Χρονολόγιο','Βάλε τα γεγονότα στη σωστή σειρά']);G.innerHTML=`<div class="grid">${GL.map(x=>`<button class="tile" data-g="${x[0]}"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></button>`).join('')}</div>`}
+G.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gameOn=true;(b.dataset.g==='beat'?beat():({quiz,listen,mem,hq,time,hang,ws,duel,adv:adventure,nb:notebook})[b.dataset.g]())}const m=e.target.closest('[data-menu]');if(m){clearInterval(qtT);gameMenu()}if(b)clearInterval(qtT)});
 const pool=()=>ALLW().filter(w=>w.t!=='say'||w.p!==w.g);
 function endGame(k,score,n){star(score);if(score>=Math.ceil(n*.6))stamp('g-'+k);G.innerHTML=`<div class="qbox"><div style="width:110px;margin:0 auto">${DOLPH}</div><div class="bub" style="display:inline-block;margin-top:6px">${score>=n*.6?'Μπράβο, παιδόπον! 🏆':'Ξαναδοκίμασε, μπορείς! 💪'}</div><p class="win">${score} από ${n}!</p><p>${score>=n*.6?'Μπράβο! Κέρδισες '+score+' αστέρια.':'Καλή προσπάθεια! Δοκίμασε ξανά.'}</p><div class="row"><button class="btn" data-g="${k}">Ξανά</button><button class="btn alt" data-menu>Άλλο παιχνίδι</button></div></div>`}
 function round(k,mode){const Q=shuf(pool()).slice(0,8);let i=0,sc=0;
@@ -379,26 +384,28 @@ const qPool=c=>{const L=QALL.filter(q=>(c==='mix'||q.cat===c)&&(S.lvl==='big'||q
 function pickRound(c,n){const z=QZ(),L=qPool(c);const bad=shuf(L.filter(q=>z.bad[q.id])),fresh=shuf(L.filter(q=>!z.seen[q.id])),rest=shuf(L.filter(q=>z.seen[q.id]&&!z.bad[q.id]));
 const out=[...bad.slice(0,3)];for(const q of fresh.concat(bad.slice(3),rest)){if(out.length>=n)break;if(!out.includes(q))out.push(q)}return shuf(out)}
 function hq(){const z=QZ();
-G.innerHTML=`<div class="qbox"><h3 style="font-size:22px">Κουίζ ιστορίας</h3><p class="sm">Γύροι των 10 ερωτήσεων. Με 8 σωστές κερδίζεις νίκη: 3 νίκες = 🥉, 6 = 🥈, 10 = 🥇. Με 🥉 σε όλες τις κατηγορίες παίρνεις το δίπλωμα!</p>
+G.innerHTML=`<div class="qbox"><h3 style="font-size:22px">Κουίζ ιστορίας</h3><div class="chips" style="justify-content:center"><button class="chip ${S.qtimed?'on':''}" id="qtTog">⏱️ Με χρόνο: ${S.qtimed?'ΝΑΙ':'ΟΧΙ'}</button></div><p class="sm">Γύροι των 10 ερωτήσεων. Με 8 σωστές κερδίζεις νίκη: 3 νίκες = 🥉, 6 = 🥈, 10 = 🥇. Με 🥉 σε όλες τις κατηγορίες παίρνεις το δίπλωμα!</p>
 <div class="opts" style="grid-template-columns:minmax(0,1fr)">${QCATS.map(c=>{const L=QALL.filter(q=>q.cat===c.id),m=medal(c.id),ok=L.filter(q=>z.ok[q.id]).length;return `<button class="opt qcat" data-qc="${c.id}"><span class="e" style="font-size:30px">${c.emoji}</span><span style="text-align:start"><b>${c.name}</b><br><span class="sm">${ok} / ${L.length} σωστές · ${z.wins[c.id]||0} νίκες</span></span><span style="font-size:28px">${m?m[1]:'⚪'}</span></button>`}).join('')}
 ${QCATS.length>1?`<button class="opt qcat" data-qc="mix"><span class="e" style="font-size:30px">🎲</span><span style="text-align:start"><b>Ανάμεικτα</b><br><span class="sm">Από όλες τις κατηγορίες</span></span><span></span></button>`:''}
 ${S.lvl==='big'?`<button class="opt qcat" data-qc="fast"><span class="e" style="font-size:30px">⏱️</span><span style="text-align:start"><b>Γρήγορος γύρος</b><br><span class="sm">Όσες περισσότερες σε 60 δευτερόλεπτα</span></span><span></span></button>`:''}</div>
-<div class="row"><button class="btn alt" data-menu>Έξοδος</button></div></div>`;
-G.querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>qRound(b.dataset.qc))}
+<div class="row"><button class="btn alt" data-g="nb">📒 Το τετράδιό μου</button><button class="btn alt" data-menu>Έξοδος</button></div></div>`;
+G.querySelectorAll('[data-qc]').forEach(b=>b.onclick=()=>qRound(b.dataset.qc));$('#qtTog').onclick=()=>{S.qtimed=!S.qtimed;save();hq()}}
 let qTimer=null;
 function qRound(c){clearInterval(qTimer);const fast=c==='fast',Q=pickRound(fast?'mix':c,fast?40:10),z=QZ();let i=0,sc=0,left=60;const cat=QCATS.find(x=>x.id===c);
 if(fast){qTimer=setInterval(()=>{left--;const t=$('#qt');if(t)t.textContent='⏱️ '+left;if(left<=0){clearInterval(qTimer);finish()}},1000)}
 const finish=()=>{clearInterval(qTimer);const n=fast?i:Q.length,win=!fast&&sc>=8;star(sc);let msg='';
 if(win&&c!=='mix'){const before=medal(c);z.wins[c]=(z.wins[c]||0)+1;save();const now=medal(c);if(now&&now!==before)msg=`Κέρδισες ${now[2]} μετάλλιο ${now[1]} στην κατηγορία «${cat.name}»!`}
 if(sc>=8)stamp('g-hq');save();
-G.innerHTML=`<div class="qbox"><div style="width:100px;margin:0 auto">${DOLPH}</div><p class="win">${sc} ${fast?'σωστές σε 60″':'από '+n}</p><p>${msg||(win?'Νίκη! Μπράβο! 🏆':fast?'Ωραίο σερί!':'Με 8 σωστές κερδίζεις νίκη. Ξαναπροσπάθησε!')}</p>${allBronze()?'<p class="note">🎓 Έχεις μετάλλιο σε όλες τις κατηγορίες! Πάρε το δίπλωμά σου από την Αρχή.</p>':''}<div class="row"><button class="btn" id="qAgain">Νέος γύρος</button><button class="btn alt" id="qCats">Κατηγορίες</button></div></div>`;
+G.innerHTML=`<div class="qbox"><div style="width:100px;margin:0 auto">${DOLPH}</div><p class="win">${sc} ${fast?'σωστές σε 60″':'από '+n}</p><p>${msg||(win?'Νίκη! Μπράβο! 🏆':fast?'Ωραίο σερί!':'Με 8 σωστές κερδίζεις νίκη. Ξαναπροσπάθησε!')}</p>${allBronze()?'<p class="note">🎓 Έχεις μετάλλιο σε όλες τις κατηγορίες! Πάρε το δίπλωμά σου από την Αρχή.</p>':''}<div class="row"><button class="btn" id="qAgain">Νέος γύρος</button><button class="btn alt" id="qCats">Κατηγορίες</button><button class="btn alt" data-g="nb">📒 Τετράδιο</button></div></div>`;
 $('#qAgain').onclick=()=>qRound(c);$('#qCats').onclick=hq};
 const show=()=>{if(i>=Q.length)return finish();const q=Q[i],ord=shuf(q.o.map((t,k)=>k));
 G.innerHTML=`<div class="qbox"><div class="prog"><i style="width:${fast?left/60*100:i/Q.length*100}%"></i></div><p class="sm">${fast?`<b id="qt">⏱️ ${left}</b> · σωστές: ${sc}`:`${cat?cat.emoji+' '+cat.name:'🎲 Ανάμεικτα'} · Ερώτηση ${i+1} από ${Q.length} · σωστές: ${sc}`}</p><h3 style="font-size:21px">${q.q}</h3><div class="opts" style="grid-template-columns:minmax(0,1fr)">${ord.map(k=>`<button class="opt" data-k="${k}" style="font-size:17px">${q.o[k]}</button>`).join('')}</div><p id="why" style="min-height:1.5em;margin:12px 0 0"></p><div class="row"><button class="btn alt" id="qExit">Έξοδος</button></div></div>`;
-$('#qExit').onclick=()=>{clearInterval(qTimer);hq()};
-G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===q.a;z.seen[q.id]=1;if(ok){sc++;z.ok[q.id]=1;delete z.bad[q.id]}else z.bad[q.id]=1;save();b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+$('#qExit').onclick=()=>{clearInterval(qTimer);clearInterval(qtT);hq()};
+let stopT=null;const nextBtn=()=>{const n=document.createElement('button');n.className='btn';n.textContent=i+1<Q.length?'Επόμενη ›':'Αποτέλεσμα';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)};
+if(S.qtimed&&!fast)stopT=qTimerStart(qSecs(),()=>{z.seen[q.id]=1;z.bad[q.id]=1;save();timeOut(q,nextBtn)});
+G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const used=stopT?stopT():0;const ok=+b.dataset.k===q.a;z.seen[q.id]=1;if(ok){sc++;z.ok[q.id]=1;delete z.bad[q.id];if(stopT&&used<qSecs()/2){star(1);toast('Γρήγορη απάντηση! +1 ★')}}else z.bad[q.id]=1;save();b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);
 if(fast){i++;setTimeout(()=>{if(left>0)show()},ok?350:900);return}
-$('#why').textContent=(ok?'Σωστά! ':'Όχι ακριβώς. ')+(q.why||'');const n=document.createElement('button');n.className='btn';n.textContent=i+1<Q.length?'Επόμενη ›':'Αποτέλεσμα';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)})};show()}
+$('#why').textContent=(ok?'Σωστά! ':'Όχι ακριβώς. ')+(q.why||'');nextBtn()})};show()}
 const allBronze=()=>QCATS.every(c=>medal(c.id));
 const allGold=()=>QCATS.every(c=>(QZ().wins[c.id]||0)>=10);
 
@@ -440,7 +447,7 @@ function drawHome(){$('#mascot').innerHTML=DOLPH;$('#bub').textContent=HELLO[day
 $('#wod').innerHTML=`<span class="e">${w.e}</span><div><span class="sm" style="color:#cfe6f1">Λέξη της ημέρας</span><b>${w.p}</b>${w.g}<br><button id="wodSay">🔊 Άκου</button></div><div class="st">🔥 ${S.days.n}<small>${S.days.n===1?'μέρα':'μέρες'} στη σειρά</small></div>`;$('#wodSay').onclick=()=>say(w.p);
 const QP=qPool('mix'),q=QP[dayNo()%QP.length],k=today();S.qd=S.qd||{};const done=S.qd[k];
 $('#qod').innerHTML=`<span class="sm">❓ Ερώτηση της ημέρας</span><b>${q.q}</b><div class="opts" style="grid-template-columns:minmax(0,1fr)">${q.o.map((t,j)=>`<button class="opt ${done!=null&&j===q.a?'good':''} ${done!=null&&done===j&&j!==q.a?'bad':''}" data-qd="${j}" ${done!=null?'disabled':''}>${t}</button>`).join('')}</div>${done!=null?`<p class="sm" style="margin:8px 0 0">${q.why||''}</p>`:''}`;
-$('#qod').querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{S.qd={[k]:+b.dataset.qd};if(+b.dataset.qd===q.a){star(2);toast('Σωστά! +2 ★')}save();drawHome()})}
+$('#qod').querySelectorAll('[data-qd]').forEach(b=>b.onclick=()=>{S.qd={[k]:+b.dataset.qd};const z=QZ();z.seen[q.id]=1;if(+b.dataset.qd===q.a){z.ok[q.id]=1;delete z.bad[q.id];star(2);toast('Σωστά! +2 ★')}else z.bad[q.id]=1;save();drawHome()})}
 
 /* Argo voyage */
 const ARGO=[['sin','Από ποια πόλη ήρθαν οι ναυτικοί που έχτισαν τη Σινώπη;',['Τη Μίλητο','Την Αθήνα','Τη Σπάρτη']],['ami','Πώς λέγεται σήμερα η Αμισός;',['Σαμψούντα','Τραπεζούντα','Σινώπη']],['ker','Ποιο φρούτο θυμίζει το όνομα της Κερασούντας;',['Το κεράσι','Το μήλο','Το σύκο']],['tra','Ο λόφος της Τραπεζούντας ήταν ίσιος σαν…',['τραπέζι','καρέκλα','κρεβάτι']],['sou','Πού είναι χτισμένη η Παναγία Σουμελά;',['Σε απότομο βράχο στο όρος Μελά','Πάνω σε ένα νησί','Δίπλα στο λιμάνι']],['arg','Τι έβγαζαν από τα ορυχεία της Αργυρούπολης;',['Ασήμι','Χρυσάφι','Αλάτι']]];
@@ -654,8 +661,9 @@ G.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{S.duel=[$('#dn1').valu
 function duelRun(c){const N=S.duel,Q=shuf(qPool(c)).slice(0,12);let i=0,sc=[0,0];
 const show=()=>{if(i>=Q.length)return end();const p=i%2,q=Q[i],ord=shuf(q.o.map((t,k)=>k));
 G.innerHTML=`<div class="qbox duel p${p+1}"><div class="dscore"><span class="${p===0?'on':''}">🔵 ${N[0]} <b>${sc[0]}</b></span><span class="${p===1?'on':''}">🔴 ${N[1]} <b>${sc[1]}</b></span></div><p class="turn">Σειρά: ${p?'🔴':'🔵'} ${N[p]} · ερώτηση ${Math.floor(i/2)+1} από 6</p><h3 style="font-size:21px">${q.q}</h3><div class="opts" style="grid-template-columns:minmax(0,1fr)">${ord.map(k=>`<button class="opt" data-k="${k}" style="font-size:17px">${q.o[k]}</button>`).join('')}</div><p id="why" style="min-height:1.5em;margin:10px 0 0"></p><div class="row"><button class="btn alt" data-g="duel">Τέλος</button></div></div>`;
-G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===q.a;if(ok)sc[p]++;b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);$('#why').textContent=(ok?'Σωστά! ':'Όχι. ')+(q.why||'');
-const n=document.createElement('button');n.className='btn';n.textContent=i+1<Q.length?`Σειρά του ${N[1-p]} ›`:'Αποτέλεσμα';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)})};
+const dNext=()=>{const n=document.createElement('button');n.className='btn';n.textContent=i+1<Q.length?`Σειρά του ${N[1-p]} ›`:'Αποτέλεσμα';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)};
+const stopD=qTimerStart(20,()=>timeOut(q,dNext));
+G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{stopD();const ok=+b.dataset.k===q.a;if(ok)sc[p]++;b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);$('#why').textContent=(ok?'Σωστά! ':'Όχι. ')+(q.why||'');dNext()})};
 const end=()=>{const w=sc[0]===sc[1]?-1:sc[0]>sc[1]?0:1;if(w>=0)star(2);stamp('g-duel');
 G.innerHTML=`<div class="qbox"><div style="font-size:64px">${w<0?'🤝':'🏆'}</div><p class="win">${w<0?'Ισοπαλία!':`Νίκησε ${w?'🔴':'🔵'} ${N[w]}!`}</p><div class="dscore"><span>🔵 ${N[0]} <b>${sc[0]}</b></span><span>🔴 ${N[1]} <b>${sc[1]}</b></span></div><div class="row"><button class="btn" id="dAgain">Ρεβάνς!</button><button class="btn alt" data-g="duel">Άλλη κατηγορία</button><button class="btn alt" data-menu>Έξοδος</button></div></div>`;$('#dAgain').onclick=()=>duelRun(c)};show()}
 
@@ -674,12 +682,34 @@ let hp=boss?5:3,lives=3,i=0;const enemy=boss?[bn,be]:[`Φύλακας ${stage+1}
 const hearts=(n,t,f)=>(f||'❤️').repeat(n)+'🤍'.repeat(Math.max(0,t-n));
 const show=()=>{if(hp<=0)return win();if(lives<=0||i>=Q.length)return lose();const q=Q[i],ord=shuf(q.o.map((t,k)=>k));
 G.innerHTML=`<div class="qbox"><p class="sm">${cat.emoji} ${cat.name} · ${boss?'ΑΡΧΗΓΟΣ':'Φύλακας '+(stage+1)+' από 2'}</p><div class="foe"><span class="fe">${enemy[1]}</span><div><b>${enemy[0]}</b><div>${hearts(hp,boss?5:3,'💜')}</div></div></div><p style="margin:6px 0">Εσύ: ${hearts(lives,3)}</p><h3 style="font-size:20px">${q.q}</h3><div class="opts" style="grid-template-columns:minmax(0,1fr)">${ord.map(k=>`<button class="opt" data-k="${k}" style="font-size:17px">${q.o[k]}</button>`).join('')}</div><p id="why" style="min-height:1.4em;margin:10px 0 0"></p><div class="row"><button class="btn alt" id="aOut">Πίσω στον χάρτη</button></div></div>`;
-$('#aOut').onclick=adventure;
-G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===q.a;const z=QZ();z.seen[q.id]=1;if(ok){hp--;z.ok[q.id]=1;delete z.bad[q.id];drumHit('D',.8)}else{lives--;z.bad[q.id]=1;drumHit('T',.8)}save();b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-const fe=G.querySelector('.fe');fe.classList.add(ok?'hit':'atk');$('#why').textContent=(ok?'Χτύπημα! ':'Ουπς! ')+(q.why||'');const n=document.createElement('button');n.className='btn';n.textContent='Συνέχεια ›';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)})};
+$('#aOut').onclick=()=>{clearInterval(qtT);adventure()};
+const aNext=()=>{const n=document.createElement('button');n.className='btn';n.textContent='Συνέχεια ›';n.onclick=()=>{i++;show()};G.querySelector('.row').prepend(n)};
+const stopA=boss?qTimerStart(qSecs(),()=>{lives--;const z=QZ();z.seen[q.id]=1;z.bad[q.id]=1;save();G.querySelector('.fe').classList.add('atk');drumHit('T',.8);timeOut(q,aNext)}):null;
+G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(stopA)stopA();const ok=+b.dataset.k===q.a;const z=QZ();z.seen[q.id]=1;if(ok){hp--;z.ok[q.id]=1;delete z.bad[q.id];drumHit('D',.8)}else{lives--;z.bad[q.id]=1;drumHit('T',.8)}save();b.classList.add(ok?'good':'bad');G.querySelector(`[data-k="${q.a}"]`).classList.add('good');G.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+const fe=G.querySelector('.fe');fe.classList.add(ok?'hit':'atk');$('#why').textContent=(ok?'Χτύπημα! ':'Ουπς! ')+(q.why||'');aNext()})};
 const win=()=>{star(boss?5:2);if(boss){A.done[c]=1;save();if(QCATS.filter(x=>BOSS[x.id]).every(x=>A.done[x.id]))stamp('g-adv')}
 G.innerHTML=`<div class="qbox"><div style="font-size:64px">${boss?'🏆':'⭐'}</div><p class="win">${boss?`Νίκησες ${bn}!`:`Νίκησες τον φύλακα ${stage+1}!`}</p><p>${boss?'Το λιμάνι είναι δικό σου. Η Αργώ σαλπάρει για το επόμενο!':stage===0?'Έρχεται ο δεύτερος φύλακας…':'Τώρα έρχεται ο αρχηγός!'}</p><div class="row"><button class="btn" id="aNext">${boss?'⛵ Στον χάρτη':'Συνέχεια ›'}</button></div></div>`;$('#aNext').onclick=()=>boss?adventure():advStage(c,stage+1)};
 const lose=()=>{G.innerHTML=`<div class="qbox"><div style="font-size:64px">${enemy[1]}</div><p class="win">${enemy[0]} κέρδισε αυτή τη φορά!</p><p>Οι ερωτήσεις που έχασες θα ξαναβγούν, για να τις μάθεις. Δοκίμασε ξανά!</p><div class="row"><button class="btn" id="aRe">Ξανά</button><button class="btn alt" id="aMap">Χάρτης</button></div></div>`;$('#aRe').onclick=()=>advStage(c,stage);$('#aMap').onclick=adventure};show()}
+
+/* ===== per-question timer ===== */
+let qtT=null;
+const qSecs=()=>S.lvl==='big'?20:30;
+function qTimerStart(sec,onOut){clearInterval(qtT);const box=document.createElement('div');box.className='qtimer';box.innerHTML='<i></i><span></span>';const h=G.querySelector('h3');if(h)h.before(box);const t0=performance.now();
+const tick=()=>{const left=Math.max(0,sec-(performance.now()-t0)/1000);box.querySelector('i').style.width=(left/sec*100)+'%';box.querySelector('span').textContent='⏱️ '+Math.ceil(left);box.classList.toggle('low',left<5);if(left<=0){clearInterval(qtT);onOut()}};tick();qtT=setInterval(tick,200);return ()=>{clearInterval(qtT);return (performance.now()-t0)/1000}}
+function timeOut(q,cb){const ok=G.querySelector(`[data-k="${q.a}"]`);G.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(ok)ok.classList.add('good');const w=$('#why');if(w)w.textContent='⏰ Τέλειωσε ο χρόνος! '+(q.why||'');cb&&cb()}
+
+/* ===== My notebook ===== */
+let nbTab='ok',nbCat='all',nbQ='';
+function notebook(){const z=QZ(),okN=QALL.filter(q=>z.ok[q.id]).length,badN=QALL.filter(q=>z.bad[q.id]).length;
+G.innerHTML=`<div class="qbox nb"><h3 style="font-size:22px">📒 Το τετράδιό μου</h3><p class="sm">Εδώ γράφονται οι ερωτήσεις που έχεις συναντήσει, με τη σωστή απάντηση. Οι καινούργιες μένουν κρυφές μέχρι να τις βρεις στο παιχνίδι!</p>
+<p class="nbcount">Έμαθες <b>${okN}</b> από ${QALL.length}</p><div class="prog"><i style="width:${okN/QALL.length*100}%"></i></div>
+<div class="chips" style="justify-content:center"><button class="chip ${nbTab==='ok'?'on':''}" data-nt="ok">✅ Έμαθα (${okN})</button><button class="chip ${nbTab==='bad'?'on':''}" data-nt="bad">🔁 Να ξαναδώ (${badN})</button></div>
+<div class="chips" style="justify-content:center"><button class="chip ${nbCat==='all'?'on':''}" data-nc="all">Όλες</button>${QCATS.map(c=>`<button class="chip ${nbCat===c.id?'on':''}" data-nc="${c.id}">${c.emoji} ${c.name}</button>`).join('')}</div>
+<input id="nbS" type="search" placeholder="🔍 Ψάξε, π.χ. λύρα" aria-label="Αναζήτηση" value="${nbQ.replace(/"/g,'')}"><div id="nbL"></div><div class="row"><button class="btn" id="nbGo">📜 Στο κουίζ</button><button class="btn alt" data-menu>Έξοδος</button></div></div>`;
+const list=()=>{const k=norm(nbQ),L=QALL.filter(q=>(nbTab==='ok'?z.ok[q.id]:z.bad[q.id])&&(nbCat==='all'||q.cat===nbCat)&&(!k||norm(q.q+' '+q.o[q.a]+' '+(q.why||'')).includes(k)));
+$('#nbL').innerHTML=L.length?L.map(q=>{const c=QCATS.find(x=>x.id===q.cat);return `<div class="nbi ${nbTab}"><span class="sm">${c?c.emoji+' '+c.name:''}</span><b>${q.q}</b><span class="nba">✓ ${q.o[q.a]}</span>${q.why?`<span class="sm">${q.why}</span>`:''}</div>`}).join(''):`<p class="note">${nbTab==='ok'?'Δεν έχεις ακόμα σωστές απαντήσεις εδώ. Παίξε το κουίζ ή την Περιπέτεια!':'Μπράβο! Δεν έχεις τίποτα για επανάληψη εδώ. 🎉'}</p>`};list();
+G.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{nbTab=b.dataset.nt;notebook()});G.querySelectorAll('[data-nc]').forEach(b=>b.onclick=()=>{nbCat=b.dataset.nc;notebook()});
+let t;$('#nbS').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{nbQ=e.target.value;list()},200)};$('#nbGo').onclick=hq}
 
 function setLvl(l){S.lvl=l;save();document.querySelectorAll('#lvl button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));drawStamps();drawChips();wi=0;drawWord();gameMenu();storyMenu();drawHome()}
 $('#lvl').onclick=e=>{const b=e.target.closest('button');if(b)setLvl(b.dataset.l)};

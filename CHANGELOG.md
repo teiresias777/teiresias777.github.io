@@ -4,6 +4,7 @@
 
 ### 12 Dec 2026
 - Apps grouped into three categories: Photography, Learning & culture, Everyday & work, with category links at the top.
+- Ο Πόντος μου card: version 1.10.
 - Ο Πόντος μου card: version 1.09, new description.
 - Ο Πόντος μου card: version 1.08.
 - Ο Πόντος μου card: version 1.07, 680 quiz questions.
@@ -36,6 +37,12 @@
 ## Ο Πόντος μου
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
+
+### 1.10 — build 20261212.0345 (12 Dec 2026)
+- “Το τετράδιό μου”: review of every question met, with answer and explanation; “learned” and “to review” lists, search, category filter, progress counter. Unseen questions stay hidden.
+- Timer: optional in the history quiz (30″ / 20″ by age, +1 star for quick right answers); always on in the duel (20″) and for the adventure bosses. Time-outs count as “to review”.
+- The question of the day is recorded in the notebook.
+- New page answers.html (1.01): all 680 questions and answers for parents and teachers, with a code per question, search, category and age filters, and A4 printing.
 
 ### 1.09 — build 20261212.0500 (12 Dec 2026)
 - “Ο χορευτής μου” on the home screen: stars unlock the Pontic costume piece by piece and then a lyra (8 unlocks); boy or girl, with a name.
