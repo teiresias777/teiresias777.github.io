@@ -66,12 +66,17 @@ header h1 .dot{padding:0 .1em}
 .seg:has(a:nth-of-type(2).on) .ind{transform:translateX(100%)}
 .seg:has(a:nth-of-type(3).on) .ind{transform:translateX(200%)}
 .panel p{max-width:70ch}
+.htop{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.lang{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.lang button{min-height:34px;min-width:46px;padding:2px 12px;border:0;border-radius:999px;background:none;box-shadow:none;font:600 12.5px/1 var(--fb);letter-spacing:.04em;color:var(--mut)}
+.lang button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.lang button.on{background:rgba(255,255,255,.12);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 4px 12px -4px rgba(0,0,0,.6)}
 </style>
 <header class="wrap">
-  <a class="brand" href="https://teiresias777.github.io/"><img src="logo.svg" alt="">Free tools by <i>Lambros Kazan</i></a>
-  <h1>Pythagoras<span class="dot">·</span><span>Tuner</span></h1>
-  <p class="lede">A precision tuner for traditional and classical instruments — and a hands-on lesson in why pure and tempered intervals never quite agree.</p>
-  <nav class="seg" id="tabs" aria-label="Sections"><span class="ind" aria-hidden="true"></span><a href="#learn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8c1.2-4 2.4-4 3.3 0s2.1 4 3.2 0 2.1-4 3.2 0 2.1 4 3.3 0"/></svg>Science</a><a href="#tune"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12.5a6.5 6.5 0 1 1 11 0"/><path d="M8 11.5 10.5 5"/></svg>Tune</a><a href="#chroma"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12.5V3l7-1.5v9.5"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="11" r="1.8"/></svg>Chromatic</a></nav>
+  <div class="htop"><a class="brand" href="https://teiresias777.github.io/"><img src="logo.svg" alt=""><span data-i18n-html="brand">Free tools by <i>Lambros Kazan</i></span></a><div class="lang" role="group" aria-label="Language" data-i18n-aria="langG"><button data-l="en" lang="en">EN</button><button data-l="el" lang="el">ΕΛ</button></div></div>
+  <h1 id="title" data-i18n-html="h1">Pythagoras<span class="dot">·</span><span>Tuner</span></h1>
+  <p class="lede" data-i18n="lede">A precision tuner for traditional and classical instruments — and a hands-on lesson in why pure and tempered intervals never quite agree.</p>
+  <nav class="seg" id="tabs" aria-label="Sections" data-i18n-aria="secs"><span class="ind" aria-hidden="true"></span><a href="#learn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 8c1.2-4 2.4-4 3.3 0s2.1 4 3.2 0 2.1-4 3.2 0 2.1 4 3.3 0"/></svg><span data-i18n="tLearn">Science</span></a><a href="#tune"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12.5a6.5 6.5 0 1 1 11 0"/><path d="M8 11.5 10.5 5"/></svg><span data-i18n="tTune">Tune</span></a><a href="#chroma"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 12.5V3l7-1.5v9.5"/><circle cx="4.3" cy="12.5" r="1.8"/><circle cx="11.3" cy="11" r="1.8"/></svg><span data-i18n="tChroma">Chromatic</span></a></nav>
 </header>
 
 <style>
@@ -146,7 +151,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <main class="wrap">
 <section class="meter" id="meter" aria-live="polite">
-  <div class="mtop"><span class="live">Live</span><span>Cents · ±50</span></div>
+  <div class="mtop"><span class="live" data-i18n="live">Live</span><span>Cents · ±50</span></div>
   <svg class="gauge" viewBox="0 0 320 202" aria-hidden="true">
     <defs>
       <linearGradient id="gArc" x1="18" y1="0" x2="302" y2="0" gradientUnits="userSpaceOnUse">
@@ -187,15 +192,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <div class="hcents" aria-hidden="true"><b id="heroC">—</b><em>cents</em></div>
   </div>
   <div class="read" id="read">
-    <div class="et" data-sys="et"><span>Equal-tempered</span><b id="cEt">—</b></div>
-    <div class="py" data-sys="py"><span>Pythagorean</span><b id="cPy">—</b></div>
-    <div class="ju" data-sys="ju"><span>Just (pure)</span><b id="cJu">—</b></div>
+    <div class="et" data-sys="et"><span data-i18n="rdEt">Equal-tempered</span><b id="cEt">—</b></div>
+    <div class="py" data-sys="py"><span data-i18n="rdPy">Pythagorean</span><b id="cPy">—</b></div>
+    <div class="ju" data-sys="ju"><span data-i18n="rdJu">Just (pure)</span><b id="cJu">—</b></div>
   </div>
   <div class="hz" id="hz">Tap “Microphone” and play a note.</div>
   <div class="mic"><button class="go" id="micBtn">🎤 Microphone</button><button id="testBtn">🔊 Test tone</button></div>
-  <div class="lvl" id="lvl" aria-label="Microphone level"><i></i></div>
+  <div class="lvl" id="lvl" aria-label="Microphone level" data-i18n-aria="lvl"><i></i></div>
   <div class="msg" id="msg"></div>
-  <div class="test" id="test"><label class="sm" for="testF">Test tone frequency: <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
+  <div class="test" id="test"><label class="sm" for="testF"><span data-i18n="testFreq">Test tone frequency:</span> <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
 </section>
 
 <style>
@@ -228,14 +233,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <section class="view" id="tune">
   <div class="panel">
-    <span class="kick">Tune</span>
-    <h2>Tune an instrument</h2>
+    <span class="kick" data-i18n="tTune">Tune</span>
+    <h2 data-i18n="tuneH">Tune an instrument</h2>
     <div class="row" style="margin-top:16px">
-      <label>Instrument<select id="inst"></select></label>
-      <label>Tuning<select id="var"></select></label>
-      <label style="flex:0 1 110px">A4 in Hz<input type="number" id="a4" min="400" max="480" step="0.5" value="440"></label>
+      <label><span data-i18n="lInst">Instrument</span><select id="inst"></select></label>
+      <label><span data-i18n="lVar">Tuning</span><select id="var"></select></label>
+      <label style="flex:0 1 110px"><span data-i18n="lA4">A4 in Hz</span><input type="number" id="a4" min="400" max="480" step="0.5" value="440"></label>
     </div>
-    <div class="sys" id="sys"><button class="et" data-s="et">Equal<br><span class="sm">like the piano</span></button><button class="py" data-s="py">Pythagorean<br><span class="sm">pure 4ths, 5ths</span></button><button class="ju" data-s="ju">Just<br><span class="sm">pure 3rds too</span></button></div>
+    <div class="sys" id="sys"><button class="et" data-s="et" data-i18n-html="sEt">Equal<br><span class="sm">like the piano</span></button><button class="py" data-s="py" data-i18n-html="sPy">Pythagorean<br><span class="sm">pure 4ths, 5ths</span></button><button class="ju" data-s="ju" data-i18n-html="sJu">Just<br><span class="sm">pure 3rds too</span></button></div>
     <div class="strings" id="strings"></div>
     <div id="piano"></div>
     <div class="hint" id="hint"></div>
@@ -254,6 +259,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .offs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;text-align:center;font-size:11px;background:rgba(0,0,0,.2);border:1px solid var(--hair);border-radius:14px;padding:12px 6px 8px}
 .offs b{display:block;font:600 11px var(--fh)}
 .offs i{display:block;margin:4px auto;width:62%;border-radius:4px 4px 2px 2px;min-height:2px;background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important;box-shadow:0 0 12px -2px rgba(94,230,200,.35)}
+html[lang=el] .offs b{font-size:9.5px;letter-spacing:-.04em}
 .offs span{color:var(--mut);font-size:9px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 @media (max-width:560px){.offs span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9.5px;line-height:1;padding-top:2px}}
 .tonic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
@@ -268,11 +274,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <section class="view" id="chroma">
   <div class="panel">
-    <span class="kick">Chromatic</span>
-    <h2>For voice and fretless instruments</h2>
-    <p class="sm" style="margin:8px 0 0;font-size:13.5px;line-height:1.55">Choose a tonic (the “home” note of the piece, or the drone). The needle shows the deviation from the system you choose, and the table below shows how far each scale degree lies in the three systems.</p>
+    <span class="kick" data-i18n="tChroma">Chromatic</span>
+    <h2 data-i18n="chH">For voice and fretless instruments</h2>
+    <p data-i18n="chP" class="sm" style="margin:8px 0 0;font-size:13.5px;line-height:1.55">Choose a tonic (the “home” note of the piece, or the drone). The needle shows the deviation from the system you choose, and the table below shows how far each scale degree lies in the three systems.</p>
     <div class="tonic" id="tonic"></div>
-    <div class="sys" id="sys2"><button class="et" data-s="et">Equal</button><button class="py" data-s="py">Pythagorean</button><button class="ju" data-s="ju">Just</button></div>
+    <div class="sys" id="sys2"><button class="et" data-s="et" data-i18n="et">Equal</button><button class="py" data-s="py" data-i18n="py">Pythagorean</button><button class="ju" data-s="ju" data-i18n="ju">Just</button></div>
     <div class="deg" id="deg"></div>
   </div>
 </section>
@@ -325,66 +331,66 @@ td.n{font:500 13.5px var(--fh);letter-spacing:.005em}
 .scroll+p,.scroll+.plays{margin-top:12px}
 </style>
 <section class="view" id="learn">
-  <nav class="chips" aria-label="Chapters"><a href="#s-harm" class="jump"><b>01</b>Harmonics</a><a href="#s-iv" class="jump"><b>02</b>Pure intervals</a><a href="#s-circ" class="jump"><b>03</b>Why temperament</a><a href="#s-lyra" class="jump"><b>04</b>Piano and lyra</a><a href="#s-tab" class="jump"><b>05</b>The scale in Hz</a></nav>
+  <nav class="chips" aria-label="Chapters" data-i18n-aria="chaps"><a href="#s-harm" class="jump"><b>01</b><span data-i18n="c1">Harmonics</span></a><a href="#s-iv" class="jump"><b>02</b><span data-i18n="c2">Pure intervals</span></a><a href="#s-circ" class="jump"><b>03</b><span data-i18n="c3">Why temperament</span></a><a href="#s-lyra" class="jump"><b>04</b><span data-i18n="c4">Piano and lyra</span></a><a href="#s-tab" class="jump"><b>05</b><span data-i18n="c5">The scale in Hz</span></a></nav>
   <div class="panel" id="s-harm">
-    <span class="kick">01 · Harmonics</span>
-    <h2>Where intervals come from</h2>
-    <p>A string does not produce just one frequency. Along with the fundamental, its halves, thirds, quarters… vibrate too. So you hear the <b>harmonics</b> at the same time: 1×, 2×, 3×, 4×, 5×… the fundamental frequency. The ratios between them are the “pure” intervals: 2:1 octave, 3:2 fifth, 4:3 fourth, 5:4 major third.</p>
-    <div class="row"><label style="flex:0 1 220px">Fundamental<select id="hBase"></select></label></div>
-    <div class="scroll"><table id="htab"><thead><tr><th>Harmonic</th><th>Hz</th><th>Nearest piano key</th><th>Piano Hz</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">The 3rd harmonic (the fifth) lands almost exactly on a piano key, the 5th (major third) 14 cents lower, the 7th 31 cents lower: the piano simply does not have these notes.</p>
-    <button id="hPlay">▶ Hear the first 8 harmonics one by one</button>
+    <span class="kick" data-i18n="k1">01 · Harmonics</span>
+    <h2 data-i18n="h1s">Where intervals come from</h2>
+    <p data-i18n-html="p1">A string does not produce just one frequency. Along with the fundamental, its halves, thirds, quarters… vibrate too. So you hear the <b>harmonics</b> at the same time: 1×, 2×, 3×, 4×, 5×… the fundamental frequency. The ratios between them are the “pure” intervals: 2:1 octave, 3:2 fifth, 4:3 fourth, 5:4 major third.</p>
+    <div class="row"><label style="flex:0 1 220px"><span data-i18n="lFund">Fundamental</span><select id="hBase"></select></label></div>
+    <div class="scroll"><table id="htab"><thead><tr><th data-i18n="thHarm">Harmonic</th><th>Hz</th><th data-i18n="thNear">Nearest piano key</th><th data-i18n="thPHz">Piano Hz</th><th data-i18n="thDiff">Difference</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm" data-i18n="p1b">The 3rd harmonic (the fifth) lands almost exactly on a piano key, the 5th (major third) 14 cents lower, the 7th 31 cents lower: the piano simply does not have these notes.</p>
+    <button id="hPlay" data-i18n="hPlay">▶ Hear the first 8 harmonics one by one</button>
   </div>
   <div class="panel" id="s-iv">
-    <span class="kick">02 · Pure intervals</span>
-    <h2>Hear the difference</h2>
-    <p class="sm" style="margin:10px 0 0;font-size:13.5px">Choose an interval and play it in each system. In equal temperament you will hear a slow “wobble” (beats); in pure tuning the sound “locks” and settles.</p>
-    <div class="row" style="margin-top:12px"><label style="flex:0 1 220px">Base<select id="lBase"></select></label></div>
+    <span class="kick" data-i18n="k2">02 · Pure intervals</span>
+    <h2 data-i18n="h2s">Hear the difference</h2>
+    <p data-i18n="p2" class="sm" style="margin:10px 0 0;font-size:13.5px">Choose an interval and play it in each system. In equal temperament you will hear a slow “wobble” (beats); in pure tuning the sound “locks” and settles.</p>
+    <div class="row" style="margin-top:12px"><label style="flex:0 1 220px"><span data-i18n="lBase">Base</span><select id="lBase"></select></label></div>
     <div class="ivs" id="ivs"></div>
     <div class="bars" id="bars"></div>
-    <div class="plays" id="plays"><button class="et" data-p="et"><span>▶ Equal-tempered</span></button><button class="py" data-p="py"><span>▶ Pythagorean</span></button><button class="ju" data-p="ju"><span>▶ Just</span></button></div>
+    <div class="plays" id="plays"><button class="et" data-p="et"><span data-i18n="plEt">▶ Equal-tempered</span></button><button class="py" data-p="py"><span data-i18n="plPy">▶ Pythagorean</span></button><button class="ju" data-p="ju"><span data-i18n="plJu">▶ Just</span></button></div>
     <div class="beat" id="beat"></div>
     <div class="txt">
-      <h3>What is a “pure” interval?</h3>
-      <p>Two notes sound “pure” together when their frequencies are in a simple ratio. The pure fifth is 3:2 (e.g. A 440 and E 660), the pure fourth 4:3, the just major third 5:4. Then the harmonics of the two notes coincide and the sound does not “wobble”.</p>
-      <h3>Pythagorean tuning</h3>
-      <p>Pythagoras built the scale from pure fifths (3:2) alone. The 4ths and 5ths come out perfect, but the major thirds come out wide (81:64, about 408 cents). If you go up 12 pure fifths you do not land exactly on the same note again: what is left over is the <b>Pythagorean comma</b>, about 23.5 cents.</p>
-      <h3>Just intonation</h3>
-      <p>It keeps the pure 4ths and 5ths and makes the thirds pure too (5:4 and 6:5). It sounds very sweet in one key, but if you change key some intervals go sour. The difference between the Pythagorean and the just third is called the <b>syntonic comma</b>, about 21.5 cents.</p>
-      <h3>Equal temperament (like the piano)</h3>
-      <p>It divides the octave into 12 exactly equal semitones of 100 cents. That way every key plays the same, but no interval except the octave is perfectly pure: the fifth is 2 cents narrow, the fourth 2 cents wide and the major third 14 cents wider than the just one. The frets of the guitar and the bouzouki are equal-tempered.</p>
-      <h3>What this means for traditional instruments</h3>
-      <p>Fretless instruments such as the lyra, the violin and the oud are usually tuned by ear in pure 4ths or 5ths, and the player chooses the pitch of each note with the finger. On fretted instruments, if you tune the open strings pure, fretted chords may sound slightly “out of tune”. That is why you choose a system here.</p>
-      <h3>What are cents?</h3>
-      <p>A cent is 1/100 of an equal-tempered semitone: 1200 cents to the octave. From two frequencies f₁, f₂ it is calculated as 1200 × log₂(f₂/f₁). A good ear can tell apart differences of about 5 cents between successive notes, and much smaller ones when the notes sound together, because then you hear the beats.</p>
-      <h3>Cents at a glance</h3>
-      <div class="scroll"><table id="ctab"><thead><tr><th>Interval</th><th>Equal</th><th>Pythagorean</th><th>Just</th></tr></thead><tbody></tbody></table></div>
+      <h3 data-i18n="x1h">What is a “pure” interval?</h3>
+      <p data-i18n="x1">Two notes sound “pure” together when their frequencies are in a simple ratio. The pure fifth is 3:2 (e.g. A 440 and E 660), the pure fourth 4:3, the just major third 5:4. Then the harmonics of the two notes coincide and the sound does not “wobble”.</p>
+      <h3 data-i18n="x2h">Pythagorean tuning</h3>
+      <p data-i18n-html="x2">Pythagoras built the scale from pure fifths (3:2) alone. The 4ths and 5ths come out perfect, but the major thirds come out wide (81:64, about 408 cents). If you go up 12 pure fifths you do not land exactly on the same note again: what is left over is the <b>Pythagorean comma</b>, about 23.5 cents.</p>
+      <h3 data-i18n="x3h">Just intonation</h3>
+      <p data-i18n-html="x3">It keeps the pure 4ths and 5ths and makes the thirds pure too (5:4 and 6:5). It sounds very sweet in one key, but if you change key some intervals go sour. The difference between the Pythagorean and the just third is called the <b>syntonic comma</b>, about 21.5 cents.</p>
+      <h3 data-i18n="x4h">Equal temperament (like the piano)</h3>
+      <p data-i18n="x4">It divides the octave into 12 exactly equal semitones of 100 cents. That way every key plays the same, but no interval except the octave is perfectly pure: the fifth is 2 cents narrow, the fourth 2 cents wide and the major third 14 cents wider than the just one. The frets of the guitar and the bouzouki are equal-tempered.</p>
+      <h3 data-i18n="x5h">What this means for traditional instruments</h3>
+      <p data-i18n="x5">Fretless instruments such as the lyra, the violin and the oud are usually tuned by ear in pure 4ths or 5ths, and the player chooses the pitch of each note with the finger. On fretted instruments, if you tune the open strings pure, fretted chords may sound slightly “out of tune”. That is why you choose a system here.</p>
+      <h3 data-i18n="x6h">What are cents?</h3>
+      <p data-i18n="x6">A cent is 1/100 of an equal-tempered semitone: 1200 cents to the octave. From two frequencies f₁, f₂ it is calculated as 1200 × log₂(f₂/f₁). A good ear can tell apart differences of about 5 cents between successive notes, and much smaller ones when the notes sound together, because then you hear the beats.</p>
+      <h3 data-i18n="x7h">Cents at a glance</h3>
+      <div class="scroll"><table id="ctab"><thead><tr><th data-i18n="thIv">Interval</th><th data-i18n="et">Equal</th><th data-i18n="py">Pythagorean</th><th data-i18n="ju">Just</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
   <div class="panel" id="s-circ">
-    <span class="kick">03 · Why temperament</span>
-    <h2>Why temperament exists</h2>
-    <p>Start from a C and climb <b>12 pure fifths</b> (× 3/2 each time): C → G → D → A → E → B → F♯ → … → B♯. That B♯ ought to be the same C, 7 octaves higher (× 2⁷ = 128). But (3/2)¹² = 129.746, not 128. The difference, a factor of 1.0136 or <b>23.46 cents</b>, is the <b>Pythagorean comma</b>: the circle of fifths “does not close”.</p>
-    <div class="scroll"><table id="circ"><thead><tr><th>Step</th><th>Note</th><th>Pure 5ths (Hz)</th><th>Piano (Hz)</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
-    <p>The piano has only 12 keys per octave and must play in every key. If the fifths were pure, one fifth would come out as a “wolf”, out of tune by 23 cents. <b>Equal temperament</b> spreads the comma over all 12 fifths: each one is narrowed by 23.46/12 ≈ <b>1.96 cents</b>. So every semitone becomes exactly a factor of 2^(1/12) = 1.05946, and all keys sound the same, with fifths only very slightly “out of tune” and noticeably wide thirds (+13.7 cents).</p>
-    <p class="sm">Historically there were also in-between solutions (meantone, the “well-tempered” tunings of Bach’s time), in which each key had its own colour.</p>
+    <span class="kick" data-i18n="k3">03 · Why temperament</span>
+    <h2 data-i18n="h3s">Why temperament exists</h2>
+    <p data-i18n-html="p3">Start from a C and climb <b>12 pure fifths</b> (× 3/2 each time): C → G → D → A → E → B → F♯ → … → B♯. That B♯ ought to be the same C, 7 octaves higher (× 2⁷ = 128). But (3/2)¹² = 129.746, not 128. The difference, a factor of 1.0136 or <b>23.46 cents</b>, is the <b>Pythagorean comma</b>: the circle of fifths “does not close”.</p>
+    <div class="scroll"><table id="circ"><thead><tr><th data-i18n="thStep">Step</th><th data-i18n="thNote">Note</th><th data-i18n="thP5">Pure 5ths (Hz)</th><th data-i18n="thPiano">Piano (Hz)</th><th data-i18n="thDiff">Difference</th></tr></thead><tbody></tbody></table></div>
+    <p data-i18n-html="p3b">The piano has only 12 keys per octave and must play in every key. If the fifths were pure, one fifth would come out as a “wolf”, out of tune by 23 cents. <b>Equal temperament</b> spreads the comma over all 12 fifths: each one is narrowed by 23.46/12 ≈ <b>1.96 cents</b>. So every semitone becomes exactly a factor of 2^(1/12) = 1.05946, and all keys sound the same, with fifths only very slightly “out of tune” and noticeably wide thirds (+13.7 cents).</p>
+    <p class="sm" data-i18n="p3c">Historically there were also in-between solutions (meantone, the “well-tempered” tunings of Bach’s time), in which each key had its own colour.</p>
   </div>
   <div class="panel" id="s-lyra">
-    <span class="kick">04 · Piano and lyra</span>
-    <h2>Why the lyra and the piano never quite match</h2>
-    <p>The lyra player tunes by ear: takes the A and tunes the other strings in <b>pure fourths</b> (4:3) until the beats disappear. The piano has equal-tempered fourths, 2 cents wider. Already on the open strings the Hz differ:</p>
-    <div class="scroll"><table id="lyt"><thead><tr><th>String</th><th>Lyra (pure 4ths)</th><th>Piano</th><th>Difference Hz</th><th>Cents</th><th>Beats/sec*</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">*Beats when played together, from the difference between the frequencies (and their harmonics).</p>
-    <div class="plays"><button class="py" id="lyBoth"><span>▶ Lyra E + piano E</span></button><button class="ju" id="lyThird"><span>▶ Pure third 5:4 + piano third</span></button></div>
-    <p>The bigger issue, though, is the <b>melody notes</b>. The lyra has no frets: the finger can stop at any pitch. Lyra players, like most traditional musicians, play thirds and sixths close to pure (5:4, 6:5) or in intervals that do not exist on the piano (microtones), depending on the mode (dromos) and style. The piano has 12 fixed pitches per octave. So when they play together, some notes “clash” by 10–30 cents, which sounds like slight mistuning or a wobble.</p>
-    <p>That is why, in bands with piano, harmonium or keyboards, musicians adapt their playing to equal temperament, while in purely traditional ensembles (lyra, daouli drum, voice) they keep their own intervals.</p>
+    <span class="kick" data-i18n="k4">04 · Piano and lyra</span>
+    <h2 data-i18n="h4s">Why the lyra and the piano never quite match</h2>
+    <p data-i18n-html="p4">The lyra player tunes by ear: takes the A and tunes the other strings in <b>pure fourths</b> (4:3) until the beats disappear. The piano has equal-tempered fourths, 2 cents wider. Already on the open strings the Hz differ:</p>
+    <div class="scroll"><table id="lyt"><thead><tr><th data-i18n="thStr">String</th><th data-i18n="thLy">Lyra (pure 4ths)</th><th data-i18n="thPn">Piano</th><th data-i18n="thDHz">Difference Hz</th><th>Cents</th><th data-i18n="thBeats">Beats/sec*</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm" data-i18n="p4b">*Beats when played together, from the difference between the frequencies (and their harmonics).</p>
+    <div class="plays"><button class="py" id="lyBoth"><span data-i18n="lyBoth">▶ Lyra E + piano E</span></button><button class="ju" id="lyThird"><span data-i18n="lyThird">▶ Pure third 5:4 + piano third</span></button></div>
+    <p data-i18n-html="p4c">The bigger issue, though, is the <b>melody notes</b>. The lyra has no frets: the finger can stop at any pitch. Lyra players, like most traditional musicians, play thirds and sixths close to pure (5:4, 6:5) or in intervals that do not exist on the piano (microtones), depending on the mode (dromos) and style. The piano has 12 fixed pitches per octave. So when they play together, some notes “clash” by 10–30 cents, which sounds like slight mistuning or a wobble.</p>
+    <p data-i18n="p4d">That is why, in bands with piano, harmonium or keyboards, musicians adapt their playing to equal temperament, while in purely traditional ensembles (lyra, daouli drum, voice) they keep their own intervals.</p>
   </div>
   <div class="panel" id="s-tab">
-    <span class="kick">05 · The scale in Hz</span>
-    <h2>The scale in Hz</h2>
-    <div class="row" style="margin-top:14px"><label style="flex:0 1 200px">Tonic<select id="tTon"></select></label></div>
-    <div class="scroll"><table id="stab"><thead><tr><th>Degree</th><th>Equal Hz</th><th>Pythagorean Hz</th><th>Just Hz</th><th>P − E</th><th>J − E</th></tr></thead><tbody></tbody></table></div>
-    <p class="sm">Frequencies are calculated from the A you set in Tune (currently <span id="a4now"></span> Hz).</p>
+    <span class="kick" data-i18n="k5">05 · The scale in Hz</span>
+    <h2 data-i18n="c5">The scale in Hz</h2>
+    <div class="row" style="margin-top:14px"><label style="flex:0 1 200px"><span data-i18n="lTon">Tonic</span><select id="tTon"></select></label></div>
+    <div class="scroll"><table id="stab"><thead><tr><th data-i18n="thDeg">Degree</th><th data-i18n="thEHz">Equal Hz</th><th data-i18n="thPyHz">Pythagorean Hz</th><th data-i18n="thJHz">Just Hz</th><th data-i18n="thPE">P − E</th><th data-i18n="thJE">J − E</th></tr></thead><tbody></tbody></table></div>
+    <p class="sm"><span data-i18n="a4a">Frequencies are calculated from the A you set in Tune (currently</span> <span id="a4now"></span> Hz).</p>
   </div>
 </section>
 
@@ -397,40 +403,155 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a:hover{color:var(--gold);border-color:rgba(242,196,109,.4)}
 </style>
 </main>
-<footer><span class="ver"><b>Pythagoras · Tuner</b> 1.06 · build 20261212.0630 · by Lambros Kazan</span><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+<footer><span class="ver"><b data-i18n="name">Pythagoras · Tuner</b> 1.07 · build 20261212.0830 · by Lambros Kazan</span><nav><a href="help.html" data-i18n="help">Help</a><a href="https://teiresias777.github.io/" data-i18n="more">More free apps →</a></nav></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const NN=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
-const NNL=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
+/* ===== i18n ===== */
+const NNS={en:['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'],el:['Ντο','Ντο♯','Ρε','Μι♭','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Σι♭','Σι']};
+let NN=NNS.en;
+const L={en:{
+name:'Pythagoras · Tuner',
+hz0:'Tap “Microphone” and play a note.',
+mic:'🎤 Microphone',stop:'⏹ Stop',test:'🔊 Test tone',stopTone:'⏹ Stop the tone',
+listening:'Listening… play a note, one string at a time.',
+errPerm:'Microphone permission was not given. On iPhone: Settings › Safari › Microphone › Allow, then reload the page. ',
+errMic:'The microphone is not allowed here. Open teiresias777.github.io/tuner in your browser and grant permission, or try the “Test tone”.',
+testMsg:'The test tone is playing; move the slider and watch the needle. If you hear nothing on iPhone, flip the silent switch on the side (so the orange is not showing).',
+quiet:'Listening… play louder or closer to the microphone.',
+noisy:'I hear sound but not a clear note; hold a steady note, e.g. “aaah”.',
+rdEt:'Equal-tempered',rdPy:'Pythagorean',rdJu:'Just (pure)',rdFromEt:'From equal temp.',rdFromTun:'From the tuning',rdTarget:'Target',rdStretch:' (with stretch)',
+inTune:'✅ In tune',tighten:'⬆️ Tighten a little (flat)',loosen:'⬇️ Loosen a little (sharp)',
+et:'Equal',py:'Pythagorean',ju:'Just',labEt:'Equal-tempered',
+kPrev:'Previous key',kNext:'Next key',key:'Key',pTun:'tuning',pStr:'stretch',pFromEt:'from equal temperament',
+note:'Note',octave:'Octave',tone:'🔊 Tone',stretch:'↔ Stretch',on:'ON',off:'OFF',
+temps:['<b>Equal temperament:</b> all semitones equal (2^(1/12)). The standard modern tuning.','<b>Pythagorean:</b> 11 pure fifths; G♯–E♭ absorbs the whole comma (−23.5 cents, the “wolf”).','<b>¼-comma meantone</b> (16th–17th c.): pure 5:4 major thirds in the nearby keys; the fifths are narrowed by 5.4 cents; wolf G♯–E♭.','<b>Werckmeister III:</b> the fifths C–G–D–A and B–F♯ are narrowed by ¼ of the Pythagorean comma, the others are pure. Every key is playable, each with its own colour.','<b>Kirnberger III:</b> C–G–D–A–E are narrowed by ¼ of the syntonic comma (pure third C–E), F♯–C♯ by a schisma, the others are pure.','<b>Vallotti:</b> six fifths (F to B) are narrowed by 1/6 of the Pythagorean comma, the other six are pure. Popular with baroque ensembles.','<b>Just in C:</b> pure thirds and fifths in C major; distant keys sound badly out of tune.'],
+norm:' Everything is normalised so that A stays at {a} Hz.',
+strTxt:'<br><b>Stretch:</b> piano strings are stiff, so their harmonics are slightly higher than exact whole-number multiples (inharmonicity). Tuners “stretch” the octaves: bass lower, treble higher. An average curve is used here (about −30 cents at A0, +30 at C8); every piano needs its own.',
+devH:'Deviations from equal temperament (cents)',beatsH:'Beats for tuning by ear',
+beatsP:'Beats per second between coinciding harmonics (+ = wide, − = narrow interval); ',withS:'with stretch.',withoutS:'without stretch.',
+thFrom:'From',th5:'5th (3:2)',th4:'4th (4:3)',thM3:'M3 (5:4)',
+custL:'String notes (low → high)',target:'Target:',diffPiano:'difference from piano:',refStr:' · reference string',refTone:'Reference tone',
+hintEt:'<b>Equal-tempered:</b> each string is tuned to the piano frequency. Good for fretted instruments and for playing with piano or keyboards.',
+hintPure:'tune the reference string (★) first; the others are tuned in pure intervals from it. To change the reference string, press and hold it.',
+hintTap:'Tap a string to “lock” it to the needle; tap again for automatic detection.',
+DN:['1 tonic','♭2','2','♭3 minor 3rd','3 major 3rd','4 fourth','♯4','5 fifth','♭6','6','♭7','7'],P:'P',J:'J',
+IV:{7:'Perfect 5th',5:'Perfect 4th',4:'Major 3rd',3:'Minor 3rd',9:'Major 6th',2:'Major tone',10:'Minor 7th',12:'Octave'},
+devBar:'Deviation from equal temperament (centre), scale ±25 cents',ratio:'ratio',noBeats:'no beats',bps:'beats/sec',
+circ:'After 12 fifths: {a} Hz instead of {b} Hz → Pythagorean comma {c} cents',
+lyRef:'(reference)',ly3:'(pure 3rd above {a})'
+},el:{
+name:'Πυθαγόρας · Κουρδιστήρι',
+hz0:'Πάτα «Μικρόφωνο» και παίξε μια νότα.',
+mic:'🎤 Μικρόφωνο',stop:'⏹ Διακοπή',test:'🔊 Δοκιμαστικός τόνος',stopTone:'⏹ Σταμάτα τον τόνο',
+listening:'Ακούω… παίξε μια νότα, μία χορδή τη φορά.',
+errPerm:'Δεν δόθηκε άδεια για το μικρόφωνο. Στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται και μετά ανανέωσε τη σελίδα. ',
+errMic:'Το μικρόφωνο δεν επιτρέπεται εδώ. Άνοιξε το teiresias777.github.io/tuner στο πρόγραμμα περιήγησης και δώσε άδεια ή δοκίμασε τον «Δοκιμαστικό τόνο».',
+testMsg:'Παίζει ο δοκιμαστικός τόνος· κούνησε το ρυθμιστικό και δες τη βελόνα. Αν δεν ακούς τίποτα στο iPhone, γύρισε τον διακόπτη σίγασης στο πλάι (να μη φαίνεται το πορτοκαλί).',
+quiet:'Ακούω… παίξε πιο δυνατά ή πιο κοντά στο μικρόφωνο.',
+noisy:'Ακούω ήχο αλλά όχι καθαρή νότα· κράτα μια σταθερή νότα, π.χ. «ααα».',
+rdEt:'Συγκερασμένο',rdPy:'Πυθαγόρειο',rdJu:'Φυσικό (καθαρό)',rdFromEt:'Από ισοσυγκερασμό',rdFromTun:'Από το κούρδισμα',rdTarget:'Στόχος',rdStretch:' (με τέντωμα)',
+inTune:'✅ Κουρδισμένο',tighten:'⬆️ Σφίξε λίγο (χαμηλά)',loosen:'⬇️ Χαλάρωσε λίγο (ψηλά)',
+et:'Συγκερασμένο',py:'Πυθαγόρειο',ju:'Φυσικό',labEt:'Συγκερασμένο',
+kPrev:'Προηγούμενο πλήκτρο',kNext:'Επόμενο πλήκτρο',key:'Πλήκτρο',pTun:'κούρδισμα',pStr:'τέντωμα',pFromEt:'από τον ισοσυγκερασμό',
+note:'Νότα',octave:'Οκτάβα',tone:'🔊 Τόνος',stretch:'↔ Τέντωμα',on:'ΝΑΙ',off:'ΟΧΙ',
+temps:['<b>Ισοσυγκερασμός:</b> όλα τα ημιτόνια ίσα (2^(1/12)). Το καθιερωμένο σύγχρονο κούρδισμα.','<b>Πυθαγόρειο:</b> 11 καθαρές πέμπτες· η Σολ♯–Μι♭ απορροφά ολόκληρο το κόμμα (−23,5 cents, ο «λύκος»).','<b>Μεσότονο ¼ κόμματος</b> (16ος–17ος αι.): καθαρές μεγάλες τρίτες 5:4 στις κοντινές τονικότητες· οι πέμπτες στενεύουν κατά 5,4 cents· λύκος Σολ♯–Μι♭.','<b>Werckmeister III:</b> οι πέμπτες Ντο–Σολ–Ρε–Λα και Σι–Φα♯ στενεύουν κατά ¼ του πυθαγόρειου κόμματος, οι υπόλοιπες είναι καθαρές. Παίζεται κάθε τονικότητα, η καθεμία με το δικό της χρώμα.','<b>Kirnberger III:</b> οι Ντο–Σολ–Ρε–Λα–Μι στενεύουν κατά ¼ του συντονικού κόμματος (καθαρή τρίτη Ντο–Μι), η Φα♯–Ντο♯ κατά ένα σχίσμα, οι υπόλοιπες είναι καθαρές.','<b>Vallotti:</b> έξι πέμπτες (από Φα έως Σι) στενεύουν κατά 1/6 του πυθαγόρειου κόμματος, οι άλλες έξι είναι καθαρές. Αγαπητό στα σύνολα μπαρόκ.','<b>Φυσικό σε Ντο:</b> καθαρές τρίτες και πέμπτες σε Ντο μείζονα· οι μακρινές τονικότητες ακούγονται πολύ φάλτσες.'],
+norm:' Όλα κανονικοποιούνται ώστε το Λα να μένει στα {a} Hz.',
+strTxt:'<br><b>Τέντωμα:</b> οι χορδές του πιάνου είναι άκαμπτες, γι’ αυτό οι αρμονικές τους είναι ελαφρώς ψηλότερες από τα ακριβή ακέραια πολλαπλάσια (μη αρμονικότητα). Οι κουρδιστές «τεντώνουν» τις οκτάβες: τα μπάσα χαμηλότερα, τα πρίμα ψηλότερα. Εδώ χρησιμοποιείται μια μέση καμπύλη (περίπου −30 cents στο Λα0, +30 στο Ντο8)· κάθε πιάνο χρειάζεται τη δική του.',
+devH:'Αποκλίσεις από τον ισοσυγκερασμό (cents)',beatsH:'Παλμοί για κούρδισμα με το αυτί',
+beatsP:'Παλμοί ανά δευτερόλεπτο ανάμεσα στις αρμονικές που συμπίπτουν (+ = ευρύ, − = στενό διάστημα)· ',withS:'με τέντωμα.',withoutS:'χωρίς τέντωμα.',
+thFrom:'Από',th5:'5η (3:2)',th4:'4η (4:3)',thM3:'Μ3 (5:4)',
+custL:'Νότες χορδών (από χαμηλή → ψηλή)',target:'Στόχος:',diffPiano:'διαφορά από το πιάνο:',refStr:' · χορδή αναφοράς',refTone:'Τόνος αναφοράς',
+hintEt:'<b>Συγκερασμένο:</b> κάθε χορδή κουρδίζεται στη συχνότητα του πιάνου. Καλό για όργανα με τάστα και για παίξιμο με πιάνο ή πλήκτρα.',
+hintPure:'κούρδισε πρώτα τη χορδή αναφοράς (★)· οι άλλες κουρδίζονται σε καθαρά διαστήματα από αυτήν. Για να αλλάξεις χορδή αναφοράς, πάτα την παρατεταμένα.',
+hintTap:'Πάτα μια χορδή για να «κλειδώσει» στη βελόνα· πάτα ξανά για αυτόματη αναγνώριση.',
+DN:['1 τονική','♭2','2','♭3 μικρή 3η','3 μεγάλη 3η','4 τετάρτη','♯4','5 πέμπτη','♭6','6','♭7','7'],P:'Π',J:'Φ',
+IV:{7:'Καθαρή 5η',5:'Καθαρή 4η',4:'Μεγάλη 3η',3:'Μικρή 3η',9:'Μεγάλη 6η',2:'Μείζων τόνος',10:'Μικρή 7η',12:'Οκτάβα'},
+devBar:'Απόκλιση από τον ισοσυγκερασμό (κέντρο), κλίμακα ±25 cents',ratio:'λόγος',noBeats:'χωρίς παλμούς',bps:'παλμοί/δευτ.',
+circ:'Μετά από 12 πέμπτες: {a} Hz αντί για {b} Hz → πυθαγόρειο κόμμα {c} cents',
+lyRef:'(αναφορά)',ly3:'(καθαρή 3η πάνω από το {a})',
+/* static page text */
+brand:'Δωρεάν εργαλεία από τον <i>Lambros Kazan</i>',langG:'Γλώσσα',
+h1:'Πυθαγόρας<span class="dot">·</span><wbr><span>Κουρδιστήρι</span>',
+lede:'Ένα κουρδιστήρι ακριβείας για παραδοσιακά και κλασικά όργανα — και ένα μάθημα στην πράξη για το γιατί τα καθαρά και τα συγκερασμένα διαστήματα δεν συμφωνούν ποτέ απόλυτα.',
+secs:'Ενότητες',tLearn:'Επιστήμη',tTune:'Κούρδισμα',tChroma:'Χρωματικό',live:'Ζωντανά',lvl:'Στάθμη μικροφώνου',testFreq:'Συχνότητα δοκιμαστικού τόνου:',
+tuneH:'Κούρδισε ένα όργανο',lInst:'Όργανο',lVar:'Κούρδισμα',lA4:'Λα4 σε Hz',
+sEt:'Συγκερασμένο<br><span class="sm">όπως το πιάνο</span>',sPy:'Πυθαγόρειο<br><span class="sm">καθαρές 4ες–5ες</span>',sJu:'Φυσικό<br><span class="sm">και καθαρές 3ες</span>',
+chH:'Για φωνή και όργανα χωρίς τάστα',
+chP:'Διάλεξε τονική (τη νότα «βάση» του κομματιού ή το ισοκράτημα). Η βελόνα δείχνει την απόκλιση από το σύστημα που επιλέγεις και ο πίνακας από κάτω δείχνει πόσο απέχει κάθε βαθμίδα της κλίμακας στα τρία συστήματα.',
+chaps:'Κεφάλαια',c1:'Αρμονικές',c2:'Καθαρά διαστήματα',c3:'Γιατί συγκερασμός',c4:'Πιάνο και λύρα',c5:'Η κλίμακα σε Hz',
+k1:'01 · Αρμονικές',h1s:'Από πού προέρχονται τα διαστήματα',
+p1:'Μια χορδή δεν βγάζει μόνο μία συχνότητα. Μαζί με τη θεμελιώδη πάλλονται και τα μισά της, τα τρίτα, τα τέταρτα… Έτσι ακούς ταυτόχρονα τις <b>αρμονικές</b>: 1×, 2×, 3×, 4×, 5×… τη θεμελιώδη συχνότητα. Οι λόγοι ανάμεσά τους είναι τα «καθαρά» διαστήματα: 2:1 οκτάβα, 3:2 πέμπτη, 4:3 τετάρτη, 5:4 μεγάλη τρίτη.',
+lFund:'Θεμελιώδης',thHarm:'Αρμονική',thNear:'Πλησιέστερο πλήκτρο πιάνου',thPHz:'Hz πιάνου',thDiff:'Διαφορά',
+p1b:'Η 3η αρμονική (η πέμπτη) πέφτει σχεδόν ακριβώς πάνω σε πλήκτρο του πιάνου, η 5η (μεγάλη τρίτη) 14 cents χαμηλότερα, η 7η 31 cents χαμηλότερα: το πιάνο απλώς δεν έχει αυτές τις νότες.',
+hPlay:'▶ Άκου τις πρώτες 8 αρμονικές μία μία',
+k2:'02 · Καθαρά διαστήματα',h2s:'Άκου τη διαφορά',
+p2:'Διάλεξε ένα διάστημα και παίξ’ το σε κάθε σύστημα. Στον ισοσυγκερασμό θα ακούσεις ένα αργό «κυμάτισμα» (παλμούς)· στο καθαρό κούρδισμα ο ήχος «κλειδώνει» και ηρεμεί.',
+lBase:'Βάση',plEt:'▶ Συγκερασμένο',plPy:'▶ Πυθαγόρειο',plJu:'▶ Φυσικό',
+x1h:'Τι είναι ένα «καθαρό» διάστημα;',
+x1:'Δύο νότες ακούγονται «καθαρές» μαζί όταν οι συχνότητές τους έχουν απλό λόγο. Η καθαρή πέμπτη είναι 3:2 (π.χ. Λα 440 και Μι 660), η καθαρή τετάρτη 4:3, η φυσική μεγάλη τρίτη 5:4. Τότε οι αρμονικές των δύο νοτών συμπίπτουν και ο ήχος δεν «κυματίζει».',
+x2h:'Πυθαγόρειο κούρδισμα',
+x2:'Ο Πυθαγόρας έχτισε την κλίμακα μόνο από καθαρές πέμπτες (3:2). Οι τετάρτες και οι πέμπτες βγαίνουν τέλειες, όμως οι μεγάλες τρίτες βγαίνουν ευρείες (81:64, περίπου 408 cents). Αν ανέβεις 12 καθαρές πέμπτες, δεν καταλήγεις ακριβώς στην ίδια νότα: αυτό που περισσεύει είναι το <b>πυθαγόρειο κόμμα</b>, περίπου 23,5 cents.',
+x3h:'Φυσικό (καθαρό) κούρδισμα',
+x3:'Κρατά καθαρές τις τετάρτες και τις πέμπτες και κάνει καθαρές και τις τρίτες (5:4 και 6:5). Ακούγεται πολύ γλυκό σε μία τονικότητα, αλλά αν αλλάξεις τονικότητα κάποια διαστήματα «ξινίζουν». Η διαφορά ανάμεσα στην πυθαγόρεια και τη φυσική τρίτη λέγεται <b>συντονικό κόμμα</b>, περίπου 21,5 cents.',
+x4h:'Ισοσυγκερασμός (όπως το πιάνο)',
+x4:'Χωρίζει την οκτάβα σε 12 ακριβώς ίσα ημιτόνια των 100 cents. Έτσι κάθε τονικότητα παίζει το ίδιο, αλλά κανένα διάστημα εκτός από την οκτάβα δεν είναι απόλυτα καθαρό: η πέμπτη είναι 2 cents στενότερη, η τετάρτη 2 cents ευρύτερη και η μεγάλη τρίτη 14 cents ευρύτερη από τη φυσική. Τα τάστα της κιθάρας και του μπουζουκιού είναι συγκερασμένα.',
+x5h:'Τι σημαίνει αυτό για τα παραδοσιακά όργανα',
+x5:'Τα όργανα χωρίς τάστα, όπως η λύρα, το βιολί και το ούτι, κουρδίζονται συνήθως με το αυτί σε καθαρές τετάρτες ή πέμπτες, και ο οργανοπαίχτης επιλέγει το τονικό ύψος κάθε νότας με το δάχτυλο. Στα όργανα με τάστα, αν κουρδίσεις καθαρά τις ανοιχτές χορδές, οι συγχορδίες στα τάστα μπορεί να ακούγονται ελαφρώς «φάλτσες». Γι’ αυτό εδώ διαλέγεις σύστημα.',
+x6h:'Τι είναι τα cents;',
+x6:'Ένα cent είναι το 1/100 του συγκερασμένου ημιτονίου: 1200 cents στην οκτάβα. Από δύο συχνότητες f₁, f₂ υπολογίζεται ως 1200 × log₂(f₂/f₁). Ένα καλό αυτί ξεχωρίζει διαφορές περίπου 5 cents ανάμεσα σε διαδοχικές νότες, και πολύ μικρότερες όταν οι νότες ηχούν μαζί, γιατί τότε ακούς τους παλμούς.',
+x7h:'Τα cents με μια ματιά',thIv:'Διάστημα',
+k3:'03 · Γιατί συγκερασμός',h3s:'Γιατί υπάρχει ο συγκερασμός',
+p3:'Ξεκίνα από ένα Ντο και ανέβα <b>12 καθαρές πέμπτες</b> (× 3/2 κάθε φορά): Ντο → Σολ → Ρε → Λα → Μι → Σι → Φα♯ → … → Σι♯. Αυτό το Σι♯ θα έπρεπε να είναι το ίδιο Ντο, 7 οκτάβες ψηλότερα (× 2⁷ = 128). Όμως (3/2)¹² = 129,746, όχι 128. Η διαφορά, ένας παράγοντας 1,0136 ή <b>23,46 cents</b>, είναι το <b>πυθαγόρειο κόμμα</b>: ο κύκλος των πεμπτών «δεν κλείνει».',
+thStep:'Βήμα',thNote:'Νότα',thP5:'Καθαρές 5ες (Hz)',thPiano:'Πιάνο (Hz)',
+p3b:'Το πιάνο έχει μόνο 12 πλήκτρα ανά οκτάβα και πρέπει να παίζει σε όλες τις τονικότητες. Αν οι πέμπτες ήταν καθαρές, μία πέμπτη θα έβγαινε «λύκος», φάλτσα κατά 23 cents. Ο <b>ισοσυγκερασμός</b> μοιράζει το κόμμα και στις 12 πέμπτες: η καθεμία στενεύει κατά 23,46/12 ≈ <b>1,96 cents</b>. Έτσι κάθε ημιτόνιο γίνεται ακριβώς παράγοντας 2^(1/12) = 1,05946 και όλες οι τονικότητες ακούγονται ίδιες, με πέμπτες ελάχιστα «φάλτσες» και αισθητά ευρείες τρίτες (+13,7 cents).',
+p3c:'Ιστορικά υπήρξαν και ενδιάμεσες λύσεις (μεσότονα συστήματα, τα «καλά συγκερασμένα» κουρδίσματα της εποχής του Μπαχ), όπου κάθε τονικότητα είχε το δικό της χρώμα.',
+k4:'04 · Πιάνο και λύρα',h4s:'Γιατί η λύρα και το πιάνο δεν ταιριάζουν ποτέ απόλυτα',
+p4:'Ο λυράρης κουρδίζει με το αυτί: παίρνει το Λα και κουρδίζει τις άλλες χορδές σε <b>καθαρές τετάρτες</b> (4:3) μέχρι να χαθούν οι παλμοί. Το πιάνο έχει συγκερασμένες τετάρτες, 2 cents ευρύτερες. Ήδη στις ανοιχτές χορδές τα Hz διαφέρουν:',
+thStr:'Χορδή',thLy:'Λύρα (καθαρές 4ες)',thPn:'Πιάνο',thDHz:'Διαφορά Hz',thBeats:'Παλμοί/δευτ.*',
+p4b:'*Παλμοί όταν παίζονται μαζί, από τη διαφορά των συχνοτήτων (και των αρμονικών τους).',
+lyBoth:'▶ Μι λύρας + Μι πιάνου',lyThird:'▶ Καθαρή τρίτη 5:4 + τρίτη πιάνου',
+p4c:'Το μεγαλύτερο ζήτημα όμως είναι οι <b>νότες της μελωδίας</b>. Η λύρα δεν έχει τάστα: το δάχτυλο μπορεί να σταθεί σε οποιοδήποτε τονικό ύψος. Οι λυράρηδες, όπως οι περισσότεροι παραδοσιακοί μουσικοί, παίζουν τρίτες και έκτες κοντά στις καθαρές (5:4, 6:5) ή διαστήματα που δεν υπάρχουν στο πιάνο (μικροδιαστήματα), ανάλογα με τον δρόμο και το ύφος. Το πιάνο έχει 12 σταθερά τονικά ύψη ανά οκτάβα. Έτσι, όταν παίζουν μαζί, κάποιες νότες «συγκρούονται» κατά 10–30 cents, κάτι που ακούγεται σαν ελαφρύ ξεκούρδισμα ή κυμάτισμα.',
+p4d:'Γι’ αυτό, σε σχήματα με πιάνο, αρμόνιο ή πλήκτρα, οι μουσικοί προσαρμόζουν το παίξιμό τους στον ισοσυγκερασμό, ενώ στα καθαρά παραδοσιακά σχήματα (λύρα, νταούλι, φωνή) κρατούν τα δικά τους διαστήματα.',
+k5:'05 · Η κλίμακα σε Hz',lTon:'Τονική',thDeg:'Βαθμίδα',thEHz:'Συγκερασμένο Hz',thPyHz:'Πυθαγόρειο Hz',thJHz:'Φυσικό Hz',thPE:'Π − Σ',thJE:'Φ − Σ',
+a4a:'Οι συχνότητες υπολογίζονται από το Λα που ορίζεις στο Κούρδισμα (τώρα',
+help:'Βοήθεια',more:'Περισσότερες δωρεάν εφαρμογές →'
+}};
+let S={a4:440,sys:'et',inst:0,vr:0,ref:null,sel:null,tonic:2,sys2:'et',iv:7,lb:9,lang:'en'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('pyth-tuner')||'{}'))}catch(e){}
+if(S.lang!=='el')S.lang='en';
+const save=()=>{try{localStorage.setItem('pyth-tuner',JSON.stringify(S))}catch(e){}};
+const T=k=>{const v=L[S.lang][k];return v!=null?v:L.en[k]!=null?L.en[k]:k};
+const tx=x=>typeof x==='string'?x:x[S.lang];
+const bi=(en,el)=>({en,el});
+/* English source text of static elements is read from the page itself */
+document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;if(L.en[k]==null)L.en[k]=e.textContent});
+document.querySelectorAll('[data-i18n-html]').forEach(e=>{const k=e.dataset.i18nHtml;if(L.en[k]==null)L.en[k]=e.innerHTML});
+document.querySelectorAll('[data-i18n-aria]').forEach(e=>{const k=e.dataset.i18nAria;if(L.en[k]==null)L.en[k]=e.getAttribute('aria-label')});
 const PY=[1,256/243,9/8,32/27,81/64,4/3,729/512,3/2,128/81,27/16,16/9,243/128];
 const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
 const ratio=(sys,n)=>{if(sys==='et')return Math.pow(2,n/12);const k=Math.floor(n/12),r=((n%12)+12)%12;return Math.pow(2,k)*(sys==='py'?PY:JU)[r]};
 const cents=(a,b)=>1200*Math.log2(a/b);
-let S={a4:440,sys:'et',inst:0,vr:0,ref:null,sel:null,tonic:2,sys2:'et',iv:7,lb:9};
-try{Object.assign(S,JSON.parse(localStorage.getItem('pyth-tuner')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('pyth-tuner',JSON.stringify(S))}catch(e){}};
 const mf=m=>S.a4*Math.pow(2,(m-69)/12);
 const pm=n=>{const m=n.match(/^([A-G])(#|b)?(-?\d)$/);const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 12*(+m[3]+1)+b};
 const nm=m=>NN[((m%12)+12)%12];
-/* instruments: [name,[ [variant name, notes low→high, default ref index, note] ]] */
+/* instruments: [name,[ [variant name, notes low→high, default ref index, note] ]] — names/notes are {en,el} */
 const INST=[
-['Piano',[['Equal temperament (modern piano)',[],0,''],['Pythagorean (wolf G♯–E♭)',[],0,''],['¼-comma meantone',[],0,''],['Werckmeister III (1691)',[],0,''],['Kirnberger III (1779)',[],0,''],['Vallotti',[],0,''],['Just in C',[],0,'']]],
-['Pontic lyra',[['B – E – A (standard)',['B3','E4','A4'],2,'The strings are a pure fourth apart. Tune the A first, then the others in pure 4ths.'],['A – D – G (a tone lower)',['A3','D4','G4'],1,'A lower tuning used by some lyra players.']]],
-['Bouzouki (3-course)',[['D – A – D',['D3','A3','D4'],1,'The double courses of D and A also have a string an octave higher; tune it a pure octave.']]],
-['Bouzouki (4-course)',[['C – F – A – D',['C3','F3','A3','D4'],2,'The 4-course bouzouki is tuned like the 4 highest strings of the guitar, a tone lower.']]],
-['Baglamas',[['D – A – D',['D4','A4','D5'],1,'Like the 3-course bouzouki, an octave higher.']]],
-['Laouto',[['C – G – D – A',['C3','G3','D4','A4'],3,'The laouto is tuned in fifths. Here pure 5ths make a big difference from the piano.']]],
-['Oud (Arabic)',[['C – F – A – D – G – C',['C2','F2','A2','D3','G3','C4'],3,'The most common Arabic tuning; there are many variants.']]],
-['Oud (Turkish)',[['A – B – E – A – D – G',['A2','B2','E3','A3','D4','G4'],3,'The Turkish oud is usually tuned a tone higher than the Arabic one.']]],
-['Guitar',[['Standard (E – A – D – G – B – E)',['E2','A2','D3','G3','B3','E4'],1,'The guitar has frets: for chords, prefer equal temperament.'],['Drop D',['D2','A2','D3','G3','B3','E4'],1,''],['DADGAD',['D2','A2','D3','G3','A3','D4'],1,''],['Open G',['D2','G2','D3','G3','B3','D4'],3,'']]],
-['Violin',[['G – D – A – E',['G3','D4','A4','E5'],2,'The violin is tuned in pure fifths from the A.']]],
-['Viola',[['C – G – D – A',['C3','G3','D4','A4'],3,'']]],
-['Cello',[['C – G – D – A',['C2','G2','D3','A3'],3,'']]],
-['Ukulele',[['G – C – E – A',['G4','C4','E4','A4'],3,'']]],
-['Custom tuning',[['Type notes, e.g. D3 A3 D4',['D3','A3','D4'],1,'Type the notes as letter names with octave numbers (C4 = middle C), separated by spaces.']]]];
-const INAME=[];
+[bi('Piano','Πιάνο'),[[bi('Equal temperament (modern piano)','Ισοσυγκερασμός (σύγχρονο πιάνο)'),[],0,''],[bi('Pythagorean (wolf G♯–E♭)','Πυθαγόρειο (λύκος Σολ♯–Μι♭)'),[],0,''],[bi('¼-comma meantone','Μεσότονο ¼ κόμματος'),[],0,''],['Werckmeister III (1691)',[],0,''],['Kirnberger III (1779)',[],0,''],['Vallotti',[],0,''],[bi('Just in C','Φυσικό σε Ντο'),[],0,'']]],
+[bi('Pontic lyra','Λύρα ποντιακή'),[[bi('B – E – A (standard)','Σι – Μι – Λα (κανονικό)'),['B3','E4','A4'],2,bi('The strings are a pure fourth apart. Tune the A first, then the others in pure 4ths.','Οι χορδές απέχουν μεταξύ τους καθαρή τετάρτη. Κούρδισε πρώτα το Λα και μετά τις άλλες σε καθαρές 4ες.')],[bi('A – D – G (a tone lower)','Λα – Ρε – Σολ (ένα τόνο χαμηλότερα)'),['A3','D4','G4'],1,bi('A lower tuning used by some lyra players.','Χαμηλότερο κούρδισμα που χρησιμοποιούν κάποιοι λυράρηδες.')]]],
+[bi('Bouzouki (3-course)','Μπουζούκι τρίχορδο'),[[bi('D – A – D','Ρε – Λα – Ρε'),['D3','A3','D4'],1,bi('The double courses of D and A also have a string an octave higher; tune it a pure octave.','Τα διπλά χορδίσματα του Ρε και του Λα έχουν και μία χορδή μία οκτάβα ψηλότερα· κούρδισέ την σε καθαρή οκτάβα.')]]],
+[bi('Bouzouki (4-course)','Μπουζούκι τετράχορδο'),[[bi('C – F – A – D','Ντο – Φα – Λα – Ρε'),['C3','F3','A3','D4'],2,bi('The 4-course bouzouki is tuned like the 4 highest strings of the guitar, a tone lower.','Το τετράχορδο μπουζούκι κουρδίζεται όπως οι 4 ψηλότερες χορδές της κιθάρας, ένα τόνο χαμηλότερα.')]]],
+[bi('Baglamas','Μπαγλαμάς'),[[bi('D – A – D','Ρε – Λα – Ρε'),['D4','A4','D5'],1,bi('Like the 3-course bouzouki, an octave higher.','Όπως το τρίχορδο μπουζούκι, μία οκτάβα ψηλότερα.')]]],
+[bi('Laouto','Λαούτο'),[[bi('C – G – D – A','Ντο – Σολ – Ρε – Λα'),['C3','G3','D4','A4'],3,bi('The laouto is tuned in fifths. Here pure 5ths make a big difference from the piano.','Το λαούτο κουρδίζεται σε πέμπτες. Εδώ οι καθαρές 5ες κάνουν μεγάλη διαφορά από το πιάνο.')]]],
+[bi('Oud (Arabic)','Ούτι αραβικό'),[[bi('C – F – A – D – G – C','Ντο – Φα – Λα – Ρε – Σολ – Ντο'),['C2','F2','A2','D3','G3','C4'],3,bi('The most common Arabic tuning; there are many variants.','Το πιο συνηθισμένο αραβικό κούρδισμα· υπάρχουν πολλές παραλλαγές.')]]],
+[bi('Oud (Turkish)','Ούτι τουρκικό'),[[bi('A – B – E – A – D – G','Λα – Σι – Μι – Λα – Ρε – Σολ'),['A2','B2','E3','A3','D4','G4'],3,bi('The Turkish oud is usually tuned a tone higher than the Arabic one.','Το τουρκικό ούτι κουρδίζεται συνήθως ένα τόνο ψηλότερα από το αραβικό.')]]],
+[bi('Guitar','Κιθάρα'),[[bi('Standard (E – A – D – G – B – E)','Κανονικό (Μι – Λα – Ρε – Σολ – Σι – Μι)'),['E2','A2','D3','G3','B3','E4'],1,bi('The guitar has frets: for chords, prefer equal temperament.','Η κιθάρα έχει τάστα: για συγχορδίες προτίμησε τον ισοσυγκερασμό.')],[bi('Drop D','Drop D (6η χορδή σε Ρε)'),['D2','A2','D3','G3','B3','E4'],1,''],[bi('DADGAD','DADGAD (Ρε – Λα – Ρε – Σολ – Λα – Ρε)'),['D2','A2','D3','G3','A3','D4'],1,''],[bi('Open G','Ανοιχτό Σολ (Open G)'),['D2','G2','D3','G3','B3','D4'],3,'']]],
+[bi('Violin','Βιολί'),[[bi('G – D – A – E','Σολ – Ρε – Λα – Μι'),['G3','D4','A4','E5'],2,bi('The violin is tuned in pure fifths from the A.','Το βιολί κουρδίζεται σε καθαρές πέμπτες από το Λα.')]]],
+[bi('Viola','Βιόλα'),[[bi('C – G – D – A','Ντο – Σολ – Ρε – Λα'),['C3','G3','D4','A4'],3,'']]],
+[bi('Cello','Τσέλο'),[[bi('C – G – D – A','Ντο – Σολ – Ρε – Λα'),['C2','G2','D3','A3'],3,'']]],
+[bi('Ukulele','Ουκουλέλε'),[[bi('G – C – E – A','Σολ – Ντο – Μι – Λα'),['G4','C4','E4','A4'],3,'']]],
+[bi('Custom tuning','Δικό μου κούρδισμα'),[[bi('Type notes, e.g. D3 A3 D4','Γράψε νότες, π.χ. D3 A3 D4'),['D3','A3','D4'],1,bi('Type the notes as letter names with octave numbers (C4 = middle C), separated by spaces.','Γράψε τις νότες με λατινικά γράμματα και αριθμό οκτάβας (C = Ντο, D = Ρε … B = Σι· C4 = μεσαίο Ντο), χωρισμένες με κενά.')]]]];
 /* audio */
 let AC=null;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
 function tone(f,gain=.15){const a=ac(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=Math.min(6000,f*8);g.gain.value=0;g.gain.linearRampToValueAtTime(gain,a.currentTime+.05);o.connect(lp);o2.connect(lp);lp.connect(g).connect(a.destination);o.start();o2.start();return ()=>{g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.1);o.stop(a.currentTime+.12);o2.stop(a.currentTime+.12)}}
@@ -444,15 +565,20 @@ const tmin=Math.floor(sr/1500);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.
 if(tau<0){let mi=1e9;for(let t=tmin;t<half-1;t++)if(d[t]<mi){mi=d[t];tau=t}if(mi>.45)return null}
 const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
 let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
-async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ Stop';$('#msg').textContent='Listening… play a note, one string at a time.';raf=requestAnimationFrame(loop)}catch(e){$('#msg').textContent=(e&&e.name==='NotAllowedError'?'Microphone permission was not given. On iPhone: Settings › Safari › Microphone › Allow, then reload the page. ':'')+'The microphone is not allowed here. Open teiresias777.github.io/tuner in your browser and grant permission, or try the “Test tone”.'}}
-function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 Microphone';$('#testBtn').textContent='🔊 Test tone';$('#test').classList.remove('on')}
+/* status texts are kept as keys so they can be re-translated */
+let msgK=[],hzK='hz0',lastF=null;
+const setMsg=(...k)=>{msgK=k;$('#msg').textContent=k.map(T).join('')};
+const setHz=k=>{hzK=k;lastF=null;$('#hz').textContent=T(k)};
+const btns=()=>{$('#micBtn').textContent=T(stream?'stop':'mic');$('#testBtn').textContent=T(testOsc?'stopTone':'test');$('#testBtn').classList.toggle('playing',!!testOsc)};
+async function startMic(){try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream);an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;src.connect(an);an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');btns();setMsg('listening');raf=requestAnimationFrame(loop)}catch(e){stream=null;btns();if(e&&e.name==='NotAllowedError')setMsg('errPerm','errMic');else setMsg('errMic')}}
+function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;$('#micBtn').classList.remove('on');btns();$('#test').classList.remove('on')}
 $('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
-$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ Stop the tone';$('#test').classList.add('on');$('#msg').textContent='The test tone is playing; move the slider and watch the needle. If you hear nothing on iPhone, flip the silent switch on the side (so the orange is not showing).';raf=requestAnimationFrame(loop)};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();btns();$('#test').classList.add('on');setMsg('testMsg');raf=requestAnimationFrame(loop)};
 $('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
 /* test tone follows the chosen note */
 const setTest=f=>{if(!(f>0))return;const r=$('#testF');r.value=Math.max(25,Math.min(4200,f)).toFixed(1);$('#testV').textContent=(+r.value).toFixed(1);if(testOsc)testOsc.frequency.value=+r.value};
 let lastT=0;const BUF=new Float32Array(4096);
-function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<50)return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){$('#hz').textContent='Listening… play louder or closer to the microphone.'}else if(stream){$('#hz').textContent='I hear sound but not a clear note; hold a steady note, e.g. “aaah”.'}}
+function loop(t){if(!an)return;raf=requestAnimationFrame(loop);if(t-lastT<50)return;lastT=t;an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>50&&f<1600){smooth.push(f);if(smooth.length>5)smooth.shift();const s=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];show(s)}else if(stream&&lastRms<.0015){setHz('quiet')}else if(stream){setHz('noisy')}}
 /* targets */
 const curInst=()=>INST[S.inst],curVar=()=>{const v=curInst()[1][S.vr]||curInst()[1][0];if(S.inst===INST.length-1&&S.custom){try{const ns=S.custom.trim().split(/\s+/);ns.forEach(pm);return [v[0],ns,Math.min(v[2],ns.length-1),v[3]]}catch(e){}}return v};
 function targets(){const v=curVar(),mids=v[1].map(pm),ri=S.ref!=null&&S.ref<mids.length?S.ref:v[2],rf=mf(mids[ri]);return mids.map((m,i)=>({m,et:mf(m),py:rf*ratio('py',m-mids[ri]),ju:rf*ratio('ju',m-mids[ri]),ref:i===ri}))}
@@ -465,10 +591,10 @@ document.querySelectorAll('#deg div').forEach(d=>d.classList.toggle('hit',+d.dat
 else if(isPiano()){const m=S.lock?S.key:Math.round(69+12*Math.log2(f/S.a4)),t=pTarget(m),c=cents(f,t);if(!S.lock&&m!==S.key&&m>=21&&m<=108){S.key=m;drawPiano()}res={name:nm(m),oct:oct(m),et:cents(f,mf(m)),py:cents(f,mf(m)*Math.pow(2,pOff(m)/1200)),ju:c,sel:'ju'}}
 else{const T=targets();let best=0,bd=1e9;T.forEach((t,i)=>{const d=Math.abs(cents(f,t.et));if(d<bd){bd=d;best=i}});const k=S.sel!=null&&S.sel<T.length?S.sel:best,t=T[k];
 document.querySelectorAll('.str').forEach((e,i)=>e.classList.toggle('on',i===k));res={name:nm(t.m),oct:Math.floor(t.m/12)-1,et:cents(f,t.et),py:cents(f,t.py),ju:cents(f,t.ju),sel:S.sys}}
-const lb=document.querySelectorAll('#read span');if(isPiano()&&v!=='chroma'){lb[0].textContent='From equal temp.';lb[1].textContent='From the tuning';lb[2].textContent='Target'+(S.stretch?' (with stretch)':'')}else{lb[0].textContent='Equal-tempered';lb[1].textContent='Pythagorean';lb[2].textContent='Just (pure)'}
+const lb=document.querySelectorAll('#read span');if(isPiano()&&v!=='chroma'){lb[0].textContent=T('rdFromEt');lb[1].textContent=T('rdFromTun');lb[2].textContent=T('rdTarget')+(S.stretch?T('rdStretch'):'')}else{lb[0].textContent=T('rdEt');lb[1].textContent=T('rdPy');lb[2].textContent=T('rdJu')}
 $('#noteName').firstChild.textContent=res.name;$('#noteOct').textContent=res.oct;$('#cEt').textContent=fmt(res.et);$('#cPy').textContent=fmt(res.py);$('#cJu').textContent=fmt(res.ju);
 const c=res[res.sel];needle(c);document.querySelectorAll('#read div').forEach(d=>d.classList.toggle('sel',d.dataset.sys===res.sel));
-$('#hz').textContent=`${f.toFixed(2)} Hz · ${Math.abs(c)<3?'✅ In tune':c<0?'⬆️ Tighten a little (flat)':'⬇️ Loosen a little (sharp)'}`}
+hzK=null;lastF=f;$('#hz').textContent=`${f.toFixed(2)} Hz · ${Math.abs(c)<3?T('inTune'):c<0?T('tighten'):T('loosen')}`}
 
 /* ===== piano: temperaments, stretch, beats ===== */
 const PC=1200*Math.log2(Math.pow(1.5,12)/128),SC=1200*Math.log2(81/80),P5=1200*Math.log2(1.5);
@@ -486,18 +612,18 @@ if(t===6){return JU.map((r,i)=>1200*Math.log2(r)-100*i)}}
 const stretchC=m=>{if(!S.stretch)return 0;const d=m-69;return d>0?2.8*Math.pow(d/12,2):-1.9*Math.pow(d/12,2)};
 const pOff=m=>{const o=tempOff(S.vr);return o[((m%12)+12)%12]-o[9]};
 const pTarget=m=>mf(m)*Math.pow(2,(pOff(m)+stretchC(m))/1200);
-const PN=m=>NNL[((m%12)+12)%12]+oct(m);
+const PN=m=>nm(m)+oct(m);
 const isPiano=()=>S.inst===0;
 function drawPiano(){const box=$('#piano');if(!isPiano()){box.innerHTML='';return}
 S.key=S.key||69;const m=S.key,o=tempOff(S.vr),rel=i=>o[i]-o[9];
 const beat=(f1,f2,p,q)=>q*f2-p*f1;/* coinciding partial difference */
 let beats='';for(let k=53;k<=65;k++){const f=pTarget(k);const b5=beat(f,pTarget(k+7),3,2),b4=beat(f,pTarget(k+5),4,3),b3=beat(f,pTarget(k+4),5,4);beats+=`<tr><td>${nm(k)}${oct(k)}</td><td class="n">${b5.toFixed(2)}</td><td class="n">${b4.toFixed(2)}</td><td class="n">${b3.toFixed(2)}</td></tr>`}
-box.innerHTML=`<div class="pkey"><button id="kPrev" aria-label="Previous key">◀</button><div><span class="sm">Key</span><b>${nm(m)}<span class="sm">${oct(m)}</span></b><span class="pt">${pTarget(m).toFixed(3)} Hz</span><span class="sm">${fmt(pOff(m))} tuning ${S.stretch?'· '+fmt(stretchC(m))+' stretch':''} from equal temperament (${mf(m).toFixed(3)} Hz)</span></div><button id="kNext" aria-label="Next key">▶</button></div>
-<div class="row" style="margin-top:8px"><label style="flex:0 1 110px">Note<select id="kN">${NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label style="flex:0 1 110px">Octave<select id="kO">${[0,1,2,3,4,5,6,7,8].map(o=>`<option>${o}</option>`).join('')}</select></label><button id="kTone" style="align-self:end">🔊 Tone</button><button id="kStr" class="${S.stretch?'on':''}" style="align-self:end">↔ Stretch: ${S.stretch?'ON':'OFF'}</button></div>
-<div class="hint">${['<b>Equal temperament:</b> all semitones equal (2^(1/12)). The standard modern tuning.','<b>Pythagorean:</b> 11 pure fifths; G♯–E♭ absorbs the whole comma (−23.5 cents, the “wolf”).','<b>¼-comma meantone</b> (16th–17th c.): pure 5:4 major thirds in the nearby keys; the fifths are narrowed by 5.4 cents; wolf G♯–E♭.','<b>Werckmeister III:</b> the fifths C–G–D–A and B–F♯ are narrowed by ¼ of the Pythagorean comma, the others are pure. Every key is playable, each with its own colour.','<b>Kirnberger III:</b> C–G–D–A–E are narrowed by ¼ of the syntonic comma (pure third C–E), F♯–C♯ by a schisma, the others are pure.','<b>Vallotti:</b> six fifths (F to B) are narrowed by 1/6 of the Pythagorean comma, the other six are pure. Popular with baroque ensembles.','<b>Just in C:</b> pure thirds and fifths in C major; distant keys sound badly out of tune.'][S.vr]} Everything is normalised so that A stays at ${S.a4} Hz.${S.stretch?'<br><b>Stretch:</b> piano strings are stiff, so their harmonics are slightly higher than exact whole-number multiples (inharmonicity). Tuners “stretch” the octaves: bass lower, treble higher. An average curve is used here (about −30 cents at A0, +30 at C8); every piano needs its own.':''}</div>
-<h3 style="font-size:18px;margin:14px 0 4px">Deviations from equal temperament (cents)</h3><div class="offs">${NN.map((n,i)=>{const v=rel(i);return `<div><b>${n}</b><i style="height:${Math.min(28,Math.abs(v))*1.6}px;background:${v>=0?'var(--ju)':'var(--red)'}"></i><span>${fmt(v)}</span></div>`}).join('')}</div>
-<h3 style="font-size:18px;margin:14px 0 4px">Beats for tuning by ear (F3–F4)</h3><p class="sm" style="margin:0">Beats per second between coinciding harmonics (+ = wide, − = narrow interval); ${S.stretch?'with':'without'} stretch.</p>
-<div class="scroll"><table><thead><tr><th>From</th><th>5th (3:2)</th><th>4th (4:3)</th><th>M3 (5:4)</th></tr></thead><tbody>${beats}</tbody></table></div>`;
+box.innerHTML=`<div class="pkey"><button id="kPrev" aria-label="${T('kPrev')}">◀</button><div><span class="sm">${T('key')}</span><b>${nm(m)}<span class="sm">${oct(m)}</span></b><span class="pt">${pTarget(m).toFixed(3)} Hz</span><span class="sm">${fmt(pOff(m))} ${T('pTun')} ${S.stretch?'· '+fmt(stretchC(m))+' '+T('pStr'):''} ${T('pFromEt')} (${mf(m).toFixed(3)} Hz)</span></div><button id="kNext" aria-label="${T('kNext')}">▶</button></div>
+<div class="row" style="margin-top:8px"><label style="flex:0 1 110px">${T('note')}<select id="kN">${NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label style="flex:0 1 110px">${T('octave')}<select id="kO">${[0,1,2,3,4,5,6,7,8].map(o=>`<option>${o}</option>`).join('')}</select></label><button id="kTone" style="align-self:end">${T('tone')}</button><button id="kStr" class="${S.stretch?'on':''}" style="align-self:end">${T('stretch')}: ${S.stretch?T('on'):T('off')}</button></div>
+<div class="hint">${T('temps')[S.vr]}${T('norm').replace('{a}',S.a4)}${S.stretch?T('strTxt'):''}</div>
+<h3 style="font-size:18px;margin:14px 0 4px">${T('devH')}</h3><div class="offs">${NN.map((n,i)=>{const v=rel(i);return `<div><b>${n}</b><i style="height:${Math.min(28,Math.abs(v))*1.6}px;background:${v>=0?'var(--ju)':'var(--red)'}"></i><span>${fmt(v)}</span></div>`}).join('')}</div>
+<h3 style="font-size:18px;margin:14px 0 4px">${T('beatsH')} (${PN(53)}–${PN(65)})</h3><p class="sm" style="margin:0">${T('beatsP')}${S.stretch?T('withS'):T('withoutS')}</p>
+<div class="scroll"><table><thead><tr><th>${T('thFrom')}</th><th>${T('th5')}</th><th>${T('th4')}</th><th>${T('thM3')}</th></tr></thead><tbody>${beats}</tbody></table></div>`;
 $('#kN').value=((m%12)+12)%12;$('#kO').value=oct(m);
 const setK=k=>{S.key=Math.max(21,Math.min(108,k));save();if(stopRef){stopRef();stopRef=null}drawPiano();setTest(pTarget(S.key))};
 $('#kPrev').onclick=()=>setK(m-1);$('#kNext').onclick=()=>setK(m+1);$('#kN').onchange=$('#kO').onchange=()=>setK(12*(+$('#kO').value+1)+(+$('#kN').value));
@@ -505,17 +631,17 @@ $('#kStr').onclick=()=>{S.stretch=!S.stretch;save();drawPiano()};
 $('#kTone').onclick=e=>{if(stopRef){stopRef();stopRef=null;e.currentTarget.classList.remove('on');return}stopRef=tone(pTarget(m));e.currentTarget.classList.add('on')}}
 
 /* tune tab */
-$('#inst').innerHTML=INST.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
 let stopRef=null;
-function drawTune(){$('#inst').value=S.inst;const I=curInst();$('#var').innerHTML=I[1].map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');$('#var').value=Math.min(S.vr,I[1].length-1);$('#a4').value=S.a4;
+function drawTune(){$('#inst').innerHTML=INST.map((x,i)=>`<option value="${i}">${tx(x[0])}</option>`).join('');$('#inst').value=S.inst;const I=curInst();$('#var').innerHTML=I[1].map((x,i)=>`<option value="${i}">${tx(x[0])}</option>`).join('');$('#var').value=Math.min(S.vr,I[1].length-1);$('#a4').value=S.a4;
 document.querySelectorAll('#sys button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.sys));
 if(isPiano()){$('#strings').innerHTML='';$('#sys').style.display='none';$('#hint').style.display='none';drawPiano();setTest(pTarget(S.key));return}$('#sys').style.display='';$('#hint').style.display='';$('#piano').innerHTML='';
-const T=targets(),v=curVar();
-$('#strings').innerHTML=(S.inst===INST.length-1?`<label class="sm" style="display:grid;gap:4px">String notes (low → high)<input id="cust" value="${(S.custom||'D3 A3 D4').replace(/"/g,'')}" style="background:var(--pan2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;font-size:16px"></label>`:'')+T.map((t,i)=>{const tf=t[S.sys];return `<div class="str ${S.sel===i?'on':''} ${t.ref?'ref':''}" data-i="${i}" role="button" tabindex="0"><span class="nm">${nm(t.m)}<span class="sm">${Math.floor(t.m/12)-1}</span></span><span class="fq">Target: <b>${tf.toFixed(2)} Hz</b><br>${S.sys==='et'?'':`difference from piano: ${fmt(cents(tf,t.et))}`}${t.ref?' · reference string':''}</span><button class="tone" data-t="${i}" aria-label="Reference tone">🔊</button></div>`}).join('');
-$('#hint').innerHTML=`${S.sys==='et'?'<b>Equal-tempered:</b> each string is tuned to the piano frequency. Good for fretted instruments and for playing with piano or keyboards.':`<b>${S.sys==='py'?'Pythagorean':'Just'}:</b> tune the reference string (★) first; the others are tuned in pure intervals from it. To change the reference string, press and hold it.`} ${v[3]?'<br>'+v[3]:''}<br><span class="sm">Tap a string to “lock” it to the needle; tap again for automatic detection.</span>`;
+const T_=targets(),v=curVar();
+$('#strings').innerHTML=(S.inst===INST.length-1?`<label class="sm" style="display:grid;gap:4px">${T('custL')}<input id="cust" value="${(S.custom||'D3 A3 D4').replace(/"/g,'')}" style="background:var(--pan2);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 10px;font-size:16px"></label>`:'')+T_.map((t,i)=>{const tf=t[S.sys];return `<div class="str ${S.sel===i?'on':''} ${t.ref?'ref':''}" data-i="${i}" role="button" tabindex="0"><span class="nm">${nm(t.m)}<span class="sm">${Math.floor(t.m/12)-1}</span></span><span class="fq">${T('target')} <b>${tf.toFixed(2)} Hz</b><br>${S.sys==='et'?'':`${T('diffPiano')} ${fmt(cents(tf,t.et))}`}${t.ref?T('refStr'):''}</span><button class="tone" data-t="${i}" aria-label="${T('refTone')}">🔊</button></div>`}).join('');
+const note=v[3]?tx(v[3]):'';
+$('#hint').innerHTML=`${S.sys==='et'?T('hintEt'):`<b>${S.sys==='py'?T('rdPy'):T('ju')}:</b> ${T('hintPure')}`} ${note?'<br>'+note:''}<br><span class="sm">${T('hintTap')}</span>`;
 document.querySelectorAll('.str').forEach(e=>{let tm;e.onclick=ev=>{if(ev.target.closest('.tone'))return;const i=+e.dataset.i;S.sel=S.sel===i?null:i;save();drawTune()};e.onpointerdown=()=>{tm=setTimeout(()=>{S.ref=+e.dataset.i;save();drawTune()},650)};e.onpointerup=e.onpointerleave=()=>clearTimeout(tm)});
-document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');if(stopRef){stopRef();stopRef=null}document.querySelectorAll('.tone').forEach(x=>x.classList.remove('on'));if(was)return;stopRef=tone(T[+b.dataset.t][S.sys]);b.classList.add('on')});
-setTest(T.length?T[S.sel!=null&&S.sel<T.length?S.sel:0][S.sys]:0);
+document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{const was=b.classList.contains('on');if(stopRef){stopRef();stopRef=null}document.querySelectorAll('.tone').forEach(x=>x.classList.remove('on'));if(was)return;stopRef=tone(T_[+b.dataset.t][S.sys]);b.classList.add('on')});
+setTest(T_.length?T_[S.sel!=null&&S.sel<T_.length?S.sel:0][S.sys]:0);
 const c=$('#cust');if(c)c.onchange=()=>{try{c.value.trim().split(/\s+/).forEach(pm);S.custom=c.value.trim();S.ref=null;save();drawTune()}catch(e){c.style.borderColor='var(--red)'}}}
 $('#inst').onchange=e=>{S.inst=+e.target.value;S.vr=0;if(stopRef){stopRef();stopRef=null}S.ref=null;S.sel=null;save();drawTune()};
 $('#var').onchange=e=>{S.vr=+e.target.value;S.ref=null;S.sel=null;save();drawTune()};
@@ -524,25 +650,25 @@ $('#sys').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sys=b.dataset
 /* chroma tab */
 function drawChroma(){$('#tonic').innerHTML=NN.map((n,i)=>`<button data-t="${i}" class="${i===S.tonic?'on':''}">${n}</button>`).join('');
 document.querySelectorAll('#sys2 button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.sys2));
-const DN=['1 tonic','♭2','2','♭3 minor 3rd','3 major 3rd','4 fourth','♯4','5 fifth','♭6','6','♭7','7'];
-$('#deg').innerHTML=DN.map((d,i)=>`<div data-i="${i}"><b>${NN[(S.tonic+i)%12]}</b>${d}<br><span style="color:var(--py)">P ${fmt(cents(ratio('py',i),ratio('et',i)))}</span> · <span style="color:var(--ju)">J ${fmt(cents(ratio('ju',i),ratio('et',i)))}</span></div>`).join('');
+const DN=T('DN');
+$('#deg').innerHTML=DN.map((d,i)=>`<div data-i="${i}"><b>${NN[(S.tonic+i)%12]}</b>${d}<br><span style="color:var(--py)">${T('P')} ${fmt(cents(ratio('py',i),ratio('et',i)))}</span> · <span style="color:var(--ju)">${T('J')} ${fmt(cents(ratio('ju',i),ratio('et',i)))}</span></div>`).join('');
 document.querySelectorAll('#tonic button').forEach(b=>b.onclick=()=>{S.tonic=+b.dataset.t;save();drawChroma();setTest(mf(60+S.tonic))})}
 $('#sys2').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sys2=b.dataset.s;save();drawChroma()}};
 /* learn tab */
-const IVS=[[7,'Perfect 5th'],[5,'Perfect 4th'],[4,'Major 3rd'],[3,'Minor 3rd'],[9,'Major 6th'],[2,'Major tone'],[10,'Minor 7th'],[12,'Octave']];
+const IVS=[7,5,4,3,9,2,10,12],ivn=n=>T('IV')[n];
 let stopL=[];
 function drawLearn(){$('#lBase').innerHTML=[57,60,62,64,67,69].map(m=>`<option value="${m}">${nm(m)}${Math.floor(m/12)-1} (${mf(m).toFixed(1)} Hz)</option>`).join('');$('#lBase').value=S.lb>12?S.lb:57;if(!$('#lBase').value)$('#lBase').value=57;
-$('#ivs').innerHTML=IVS.map(([n,t])=>`<button data-iv="${n}" class="${n===S.iv?'on':''}">${t}</button>`).join('');
+$('#ivs').innerHTML=IVS.map(n=>`<button data-iv="${n}" class="${n===S.iv?'on':''}">${ivn(n)}</button>`).join('');
 const n=S.iv,vals={et:1200*Math.log2(ratio('et',n)),py:1200*Math.log2(ratio('py',n)),ju:1200*Math.log2(ratio('ju',n))};
-const lab={et:'Equal-tempered',py:'Pythagorean',ju:'Just'},col={et:'var(--et)',py:'var(--py)',ju:'var(--ju)'};
-$('#bars').innerHTML=`<p class="sm" style="margin:0">Deviation from equal temperament (centre), scale ±25 cents</p>`+['et','py','ju'].map(k=>{const d=vals[k]-vals.et;return `<div class="bar"><span style="color:${col[k]}">${lab[k]}</span><div class="tr"><span class="z"></span><i style="left:calc(${50+Math.max(-25,Math.min(25,d))*2}% - 3px);background:${col[k]}"></i></div><span>${vals[k].toFixed(1)}¢ <span class="sm">(${fmt(d)})</span></span></div>`}).join('');
+const lab={et:T('labEt'),py:T('py'),ju:T('ju')},col={et:'var(--et)',py:'var(--py)',ju:'var(--ju)'};
+$('#bars').innerHTML=`<p class="sm" style="margin:0">${T('devBar')}</p>`+['et','py','ju'].map(k=>{const d=vals[k]-vals.et;return `<div class="bar"><span style="color:${col[k]}">${lab[k]}</span><div class="tr"><span class="z"></span><i style="left:calc(${50+Math.max(-25,Math.min(25,d))*2}% - 3px);background:${col[k]}"></i></div><span>${vals[k].toFixed(1)}¢ <span class="sm">(${fmt(d)})</span></span></div>`}).join('');
 const fb=mf(+$('#lBase').value),R={et:ratio('et',n),py:ratio('py',n),ju:ratio('ju',n)},rat={et:'2^('+n+'/12)',py:{7:'3:2',5:'4:3',4:'81:64',3:'32:27',9:'27:16',2:'9:8',10:'16:9',12:'2:1'}[n],ju:{7:'3:2',5:'4:3',4:'5:4',3:'6:5',9:'5:3',2:'9:8',10:'9:5',12:'2:1'}[n]};
 /* beats: nearest coinciding partials p*f1 ≈ q*f2 using the just ratio p/q */
 const jr={7:[3,2],5:[4,3],4:[5,4],3:[6,5],9:[5,3],2:[9,8],10:[9,5],12:[2,1]}[n];
 const beat=k=>Math.abs(jr[0]*fb-jr[1]*fb*R[k]);
-$('#beat').innerHTML=['et','py','ju'].map(k=>`<span style="color:${col[k]}">${lab[k]}</span>: ratio ${rat[k]}, ${fb.toFixed(1)} + ${(fb*R[k]).toFixed(2)} Hz → <b>${beat(k)<.05?'no beats':beat(k).toFixed(2)+' beats/sec'}</b>`).join('<br>');
+$('#beat').innerHTML=['et','py','ju'].map(k=>`<span style="color:${col[k]}">${lab[k]}</span>: ${T('ratio')} ${rat[k]}, ${fb.toFixed(1)} + ${(fb*R[k]).toFixed(2)} Hz → <b>${beat(k)<.05?T('noBeats'):beat(k).toFixed(2)+' '+T('bps')}</b>`).join('<br>');
 document.querySelectorAll('#ivs button').forEach(b=>b.onclick=()=>{S.iv=+b.dataset.iv;save();stopPl();drawLearn()});
-const T=$('#ctab tbody');T.innerHTML=IVS.map(([n,t])=>`<tr><td>${t}</td><td class="n">${(100*n).toFixed(0)}</td><td class="n">${(1200*Math.log2(ratio('py',n))).toFixed(1)}</td><td class="n">${(1200*Math.log2(ratio('ju',n))).toFixed(1)}</td></tr>`).join('')}
+const Tb=$('#ctab tbody');Tb.innerHTML=IVS.map(n=>`<tr><td>${ivn(n)}</td><td class="n">${(100*n).toFixed(0)}</td><td class="n">${(1200*Math.log2(ratio('py',n))).toFixed(1)}</td><td class="n">${(1200*Math.log2(ratio('ju',n))).toFixed(1)}</td></tr>`).join('')}
 function stopPl(){stopL.forEach(s=>s());stopL=[];document.querySelectorAll('#plays button').forEach(b=>b.classList.remove('on'))}
 $('#plays').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const was=b.classList.contains('on');stopPl();if(was)return;const fb=mf(+$('#lBase').value);stopL=[tone(fb,.1),tone(fb*ratio(b.dataset.p,S.iv),.1)];b.classList.add('on')};
 $('#lBase').onchange=e=>{S.lb=+e.target.value;save();stopPl();drawLearn()};
@@ -552,12 +678,12 @@ function drawSci(){
 const hb=$('#hBase');if(!hb.options.length){hb.innerHTML=[33,36,38,40,45,48].map(m=>`<option value="${m}">${nm(m)}${oct(m)} (${mf(m).toFixed(2)} Hz)</option>`).join('');hb.value=S.hb||45}
 const b=+hb.value,fb=mf(b);$('#htab tbody').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12,16].map(k=>{const f=fb*k,m=Math.round(b+12*Math.log2(k)),pf=mf(m),d=cents(f,pf);return `<tr><td>${k}×</td><td class="n">${f.toFixed(2)}</td><td>${nm(m)}${oct(m)}</td><td class="n">${pf.toFixed(2)}</td><td class="n" style="color:${Math.abs(d)<3?'var(--ju)':Math.abs(d)<15?'var(--py)':'var(--red)'}">${fmt(d)}</td></tr>`}).join('');
 /* circle of fifths from C */
-const c0=mf(48);let f=c0,rows='';const names=['C','G','D','A','E','B','F♯','C♯','G♯','D♯','A♯','E♯','B♯'];
+const c0=mf(48);let f=c0,rows='';const names=S.lang==='el'?['Ντο','Σολ','Ρε','Λα','Μι','Σι','Φα♯','Ντο♯','Σολ♯','Ρε♯','Λα♯','Μι♯','Σι♯']:['C','G','D','A','E','B','F♯','C♯','G♯','D♯','A♯','E♯','B♯'];
 for(let i=0;i<=12;i++){const m=48+7*i,pf=mf(m);rows+=`<tr><td>${i}</td><td>${names[i]}${oct(m)}</td><td class="n">${f.toFixed(2)}</td><td class="n">${pf.toFixed(2)}</td><td class="n" style="color:${i===12?'var(--red)':'var(--py)'}">${fmt(cents(f,pf))}</td></tr>`;f*=1.5}
-$('#circ tbody').innerHTML=rows+`<tr><td colspan="5" class="sm">After 12 fifths: ${(c0*Math.pow(1.5,12)).toFixed(2)} Hz instead of ${(c0*128).toFixed(2)} Hz → Pythagorean comma ${(1200*Math.log2(Math.pow(1.5,12)/128)).toFixed(2)} cents</td></tr>`;
+$('#circ tbody').innerHTML=rows+`<tr><td colspan="5" class="sm">${T('circ').replace('{a}',(c0*Math.pow(1.5,12)).toFixed(2)).replace('{b}',(c0*128).toFixed(2)).replace('{c}',(1200*Math.log2(Math.pow(1.5,12)/128)).toFixed(2))}</td></tr>`;
 /* lyra vs piano */
-const A=mf(69),Ly=[['A (reference)',A,69],['E',A*3/4,64],['B',A*9/16,59]];
-$('#lyt tbody').innerHTML=Ly.map(([n,f,m])=>{const p=mf(m),d=f-p;return `<tr><td>${n}</td><td class="n">${f.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${(d>=0?'+':'')+d.toFixed(2)}</td><td class="n">${fmt(cents(f,p))}</td><td class="n">${Math.abs(d)<.005?'0':Math.abs(d).toFixed(2)}</td></tr>`}).join('')+(()=>{const tf=A*5/4,p=mf(73),d=tf-p;return `<tr><td>C♯ (pure 3rd above A)</td><td class="n">${tf.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${d.toFixed(2)}</td><td class="n" style="color:var(--red)">${fmt(cents(tf,p))}</td><td class="n">${Math.abs(d).toFixed(2)}</td></tr>`})();
+const A=mf(69),Ly=[[nm(69)+' '+T('lyRef'),A,69],[nm(64),A*3/4,64],[nm(59),A*9/16,59]];
+$('#lyt tbody').innerHTML=Ly.map(([n,f,m])=>{const p=mf(m),d=f-p;return `<tr><td>${n}</td><td class="n">${f.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${(d>=0?'+':'')+d.toFixed(2)}</td><td class="n">${fmt(cents(f,p))}</td><td class="n">${Math.abs(d)<.005?'0':Math.abs(d).toFixed(2)}</td></tr>`}).join('')+(()=>{const tf=A*5/4,p=mf(73),d=tf-p;return `<tr><td>${nm(73)} ${T('ly3').replace('{a}',nm(69))}</td><td class="n">${tf.toFixed(2)}</td><td class="n">${p.toFixed(2)}</td><td class="n">${d.toFixed(2)}</td><td class="n" style="color:var(--red)">${fmt(cents(tf,p))}</td><td class="n">${Math.abs(d).toFixed(2)}</td></tr>`})();
 /* scale table */
 const tt=$('#tTon');if(!tt.options.length){tt.innerHTML=NN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');tt.value=S.tt!=null?S.tt:2}
 const t0=60+(+tt.value),DN=['1','♭2','2','♭3','3','4','♯4','5','♭6','6','♭7','7','8'];
@@ -574,7 +700,19 @@ $('#ticks').innerHTML=[...Array(11)].map((_,i)=>{const a=(-50+i*10)*1.8*.9*Math.
 /* routing */
 function route(){const h=location.hash.slice(1),v=['tune','chroma','learn'].includes(h)?h:'learn';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));$('#meter').style.display=v==='learn'?'none':'';if(v!=='learn'){stopPl();lyStop()}}
 addEventListener('hashchange',route);
-drawTune();drawChroma();drawLearn();drawSci();route();
+/* language */
+function applyLang(){const D=L[S.lang];NN=NNS[S.lang];
+document.documentElement.lang=S.lang;document.title=T('name');
+document.querySelectorAll('[data-i18n]').forEach(e=>{const v=D[e.dataset.i18n];if(v!=null)e.textContent=v});
+document.querySelectorAll('[data-i18n-html]').forEach(e=>{const v=D[e.dataset.i18nHtml];if(v!=null)e.innerHTML=v});
+document.querySelectorAll('[data-i18n-aria]').forEach(e=>{const v=D[e.dataset.i18nAria];if(v!=null)e.setAttribute('aria-label',v)});
+document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===S.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+btns();if(msgK.length)setMsg(...msgK);
+$('#hBase').innerHTML='';$('#tTon').innerHTML='';
+const tf=+$('#testF').value;drawTune();drawChroma();drawLearn();drawSci();setTest(tf);
+if(lastF)show(lastF);else if(hzK)setHz(hzK);}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(S.lang===b.dataset.l)return;S.lang=b.dataset.l;save();applyLang()});
+applyLang();route();
 }
 </script>
 <script>
@@ -582,8 +720,8 @@ drawTune();drawChroma();drawLearn();drawSci();route();
 (()=>{const g=id=>document.getElementById(id),m=g('meter'),h=g('heroC'),rd=g('read'),mic=g('micBtn'),tb=g('testBtn');
 const up=()=>{const b=rd.querySelector('div.sel b'),t=b?b.textContent:'',c=parseFloat(t.replace('−','-')),has=!!b&&isFinite(c);
 h.textContent=has?t.replace('¢',''):'—';m.classList.toggle('intune',has&&Math.abs(c)<3);m.classList.toggle('off',has&&Math.abs(c)>=3);
-m.classList.toggle('listen',mic.classList.contains('on')||/Stop/.test(tb.textContent))};
-const o=new MutationObserver(up);o.observe(rd,{subtree:true,childList:true,characterData:true,attributes:true});o.observe(mic,{attributes:true,childList:true,subtree:true});o.observe(tb,{childList:true,subtree:true,characterData:true});up()})();
+m.classList.toggle('listen',mic.classList.contains('on')||tb.classList.contains('playing'))};
+const o=new MutationObserver(up);o.observe(rd,{subtree:true,childList:true,characterData:true,attributes:true});o.observe(mic,{attributes:true,childList:true,subtree:true});o.observe(tb,{attributes:true,childList:true,subtree:true,characterData:true});up()})();
 </script>
 </body>
 </html>

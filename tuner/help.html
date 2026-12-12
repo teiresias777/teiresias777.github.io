@@ -37,11 +37,18 @@ footer{text-align:center;color:var(--mut2);font-size:12.5px;margin-top:40px;font
 footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--mut);text-decoration:none;font-weight:500}
 footer a:hover{color:var(--gold);border-color:rgba(242,196,109,.4)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.lang button{min-height:36px;min-width:46px;padding:2px 12px;border:0;border-radius:999px;background:none;color:var(--mut);font:600 12.5px/1 var(--fb);letter-spacing:.04em;cursor:pointer}
+.lang button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.lang button.on{background:rgba(255,255,255,.12);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 4px 12px -4px rgba(0,0,0,.6)}
+[hidden]{display:none!important}
 </style>
 </head>
 <body><div class="wrap">
-<a class="back" href="./">← Open the app</a>
-<div class="hero"><img src="logo.svg" alt=""><div><div class="eyebrow">Help</div><h1>Pythagoras · Tuner</h1><p class="ver">Version 1.06 · build 20261212.0630 · by Lambros Kazan</p></div></div>
+<div class="top"><a class="back" href="./" data-l-en="← Open the app" data-l-el="← Άνοιγμα της εφαρμογής">← Open the app</a><div class="lang" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="el" lang="el">ΕΛ</button></div></div>
+<div data-lang="en" lang="en">
+<div class="hero"><img src="logo.svg" alt=""><div><div class="eyebrow">Help</div><h1>Pythagoras · Tuner</h1><p class="ver">Version 1.07 · build 20261212.0830 · by Lambros Kazan</p></div></div>
 <section class="card"><h2>What it does</h2>
 <ul>
 <li style="--c:var(--et)"><b>The science:</b> harmonics in Hz, pure and equal-tempered intervals with sound and beats, why temperament exists (the Pythagorean comma), why the lyra and the piano never quite match, and a scale table in Hz.</li>
@@ -49,9 +56,38 @@ footer a:hover{color:var(--gold);border-color:rgba(242,196,109,.4)}
 <li style="--c:var(--py)"><b>Piano:</b> equal temperament, Pythagorean, ¼-comma meantone, Werckmeister III, Kirnberger III, Vallotti, just in C; keys A0–C8, optional stretch (average Railsback curve) and a table of beat rates for 5ths, 4ths and 3rds in the octave F3–F4.</li>
 <li style="--c:var(--ju)"><b>Chromatic:</b> for voice and fretless instruments; shows the deviation from the tonic in all three systems.</li>
 <li><b>Test tone:</b> follows the note you choose: the selected string, the piano key or the chromatic tonic. Move the slider to hear and see how the needle reacts.</li>
+<li><b>Language:</b> switch between English and Greek with the EN / Greek button at the top. In Greek, note names are shown in solfège (Do, Re, Mi…).</li>
 </ul></section>
 <section class="card"><h2>Sound on iPhone</h2><p>If you cannot hear the tones, flip the silent (ring/silent) switch on the side of the iPhone: in silent mode Safari plays no sound from web pages.</p></section>
 <section class="card"><h2>Microphone</h2><p>Your browser will ask for permission to use the microphone; the bar under the buttons shows whether it is hearing anything. If it does not move on iPhone: Settings › Safari › Microphone › Allow, then reload the page. Audio is analysed only on your device and is never stored or sent anywhere. Play one string at a time, close to the phone, in a quiet room.</p></section>
 <section class="card note"><h2>Important for piano tuners</h2><p>The stretch is an average estimate; every piano has its own string stiffness (inharmonicity), which is not measured here. The historical temperaments are calculated from their definitions (sizes of the fifths) and normalised so that A stays at the frequency you set.</p></section>
-<footer>Pythagoras · Tuner 1.06 · build 20261212.0630 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
-</div></body></html>
+<footer>Pythagoras · Tuner 1.07 · build 20261212.0830 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+</div>
+<div data-lang="el" lang="el" hidden>
+<div class="hero"><img src="logo.svg" alt=""><div><div class="eyebrow">Βοήθεια</div><h1>Πυθαγόρας · Κουρδιστήρι</h1><p class="ver">Έκδοση 1.07 · build 20261212.0830 · by Lambros Kazan</p></div></div>
+<section class="card"><h2>Τι κάνει</h2>
+<ul>
+<li style="--c:var(--et)"><b>Η επιστήμη:</b> οι αρμονικές σε Hz, καθαρά και συγκερασμένα διαστήματα με ήχο και παλμούς, γιατί υπάρχει ο συγκερασμός (το πυθαγόρειο κόμμα), γιατί η λύρα και το πιάνο δεν ταιριάζουν ποτέ απόλυτα και ένας πίνακας της κλίμακας σε Hz.</li>
+<li style="--c:var(--py)"><b>Κούρδισμα:</b> με το μικρόφωνο, για λύρα ποντιακή, μπουζούκι, μπαγλαμά, λαούτο, ούτι, κιθάρα, βιολί, βιόλα, τσέλο, ουκουλέλε ή δικό σου κούρδισμα, σε συγκερασμένο, πυθαγόρειο ή φυσικό (καθαρό) κούρδισμα. Η χορδή με το ★ είναι η χορδή αναφοράς (πάτα παρατεταμένα μια χορδή για να την αλλάξεις).</li>
+<li style="--c:var(--py)"><b>Πιάνο:</b> ισοσυγκερασμός, πυθαγόρειο, μεσότονο ¼ κόμματος, Werckmeister III, Kirnberger III, Vallotti, φυσικό σε Ντο· πλήκτρα Λα0–Ντο8, προαιρετικό τέντωμα (μέση καμπύλη Railsback) και πίνακας με τους παλμούς για πέμπτες, τετάρτες και τρίτες στην οκτάβα Φα3–Φα4.</li>
+<li style="--c:var(--ju)"><b>Χρωματικό:</b> για φωνή και όργανα χωρίς τάστα· δείχνει την απόκλιση από την τονική και στα τρία συστήματα.</li>
+<li><b>Δοκιμαστικός τόνος:</b> ακολουθεί τη νότα που διαλέγεις: τη χορδή, το πλήκτρο του πιάνου ή την τονική στο Χρωματικό. Κούνησε το ρυθμιστικό για να ακούσεις και να δεις πώς αντιδρά η βελόνα.</li>
+<li><b>Γλώσσα:</b> αλλάζεις ανάμεσα σε αγγλικά και ελληνικά με το EN / ΕΛ επάνω. Στα ελληνικά οι νότες εμφανίζονται ως Ντο, Ρε, Μι…</li>
+</ul></section>
+<section class="card"><h2>Ήχος στο iPhone</h2><p>Αν δεν ακούς τους τόνους, γύρισε τον διακόπτη σίγασης στο πλάι του iPhone: στη σίγαση το Safari δεν παίζει ήχο από ιστοσελίδες.</p></section>
+<section class="card"><h2>Μικρόφωνο</h2><p>Το πρόγραμμα περιήγησης θα ζητήσει άδεια για το μικρόφωνο· η μπάρα κάτω από τα κουμπιά δείχνει αν ακούει κάτι. Αν δεν κουνιέται στο iPhone: Ρυθμίσεις › Safari › Μικρόφωνο › Να επιτρέπεται και μετά ανανέωσε τη σελίδα. Ο ήχος αναλύεται μόνο στη συσκευή σου και δεν αποθηκεύεται ούτε στέλνεται πουθενά. Παίζε μία χορδή τη φορά, κοντά στο κινητό, σε ήσυχο χώρο.</p></section>
+<section class="card note"><h2>Σημαντικό για κουρδιστές πιάνου</h2><p>Το τέντωμα είναι μια μέση εκτίμηση· κάθε πιάνο έχει τη δική του ακαμψία χορδών (μη αρμονικότητα), που δεν μετριέται εδώ. Τα ιστορικά συστήματα υπολογίζονται από τους ορισμούς τους (μεγέθη των πεμπτών) και κανονικοποιούνται ώστε το Λα να μένει στη συχνότητα που έχεις ορίσει.</p></section>
+<footer>Πυθαγόρας · Κουρδιστήρι 1.07 · build 20261212.0830 · by Lambros Kazan<nav><a href="./">Άνοιγμα της εφαρμογής</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a></nav></footer>
+</div>
+</div>
+<script>
+(()=>{const K='pyth-tuner',rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return {}}};
+const TT={en:'Pythagoras · Tuner – help',el:'Πυθαγόρας · Κουρδιστήρι – βοήθεια'},back=document.querySelector('.back');
+const set=l=>{l=l==='el'?'el':'en';document.documentElement.lang=l;document.title=TT[l];
+document.querySelectorAll('[data-lang]').forEach(d=>d.hidden=d.dataset.lang!==l);
+back.textContent=back.getAttribute('data-l-'+l);
+document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{const S=rd();S.lang=b.dataset.l;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}set(S.lang)});
+set(rd().lang)})();
+</script>
+</body></html>

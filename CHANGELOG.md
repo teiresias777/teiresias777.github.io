@@ -92,6 +92,9 @@
 
 Versions are numbered 1.01, 1.02, … Each release also carries a build stamp (date and time, Athens).
 
+### 1.07 — build 20261212.0830 (12 Dec 2026)
+- Greek language: EN / ΕΛ switch (English default, choice remembered) for the whole app and help page; Greek note names (Ντο, Ρε, Μι…) in Greek mode.
+
 ### 1.06 — build 20261212.0630 (12 Dec 2026)
 - New premium design: glass cards, precision gauge with 1-cent ticks and glowing in-tune zone, sliding tab control, two-column desktop layout, refined tables and charts, new icon and help page.
 - The test tone follows the chosen string, piano key or chromatic tonic.
