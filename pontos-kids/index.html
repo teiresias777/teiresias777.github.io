@@ -308,6 +308,7 @@ body:not(.v-home) #heroMap{display:none!important}
 #storyArea>.grid{grid-template-columns:repeat(3,1fr)}#storyArea>.grid .tile .sm{font-size:11px}
 #musArea>.grid .tile .big svg,#storyArea>.grid .tile .big svg{height:30px;width:auto}
 .nav a b svg{height:20px;width:auto;vertical-align:middle}
+.nav{gap:0;padding-left:2px;padding-right:2px}.nav a{font-size:10.5px;letter-spacing:-.2px}
 /* 1.14 · Ώρα για ύπνο */
 #sleep .slp-note{font-size:14px;color:var(--mute);margin:6px 0 14px}
 .rd{position:fixed;inset:0;z-index:50;background:#120c07;color:#f3d9a8;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom))}
@@ -329,7 +330,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.18 · build 20261213.0400 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.19 · build 20261213.0410 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -377,7 +378,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 
 /* navigation */
 const V=[['home','🏠','Αρχή'],['words','🗣️','Γλώσσα'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Έθιμα'],['music','__LYRA__','Μουσική'],['sleep','🌙','Ύπνος']];
-$('#nav').innerHTML=V.filter(v=>v[0]!=='sleep'&&v[0]!=='map').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
+$('#nav').innerHTML=V.filter(v=>v[0]!=='map').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
 function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.body.classList.toggle('v-home',v==='home');document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='music')musHome();if(v==='music')musicMenu();if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
 addEventListener('hashchange',route);
 /* 1.16 · κείμενα πληροφοριών (πρόχειρα, να τα ελέγξει λαογράφος) */
