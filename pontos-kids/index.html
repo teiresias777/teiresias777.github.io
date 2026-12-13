@@ -298,12 +298,15 @@ ol.steps li.cur{background:light-dark(#fff1c2,#3a3315);font-weight:600}
 </section>
 
 <style>
-/* 1.15 · μικρότερα πλακίδια στα παιχνίδια, 4 στη σειρά */
-#gameArea>.grid{grid-template-columns:repeat(4,1fr);gap:8px}
-#gameArea>.grid .tile{padding:10px 4px;text-align:center;justify-items:center;gap:2px;border-radius:16px}
-#gameArea>.grid .tile .big{font-size:30px}
-#gameArea>.grid .tile strong{font-size:12.5px;line-height:1.2}
-#gameArea>.grid .tile .sm{display:none}
+/* 1.15 · μικρότερα πλακίδια στα παιχνίδια, 4 στη σειρά (1.18: και ιστορίες, μουσική) */
+body:not(.v-home) #heroMap{display:none!important}
+#gameArea>.grid,#storyArea>.grid,#musArea>.grid{grid-template-columns:repeat(4,1fr);gap:8px}
+#gameArea>.grid .tile,#storyArea>.grid .tile,#musArea>.grid .tile{padding:10px 4px;text-align:center;justify-items:center;gap:2px;border-radius:16px}
+#gameArea>.grid .tile .big,#storyArea>.grid .tile .big,#musArea>.grid .tile .big{font-size:30px}
+#gameArea>.grid .tile strong,#storyArea>.grid .tile strong,#musArea>.grid .tile strong{font-size:12.5px;line-height:1.2}
+#gameArea>.grid .tile .sm,#musArea>.grid .tile .sm{display:none}
+#storyArea>.grid{grid-template-columns:repeat(3,1fr)}#storyArea>.grid .tile .sm{font-size:11px}
+#musArea>.grid .tile .big svg,#storyArea>.grid .tile .big svg{height:30px;width:auto}
 .nav a b svg{height:20px;width:auto;vertical-align:middle}
 /* 1.14 · Ώρα για ύπνο */
 #sleep .slp-note{font-size:14px;color:var(--mute);margin:6px 0 14px}
@@ -326,7 +329,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.17 · build 20261213.0345 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.18 · build 20261213.0400 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -375,7 +378,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 /* navigation */
 const V=[['home','🏠','Αρχή'],['words','🗣️','Γλώσσα'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Έθιμα'],['music','__LYRA__','Μουσική'],['sleep','🌙','Ύπνος']];
 $('#nav').innerHTML=V.filter(v=>v[0]!=='sleep'&&v[0]!=='map').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
-function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='music')musHome();if(v==='music')musicMenu();if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.body.classList.toggle('v-home',v==='home');document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='music')musHome();if(v==='music')musicMenu();if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
 addEventListener('hashchange',route);
 /* 1.16 · κείμενα πληροφοριών (πρόχειρα, να τα ελέγξει λαογράφος) */
 const INFO={
@@ -447,13 +450,23 @@ const SLP=[
 'Κατέβηκαν στο [οσπίτ\']. Το [άλογον] ξεκουράστηκε στον στάβλο, κι ο εγγονός ξάπλωσε κοιτάζοντας από το παράθυρο ένα αστέρι που τον πρόσεχε.',
 'Έκλεισε τα μάτια, ήσυχος, γιατί ήξερε πως κάποιος τον προσέχει. Καληνύχτα.']}
 ];
+/* 1.18 · νανουρίσματα: πρωτότυπες μελωδίες (όχι παραδοσιακές), παίζονται σαν κουτί μουσικής */
+const LUL=[{n:'🌙 Φεγγάρι',bpm:66,m:'D4 F4 A4 G4 F4 E4 D4 . F4 A4 C5 A4 G4 F4 E4 . G4 F4 E4 D4 C4 D4 E4 F4 E4 D4 D4 . .'},
+{n:'🕊️ Τρυγόνα',bpm:60,m:'A4 . G4 F4 G4 A4 . . F4 G4 E4 F4 D4 . . . A4 Bb4 A4 G4 F4 G4 E4 . F4 E4 D4 . . .'},
+{n:'⭐ Αστεράκι',bpm:70,m:'F4 A4 C5 A4 F4 . G4 Bb4 D5 Bb4 G4 . A4 C5 F5 C5 A4 . G4 F4 E4 F4 . . .'}];
+const NF={C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2};function nfreq(t){const m=t.match(/^([A-G])(b|#)?(\d)$/);if(!m)return 0;let n=NF[m[1]]+(m[2]==='b'?-1:m[2]==='#'?1:0)+(+m[3]-4)*12;return 440*Math.pow(2,n/12)}
+function startLul(i){stopSnd();try{const ac=new (window.AudioContext||window.webkitAudioContext)(),L=LUL[i],notes=L.m.split(/\s+/),beat=60/L.bpm,mst=ac.createGain();mst.connect(ac.destination);const now=ac.currentTime,T=tmrMin*60;mst.gain.setValueAtTime(0,now);mst.gain.linearRampToValueAtTime(.5,now+2);mst.gain.setValueAtTime(.5,now+T*.7);mst.gain.linearRampToValueAtTime(0,now+T);
+const dr=ac.createOscillator(),dg=ac.createGain();dr.type='sine';dr.frequency.value=nfreq('D3');dg.gain.value=.05;dr.connect(dg);dg.connect(mst);dr.start();
+let t=now+.5;const loopLen=notes.length*beat;const sched=()=>{while(t<ac.currentTime+4&&t<now+T){notes.forEach((x,k)=>{const f=nfreq(x);if(!f)return;const st=t+k*beat;[1,2,3].forEach((h,hi)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime([.22,.05,.025][hi],st+.01);g.gain.exponentialRampToValueAtTime(.0005,st+beat*2.2);o.connect(g);g.connect(mst);o.start(st);o.stop(st+beat*2.4)})});t+=loopLen+beat*2}};sched();const iv=setInterval(sched,1500);
+snd={k:'lu'+i,ac,iv};sndT=setTimeout(stopSnd,T*1000+500)}catch(e){toast('Ο ήχος δεν υποστηρίζεται εδώ')}}
 const SA2=$('#sleepArea');let snd=null,sndT=null,tmrMin=20;
 function sleepMenu(){SA2.innerHTML=`<p class="slp-note">Παραμύθια για να τα διαβάσει ο γονιός στο παιδί, με σκοτεινή οθόνη. Οι <b>ποντιακές λέξεις</b> είναι τονισμένες και η σημασία τους φαίνεται από κάτω.</p>
 <div class="grid">${SLP.map((x,i)=>`<button class="tile" data-sl="${i}"><span class="big">${x.e}</span><strong>${x.t.replace(/[\[\]]/g,'')}</strong><span class="sm">περίπου ${x.m} λεπτά</span></button>`).join('')}</div>
+<div class="panel" style="margin-top:14px"><h3>🎵 Νανουρίσματα</h3><p class="sm" style="margin:0 0 8px">Απαλές μελωδίες σαν κουτί μουσικής. Σβήνουν μόνες τους με το ίδιο χρονόμετρο.</p><div class="snd">${LUL.map((x,i)=>`<button data-lu="${i}" class="${snd&&snd.k==='lu'+i?'on':''}">${x.n}</button>`).join('')}</div></div>
 <div class="panel" style="margin-top:14px"><h3>Ήσυχοι ήχοι</h3><div class="snd">${[['sea','🌊 Θάλασσα'],['rain','🌧️ Βροχή'],['off','⏹ Σταμάτα']].map(x=>`<button data-sn="${x[0]}" class="${snd&&snd.k===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
 <p class="sm">Σβήνουν σιγά σιγά μόνοι τους σε:</p><div class="tmr">${[10,20,30].map(m=>`<button data-tm="${m}" class="${m===tmrMin?'on':''}">${m} λεπτά</button>`).join('')}</div></div>
-<p class="slp-note">Τα παραμύθια είναι γραμμένα σε παραδοσιακό ύφος, με λέξεις από τις «Λέξεις» της εφαρμογής. Παραδοσιακά ποντιακά παραμύθια και νανουρίσματα με αληθινές φωνές θα προστεθούν αφού τα ελέγξει λαογράφος.</p>`;
-SA2.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>readStory(+b.dataset.sl));
+<p class="slp-note">Τα παραμύθια είναι γραμμένα σε παραδοσιακό ύφος, με λέξεις από τη «Γλώσσα» της εφαρμογής, και οι μελωδίες είναι πρωτότυπες. Παραδοσιακά ποντιακά παραμύθια και νανουρίσματα με αληθινές φωνές θα προστεθούν αφού τα ελέγξει λαογράφος.</p>`;
+SA2.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>readStory(+b.dataset.sl));SA2.querySelectorAll('[data-lu]').forEach(b=>b.onclick=()=>{startLul(+b.dataset.lu);sleepMenu()});
 SA2.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{b.dataset.sn==='off'?stopSnd():startSnd(b.dataset.sn);sleepMenu()});
 SA2.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tmrMin=+b.dataset.tm;if(snd)startSnd(snd.k);sleepMenu()})}
 function fmtSlp(t){return t.replace(/\[([^\]]+)\]/g,'<b>$1</b>')}
@@ -467,10 +480,10 @@ function noiseBuf(ac,brown){const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sam
 function startSnd(k){stopSnd();try{const ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createBufferSource();src.buffer=noiseBuf(ac,k==='sea');src.loop=true;const f=ac.createBiquadFilter();const g=ac.createGain();const m=ac.createGain();
 if(k==='sea'){f.type='lowpass';f.frequency.value=600;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.11;lg.gain.value=.35;lfo.connect(lg);lg.connect(g.gain);g.gain.value=.45;lfo.start()}else{f.type='bandpass';f.frequency.value=2200;f.Q.value=.4;g.gain.value=.35}
 src.connect(f);f.connect(g);g.connect(m);m.connect(ac.destination);const now=ac.currentTime;m.gain.setValueAtTime(0,now);m.gain.linearRampToValueAtTime(.9,now+4);const T=tmrMin*60;m.gain.setValueAtTime(.9,now+T*.7);m.gain.linearRampToValueAtTime(0,now+T);src.start();snd={k,ac};sndT=setTimeout(stopSnd,T*1000+500)}catch(e){toast('Ο ήχος δεν υποστηρίζεται εδώ')}}
-function stopSnd(){clearTimeout(sndT);if(snd){try{snd.ac.close()}catch(e){}snd=null}}
+function stopSnd(){clearTimeout(sndT);if(snd){clearInterval(snd.iv);try{snd.ac.close()}catch(e){}snd=null}}
 
 
-$('#homeGrid').innerHTML=[['words','🗣️','Γλώσσα','Λέξεις, φράσεις και πώς μιλάμε'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['map','🗺️','Χάρτης','Ταξίδεψε με την Αργώ'],['culture','🎭','Ήθη & έθιμα','Μωμόγεροι, παρχάρια, φορεσιά, κουζίνα'],['music','__LYRA__','Μουσική','Νταούλι, λύρα και χορός'],['sleep','🌙','Ώρα για ύπνο','Παραμύθια για να διαβάσουν οι γονείς']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]==='__LYRA__'?LYRA:x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
+$('#homeGrid').innerHTML=[['words','🗣️','Γλώσσα','Λέξεις, φράσεις και πώς μιλάμε'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['culture','🎭','Ήθη & έθιμα','Μωμόγεροι, παρχάρια, φορεσιά, κουζίνα'],['music','__LYRA__','Μουσική','Νταούλι, λύρα και χορός'],['sleep','🌙','Ώρα για ύπνο','Παραμύθια για να διαβάσουν οι γονείς']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]==='__LYRA__'?LYRA:x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
 function drawStamps(){$('#stamps').innerHTML=(S.lvl==='big'?STAMPS.concat(STAMPS_C,STAMPS_BIG):STAMPS.concat(STAMPS_C)).map(s=>`<div class="tile" style="text-align:center;justify-items:center;${S.stamps[s[0]]?'':'opacity:.35;filter:grayscale(1)'}"><span class="big">${s[1]}</span><strong style="font-size:15px">${s[2]}</strong></div>`).join('')}
 
 /* words */
@@ -565,12 +578,12 @@ $('#cities').addEventListener('keydown',e=>{const g=e.target.closest('[data-c]')
 
 
 /* mascot */
-const DOLPH='<svg viewBox="0 0 120 100" role="img" aria-label="Η Δελφίνα"><path d="M14 60c6-26 34-44 62-40 10-10 20-10 22-8-6 4-8 8-8 12 14 8 22 20 22 30 0 4-4 6-8 4l-8-2c-8 10-26 16-44 14l-10 14c-2 2-6 2-6-2l2-14c-12-2-22 0-28-4-2-2 0-4 2-4z" fill="#2f86b5"/><path d="M24 64c10 6 30 8 48 2 6-2 12-2 16 0-8 8-26 14-44 12-10 0-18-6-20-14z" fill="#cfe9f5"/><circle cx="84" cy="44" r="5" fill="#fff"/><circle cx="85" cy="44" r="3" fill="#10242f"/><path d="M96 58q6 2 10-2" stroke="#10242f" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="92" cy="52" r="3" fill="#ff9aa8" opacity=".7"/><path d="M50 60q8-10 16-2" stroke="#1f6a92" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const DOLPH='<svg viewBox="0 0 120 100" role="img" aria-label="Η Τρυγόνα"><path d="M14 62 L2 70 L6 74 L22 68Z" fill="#5b4a44"/><path d="M2 70 L6 74 L9 71Z" fill="#fff"/><ellipse cx="52" cy="62" rx="36" ry="24" fill="#a99086"/><path d="M58 52 C70 54 82 64 80 78 C70 86 56 86 48 80 C50 68 52 58 58 52Z" fill="#e0aea4"/><path d="M22 56 C30 40 54 38 66 50 C60 64 44 72 26 70 C20 66 20 60 22 56Z" fill="#b9773f"/><g fill="#4a3328"><ellipse cx="34" cy="52" rx="4" ry="2.6"/><ellipse cx="44" cy="48" rx="4" ry="2.6"/><ellipse cx="54" cy="52" rx="4" ry="2.6"/><ellipse cx="40" cy="60" rx="4" ry="2.6"/><ellipse cx="50" cy="62" rx="4" ry="2.6"/><ellipse cx="30" cy="63" rx="3.4" ry="2.2"/></g><g stroke="#f4e9e2" stroke-width="1.4" fill="none"><path d="M34 55c2 1 4 1 6 0M44 51c2 1 4 1 6 0M54 55c2 1 4 1 6 0"/></g><circle cx="80" cy="36" r="18" fill="#a69ba8"/><g><rect x="70" y="48" width="12" height="9" rx="2" fill="#fff"/><path d="M71 50h10M71 53h10M71 56h10" stroke="#2a2a2a" stroke-width="1.6"/></g><circle cx="86" cy="33" r="7" fill="#fff"/><circle cx="86" cy="33" r="5.2" fill="#e58a3a"/><circle cx="87" cy="33" r="3.4" fill="#1a1a1a"/><circle cx="88.4" cy="31.4" r="1.2" fill="#fff"/><path d="M96 38 L106 41 L96 44Z" fill="#3b3b3b"/><circle cx="80" cy="44" r="3" fill="#e7a3a8" opacity=".7"/><path d="M46 85v8M58 85v8M42 93h8M54 93h8" stroke="#d98b8b" stroke-width="3" stroke-linecap="round"/></svg>';
 const DOLPH_S=DOLPH.replace('<svg ','<svg style="height:1.3em;width:auto" ');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayNo=()=>{const d=new Date();return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
 (function(){const t=today(),y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');const D=S.days||{last:'',n:0};if(D.last!==t){D.n=D.last===ys?D.n+1:1;D.last=t}S.days=D;save()})();
-const HELLO=['Ντο εφτάς; Καλώς εέρθες! Είμαι η Δελφίνα και κολυμπώ στον Εύξεινο Πόντο.','Καλημέρα! Πάμε να μάθουμε μια καινούργια λέξη;','Ήξερες ότι η Αργώ πέρασε από τη θάλασσά μου; Έλα στον χάρτη!','Θες να ντύσεις τον χορευτή με την ποντιακή στολή; Πάτα «Πολιτισμός».','Ρώτα σήμερα τη γιαγιά ή τον παππού σου μια ερώτηση για τον Πόντο!'];
+const HELLO=['Ντο εφτάς; Καλώς εέρθες! Είμαι η Τρυγόνα και πετάω πάνω από τον Εύξεινο Πόντο.','Καλημέρα! Πάμε να μάθουμε μια καινούργια λέξη;','Ήξερες ότι η Αργώ πέρασε από τη θάλασσα που βλέπω από ψηλά; Πάτα τον χάρτη!','Ξέρεις πώς λέγονται τα ρούχα της φορεσιάς; Πάτα «Έθιμα».','Το βράδυ, πριν κοιμηθείς, άκου ένα νανούρισμα στην «Ώρα για ύπνο».'];
 function drawHome(){$('#mascot').innerHTML=DOLPH;$('#bub').textContent=HELLO[dayNo()%HELLO.length];const L=ALLW().filter(w=>w.p!==w.g),w=L[dayNo()%L.length];
 $('#wod').innerHTML=`<span class="e">${w.e}</span><div><span class="sm" style="color:#cfe6f1">Λέξη της ημέρας</span><b>${w.p}</b>${w.g}<br><button id="wodSay">🔊 Άκου</button></div><div class="st">🔥 ${S.days.n}<small>${S.days.n===1?'μέρα':'μέρες'} στη σειρά</small></div>`;$('#wodSay').onclick=()=>say(w.p);
 const QP=qPool('mix'),q=QP[dayNo()%QP.length],k=today();S.qd=S.qd||{};const done=S.qd[k];
