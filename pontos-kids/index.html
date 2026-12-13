@@ -109,7 +109,15 @@ section h2{font-size:clamp(26px,6vw,34px);margin:24px 0 6px}
 .dots i.seen{background:var(--gold)}.dots i.cur{background:var(--red)}
 </style>
 <section class="view" id="words">
-  <h2>Λέξεις</h2>
+  <h2>Γλώσσα</h2>
+  <details class="panel" style="margin:0 0 14px"><summary style="font-weight:800;font-size:18px;cursor:pointer">🗣️ Πώς μιλούν τα ποντιακά</summary>
+  <p class="sm" style="margin:8px 0">Τρία μυστικά που θα δεις σε πολλές λέξεις:</p>
+  <ol class="steps">
+   <li><b>Πολλές λέξεις τελειώνουν σε -ν.</b> ψωμί → <b>ψωμίν</b>, τυρί → <b>τυρίν</b>, πουλί → <b>πουλίν</b>, νερό → <b>νερόν</b>.</li>
+   <li><b>Το τελικό -ι συχνά χάνεται</b> και στη θέση του μπαίνει απόστροφος. σπίτι → <b>οσπίτ'</b>, χιόνι → <b>χιόν'</b>.</li>
+   <li><b>Το -όπον κάνει κάτι μικρό και χαϊδευτικό.</b> παιδί → <b>παιδόπον</b> (παιδάκι).</li>
+  </ol>
+  <p class="sm" style="margin:6px 0 0">Δοκίμασε: πώς θα έλεγες «γάλα»; Βρες το στις κάρτες «Σπίτι & φαγητά».</p></details>
   <div class="chips" id="themeChips"></div>
   <div class="wcard" id="wcard"></div>
   <div class="row"><button class="btn alt" id="wPrev">‹ Πίσω</button><button class="btn" id="wSay">🔊 Άκου</button><button class="btn alt" id="wNext">Επόμενη ›</button></div>
@@ -318,7 +326,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.16 · build 20261213.0335 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.17 · build 20261213.0345 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -365,8 +373,8 @@ const say=txt=>{try{const u=new SpeechSynthesisUtterance(txt.replace(/'/g,''));u
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* navigation */
-const V=[['home','🏠','Αρχή'],['words','🔤','Λέξεις'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Έθιμα'],['music','__LYRA__','Μουσική'],['sleep','🌙','Ύπνος']];
-$('#nav').innerHTML=V.filter(v=>v[0]!=='sleep').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
+const V=[['home','🏠','Αρχή'],['words','🗣️','Γλώσσα'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Έθιμα'],['music','__LYRA__','Μουσική'],['sleep','🌙','Ύπνος']];
+$('#nav').innerHTML=V.filter(v=>v[0]!=='sleep'&&v[0]!=='map').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
 function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='music')musHome();if(v==='music')musicMenu();if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
 addEventListener('hashchange',route);
 /* 1.16 · κείμενα πληροφοριών (πρόχειρα, να τα ελέγξει λαογράφος) */
@@ -462,7 +470,7 @@ src.connect(f);f.connect(g);g.connect(m);m.connect(ac.destination);const now=ac.
 function stopSnd(){clearTimeout(sndT);if(snd){try{snd.ac.close()}catch(e){}snd=null}}
 
 
-$('#homeGrid').innerHTML=[['words','🔤','Λέξεις','Κάρτες με εικόνα και φωνή'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['map','🗺️','Χάρτης','Ταξίδεψε με την Αργώ'],['culture','🎭','Ήθη & έθιμα','Μωμόγεροι, παρχάρια, φορεσιά, κουζίνα'],['music','__LYRA__','Μουσική','Νταούλι, λύρα και χορός'],['sleep','🌙','Ώρα για ύπνο','Παραμύθια για να διαβάσουν οι γονείς']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]==='__LYRA__'?LYRA:x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
+$('#homeGrid').innerHTML=[['words','🗣️','Γλώσσα','Λέξεις, φράσεις και πώς μιλάμε'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['map','🗺️','Χάρτης','Ταξίδεψε με την Αργώ'],['culture','🎭','Ήθη & έθιμα','Μωμόγεροι, παρχάρια, φορεσιά, κουζίνα'],['music','__LYRA__','Μουσική','Νταούλι, λύρα και χορός'],['sleep','🌙','Ώρα για ύπνο','Παραμύθια για να διαβάσουν οι γονείς']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]==='__LYRA__'?LYRA:x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
 function drawStamps(){$('#stamps').innerHTML=(S.lvl==='big'?STAMPS.concat(STAMPS_C,STAMPS_BIG):STAMPS.concat(STAMPS_C)).map(s=>`<div class="tile" style="text-align:center;justify-items:center;${S.stamps[s[0]]?'':'opacity:.35;filter:grayscale(1)'}"><span class="big">${s[1]}</span><strong style="font-size:15px">${s[2]}</strong></div>`).join('')}
 
 /* words */
