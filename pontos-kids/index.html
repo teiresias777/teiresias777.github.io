@@ -340,7 +340,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.26 · build 20261213.1145 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.27 · build 20261213.1215 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -833,11 +833,11 @@ const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;const 
 const p2=a.createBiquadFilter();p2.type='peaking';p2.frequency.value=520;p2.Q.value=1.4;p2.gain.value=3;const p3=a.createBiquadFilter();p3.type='peaking';p3.frequency.value=2900;p3.Q.value=1.1;p3.gain.value=5;
 const hs=a.createBiquadFilter();hs.type='highshelf';hs.frequency.value=4800;hs.gain.value=-10;const cv=a.createConvolver();cv.buffer=ir;const wet=a.createGain();wet.gain.value=.2;const out=a.createGain();out.gain.value=1.8;const cmp=a.createDynamicsCompressor();cmp.threshold.value=-10;cmp.ratio.value=6;
 hp.connect(p1).connect(p2).connect(p3).connect(hs);hs.connect(out);hs.connect(cv).connect(wet).connect(out);out.connect(cmp).connect(a.destination);a._ly={inp:hp,noise:nb};return a._ly}
-function lyVoice(a,fx,freq,lvl,t){/* 1.26: πιο «βιολί»: πλούσιες αρμονικές (πριονωτό), μαλακή είσοδος χωρίς κλικ */
+function lyVoice(a,fx,freq,lvl,t){/* 1.27: πιο «βιολί»: πλούσιες αρμονικές (πριονωτό), μαλακή είσοδος χωρίς κλικ, χωρίς βιμπράτο */
 const g=a.createGain(),os=[];g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(lvl,t+.005,.045);
 const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(8000,freq*16);lp.Q.value=.5;lp.connect(g);
 [[1,1],[1.0028,.6],[.9975,.45]].forEach(([m,gn])=>{const o=a.createOscillator(),og=a.createGain();o.type='sawtooth';o.frequency.value=freq*m;og.gain.value=gn*.42;o.connect(og).connect(lp);os.push(o)});
-const v=a.createOscillator(),vg=a.createGain();v.frequency.value=5.8;vg.gain.setValueAtTime(0,t);vg.gain.setTargetAtTime(freq*.011,t+.25,.15);v.connect(vg);os.forEach(o=>vg.connect(o.frequency));os.push(v);
+/* χωρίς βιμπράτο: η ποντιακή λύρα παίζεται με σταθερό ήχο */
 const ns=a.createBufferSource();ns.buffer=fx.noise;ns.loop=true;const nf=a.createBiquadFilter();nf.type='bandpass';nf.frequency.value=Math.min(6000,freq*7);nf.Q.value=1;const ng=a.createGain();ng.gain.setValueAtTime(0,t);ng.gain.setTargetAtTime(.012,t+.02,.08);ns.connect(nf).connect(ng).connect(g);os.push(ns);
 g.connect(fx.inp);os.forEach(x=>x.start(t));
 return {g,stop:n=>{const e=Math.max(n,t+.03);g.gain.cancelScheduledValues(e);g.gain.setTargetAtTime(0,e,.05);os.forEach(x=>x.stop(e+.4))}}}
