@@ -247,6 +247,10 @@ ol.steps li.cur{background:light-dark(#fff1c2,#3a3315);font-weight:600}
 .nbi{display:grid;gap:3px;text-align:start;background:var(--sand);border-radius:14px;padding:10px 12px;margin-bottom:8px;border-left:5px solid var(--ok)}.nbi.bad{border-left-color:var(--red)}
 .nba{color:var(--ok);font-weight:800}
 .qtimer{position:relative;height:26px;border-radius:13px;background:light-dark(#dbe5ea,#2a4352);overflow:hidden;margin:6px 0 8px}.qtimer i{position:absolute;inset:0 auto 0 0;background:var(--ok);transition:width .2s linear}.qtimer.low i{background:var(--red)}.qtimer span{position:relative;font-weight:800;line-height:26px}
+.lyflex{display:grid;gap:14px}@media(min-width:640px){.lyflex{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.lybig .lyk.semi{width:10.5%;font-size:clamp(9px,2.6vw,11px);background:#f1dfc6;border-color:#a8774c;color:#6a3a1c}
+.lystyles{display:grid;gap:8px}.lysty{display:grid;gap:2px;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:10px 12px;font-size:14px;cursor:pointer}
+.lysty b{font-size:15px}.lysty span{font-size:13px;color:var(--mute);line-height:1.35}.lysty.on{border-color:var(--gold)}
 .lybig{position:relative;width:min(100%,340px);margin:6px auto 0}
 .lybig .lysvg{display:block;width:100%;height:auto}
 .lynotes{position:absolute;inset:0}
@@ -336,7 +340,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.24 · build 20261213.0515 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.25 · build 20261213.1125 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -387,6 +391,7 @@ const V=[['home','🏠','Αρχή'],['words','🗣️','Γλώσσα'],['games',
 $('#nav').innerHTML=V.filter(v=>v[0]!=='map').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]==='__LYRA__'?LYRA:v[1]}</b>${v[2]}</a>`).join('');
 function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.body.classList.toggle('v-home',v==='home');document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v!=='music')musHome();if(v==='music')musicMenu();if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
 addEventListener('hashchange',route);
+
 /* 1.16 · κείμενα πληροφοριών (πρόχειρα, να τα ελέγξει λαογράφος) */
 const INFO={
 instr:{t:'Μουσικά όργανα του Πόντου',i:[
@@ -782,7 +787,23 @@ $('#bL').onclick=()=>start('listen');$('#bP').onclick=()=>start('game');$('#bS')
 G.querySelector('[data-menu]').addEventListener('click',stop);G.querySelector('[data-g="beat"]').addEventListener('click',stop)}
 
 /* ===== play the lyra ===== */
-const LY_STR=[['Σι',246.94],['Μι',329.63],['Λα',440]],LY_POS=[0,2,3,5,7],NN=['Ντο','Ντο♯','Ρε','Ρε♯','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Λα♯','Σι'];
+const LY_STR=[['Σι',246.94],['Μι',329.63],['Λα',440]],LY_POS=[0,1,2,3,4,5,6,7],NN=['Ντο','Ντο♯','Ρε','Ρε♯','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Λα♯','Σι'];
+/* 1.25 · τρόποι παιξίματος της ποντιακής λύρας (με βάση: μελωδία στην ψιλή χορδή με ίσο, δύο χορδές μαζί σε τέταρτες, μελωδία στη χοντρή με ίσο· τρίλιες και στολίδια· γρήγορη δοξαριά με τον καρπό) */
+const lyF=(c,p)=>LY_STR[c][1]*Math.pow(2,p/12);
+function lyPh(c,offs,d){return offs.map(o=>[lyF(c,o),d])}
+const LYS=[
+{n:'Μελωδία με ίσο',d:'Η μελωδία στην ψιλή χορδή και η μεσαία χορδή κρατά σταθερά μια νότα από κάτω, το «ίσο».',seq:lyPh(2,[0,2,3,5,3,2,0,2,0],.38),drone:lyF(1,0)},
+{n:'Δύο χορδές μαζί',d:'Το ίδιο δάχτυλο πατάει δύο χορδές, και η μελωδία ακούγεται διπλή, σε τέταρτες. Ο πιο χαρακτηριστικός ήχος της λύρας.',seq:[0,2,3,5,3,2,0].map(o=>[lyF(2,o),.4,lyF(1,o)])},
+{n:'Στη χοντρή χορδή',d:'Η μελωδία στη χαμηλή χορδή, με ίσο από τη μεσαία. Πιο βαθύ, «σκοτεινό» χρώμα.',seq:lyPh(0,[0,1,3,5,3,1,0],.42),drone:lyF(1,0)},
+{n:'Τρίλια',d:'Γρήγορη εναλλαγή ανάμεσα σε μια νότα και στην από πάνω της, σαν τρέμουλο.',seq:[...Array(16)].map((_,k)=>[lyF(2,k%2?5:3),.075]).concat([[lyF(2,3),.6]]),drone:lyF(1,0)},
+{n:'Στολίδι με ημιτόνιο',d:'Πριν από κάθε νότα, ένα πολύ γρήγορο πάτημα ένα ημιτόνιο πιο κάτω, που «γλιστράει» στη νότα.',seq:[[5,4],[3,2],[2,1],[0,-1]].flatMap(([m,g])=>[[g<0?lyF(1,4):lyF(2,g),.07],[lyF(2,m),.42]]),drone:lyF(1,0)},
+{n:'Γρήγορη δοξαριά',d:'Μικρές, γρήγορες δοξαριές με τον καρπό, όπως στους χορούς. Κάθε νότα παίζεται δύο φορές.',seq:lyPh(2,[0,0,2,2,3,3,2,2,0,0,2,2,3,3,5,3,2,0],.13),drone:lyF(1,0)}];
+let lyDemo=null;
+function lyHi(f){const b=[...document.querySelectorAll('.lybig .lyk')].find(x=>Math.abs(+x.dataset.f-f)<.6);if(b){b.classList.add('play');setTimeout(()=>b.classList.remove('play'),180)}}
+function lyPlayStyle(i){if(lyDemo){lyDemo.forEach(x=>clearTimeout(x));lyDemo=null}const S=LYS[i],a=ac(),fx=lyFx(a),t0=a.currentTime+.08;let t=t0;const tm=[];
+if(S.drone){const tot=S.seq.reduce((s,x)=>s+x[1],0);const d=lyVoice(a,fx,S.drone,.06,t0);d.stop(t0+tot)}
+S.seq.forEach(([f,d,f2])=>{const v=lyVoice(a,fx,f,.15,t);v.stop(t+Math.max(.05,d*.92));if(f2){const w=lyVoice(a,fx,f2,.11,t);w.stop(t+Math.max(.05,d*.92))}tm.push(setTimeout(()=>{lyHi(f);if(f2)lyHi(f2)},(t-a.currentTime)*1000));t+=d});lyDemo=tm;
+document.querySelectorAll('.lysty').forEach((b,k)=>b.classList.toggle('on',k===i));tm.push(setTimeout(()=>document.querySelectorAll('.lysty').forEach(b=>b.classList.remove('on')),(t-a.currentTime)*1000))}
 const lyName=f=>NN[((Math.round(12*Math.log2(f/261.63))%12)+12)%12];
 let lyNotes=0,lyDrone=false,lyDrumTm=null;
 /* 1.22 · πιο ρεαλιστική λύρα: δοξαριά (θόρυβος + πίεση), ξύλινο σώμα (συντονισμοί), καθυστερημένο βιμπράτο, μικρή αντήχηση.
@@ -805,26 +826,27 @@ function lyBow(freq,dr){const a=ac(),t=a.currentTime,fx=lyFx(a);const m=lyVoice(
 return ()=>{const n=a.currentTime;m.stop(n);d&&d.stop(n)}}
 function lyra(){clearInterval(lyDrumTm);lyDrumTm=null;const R=rhyList();
 CA.innerHTML=`<div class="panel"><h3>Παίξε λύρα</h3><p class="sm">Η ποντιακή λύρα έχει τρεις χορδές, κουρδισμένες σε τέταρτες: Σι – Μι – Λα. Κράτα πατημένη μια νότα για να «τραβήξεις» δοξαριά· όσο πιο κάτω στο μπράτσο, τόσο πιο ψιλή η νότα.</p>
-<div class="lybig"><svg viewBox="0 0 200 560" class="lysvg" aria-hidden="true">
+<div class="lyflex"><div><div class="lybig"><svg viewBox="0 0 200 560" class="lysvg" aria-hidden="true">
 <defs><linearGradient id="lyw" x1="0" x2="1"><stop offset="0" stop-color="#6b3418"/><stop offset=".5" stop-color="#a65a2c"/><stop offset="1" stop-color="#6b3418"/></linearGradient></defs>
 <path d="M70 8h60q10 0 10 10v58q0 8-8 8H68q-8 0-8-8V18q0-10 10-10z" fill="url(#lyw)"/>
 <g fill="#3a1d0c"><rect x="44" y="22" width="18" height="8" rx="4"/><rect x="44" y="50" width="18" height="8" rx="4"/><rect x="138" y="36" width="18" height="8" rx="4"/></g>
 <rect x="58" y="84" width="84" height="12" fill="#2a1408"/>
 <path d="M56 96h88l4 170q24 40 22 150q-2 110-70 136q-68-26-70-136q-2-110 22-150z" fill="url(#lyw)"/>
-<path d="M60 96h80l3 160H57z" fill="#3b1e0e" opacity=".55"/>
+<path d="M60 96h80l3 214H57z" fill="#3b1e0e" opacity=".55"/>
 <path d="M76 330q-6 30 0 70M124 330q6 30 0 70" stroke="#1d0d04" stroke-width="6" stroke-linecap="round" fill="none"/>
 <rect x="66" y="430" width="68" height="8" rx="2" fill="#e8d2a8"/>
 <path d="M84 520h32l-6 26h-20z" fill="#2a1408"/>
 <g stroke="#f3e6c8" stroke-width="1.6"><path d="M66 90L80 520M100 90V520M134 90L120 520"/></g>
 </svg>
-<div class="lynotes">${LY_POS.map((p,r)=>LY_STR.map(([n,f],c)=>{const fr=f*Math.pow(2,p/12);const y=r?(118+r*36):58;const x0=[66,100,134][c],x1=[80,100,120][c];const yy=r?(118+r*36):90;const x=r?(x0+(x1-x0)*(yy-90)/430):x0;return `<button class="lyk ${r?'':'open'}" style="left:${(x/200*100).toFixed(2)}%;top:${(y/560*100).toFixed(2)}%" data-f="${fr.toFixed(2)}" data-st="${c}" aria-label="${lyName(fr)}${r?'':' ανοιχτή'}">${lyName(fr)}</button>`}).join('')).join('')}</div></div>
-<p class="sm" style="text-align:center;margin:4px 0 0">Πάνω, στα σκούρα κυκλάκια: οι <b>ανοιχτές χορδές</b>. Πιο κάτω στο μπράτσο: τα <b>πατήματα</b>.</p>
+<div class="lynotes">${LY_POS.map((p,r)=>LY_STR.map(([n,f],c)=>{const fr=f*Math.pow(2,p/12);const y=r?(118+r*26):58;const x0=[66,100,134][c],x1=[80,100,120][c];const yy=r?(118+r*26):90;const x=r?(x0+(x1-x0)*(yy-90)/430):x0;return `<button class="lyk ${r?'':'open'} ${lyName(fr).includes('♯')?'semi':''}" style="left:${(x/200*100).toFixed(2)}%;top:${(y/560*100).toFixed(2)}%" data-f="${fr.toFixed(2)}" data-st="${c}" aria-label="${lyName(fr)}${r?'':' ανοιχτή'}">${lyName(fr)}</button>`}).join('')).join('')}</div></div>
+<p class="sm" style="text-align:center;margin:4px 0 0">Πάνω, στα σκούρα: οι <b>ανοιχτές χορδές</b>. Στο μπράτσο: τα <b>πατήματα</b>, ένα ημιτόνιο το καθένα· τα μικρά κυκλάκια είναι οι νότες με ♯.</p></div>
+<div class="lystyles"><h4 style="margin:4px 0 8px">Τρόποι παιξίματος</h4>${LYS.map((x,i)=>`<button class="lysty" data-ly="${i}"><b>▶ ${x.n}</b><span>${x.d}</span></button>`).join('')}<p class="sm" style="margin:6px 0 0">Οι μελωδίες είναι μικρά πρωτότυπα παραδείγματα, όχι τραγούδια.</p></div></div>
 <div class="chips" style="justify-content:center;margin-top:10px"><button class="chip ${lyDrone?'on':''}" id="lyDr">🎶 Δεύτερη χορδή μαζί: ${lyDrone?'ΝΑΙ':'ΟΧΙ'}</button></div>
 <div class="row" style="align-items:center"><select id="lyR" aria-label="Ρυθμός νταουλιού">${R.map((r,i)=>`<option value="${i}">${r.name} ${r.meter}</option>`).join('')}</select><button class="btn" id="lyD">🥁 Νταούλι μαζί</button></div>
 <p class="sm" style="text-align:center">Νότες που έπαιξες: <b id="lyN">${lyNotes}</b></p>${back}</div>`;
 CA.querySelectorAll('.lyk').forEach(b=>{let stop=null;const on=e=>{e.preventDefault();if(stop)return;const c=+b.dataset.st,dr=lyDrone?(c>0?LY_STR[c-1][1]:LY_STR[1][1]):0;stop=lyBow(+b.dataset.f,dr);b.classList.add('play');lyNotes++;$('#lyN').textContent=lyNotes;if(lyNotes===30){star(3);stamp('c-lyra');toast('Μπράβο, λυράρη! 🎶')}},off=()=>{if(stop){stop();stop=null}b.classList.remove('play')};
 b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
-$('#lyDr').onclick=()=>{lyDrone=!lyDrone;lyra()};
+$('#lyDr').onclick=()=>{lyDrone=!lyDrone;lyra()};CA.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>lyPlayStyle(+b.dataset.ly));
 $('#lyD').onclick=e=>{if(lyDrumTm){clearInterval(lyDrumTm);lyDrumTm=null;e.currentTarget.textContent='🥁 Νταούλι μαζί';return}const r=R[+$('#lyR').value];let k=0;const ms=60000/r.pulse_bpm[0];ac();lyDrumTm=setInterval(()=>{const ch=r.pattern[k%r.pattern.length];if(ch!=='.')drumHit(ch,.7);k++},ms);e.currentTarget.textContent='⏸ Σταμάτα το νταούλι'};
 CA.querySelector('[data-cm]').addEventListener('click',()=>{clearInterval(lyDrumTm);lyDrumTm=null})}
 
