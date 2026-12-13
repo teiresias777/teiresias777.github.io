@@ -340,7 +340,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.25 · build 20261213.1125 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.26 · build 20261213.1145 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -432,8 +432,8 @@ setTimeout(()=>{try{const m=$('#mapSvg').cloneNode(true);m.removeAttribute('id')
 
 /* 1.15 · Μουσική: νταούλι, λύρα, χορός σε δικό τους κεφάλαιο (χρησιμοποιούν τα ίδια παιχνίδια) */
 function musHome(){const g=$('#gameArea'),c=$('#cultArea');if(g&&g.parentNode.id==='music')$('#games').appendChild(g);if(c&&c.parentNode.id==='music')$('#culture').appendChild(c)}
-function musicMenu(){musHome();const M=$('#musArea');M.hidden=false;M.innerHTML=`<p class="sm" style="margin:0 0 12px">Η μουσική του Πόντου: η λύρα, το νταούλι και οι χοροί.</p><div class="grid">${[['beat','🥁','Νταούλι','Χτύπα στον ρυθμό'],['lyra',LYRA,'Παίξε λύρα','Τρεις χορδές, δοξάρι και νταούλι'],['dance',PONTIAN_ICON,'Χορός βήμα-βήμα','Μάθε να χορεύεις'],['instr','🎼','Μουσικά όργανα','Λύρα, νταούλι, αγγείον, ζουρνάς'],['dances','👣','Οι χοροί','Τικ, ομάλ, σέρρα, τρυγόνα']].map(x=>`<button class="tile" data-mu="${x[0]}"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></button>`).join('')}</div>`;
-M.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const k=b.dataset.mu;if(k==='instr'||k==='dances'){info(k,M);return}M.hidden=true;if(k==='beat'){$('#music').appendChild($('#gameArea'));gameOn=true;beat()}else{if(!CUL){toast('Ετοιμάζεται');M.hidden=false;return}$('#music').appendChild($('#cultArea'));({lyra,dance})[k]()}})}
+function musicMenu(){musHome();const M=$('#musArea');M.hidden=false;M.innerHTML=`<p class="sm" style="margin:0 0 12px">Η μουσική του Πόντου: η λύρα, το νταούλι και οι χοροί.</p><div class="grid">${[['beat','🥁','Νταούλι','Χτύπα στον ρυθμό'],['lyra',LYRA,'Παίξε λύρα','Τρεις χορδές, δοξάρι και νταούλι'],['dance',PONTIAN_ICON,'Χορός βήμα-βήμα','Μάθε να χορεύεις'],['instr','🎼','Μουσικά όργανα','Λύρα, νταούλι, αγγείον, ζουρνάς'],['dances','👣','Οι χοροί','Τικ, ομάλ, σέρρα, τρυγόνα'],['drom','📜','Οι δρόμοι','Οι σκάλες της ποντιακής μουσικής']].map(x=>`<button class="tile" data-mu="${x[0]}"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></button>`).join('')}</div>`;
+M.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{const k=b.dataset.mu;if(k==='instr'||k==='dances'){info(k,M);return}if(k==='drom'){dromoi(M);return}M.hidden=true;if(k==='beat'){$('#music').appendChild($('#gameArea'));gameOn=true;beat()}else{if(!CUL){toast('Ετοιμάζεται');M.hidden=false;return}$('#music').appendChild($('#cultArea'));({lyra,dance})[k]()}})}
 
 /* 1.14 · Ώρα για ύπνο: παραμύθια που τα διαβάζει ο γονιός + ήσυχοι ήχοι με χρονόμετρο */
 const GLS={'μάνα':'μητέρα','κύρης':'πατέρας','καλομάνα':'γιαγιά','πάππος':'παππούς','παιδόπον':'παιδάκι','ψωμίν':'ψωμί','νερόν':'νερό','γάλαν':'γάλα','θάλασσαν':'θάλασσα','ραχίν':'βουνοπλαγιά','σκύλον':'σκύλος','άλογον':'άλογο','πουλίν':'πουλί','δέντρον':'δέντρο','οσπίτ\'':'σπίτι','χιόν\'':'χιόνι','Αγαπώ σε':'Σ\' αγαπώ','χαψία':'γαύροι','πισία':'τηγανητές πίτες','τυρίν':'τυρί'};
@@ -788,6 +788,25 @@ G.querySelector('[data-menu]').addEventListener('click',stop);G.querySelector('[
 
 /* ===== play the lyra ===== */
 const LY_STR=[['Σι',246.94],['Μι',329.63],['Λα',440]],LY_POS=[0,1,2,3,4,5,6,7],NN=['Ντο','Ντο♯','Ρε','Ρε♯','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Λα♯','Σι'];
+/* 1.26 · Οι δρόμοι της ποντιακής μουσικής (ταξινόμηση κατά Στάθη Περιστέρη, αντιστοιχίες με βυζαντινούς ήχους όπως τις αναφέρει η Μ. Ελευθεριάδου, 2019).
+   Τα αρχαία ονόματα είναι αυτά που έδιναν οι Βυζαντινοί θεωρητικοί στους ήχους· δεν σημαίνει ότι οι κλίμακες είναι ίδιες με τις αρχαίες. Οι νότες είναι κατά προσέγγιση (χωρίς μικροδιαστήματα). */
+const NOTEF=n=>{const m={'Ντο':-9,'Ρε':-7,'Μι':-5,'Φα':-4,'Σολ':-2,'Λα':0,'Σι':2};const b=n.replace(/[♯♭'']/g,'');let k=m[b]+(n.includes('♯')?1:n.includes('♭')?-1:0)+(n.includes("'")?12:0);return 440*Math.pow(2,k/12)};
+const DROM=[
+{n:'Ρε (διατονικός)',e:'Α΄ ήχος',a:'Δώριος',d:'Ο πιο συχνός δρόμος στα ποντιακά τραγούδια. Η μελωδία γυρίζει γύρω από το Ρε και το Λα, και κατεβαίνει συχνά ως το Ντο.',sc:['Ντο','Ρε','Μι','Φα','Σολ','Λα'],b:'Ρε'},
+{n:'Λα',e:'Πλάγιος του Α΄',a:'Υποδώριος',d:'Ίδιος χαρακτήρας με τον Ρε, πέντε νότες πιο ψηλά. Σε αυτόν μοιάζουν μοιρολόγια.',sc:['Σολ','Λα','Σι','Ντο\'','Ρε\'','Μι\''],b:'Λα'},
+{n:'Μι',e:'Δ΄ ήχος (λέγετος)',a:'Μιξολύδιος',d:'Δρόμος με βάση το Μι.',sc:['Ρε','Μι','Φα','Σολ','Λα','Σι'],b:'Μι'},
+{n:'Φα',e:'Γ΄ ήχος',a:'Φρύγιος',d:'Δρόμος με βάση το Φα. Συχνά οι φράσεις τελειώνουν στην πέμπτη νότα.',sc:['Φα','Σολ','Λα','Σι♭','Ντο\''],b:'Φα'},
+{n:'Ρε (χρωματικός)',e:'Πλάγιος του Β΄',a:'Υπολύδιος',d:'Ο πιο συχνός χρωματικός δρόμος, με το χαρακτηριστικό «ανατολίτικο» μεγάλο διάστημα ανάμεσα στη 2η και την 3η νότα.',sc:['Ρε','Μι♭','Φα♯','Σολ','Λα'],b:'Ρε'},
+{n:'Σολ (χρωματικός)',e:'Β΄ ήχος',a:'Λύδιος',d:'Χρωματικός δρόμος με βάση το Σολ.',sc:['Σολ','Λα♭','Σι','Ντο\'','Ρε\''],b:'Σολ'},
+{n:'Ρε με χαμηλή 2η',e:'«ουσάκ»',a:'—',d:'Παραλλαγή του Ρε με χαμηλωμένη τη δεύτερη νότα, όπως την παίζουν σήμερα πολλοί λυράρηδες.',sc:['Ρε','Μι♭','Φα','Σολ','Λα'],b:'Ρε'}];
+function playScale(i){if(lyDemo){lyDemo.forEach(x=>clearTimeout(x));lyDemo=null}const D=DROM[i],a=ac(),fx=lyFx(a),t0=a.currentTime+.08;const up=D.sc.map(NOTEF),seq=up.concat(up.slice(0,-1).reverse());let t=t0;const dur=.42;
+const dv=lyVoice(a,fx,NOTEF(D.b)/2,.05,t0);dv.stop(t0+seq.length*dur+.3);seq.forEach(f=>{const v=lyVoice(a,fx,f,.14,t);v.stop(t+dur*.9);t+=dur});
+document.querySelectorAll('.drom').forEach((b,k)=>b.classList.toggle('on',k===i));lyDemo=[setTimeout(()=>document.querySelectorAll('.drom').forEach(b=>b.classList.remove('on')),(t-a.currentTime)*1000)]}
+function dromoi(M){M.innerHTML=`<div class="panel"><h3>Οι δρόμοι της ποντιακής μουσικής</h3><p class="sm">Οι «δρόμοι» είναι οι σκάλες, οι τρόποι πάνω στους οποίους χτίζονται οι μελωδίες. Οι μελετητές τους συγκρίνουν με τους <b>ήχους της βυζαντινής μουσικής</b>, και οι Βυζαντινοί έδιναν στους ήχους <b>αρχαία ελληνικά ονόματα</b>. Πάτα ▶ για να ακούσεις την κλίμακα με ίσο.</p>
+<div style="display:grid;gap:8px">${DROM.map((x,i)=>`<button class="lysty drom" data-dr="${i}"><b>▶ ${x.n}</b><span><b>${x.e}</b>${x.a!=='—'?` · αρχαίο όνομα: <b>${x.a}</b>`:''}</span><span>${x.d}</span><span style="font-weight:700;color:var(--ink)">${x.sc.map(n=>n.replace("'","")).join(' – ')}</span></button>`).join('')}</div>
+<p class="sm" style="margin-top:10px">Στην πράξη οι λυράρηδες παίζουν και <b>μικροδιαστήματα</b>, νότες ανάμεσα στις νότες του πιάνου· εδώ ακούγονται κατά προσέγγιση. Πηγή: Μ. Ελευθεριάδου, «Οι μουσικοί τρόποι στη δημώδη παράδοση των Ελλήνων του Πόντου» (Ιόνιο Πανεπιστήμιο, 2019), με την ταξινόμηση του Σ. Περιστέρη.</p><div class="row"><button class="btn alt" data-ib>‹ Πίσω</button></div></div>`;
+M.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>playScale(+b.dataset.dr));M.querySelector('[data-ib]').onclick=musicMenu;M.scrollIntoView({block:'start'})}
+
 /* 1.25 · τρόποι παιξίματος της ποντιακής λύρας (με βάση: μελωδία στην ψιλή χορδή με ίσο, δύο χορδές μαζί σε τέταρτες, μελωδία στη χοντρή με ίσο· τρίλιες και στολίδια· γρήγορη δοξαριά με τον καρπό) */
 const lyF=(c,p)=>LY_STR[c][1]*Math.pow(2,p/12);
 function lyPh(c,offs,d){return offs.map(o=>[lyF(c,o),d])}
@@ -810,18 +829,18 @@ let lyNotes=0,lyDrone=false,lyDrumTm=null;
    Όταν υπάρξουν ηχογραφήσεις (pontos-kids/lyra/<νότα>.mp3), θα παίζονται αυτές στη θέση της σύνθεσης. */
 function lyFx(a){if(a._ly)return a._ly;const n=a.sampleRate,nb=a.createBuffer(1,n*2,n),nd=nb.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;
 const ir=a.createBuffer(2,n*1.1,n);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<d.length;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/d.length,3.2)*.6}
-const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;const p1=a.createBiquadFilter();p1.type='peaking';p1.frequency.value=290;p1.Q.value=1.3;p1.gain.value=3;
-const p2=a.createBiquadFilter();p2.type='peaking';p2.frequency.value=950;p2.Q.value=1.6;p2.gain.value=1.5;const p3=a.createBiquadFilter();p3.type='peaking';p3.frequency.value=2700;p3.Q.value=2.2;p3.gain.value=0;
-const hs=a.createBiquadFilter();hs.type='highshelf';hs.frequency.value=4800;hs.gain.value=-8;const cv=a.createConvolver();cv.buffer=ir;const wet=a.createGain();wet.gain.value=.2;const out=a.createGain();out.gain.value=.17;const cmp=a.createDynamicsCompressor();cmp.threshold.value=-10;cmp.ratio.value=6;
+const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=170;const p1=a.createBiquadFilter();p1.type='peaking';p1.frequency.value=280;p1.Q.value=1.4;p1.gain.value=4;
+const p2=a.createBiquadFilter();p2.type='peaking';p2.frequency.value=520;p2.Q.value=1.4;p2.gain.value=3;const p3=a.createBiquadFilter();p3.type='peaking';p3.frequency.value=2900;p3.Q.value=1.1;p3.gain.value=5;
+const hs=a.createBiquadFilter();hs.type='highshelf';hs.frequency.value=4800;hs.gain.value=-10;const cv=a.createConvolver();cv.buffer=ir;const wet=a.createGain();wet.gain.value=.2;const out=a.createGain();out.gain.value=1.8;const cmp=a.createDynamicsCompressor();cmp.threshold.value=-10;cmp.ratio.value=6;
 hp.connect(p1).connect(p2).connect(p3).connect(hs);hs.connect(out);hs.connect(cv).connect(wet).connect(out);out.connect(cmp).connect(a.destination);a._ly={inp:hp,noise:nb};return a._ly}
-function lyVoice(a,fx,freq,lvl,t){/* 1.24: αρμονικές από ανάλυση ηχογραφήσεων ποντιακής λύρας (μέσος όρος: 0, -12, -17, -21, -25, -27, -31, -28, -29, -31 dB) + ασθενές τρίξιμο δοξαριού */
-const g=a.createGain(),os=[],add=(type,mul,gain)=>{const o=a.createOscillator(),og=a.createGain();o.type=type;o.frequency.value=freq*mul;og.gain.value=gain;o.connect(og).connect(g);os.push(o);return o};
-[1,.25,.14,.09,.056,.045,.028,.04,.035,.028].forEach((gn,h)=>{if(freq*(h+1)<9000)add('sine',h+1,gn)});
-const rz=a.createOscillator();rz.type='sawtooth';rz.frequency.value=freq*1.002;const rf=a.createBiquadFilter();rf.type='bandpass';rf.frequency.value=2600;rf.Q.value=.7;const rg=a.createGain();rg.gain.value=.07;rz.connect(rf).connect(rg).connect(g);os.push(rz);
-const v=a.createOscillator(),vg=a.createGain();v.frequency.value=4.8;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(0,t+.25);vg.gain.linearRampToValueAtTime(freq*.009,t+.6);v.connect(vg);os.forEach(o=>vg.connect(o.frequency));os.push(v);
-const ns=a.createBufferSource();ns.buffer=fx.noise;ns.loop=true;const nf=a.createBiquadFilter();nf.type='bandpass';nf.frequency.value=Math.min(5000,freq*6);nf.Q.value=1.2;const ng=a.createGain();ng.gain.value=.018;ns.connect(nf).connect(ng).connect(g);os.push(ns);
-g.connect(fx.inp);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl*1.15,t+.06);g.gain.linearRampToValueAtTime(lvl,t+.2);
-os.forEach(x=>x.start(t));return {g,stop:n=>{g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.14);os.forEach(x=>x.stop(n+.18))}}}
+function lyVoice(a,fx,freq,lvl,t){/* 1.26: πιο «βιολί»: πλούσιες αρμονικές (πριονωτό), μαλακή είσοδος χωρίς κλικ */
+const g=a.createGain(),os=[];g.gain.setValueAtTime(0,t);g.gain.setTargetAtTime(lvl,t+.005,.045);
+const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(8000,freq*16);lp.Q.value=.5;lp.connect(g);
+[[1,1],[1.0028,.6],[.9975,.45]].forEach(([m,gn])=>{const o=a.createOscillator(),og=a.createGain();o.type='sawtooth';o.frequency.value=freq*m;og.gain.value=gn*.42;o.connect(og).connect(lp);os.push(o)});
+const v=a.createOscillator(),vg=a.createGain();v.frequency.value=5.8;vg.gain.setValueAtTime(0,t);vg.gain.setTargetAtTime(freq*.011,t+.25,.15);v.connect(vg);os.forEach(o=>vg.connect(o.frequency));os.push(v);
+const ns=a.createBufferSource();ns.buffer=fx.noise;ns.loop=true;const nf=a.createBiquadFilter();nf.type='bandpass';nf.frequency.value=Math.min(6000,freq*7);nf.Q.value=1;const ng=a.createGain();ng.gain.setValueAtTime(0,t);ng.gain.setTargetAtTime(.012,t+.02,.08);ns.connect(nf).connect(ng).connect(g);os.push(ns);
+g.connect(fx.inp);os.forEach(x=>x.start(t));
+return {g,stop:n=>{const e=Math.max(n,t+.03);g.gain.cancelScheduledValues(e);g.gain.setTargetAtTime(0,e,.05);os.forEach(x=>x.stop(e+.4))}}}
 function lyBow(freq,dr){const a=ac(),t=a.currentTime,fx=lyFx(a);const m=lyVoice(a,fx,freq,.16,t),d=dr?lyVoice(a,fx,dr,.07,t):null;
 return ()=>{const n=a.currentTime;m.stop(n);d&&d.stop(n)}}
 function lyra(){clearInterval(lyDrumTm);lyDrumTm=null;const R=rhyList();
