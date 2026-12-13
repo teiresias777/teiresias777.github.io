@@ -283,11 +283,31 @@ ol.steps li.cur{background:light-dark(#fff1c2,#3a3315);font-weight:600}
 .dip input{font:16px "Noto Sans",sans-serif;padding:10px;border-radius:10px;border:1px solid #c9d6dd;width:100%;max-width:300px}
 @media print{body>*:not(main),.nav,footer,.toast{display:none!important}main>section:not(#home){display:none!important}#home>*:not(#dipArea){display:none!important}.dip{border-color:#0d5578}}
 </style>
+<section class="view" id="sleep">
+  <h2>🌙 Ώρα για ύπνο</h2>
+  <div id="sleepArea"></div>
+</section>
+
 <section class="view" id="culture">
   <h2>Πολιτισμός</h2>
   <div id="cultArea"></div>
 </section>
 
+<style>
+/* 1.14 · Ώρα για ύπνο */
+#sleep .slp-note{font-size:14px;color:var(--mute);margin:6px 0 14px}
+.rd{position:fixed;inset:0;z-index:50;background:#120c07;color:#f3d9a8;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom))}
+.rd .rt{font:700 15px/1.3 system-ui,sans-serif;color:#b8925a;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rd .rt button{background:#2a1d10;color:#f3d9a8;border:0;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px}
+.rd .rp{flex:1;display:flex;align-items:center;font:500 clamp(22px,5.6vw,30px)/1.55 Georgia,"Times New Roman",serif;overflow:auto;padding:10px 0;cursor:pointer}
+.rd .rp b{color:#ffcf7a;font-weight:700}
+.rd .gl{font:500 15px/1.5 system-ui,sans-serif;color:#a88a5e;border-top:1px solid #2a1d10;padding-top:10px;min-height:46px}
+.rd .rb{display:flex;gap:10px}.rd .rb button{flex:1;background:#2a1d10;color:#f3d9a8;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700}
+.snd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.snd button,.tmr button{background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 6px;font-weight:700;font-size:15px}
+.snd button.on,.tmr button.on{border-color:var(--red)}
+.tmr{display:flex;gap:8px;margin:8px 0 4px}.tmr button{flex:1}
+</style>
 <style>
 footer{text-align:center;padding:28px 16px 8px;font-size:13px;color:var(--mute)}
 footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
@@ -295,7 +315,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.13 · build 20261212.0730 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.14 · build 20261213.0305 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -342,12 +362,61 @@ const say=txt=>{try{const u=new SpeechSynthesisUtterance(txt.replace(/'/g,''));u
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* navigation */
-const V=[['home','🏠','Αρχή'],['words','🔤','Λέξεις'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Πολιτισμός']];
-$('#nav').innerHTML=V.map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]}</b>${v[2]}</a>`).join('');
-function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
+const V=[['home','🏠','Αρχή'],['words','🔤','Λέξεις'],['games','🎲','Παιχνίδια'],['stories','📖','Ιστορίες'],['map','🗺️','Χάρτης'],['culture','🎭','Πολιτισμός'],['sleep','🌙','Ύπνος']];
+$('#nav').innerHTML=V.filter(v=>v[0]!=='sleep').map(v=>`<a href="#${v[0]}" data-v="${v[0]}"><b>${v[1]}</b>${v[2]}</a>`).join('');
+function route(){const h=location.hash.slice(1);const v=V.some(x=>x[0]===h)?h:'home';document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='games'&&!gameOn)gameMenu();if(v==='stories'&&cur==null)storyMenu();if(v==='culture')cultMenu();if(v==='sleep')sleepMenu();if(v==='home')drawAvatar();scrollTo(0,0)}
 addEventListener('hashchange',route);
+/* 1.14 · Ώρα για ύπνο: παραμύθια που τα διαβάζει ο γονιός + ήσυχοι ήχοι με χρονόμετρο */
+const GLS={'μάνα':'μητέρα','κύρης':'πατέρας','καλομάνα':'γιαγιά','πάππος':'παππούς','παιδόπον':'παιδάκι','ψωμίν':'ψωμί','νερόν':'νερό','γάλαν':'γάλα','θάλασσαν':'θάλασσα','ραχίν':'βουνοπλαγιά','σκύλον':'σκύλος','άλογον':'άλογο','πουλίν':'πουλί','δέντρον':'δέντρο','οσπίτ\'':'σπίτι','χιόν\'':'χιόνι','Αγαπώ σε':'Σ\' αγαπώ'};
+const SLP=[
+{e:'🐦',t:'Το πουλίν μέσα στο χιόν\'',m:3,p:[
+'Ήταν μια κρύα νύχτα στη [ραχίν]. Το [χιόν\'] έπεφτε σιγά σιγά, άσπρο και μαλακό σαν βαμβάκι.',
+'Ένα μικρό [πουλίν] κρύωνε πάνω σε ένα [δέντρον]. Τα φτεράκια του ήταν βρεγμένα και δεν ήξερε πού να πάει.',
+'Λίγο πιο κάτω, ένα [οσπίτ\'] είχε φως στο παράθυρο. Μέσα, η [καλομάνα] ζέσταινε [γάλαν] στη φωτιά.',
+'Το [πουλίν] πέταξε ως το παράθυρο. Η [καλομάνα] το είδε, άνοιξε σιγανά και του έβαλε ψίχουλα από [ψωμίν] στο περβάζι.',
+'Το [πουλίν] έφαγε, ζεστάθηκε και κούρνιασε στη γωνιά, εκεί που δεν έφτανε το κρύο.',
+'Η [καλομάνα] χαμογέλασε και ψιθύρισε: «Κοιμήσου, μικρό μου. Αύριο θα βγει ο ήλιος». Και το [πουλίν] έκλεισε τα ματάκια του. Καληνύχτα.']},
+{e:'🌊',t:'Η θάλασσαν που νανουρίζει',m:4,p:[
+'Σε ένα χωριό δίπλα στη [θάλασσαν] ζούσε ένα [παιδόπον] με τη [μάνα] του και τον [κύρη] του.',
+'Κάθε βράδυ ο [κύρης] γύριζε με τη βάρκα του από το ψάρεμα, κι ο [σκύλον] τους έτρεχε στην ακτή να τον υποδεχτεί.',
+'Ένα βράδυ το [παιδόπον] δεν μπορούσε να κοιμηθεί. «[Μάνα]», ρώτησε, «γιατί η [θάλασσαν] δεν σταματά ποτέ να μιλάει;»',
+'Η [μάνα] κάθισε δίπλα του. «Δεν μιλάει», του είπε. «Νανουρίζει. Άκου: πάει… κι έρχεται. Πάει… κι έρχεται».',
+'Το [παιδόπον] άκουσε. Τα κύματα έρχονταν αργά στην άμμο και έφευγαν πάλι, σαν μια μεγάλη ήσυχη ανάσα.',
+'Ανέπνευσε κι αυτό μαζί τους: μέσα… κι έξω. Μέσα… κι έξω.',
+'Ο [κύρης] μπήκε στο δωμάτιο, του χάιδεψε τα μαλλιά και ψιθύρισε: «[Αγαπώ σε]». Μα το [παιδόπον] είχε ήδη αποκοιμηθεί. Καληνύχτα.']},
+{e:'🐴',t:'Ο πάππος, το άλογον και τα αστέρια',m:4,p:[
+'Ψηλά στη [ραχίν], εκεί που τα σύννεφα αγγίζουν τα δέντρα, ο [πάππος] είχε ένα ήσυχο, καλό [άλογον].',
+'Ένα καλοκαιρινό βράδυ πήρε τον εγγονό του, τον ανέβασε στο [άλογον] και ανέβηκαν αργά αργά στο μονοπάτι.',
+'Στην κορυφή σταμάτησαν. Ο ουρανός ήταν γεμάτος αστέρια, τόσα πολλά που δεν μετριόνταν.',
+'«[Πάππο]», ρώτησε το παιδί, «τα αστέρια κοιμούνται ποτέ;» Ο [πάππος] γέλασε σιγανά.',
+'«Τη μέρα κοιμούνται», είπε, «και τη νύχτα ξυπνούν για να προσέχουν τα παιδιά που κοιμούνται. Γι\' αυτό λάμπουν τόσο».',
+'Κατέβηκαν στο [οσπίτ\']. Το [άλογον] ξεκουράστηκε στον στάβλο, κι ο εγγονός ξάπλωσε κοιτάζοντας από το παράθυρο ένα αστέρι που τον πρόσεχε.',
+'Έκλεισε τα μάτια, ήσυχος, γιατί ήξερε πως κάποιος τον προσέχει. Καληνύχτα.']}
+];
+const SA2=$('#sleepArea');let snd=null,sndT=null,tmrMin=20;
+function sleepMenu(){SA2.innerHTML=`<p class="slp-note">Παραμύθια για να τα διαβάσει ο γονιός στο παιδί, με σκοτεινή οθόνη. Οι <b>ποντιακές λέξεις</b> είναι τονισμένες και η σημασία τους φαίνεται από κάτω.</p>
+<div class="grid">${SLP.map((x,i)=>`<button class="tile" data-sl="${i}"><span class="big">${x.e}</span><strong>${x.t.replace(/[\[\]]/g,'')}</strong><span class="sm">περίπου ${x.m} λεπτά</span></button>`).join('')}</div>
+<div class="panel" style="margin-top:14px"><h3>Ήσυχοι ήχοι</h3><div class="snd">${[['sea','🌊 Θάλασσα'],['rain','🌧️ Βροχή'],['off','⏹ Σταμάτα']].map(x=>`<button data-sn="${x[0]}" class="${snd&&snd.k===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+<p class="sm">Σβήνουν σιγά σιγά μόνοι τους σε:</p><div class="tmr">${[10,20,30].map(m=>`<button data-tm="${m}" class="${m===tmrMin?'on':''}">${m} λεπτά</button>`).join('')}</div></div>
+<p class="slp-note">Τα παραμύθια είναι γραμμένα σε παραδοσιακό ύφος, με λέξεις από τις «Λέξεις» της εφαρμογής. Παραδοσιακά ποντιακά παραμύθια και νανουρίσματα με αληθινές φωνές θα προστεθούν αφού τα ελέγξει λαογράφος.</p>`;
+SA2.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>readStory(+b.dataset.sl));
+SA2.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{b.dataset.sn==='off'?stopSnd():startSnd(b.dataset.sn);sleepMenu()});
+SA2.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{tmrMin=+b.dataset.tm;if(snd)startSnd(snd.k);sleepMenu()})}
+function fmtSlp(t){return t.replace(/\[([^\]]+)\]/g,'<b>$1</b>')}
+function glossOf(t){const out=[];(t.match(/\[([^\]]+)\]/g)||[]).forEach(m=>{const w=m.slice(1,-1);const k=Object.keys(GLS).find(x=>x.toLowerCase()===w.toLowerCase()||w.toLowerCase().startsWith(x.toLowerCase().slice(0,-1)));const g=k?k+' = '+GLS[k]:null;if(g&&!out.includes(g))out.push(g)});return out.join(' · ')}
+function readStory(i){const s=SLP[i];let k=0;const d=document.createElement('div');d.className='rd';d.setAttribute('role','dialog');
+const draw=()=>{d.innerHTML=`<div class="rt"><span>${s.e} ${s.t.replace(/[\[\]]/g,'')} · ${k+1}/${s.p.length}</span><button data-x>✕ Κλείσιμο</button></div><div class="rp" data-n><div>${fmtSlp(s.p[k])}</div></div><div class="gl">${glossOf(s.p[k])}</div><div class="rb"><button data-p ${k?'':'disabled style="opacity:.3"'}>◀</button><button data-n>${k<s.p.length-1?'Επόμενο ▶':'Καληνύχτα 🌙'}</button></div>`;
+d.querySelector('[data-x]').onclick=close;d.querySelector('[data-p]').onclick=()=>{if(k){k--;draw()}};d.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(k<s.p.length-1){k++;draw()}else{S.read['sleep'+i]=1;save();close()}})};
+const close=()=>{d.remove();try{wl&&wl.release()}catch(e){}};let wl=null;try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(x=>wl=x).catch(()=>{})}catch(e){}
+draw();document.body.appendChild(d)}
+function noiseBuf(ac,brown){const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;c[i]=l*3.5}else c[i]=w*.5}return b}
+function startSnd(k){stopSnd();try{const ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createBufferSource();src.buffer=noiseBuf(ac,k==='sea');src.loop=true;const f=ac.createBiquadFilter();const g=ac.createGain();const m=ac.createGain();
+if(k==='sea'){f.type='lowpass';f.frequency.value=600;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.11;lg.gain.value=.35;lfo.connect(lg);lg.connect(g.gain);g.gain.value=.45;lfo.start()}else{f.type='bandpass';f.frequency.value=2200;f.Q.value=.4;g.gain.value=.35}
+src.connect(f);f.connect(g);g.connect(m);m.connect(ac.destination);const now=ac.currentTime;m.gain.setValueAtTime(0,now);m.gain.linearRampToValueAtTime(.9,now+4);const T=tmrMin*60;m.gain.setValueAtTime(.9,now+T*.7);m.gain.linearRampToValueAtTime(0,now+T);src.start();snd={k,ac};sndT=setTimeout(stopSnd,T*1000+500)}catch(e){toast('Ο ήχος δεν υποστηρίζεται εδώ')}}
+function stopSnd(){clearTimeout(sndT);if(snd){try{snd.ac.close()}catch(e){}snd=null}}
 
-$('#homeGrid').innerHTML=[['words','🔤','Λέξεις','Κάρτες με εικόνα και φωνή'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['map','🗺️','Χάρτης','Ταξίδεψε με την Αργώ'],['culture','🎭','Πολιτισμός','Στολή, κουζίνα, χορός, ρώτα τον παππού']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
+
+$('#homeGrid').innerHTML=[['words','🔤','Λέξεις','Κάρτες με εικόνα και φωνή'],['games','🎲','Παιχνίδια','Κουίζ, άκου και βρες, μνήμη'],['stories','📖','Ιστορίες','Μύθοι και ιστορία του Πόντου'],['map','🗺️','Χάρτης','Ταξίδεψε με την Αργώ'],['culture','🎭','Πολιτισμός','Στολή, κουζίνα, χορός, ρώτα τον παππού'],['sleep','🌙','Ώρα για ύπνο','Παραμύθια για να διαβάσουν οι γονείς']].map(x=>`<a class="tile" href="#${x[0]}" style="text-decoration:none;color:inherit"><span class="big">${x[1]}</span><strong>${x[2]}</strong><span class="sm">${x[3]}</span></a>`).join('');
 function drawStamps(){$('#stamps').innerHTML=(S.lvl==='big'?STAMPS.concat(STAMPS_C,STAMPS_BIG):STAMPS.concat(STAMPS_C)).map(s=>`<div class="tile" style="text-align:center;justify-items:center;${S.stamps[s[0]]?'':'opacity:.35;filter:grayscale(1)'}"><span class="big">${s[1]}</span><strong style="font-size:15px">${s[2]}</strong></div>`).join('')}
 
 /* words */
@@ -659,7 +728,7 @@ const avPieces=sx=>{const P=CUL?CUL.costume[sx]:[];return ORDER.filter(k=>P.some
 const avUnlocked=()=>AV_STEPS.filter(t=>S.stars>=t).length;
 function avatarSVG(sx,n,big){const ids=avPieces(sx).slice(0,Math.min(n,7));return `<svg viewBox="40 20 140 210" ${big?'class="avbig"':'style="height:1.6em;width:auto;vertical-align:middle"'} role="img" aria-label="Ο χορευτής μου">${BODY}${ORDER.filter(k=>ids.includes(k)).map(k=>PIECE[k]).join('')}${n>=8?AV_LYRA:''}</svg>`}
 function avNames(sx){const P=CUL.costume[sx];return avPieces(sx).map(id=>P.find(x=>x.id===id).name).concat(['Λύρα'])}
-function drawAvatar(){if(!CUL)return;const sx=S.avSex||'male',n=avUnlocked(),names=avNames(sx),next=AV_STEPS[n];
+function drawAvatar(){const A0=$('#avatar');if(A0)A0.innerHTML='';return;if(!CUL)return;const sx=S.avSex||'male',n=avUnlocked(),names=avNames(sx),next=AV_STEPS[n];
 $('#avatar').innerHTML=`<div class="avcard"><div>${avatarSVG(sx,n,true)}</div><div><span class="sm">Ο χορευτής μου</span><b class="avname">${S.avName?S.avName.replace(/[&<>"]/g,''):'Δώσε του όνομα!'}</b><p style="margin:4px 0">Ξεκλείδωσες <b>${n}</b> από ${AV_STEPS.length}: ${n?names.slice(0,n).join(', '):'τίποτα ακόμα'}.</p>${next!=null?`<p class="sm" style="margin:0">Επόμενο: <b>${names[n]}</b> στα ${next} ★ (σου λείπουν ${next-S.stars})</p><div class="prog"><i style="width:${Math.min(100,S.stars/next*100)}%"></i></div>`:'<p style="margin:0;font-weight:700">Ολόκληρη η φορεσιά και η λύρα! 🏆</p>'}<div class="chips" style="margin:6px 0 0"><button class="chip ${sx==='male'?'on':''}" data-avs="male">Αγόρι</button><button class="chip ${sx==='female'?'on':''}" data-avs="female">Κορίτσι</button><button class="chip" id="avRen">✏️ Όνομα</button></div></div></div>`;
 $('#avatar').querySelectorAll('[data-avs]').forEach(b=>b.onclick=()=>{S.avSex=b.dataset.avs;save();drawAvatar()});
 $('#avRen').onclick=()=>{const c=$('#avatar .avcard div:last-child');if($('#avIn'))return;c.insertAdjacentHTML('beforeend',`<div class="row" style="justify-content:flex-start"><input id="avIn" maxlength="20" placeholder="Όνομα χορευτή" aria-label="Όνομα χορευτή" value="${(S.avName||'').replace(/"/g,'')}"><button class="btn" id="avOk">OK</button></div>`);$('#avIn').focus();$('#avOk').onclick=()=>{S.avName=$('#avIn').value.trim();save();drawAvatar()}}}
