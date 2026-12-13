@@ -340,7 +340,7 @@ footer a{color:var(--red);font-weight:600;display:inline-block;padding:8px 4px}
 .toast.on{opacity:1}
 </style>
 </main>
-<footer>Ο Πόντος μου 1.27 · build 20261213.1215 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
+<footer>Ο Πόντος μου 1.28 · build 20261213.1230 · by Lambros Kazan<br><a href="help-el.html">Οδηγίες</a> · <a href="worksheets.html">Φύλλα εργασίας</a> · <a href="answers.html">Απαντήσεις για γονείς</a> · <a href="help.html">Help</a> · <a href="https://teiresias777.github.io/">More free apps →</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -788,6 +788,12 @@ G.querySelector('[data-menu]').addEventListener('click',stop);G.querySelector('[
 
 /* ===== play the lyra ===== */
 const LY_STR=[['Σι',246.94],['Μι',329.63],['Λα',440]],LY_POS=[0,1,2,3,4,5,6,7],NN=['Ντο','Ντο♯','Ρε','Ρε♯','Μι','Φα','Φα♯','Σολ','Σολ♯','Λα','Λα♯','Σι'];
+/* 1.28 · φράσεις μεταγραμμένες (ανάλυση ύψους) από ηχογραφήσεις ποντιακής λύρας· [ημιτόνια από το Λα 440, διάρκεια σε δευτ.] */
+const PHR=[{"n": "Φράση 1 · τρίλια Φα–Σολ", "src": "t", "q": [[-4, 0.1], [-2, 0.1], [-4, 0.09], [-2, 0.34], [-4, 0.1], [-2, 0.14], [-3, 0.12], [-4, 0.17], [-2, 0.36]]}, {"n": "Φράση 2 · Σολ–Λα♭", "src": "t", "q": [[-4, 0.1], [-2, 0.06], [-1, 0.1], [-2, 0.06], [-1, 0.57], [-1, 0.13], [1, 0.08], [-1, 0.12], [-2, 0.1], [-2, 0.13], [-2, 0.31]]}, {"n": "Φράση 3 · με άλμα στο Φα", "src": "t", "q": [[-4, 0.14], [-1, 0.1], [-2, 0.06], [-1, 0.31], [-4, 0.28], [-1, 0.13], [1, 0.08], [-1, 0.12], [-2, 0.13], [-2, 0.37]]}, {"n": "Φράση 4 · ως το Ντο", "src": "t", "q": [[1, 0.09], [-2, 0.13], [-1, 0.53], [3, 0.1], [1, 0.13], [3, 0.09], [-4, 0.37], [-1, 0.13]]}, {"n": "Φράση 5 · κατάληξη στο Σολ", "src": "t", "q": [[-4, 0.12], [-2, 0.06], [-1, 0.1], [-2, 0.06], [-1, 0.53], [1, 0.06], [-1, 0.13], [1, 0.07], [-1, 0.13], [-2, 0.13], [-2, 0.09], [-2, 0.41]]}, {"n": "Φράση 6 · «Στουρνάρα», στο Ρε", "src": "s", "q": [[-7, 0.46], [-7, 0.27], [-7, 0.43], [-7, 0.52], [-7, 0.38], [-7, 0.33], [-7, 0.39], [-9, 0.15], [-9, 0.06], [-10, 0.22], [-9, 0.35], [-8, 0.38], [-8, 0.14], [-9, 0.27], [-12, 0.06], [-11, 0.39], [-10, 0.37], [-10, 0.34], [-10, 0.19], [-9, 0.07], [-10, 0.28]]}];
+function playPhrase(i,slow){if(lyDemo){lyDemo.forEach(x=>clearTimeout(x));lyDemo=null}const P=PHR[i],a=ac(),fx=lyFx(a),k=slow?2:1;let t=a.currentTime+.08;const tm=[];
+P.q.forEach(([sm,d])=>{const f=440*Math.pow(2,sm/12),dd=d*k;const v=lyVoice(a,fx,f,.15,t);v.stop(t+Math.max(.05,dd*.92));tm.push(setTimeout(()=>lyHi(f),(t-a.currentTime)*1000));t+=dd});
+document.querySelectorAll('.lyph').forEach((b,j)=>b.classList.toggle('on',j===i));tm.push(setTimeout(()=>document.querySelectorAll('.lyph').forEach(b=>b.classList.remove('on')),(t-a.currentTime)*1000));lyDemo=tm}
+
 /* 1.26 · Οι δρόμοι της ποντιακής μουσικής (ταξινόμηση κατά Στάθη Περιστέρη, αντιστοιχίες με βυζαντινούς ήχους όπως τις αναφέρει η Μ. Ελευθεριάδου, 2019).
    Τα αρχαία ονόματα είναι αυτά που έδιναν οι Βυζαντινοί θεωρητικοί στους ήχους· δεν σημαίνει ότι οι κλίμακες είναι ίδιες με τις αρχαίες. Οι νότες είναι κατά προσέγγιση (χωρίς μικροδιαστήματα). */
 const NOTEF=n=>{const m={'Ντο':-9,'Ρε':-7,'Μι':-5,'Φα':-4,'Σολ':-2,'Λα':0,'Σι':2};const b=n.replace(/[♯♭'']/g,'');let k=m[b]+(n.includes('♯')?1:n.includes('♭')?-1:0)+(n.includes("'")?12:0);return 440*Math.pow(2,k/12)};
@@ -859,13 +865,15 @@ CA.innerHTML=`<div class="panel"><h3>Παίξε λύρα</h3><p class="sm">Η π
 </svg>
 <div class="lynotes">${LY_POS.map((p,r)=>LY_STR.map(([n,f],c)=>{const fr=f*Math.pow(2,p/12);const y=r?(118+r*26):58;const x0=[66,100,134][c],x1=[80,100,120][c];const yy=r?(118+r*26):90;const x=r?(x0+(x1-x0)*(yy-90)/430):x0;return `<button class="lyk ${r?'':'open'} ${lyName(fr).includes('♯')?'semi':''}" style="left:${(x/200*100).toFixed(2)}%;top:${(y/560*100).toFixed(2)}%" data-f="${fr.toFixed(2)}" data-st="${c}" aria-label="${lyName(fr)}${r?'':' ανοιχτή'}">${lyName(fr)}</button>`}).join('')).join('')}</div></div>
 <p class="sm" style="text-align:center;margin:4px 0 0">Πάνω, στα σκούρα: οι <b>ανοιχτές χορδές</b>. Στο μπράτσο: τα <b>πατήματα</b>, ένα ημιτόνιο το καθένα· τα μικρά κυκλάκια είναι οι νότες με ♯.</p></div>
-<div class="lystyles"><h4 style="margin:4px 0 8px">Τρόποι παιξίματος</h4>${LYS.map((x,i)=>`<button class="lysty" data-ly="${i}"><b>▶ ${x.n}</b><span>${x.d}</span></button>`).join('')}<p class="sm" style="margin:6px 0 0">Οι μελωδίες είναι μικρά πρωτότυπα παραδείγματα, όχι τραγούδια.</p></div></div>
+<div class="lystyles"><h4 style="margin:4px 0 8px">Τρόποι παιξίματος</h4>${LYS.map((x,i)=>`<button class="lysty" data-ly="${i}"><b>▶ ${x.n}</b><span>${x.d}</span></button>`).join('')}<p class="sm" style="margin:6px 0 0">Οι μελωδίες είναι μικρά πρωτότυπα παραδείγματα, όχι τραγούδια.</p>
+<h4 style="margin:14px 0 8px">Φράσεις από αληθινή λύρα</h4>${PHR.map((x,i)=>`<div class="lysty lyph" style="grid-template-columns:1fr auto auto;align-items:center;gap:8px"><b>${x.n}</b><button class="chip" data-ph="${i}">▶</button><button class="chip" data-phs="${i}" title="Αργά">🐢</button></div>`).join('')}
+<p class="sm" style="margin:6px 0 0">Μεταγραφή με ανάλυση ήχου από ηχογραφήσεις ποντιακής λύρας (φράσεις 1–5: μάθημα του Ματθαίου Τσαχουρίδη, playlyra.com). Πάτα 🐢 για να την ακούσεις αργά.</p></div></div>
 <div class="chips" style="justify-content:center;margin-top:10px"><button class="chip ${lyDrone?'on':''}" id="lyDr">🎶 Δεύτερη χορδή μαζί: ${lyDrone?'ΝΑΙ':'ΟΧΙ'}</button></div>
 <div class="row" style="align-items:center"><select id="lyR" aria-label="Ρυθμός νταουλιού">${R.map((r,i)=>`<option value="${i}">${r.name} ${r.meter}</option>`).join('')}</select><button class="btn" id="lyD">🥁 Νταούλι μαζί</button></div>
 <p class="sm" style="text-align:center">Νότες που έπαιξες: <b id="lyN">${lyNotes}</b></p>${back}</div>`;
 CA.querySelectorAll('.lyk').forEach(b=>{let stop=null;const on=e=>{e.preventDefault();if(stop)return;const c=+b.dataset.st,dr=lyDrone?(c>0?LY_STR[c-1][1]:LY_STR[1][1]):0;stop=lyBow(+b.dataset.f,dr);b.classList.add('play');lyNotes++;$('#lyN').textContent=lyNotes;if(lyNotes===30){star(3);stamp('c-lyra');toast('Μπράβο, λυράρη! 🎶')}},off=()=>{if(stop){stop();stop=null}b.classList.remove('play')};
 b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
-$('#lyDr').onclick=()=>{lyDrone=!lyDrone;lyra()};CA.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>lyPlayStyle(+b.dataset.ly));
+$('#lyDr').onclick=()=>{lyDrone=!lyDrone;lyra()};CA.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>lyPlayStyle(+b.dataset.ly));CA.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>playPhrase(+b.dataset.ph,0));CA.querySelectorAll('[data-phs]').forEach(b=>b.onclick=()=>playPhrase(+b.dataset.phs,1));
 $('#lyD').onclick=e=>{if(lyDrumTm){clearInterval(lyDrumTm);lyDrumTm=null;e.currentTarget.textContent='🥁 Νταούλι μαζί';return}const r=R[+$('#lyR').value];let k=0;const ms=60000/r.pulse_bpm[0];ac();lyDrumTm=setInterval(()=>{const ch=r.pattern[k%r.pattern.length];if(ch!=='.')drumHit(ch,.7);k++},ms);e.currentTarget.textContent='⏸ Σταμάτα το νταούλι'};
 CA.querySelector('[data-cm]').addEventListener('click',()=>{clearInterval(lyDrumTm);lyDrumTm=null})}
 
