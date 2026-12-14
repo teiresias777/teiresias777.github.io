@@ -1,5 +1,8 @@
 # Changelog
 
+## Home-screen icons
+- 2026-12-14 05:50 — Every free app now has its own home-screen icon (iPhone/iPad "Add to Home Screen" and Android): #0Filter, DoF Lab, Guitar Tuner, Λογιστικός Βοηθός, Piano Tuner, Pocket Coach, Studio Light Lab, Πυθαγόρας · Tuner. Each app also gets its own manifest and short name, so it opens full screen like an app.
+
 ## Home page
 - 2026-12-12 07:10 — My Pontus card: "Ages 6–12 — younger kids with a parent, grown-ups welcome", version tag fixed to v1.11.
 
