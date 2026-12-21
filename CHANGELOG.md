@@ -1,5 +1,8 @@
 # Changelog
 
+## Metronome 1.06
+- 2026-12-21 — Metronome v1.06 (build 20261221.0355): one-screen layout (controls with drop-down lists on the left, beat circle and Play on the right); rhythms ordered General (simple and complex meters 2/4 to 15/8) → Greek → Pontic → My rhythms; guided 10-step tour (first visit, and from "▶ Οδηγός" or the ? window); concert-stage background with a soft spotlight on the beat circle.
+
 ## Catalog categories
 - 2026-12-21 — Catalog regrouped: Photography, Music, Mind & culture (I Ching), Kids & families (My Pontus), Everyday & work.
 
