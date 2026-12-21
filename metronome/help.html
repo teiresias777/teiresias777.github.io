@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14120f">
+<title>Rhythmos · Metronome – help</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314120f'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%233a342b' stroke-width='2'/%3E%3Ccircle cx='32' cy='11' r='6' fill='%23c9a35c'/%3E%3Ccircle cx='50.2' cy='42.5' r='4' fill='%238a7346'/%3E%3Ccircle cx='13.8' cy='42.5' r='4' fill='%238a7346'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14120f;--ink:#f3ede2;--mut:#a99f8f;--mut2:#7d7466;--glass:rgba(255,255,255,.04);--line:rgba(255,255,255,.08);--hair:rgba(255,255,255,.06);--gold:#c9a35c;--gold2:#e2c48a;--med:#8a7346;--soft:#5c4d33;--fh:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;--fb:"Inter",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(800px 480px at 50% -160px,rgba(201,163,92,.14),transparent 70%),radial-gradient(600px 500px at 100% 40%,rgba(201,106,92,.05),transparent 70%)}
+.wrap{max-width:740px;margin:0 auto;padding:22px 16px 56px}
+a{color:var(--gold2)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--mut);text-decoration:none;font-weight:500;font-size:14px;transition:color .2s,border-color .2s}
+.back:hover{color:var(--ink);border-color:rgba(255,255,255,.16)}
+.hero{display:flex;align-items:center;gap:16px;margin:28px 0 8px}
+.hero svg{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 12px 30px -8px rgba(201,163,92,.35),0 0 0 1px rgba(255,255,255,.06)}
+.eyebrow{font:600 11.5px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font:700 clamp(30px,7vw,42px)/1.08 var(--fh);letter-spacing:-.03em;margin:8px 0 0}
+.ver{font-size:12.5px;color:var(--mut2);font-variant-numeric:tabular-nums;margin:6px 0 0}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px -8px rgba(0,0,0,.55);padding:20px 22px;margin-top:16px}
+h2{font:700 19px/1.2 var(--fh);letter-spacing:-.015em;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);flex:none}
+h3{font:600 15.5px/1.3 var(--fh);color:var(--gold2);margin:16px 0 6px}
+p{margin:0;color:#d6cfc2}
+p+p{margin-top:10px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+li{color:#d6cfc2;padding-left:16px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--c,var(--gold))}
+li b,p b{color:#fff;font-weight:600}
+.note{border-left:2px solid rgba(201,163,92,.6)}
+.tbl{overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font:600 11.5px/1.2 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--hair);color:#d6cfc2;vertical-align:top}
+td:first-child{color:#fff;font-weight:500}
+tr.cat td{color:var(--gold2);font:600 12px/1.2 var(--fb);letter-spacing:.12em;text-transform:uppercase;padding-top:16px;border-bottom:1px solid var(--line)}
+.vf{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#5a4a2a;color:var(--gold2);font-size:11px;font-weight:600;margin-left:6px;vertical-align:middle}
+.dots{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}
+.dots i{display:inline-block;border-radius:50%;background:var(--gold)}
+.dots i.l3{width:14px;height:14px}.dots i.l2{width:10px;height:10px;background:var(--med)}.dots i.l1{width:7px;height:7px;background:var(--soft)}.dots i.l0{width:8px;height:8px;background:none;border:1.5px solid var(--mut2)}
+.dots .gap{width:8px}
+.ex{display:flex;flex-direction:column;gap:6px;margin:12px 0 2px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--hair);font-size:14px;color:var(--mut)}
+kbd{font:600 12.5px/1 var(--fb);padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
+footer{text-align:center;color:var(--mut2);font-size:12.5px;margin-top:40px;font-variant-numeric:tabular-nums}
+footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--mut);text-decoration:none;font-weight:500}
+footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lang{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.lang button{min-height:36px;min-width:46px;padding:2px 12px;border:0;border-radius:999px;background:none;color:var(--mut);font:600 12.5px/1 var(--fb);letter-spacing:.04em;cursor:pointer}
+.lang button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.lang button.on{background:rgba(255,255,255,.12);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 4px 12px -4px rgba(0,0,0,.6)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><div class="wrap">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1d1a16"/><circle cx="32" cy="32" r="21" fill="none" stroke="#3a342b" stroke-width="2"/><circle cx="32" cy="11" r="6" fill="#c9a35c"/><circle cx="50.2" cy="42.5" r="4" fill="#8a7346"/><circle cx="13.8" cy="42.5" r="4" fill="#8a7346"/><circle cx="32" cy="32" r="3" fill="#e2c48a"/></symbol></svg>
+<div class="top"><a class="back" href="./" data-l-en="← Open the app" data-l-el="← Άνοιγμα της εφαρμογής">← Open the app</a><div class="lang" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="el" lang="el">ΕΛ</button></div></div>
+
+<div data-lang="en" lang="en">
+<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Help</div><h1>Rhythmos · Metronome</h1><p class="ver">Version 1.01 · build 20261221.0315 · by Lambros Kazan</p></div></div>
+
+<section class="card"><h2>What it does</h2>
+<p>A metronome for any meter, built for Greek and Pontic rhythms. It plays its own synthesised sounds in the browser (Web Audio), shows every pulse of the bar as a circle on a round dial and highlights the pulse that is sounding, with a bar counter underneath.</p>
+<ul style="margin-top:12px">
+<li><b>Play / stop:</b> the big ▶ button. <b>−</b> and <b>+</b> change the tempo by 1; the slider covers 20–300.</li>
+<li><b>Tap:</b> tap the button in time, at least twice; the tempo is the average of your last taps. A pause of more than 2.5 seconds starts a new count.</li>
+<li><b>Tabs:</b> Rhythms, Editor, Program, Trainer and Settings.</li>
+<li><b>Language:</b> the round EN / ΕΛ button at the top switches between Greek and English. The app remembers your choice.</li>
+</ul></section>
+
+<section class="card"><h2>Rhythms</h2>
+<p>The list is grouped into <b>Greek</b>, <b>Pontic</b>, <b>General</b> (2/4, 3/4, 4/4, 5/8, 6/8, 12/8) and <b>My rhythms</b> (those you saved). Each entry shows the meter, the grouping and a short note. Tap one to load it with its own tempo, sound and subdivision.</p>
+<p>A small <span class="vf">?</span> means <b>to be checked</b>: the meter or grouping of that dance varies between sources and still needs confirmation. Use it as a starting point and adjust it in the Editor if your teacher or region plays it differently.</p>
+</section>
+
+<section class="card"><h2>Greek and Pontic presets</h2>
+<p>From the app’s own data. “Grouping” is how the pulses of the bar are split into felt beats; a dash means every pulse is its own beat.</p>
+<div class="tbl"><table>
+<thead><tr><th>Rhythm</th><th>Meter</th><th>Grouping</th></tr></thead>
+<tbody>
+<tr class="cat"><td colspan="3">Greek</td></tr>
+<tr><td>Kalamatianos</td><td>7/8</td><td>3+2+2</td></tr>
+<tr><td>Island syrtos (8/8)</td><td>8/8</td><td>3+3+2</td></tr>
+<tr><td>Syrtos (2/4)</td><td>2/4</td><td>–</td></tr>
+<tr><td>Balos</td><td>2/4</td><td>–</td></tr>
+<tr><td>Tsamiko (3/4)</td><td>3/4</td><td>–</td></tr>
+<tr><td>Tsamiko (6/4)</td><td>6/4</td><td>3+3</td></tr>
+<tr><td>Hasapiko (slow)</td><td>4/4</td><td>–</td></tr>
+<tr><td>Hasaposerviko</td><td>2/4</td><td>–</td></tr>
+<tr><td>Karsilamas</td><td>9/8</td><td>2+2+2+3</td></tr>
+<tr><td>Zeibekiko</td><td>9/4</td><td>2+2+2+3</td></tr>
+<tr><td>Aptaliko <span class="vf" title="to be checked">?</span></td><td>9/4</td><td>2+2+2+3</td></tr>
+<tr><td>Pentozali</td><td>2/4</td><td>–</td></tr>
+<tr><td>Sousta</td><td>2/4</td><td>–</td></tr>
+<tr><td>Tsifteteli</td><td>4/4 (written 8/8)</td><td>2+2+2+2</td></tr>
+<tr class="cat"><td colspan="3">Pontic</td></tr>
+<tr><td>Serra (Pyrrhichios)</td><td>7/16</td><td>3+2+2</td></tr>
+<tr><td>Tik (monon) <span class="vf" title="to be checked">?</span></td><td>5/8</td><td>2+3</td></tr>
+<tr><td>Kotsari <span class="vf" title="to be checked">?</span></td><td>2/4</td><td>–</td></tr>
+<tr><td>Omal <span class="vf" title="to be checked">?</span></td><td>2/4</td><td>–</td></tr>
+<tr><td>Trygona <span class="vf" title="to be checked">?</span></td><td>7/16</td><td>3+2+2</td></tr>
+<tr><td>Letsina <span class="vf" title="to be checked">?</span></td><td>5/8</td><td>3+2</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card"><h2>Odd meters explained</h2>
+<h3 style="margin-top:4px">What “7/8 as 3+2+2” means</h3>
+<p>7/8 means seven pulses per bar, each one an eighth note. They are not felt as seven equal beats: the dancer feels three steps, one long and two short, <b>3+2+2</b>. That is the “long-short-short” of the kalamatianos. Rhythms like this are called uneven or <i>aksak</i>.</p>
+<div class="ex"><span class="dots"><i class="l3"></i><i class="l0"></i><i class="l1"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i></span><span>Kalamatianos as the app plays it: 1 2 3 | 4 5 | 6 7: strong on 1, medium on 4 and 6, a soft “ka” on 3, the rest silent.</span></div>
+<p>The same idea gives 9/8 as 2+2+2+3 (karsilamas), 9/4 as 2+2+2+3 (zeibekiko, often felt as 4+5) and 7/16 as 3+2+2 (serra, the same shape as the kalamatianos but twice as fast).</p>
+<h3>Pulses or felt beats</h3>
+<p>In <b>Settings › Tempo unit</b> you choose what the big number counts:</p>
+<ul style="margin-top:8px">
+<li><b>Pulse (denominator note):</b> every eighth in 7/8, every sixteenth in 7/16. This is exact, but for fast rhythms the numbers get very high (a serra is hundreds of pulses per minute).</li>
+<li><b>Felt beat (group):</b> counts the groups, the steps the dancer feels. Because the groups are not equal (3 vs 2), it is an average: in 7/8 there are 3 groups for 7 pulses, so felt beats = pulses × 3 ÷ 7.</li>
+</ul>
+<p style="margin-top:10px">Switching the unit never changes the sound: every pulse keeps the same length, only the number shown changes. Under the dial the app also shows the other value (felt beats or pulse rate, and bars per minute). If a rhythm you pick would need more than 300 pulses per minute, the app switches to felt beats by itself.</p>
+</section>
+
+<section class="card"><h2>Editor</h2>
+<ul>
+<li><b>Name</b> of the rhythm.</li>
+<li><b>Pulses per bar</b> (1–32) and <b>pulse value</b> (the denominator: 2, 4, 8 or 16). Changing the number of pulses suggests a grouping and resets the accents.</li>
+<li><b>Grouping:</b> type it like <b>3+2+2</b> and press Enter. The numbers must add up to the pulses per bar, otherwise the app tells you the sum is wrong. The first pulse of each group gets a medium accent, the first of the bar a strong one.</li>
+<li><b>Accent circles:</b> tap each circle to cycle <span class="dots"><i class="l3"></i></span> strong (dum) → <span class="dots"><i class="l2"></i></span> medium (tek) → <span class="dots"><i class="l1"></i></span> soft (ka) → <span class="dots"><i class="l0"></i></span> silent. Gaps between circles show the groups.</li>
+<li><b>Subdivision</b> and <b>Sound</b> for this rhythm.</li>
+<li><b>Apply</b> plays your changes right away without saving. <b>Save rhythm</b> adds it to <b>My rhythms</b>. To delete a saved rhythm, tap Delete, then Sure? within 3 seconds.</li>
+</ul></section>
+
+<section class="card"><h2>Sounds and subdivision</h2>
+<ul>
+<li><b>Click</b> and <b>Woodblock:</b> neutral practice sounds; the pitch and loudness follow the accent.</li>
+<li><b>Toubeleki (darbuka):</b> deep “dum” on strong, sharp “tek” on medium, light “ka” on soft.</li>
+<li><b>Daouli:</b> deep boom of the mallet on strong, the thin stick (vitsa) on medium and soft.</li>
+<li><b>Subdivision:</b> None, 2, 3 (triplets) or 4 quiet high ticks inside each pulse.</li>
+</ul>
+<p style="margin-top:10px">Each preset comes with a suggested sound (toubeleki for most Greek rhythms, daouli for tsamiko and the Pontic ones). You can change it in Settings at any time.</p></section>
+
+<section class="card"><h2>Program</h2>
+<p>Chain parts of a song or a dance set. Each <b>segment</b> has a rhythm, a number of <b>bars</b> and a tempo. Add segments, reorder them with ↑, remove them with ×, tick <b>Loop</b> to repeat, and press <b>Play program</b>. While it plays, the current segment is highlighted and the counter shows “Bar · Segment”. At the end you see “Program finished”. Give the program a name and press <b>Save</b> to keep it under <b>Saved programs</b>, where you can load or delete it.</p></section>
+
+<section class="card"><h2>Trainer</h2>
+<p>Builds speed step by step with the rhythm you have selected. Set <b>Start</b>, <b>Target</b>, <b>Step (+N)</b> and <b>Every M bars</b>, then <b>Start trainer</b>: the tempo rises by N every M bars and stays at the target. If the target is lower than the start, it slows down instead. The numbers use the tempo unit set in Settings. Changing the tempo by hand ends the trainer and keeps playing normally.</p></section>
+
+<section class="card"><h2>Settings and keyboard</h2>
+<ul>
+<li><b>Sound, Volume, Subdivision</b> and <b>Tempo unit</b> (see above).</li>
+<li><b>Screen flash on strong beat:</b> a soft gold flash on every strong pulse, useful in loud rooms.</li>
+<li><b>Keyboard:</b> <kbd>Space</kbd> play/stop, <kbd>←</kbd> <kbd>↓</kbd> slower, <kbd>→</kbd> <kbd>↑</kbd> faster (by 1).</li>
+<li><b>Saving:</b> your rhythms, programs and settings are stored only in this browser on this device. Nothing is sent anywhere. Private browsing may block saving; the app tells you if it could not save.</li>
+</ul></section>
+
+<section class="card note"><h2>Sound on iPhone</h2><p>If you cannot hear anything, flip the silent (ring/silent) switch on the side of the iPhone: in silent mode Safari plays no sound from web pages. Press ▶ once after the page loads, because browsers only start audio after a tap.</p></section>
+
+<footer>Rhythmos · Metronome 1.01 · build 20261221.0315 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+</div>
+
+<div data-lang="el" lang="el" hidden>
+<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Βοήθεια</div><h1>Ρυθμός · Μετρονόμος</h1><p class="ver">Έκδοση 1.01 · build 20261221.0315 · by Lambros Kazan</p></div></div>
+
+<section class="card"><h2>Τι κάνει</h2>
+<p>Μετρονόμος για κάθε μέτρο, φτιαγμένος για ελληνικούς και ποντιακούς ρυθμούς. Παίζει δικούς του συνθετικούς ήχους μέσα στο πρόγραμμα περιήγησης (Web Audio), δείχνει κάθε παλμό του μέτρου σαν κύκλο σε στρογγυλό καντράν και φωτίζει τον παλμό που ακούγεται, με μετρητή μέτρων από κάτω.</p>
+<ul style="margin-top:12px">
+<li><b>Έναρξη / στάση:</b> το μεγάλο κουμπί ▶. Τα <b>−</b> και <b>+</b> αλλάζουν την ταχύτητα κατά 1· το ρυθμιστικό πάει από 20 ως 300.</li>
+<li><b>Tap:</b> πάτα το κουμπί στον ρυθμό, τουλάχιστον δύο φορές· η ταχύτητα βγαίνει από τον μέσο όρο των τελευταίων χτυπημάτων. Παύση πάνω από 2,5 δευτερόλεπτα ξεκινά νέα μέτρηση.</li>
+<li><b>Καρτέλες:</b> Ρυθμοί, Επεξεργασία, Πρόγραμμα, Εξάσκηση και Ρυθμίσεις.</li>
+<li><b>Γλώσσα:</b> το στρογγυλό κουμπί EN / ΕΛ επάνω αλλάζει ανάμεσα σε ελληνικά και αγγλικά. Η εφαρμογή θυμάται την επιλογή σου.</li>
+</ul></section>
+
+<section class="card"><h2>Ρυθμοί</h2>
+<p>Η λίστα χωρίζεται σε <b>Ελληνικούς</b>, <b>Ποντιακούς</b>, <b>Γενικούς</b> (2/4, 3/4, 4/4, 5/8, 6/8, 12/8) και <b>Δικούς μου</b> (όσους έχεις αποθηκεύσει). Κάθε ρυθμός δείχνει μέτρο, ομαδοποίηση και μια σύντομη σημείωση. Πάτα έναν για να φορτώσει με τη δική του ταχύτητα, ήχο και υποδιαίρεση.</p>
+<p>Το μικρό <span class="vf">?</span> σημαίνει <b>προς έλεγχο</b>: το μέτρο ή η ομαδοποίηση του χορού διαφέρει ανάμεσα στις πηγές και θέλει επιβεβαίωση. Πάρ’ το σαν αφετηρία και διόρθωσέ το στην Επεξεργασία αν ο δάσκαλός σου ή ο τόπος σου τον παίζει αλλιώς.</p>
+</section>
+
+<section class="card"><h2>Ελληνικοί και ποντιακοί ρυθμοί</h2>
+<p>Από τα δεδομένα της εφαρμογής. «Ομαδοποίηση» είναι το πώς μοιράζονται οι παλμοί του μέτρου σε αισθητούς χτύπους· η παύλα σημαίνει ότι κάθε παλμός είναι ένας χτύπος.</p>
+<div class="tbl"><table>
+<thead><tr><th>Ρυθμός</th><th>Μέτρο</th><th>Ομαδοποίηση</th></tr></thead>
+<tbody>
+<tr class="cat"><td colspan="3">Ελληνικοί</td></tr>
+<tr><td>Καλαματιανός</td><td>7/8</td><td>3+2+2</td></tr>
+<tr><td>Συρτός νησιώτικος (8/8)</td><td>8/8</td><td>3+3+2</td></tr>
+<tr><td>Συρτός (2/4)</td><td>2/4</td><td>–</td></tr>
+<tr><td>Μπάλος</td><td>2/4</td><td>–</td></tr>
+<tr><td>Τσάμικο (3/4)</td><td>3/4</td><td>–</td></tr>
+<tr><td>Τσάμικο (6/4)</td><td>6/4</td><td>3+3</td></tr>
+<tr><td>Χασάπικο (αργό)</td><td>4/4</td><td>–</td></tr>
+<tr><td>Χασαποσέρβικο</td><td>2/4</td><td>–</td></tr>
+<tr><td>Καρσιλαμάς</td><td>9/8</td><td>2+2+2+3</td></tr>
+<tr><td>Ζεϊμπέκικο</td><td>9/4</td><td>2+2+2+3</td></tr>
+<tr><td>Απτάλικο <span class="vf" title="προς έλεγχο">?</span></td><td>9/4</td><td>2+2+2+3</td></tr>
+<tr><td>Πεντοζάλι</td><td>2/4</td><td>–</td></tr>
+<tr><td>Σούστα</td><td>2/4</td><td>–</td></tr>
+<tr><td>Τσιφτετέλι</td><td>4/4 (γραφή 8/8)</td><td>2+2+2+2</td></tr>
+<tr class="cat"><td colspan="3">Ποντιακοί</td></tr>
+<tr><td>Σέρρα (Πυρρίχιος)</td><td>7/16</td><td>3+2+2</td></tr>
+<tr><td>Τικ (μονόν) <span class="vf" title="προς έλεγχο">?</span></td><td>5/8</td><td>2+3</td></tr>
+<tr><td>Κότσαρι <span class="vf" title="προς έλεγχο">?</span></td><td>2/4</td><td>–</td></tr>
+<tr><td>Ομάλ <span class="vf" title="προς έλεγχο">?</span></td><td>2/4</td><td>–</td></tr>
+<tr><td>Τρυγόνα <span class="vf" title="προς έλεγχο">?</span></td><td>7/16</td><td>3+2+2</td></tr>
+<tr><td>Λετσίνα <span class="vf" title="προς έλεγχο">?</span></td><td>5/8</td><td>3+2</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card"><h2>Οι κουτσοί ρυθμοί με απλά λόγια</h2>
+<h3 style="margin-top:4px">Τι σημαίνει «7/8 ως 3+2+2»</h3>
+<p>7/8 σημαίνει επτά παλμοί ανά μέτρο, ο καθένας ένα όγδοο. Δεν τους νιώθουμε σαν επτά ίσους χτύπους: ο χορευτής νιώθει τρία βήματα, ένα μακρύ και δύο κοντά, <b>3+2+2</b>. Αυτό είναι το «αργό-γρήγορο-γρήγορο» του καλαματιανού. Τέτοιοι ρυθμοί λέγονται κουτσοί ή <i>aksak</i>.</p>
+<div class="ex"><span class="dots"><i class="l3"></i><i class="l0"></i><i class="l1"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i></span><span>Ο καλαματιανός όπως τον παίζει η εφαρμογή: 1 2 3 | 4 5 | 6 7: δυνατό στο 1, μεσαίο στο 4 και στο 6, απαλό «κα» στο 3, οι υπόλοιποι σιωπή.</span></div>
+<p>Με την ίδια λογική: 9/8 ως 2+2+2+3 (καρσιλαμάς), 9/4 ως 2+2+2+3 (ζεϊμπέκικο, που συχνά νιώθεται και ως 4+5) και 7/16 ως 3+2+2 (σέρρα: το ίδιο σχήμα με τον καλαματιανό, αλλά διπλάσια ταχύτητα).</p>
+<h3>Παλμοί ή αισθητοί χτύποι</h3>
+<p>Στις <b>Ρυθμίσεις › Μονάδα ταχύτητας</b> διαλέγεις τι μετράει ο μεγάλος αριθμός:</p>
+<ul style="margin-top:8px">
+<li><b>Παλμός (αξία παρονομαστή):</b> κάθε όγδοο στο 7/8, κάθε δέκατο έκτο στο 7/16. Είναι ακριβές, αλλά στους γρήγορους ρυθμούς οι αριθμοί ανεβαίνουν πολύ (η σέρρα είναι εκατοντάδες παλμοί το λεπτό).</li>
+<li><b>Αισθητός χτύπος (ομάδα):</b> μετρά τις ομάδες, τα βήματα που νιώθει ο χορευτής. Επειδή οι ομάδες δεν είναι ίσες (3 και 2), είναι μέσος όρος: στο 7/8 έχουμε 3 ομάδες σε 7 παλμούς, άρα χτύποι = παλμοί × 3 ÷ 7.</li>
+</ul>
+<p style="margin-top:10px">Η αλλαγή μονάδας δεν αλλάζει ποτέ τον ήχο: κάθε παλμός κρατά το ίδιο μήκος, αλλάζει μόνο ο αριθμός που βλέπεις. Κάτω από το καντράν φαίνεται και η άλλη τιμή (αισθητοί χτύποι ή παλμοί, και μέτρα το λεπτό). Αν ένας ρυθμός θέλει πάνω από 300 παλμούς το λεπτό, η εφαρμογή περνά μόνη της σε αισθητούς χτύπους.</p>
+</section>
+
+<section class="card"><h2>Επεξεργασία</h2>
+<ul>
+<li><b>Όνομα</b> του ρυθμού.</li>
+<li><b>Παλμοί ανά μέτρο</b> (1–32) και <b>αξία παλμού</b> (ο παρονομαστής: 2, 4, 8 ή 16). Αν αλλάξεις τον αριθμό των παλμών, προτείνεται ομαδοποίηση και οι τόνοι ξαναστήνονται.</li>
+<li><b>Ομαδοποίηση:</b> γράψε π.χ. <b>3+2+2</b> και πάτα Enter. Οι αριθμοί πρέπει να αθροίζουν στους παλμούς του μέτρου, αλλιώς η εφαρμογή σου λέει ότι το άθροισμα είναι λάθος. Ο πρώτος παλμός κάθε ομάδας παίρνει μεσαίο τόνο, ο πρώτος του μέτρου δυνατό.</li>
+<li><b>Κύκλοι τόνων:</b> πάτα κάθε κύκλο για να αλλάξει <span class="dots"><i class="l3"></i></span> δυνατό (dum) → <span class="dots"><i class="l2"></i></span> μεσαίο (tek) → <span class="dots"><i class="l1"></i></span> απαλό (ka) → <span class="dots"><i class="l0"></i></span> σιωπή. Τα κενά ανάμεσα στους κύκλους δείχνουν τις ομάδες.</li>
+<li><b>Υποδιαίρεση</b> και <b>Ήχος</b> για τον ρυθμό.</li>
+<li>Η <b>Εφαρμογή</b> παίζει αμέσως τις αλλαγές χωρίς αποθήκευση. Η <b>Αποθήκευση ρυθμού</b> τον βάζει στους <b>Δικούς μου</b>. Για διαγραφή πάτα Διαγραφή και μετά Σίγουρα; μέσα σε 3 δευτερόλεπτα.</li>
+</ul></section>
+
+<section class="card"><h2>Ήχοι και υποδιαίρεση</h2>
+<ul>
+<li><b>Κλικ</b> και <b>Ξυλάκι (woodblock):</b> ουδέτεροι ήχοι μελέτης· το τονικό ύψος και η ένταση ακολουθούν τον τόνο.</li>
+<li><b>Τουμπελέκι:</b> βαθύ «dum» στο δυνατό, κοφτό «tek» στο μεσαίο, ελαφρύ «ka» στο απαλό.</li>
+<li><b>Νταούλι:</b> το βαθύ μπουμ του κόπανου στο δυνατό, η λεπτή βίτσα στο μεσαίο και στο απαλό.</li>
+<li><b>Υποδιαίρεση:</b> Καμία, 2 (ογδόα), 3 (τρίηχα) ή 4 (δέκατα έκτα): σιγανά ψιλά κλικ μέσα σε κάθε παλμό.</li>
+</ul>
+<p style="margin-top:10px">Κάθε έτοιμος ρυθμός έχει προτεινόμενο ήχο (τουμπελέκι στους περισσότερους ελληνικούς, νταούλι στο τσάμικο και στους ποντιακούς). Τον αλλάζεις όποτε θέλεις στις Ρυθμίσεις.</p></section>
+
+<section class="card"><h2>Πρόγραμμα</h2>
+<p>Ενώνεις κομμάτια ενός τραγουδιού ή μια σειρά χορών. Κάθε <b>τμήμα</b> έχει ρυθμό, αριθμό <b>μέτρων</b> και ταχύτητα. Πρόσθεσε τμήματα, άλλαξε σειρά με το ↑, σβήσε με το ×, τσέκαρε <b>Επανάληψη</b> για να ξαναρχίζει και πάτα <b>Παίξε το πρόγραμμα</b>. Όσο παίζει, το τρέχον τμήμα φωτίζεται και ο μετρητής δείχνει «Μέτρο · Τμήμα». Στο τέλος εμφανίζεται «Τέλος προγράμματος». Δώσε όνομα και πάτα <b>Αποθήκευση</b> για να το κρατήσεις στα <b>Αποθηκευμένα προγράμματα</b>, απ’ όπου το φορτώνεις ή το σβήνεις.</p></section>
+
+<section class="card"><h2>Εξάσκηση</h2>
+<p>Ανεβάζει την ταχύτητα σιγά σιγά με τον ρυθμό που έχεις επιλέξει. Όρισε <b>Αρχή</b>, <b>Στόχο</b>, <b>Βήμα (+N)</b> και <b>Κάθε Μ μέτρα</b> και πάτα <b>Έναρξη εξάσκησης</b>: η ταχύτητα ανεβαίνει κατά N κάθε Μ μέτρα και μένει στον στόχο. Αν ο στόχος είναι χαμηλότερος από την αρχή, κατεβαίνει. Οι αριθμοί ακολουθούν τη μονάδα ταχύτητας των Ρυθμίσεων. Αν αλλάξεις την ταχύτητα με το χέρι, η εξάσκηση σταματά και ο μετρονόμος συνεχίζει κανονικά.</p></section>
+
+<section class="card"><h2>Ρυθμίσεις και πληκτρολόγιο</h2>
+<ul>
+<li><b>Ήχος, Ένταση, Υποδιαίρεση</b> και <b>Μονάδα ταχύτητας</b> (δες παραπάνω).</li>
+<li><b>Αναλαμπή οθόνης στο δυνατό:</b> απαλή χρυσή λάμψη σε κάθε δυνατό παλμό, χρήσιμη σε θορυβώδη χώρο.</li>
+<li><b>Πληκτρολόγιο:</b> <kbd>Space</kbd> έναρξη/στάση, <kbd>←</kbd> <kbd>↓</kbd> πιο αργά, <kbd>→</kbd> <kbd>↑</kbd> πιο γρήγορα (κατά 1).</li>
+<li><b>Αποθήκευση:</b> οι ρυθμοί, τα προγράμματα και οι ρυθμίσεις σου μένουν μόνο σε αυτό το πρόγραμμα περιήγησης, σε αυτή τη συσκευή. Δεν στέλνεται τίποτα πουθενά. Η ιδιωτική περιήγηση μπορεί να εμποδίσει την αποθήκευση· η εφαρμογή σε ειδοποιεί.</li>
+</ul></section>
+
+<section class="card note"><h2>Ήχος στο iPhone</h2><p>Αν δεν ακούς τίποτα, γύρισε τον διακόπτη σίγασης στο πλάι του iPhone: στη σίγαση το Safari δεν παίζει ήχο από ιστοσελίδες. Πάτα μία φορά το ▶ αφού φορτώσει η σελίδα, γιατί οι browsers ξεκινούν ήχο μόνο μετά από άγγιγμα.</p></section>
+
+<footer>Ρυθμός · Μετρονόμος 1.01 · build 20261221.0315 · by Lambros Kazan<nav><a href="./">Άνοιγμα της εφαρμογής</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a></nav></footer>
+</div>
+</div>
+<script>
+(()=>{const K='lkRythmos.lang',rd=()=>{try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}};
+const TT={en:'Rhythmos · Metronome – help',el:'Ρυθμός · Μετρονόμος – βοήθεια'},back=document.querySelector('.back');
+const set=l=>{l=l==='el'?'el':'en';document.documentElement.lang=l;document.title=TT[l];
+document.querySelectorAll('[data-lang]').forEach(d=>d.hidden=d.dataset.lang!==l);
+back.textContent=back.getAttribute('data-l-'+l);
+document.querySelectorAll('.lang button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem(K,JSON.stringify(b.dataset.l))}catch(e){}set(b.dataset.l)});
+set(rd())})();
+</script>
+</body></html>

@@ -1,5 +1,8 @@
 # Changelog
 
+## Metronome
+- 2026-12-21 — New app: Metronome · Greek rhythms v1.01 (build 20261221.0315). Programmable meters and groupings, accents per pulse, Greek and Pontic presets (some marked "to be checked"), program mode, tempo trainer. Added to the Music section of the catalog with its own icon and home-screen manifest.
+
 ## Home-screen icons
 - 2026-12-14 05:50 — Every free app now has its own home-screen icon (iPhone/iPad "Add to Home Screen" and Android): #0Filter, DoF Lab, Guitar Tuner, Λογιστικός Βοηθός, Piano Tuner, Pocket Coach, Studio Light Lab, Πυθαγόρας · Tuner. Each app also gets its own manifest and short name, so it opens full screen like an app.
 

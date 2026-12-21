@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ρυθμός · Μετρονόμος με ελληνικούς ρυθμούς</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="claude:search" content="Programmable metronome web app with Greek and Pontic rhythms (Kalamatianos 7/8, Syrtos, Zeibekiko 9/4, Karsilamas 9/8, Serra 7/16 and more), synthesized click, woodblock, toubeleki and daouli sounds. Supports any meter, groupings like 3+2+2, per-pulse accents, tap tempo, sequence programs, a tempo trainer and Greek/English interface. By Lambros Kazan.">
+<meta name="theme-color" content="#14120f">
+<style>
+:root{--ink:#14120f;--ink2:#1d1a16;--ink3:#28241e;--line:#3a342b;--txt:#f3ede2;--dim:#a99f8f;--gold:#c9a35c;--gold2:#e2c48a;--red:#c96a5c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;font-size:16px}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 30px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 4px}
+header h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:24px;margin:0;letter-spacing:.5px}
+header h1 span{color:var(--gold)}
+.ver{font-size:11px;color:var(--dim);flex:1;line-height:1.2}
+button{font:inherit;color:var(--txt);background:var(--ink3);border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
+button:active{transform:scale(.96)}
+button.gold{background:var(--gold);color:#1b160d;border-color:var(--gold);font-weight:600}
+button.ghost{background:transparent}
+button.round{width:48px;height:48px;padding:0;font-size:22px;border-radius:50%}
+button.sel{border-color:var(--gold);color:var(--gold2)}
+button.danger{border-color:var(--red);color:#f0b2a8}
+input,select{font:inherit;color:var(--txt);background:var(--ink2);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;border:none;padding:0;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--line);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--gold);margin-top:-11px;border:3px solid var(--ink)}
+input[type=range]::-moz-range-track{height:6px;background:var(--line);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid var(--ink)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--gold);min-height:0}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.stage{position:relative;margin:4px auto 0;width:min(92vw,440px);aspect-ratio:1}
+#dial{width:100%;height:100%;display:block}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.bpm{font-family:Georgia,serif;font-size:clamp(54px,17vw,84px);line-height:1;color:var(--txt)}
+.unit{font-size:12px;color:var(--dim);margin-top:2px}
+.rname{font-size:16px;color:var(--gold2);margin-top:8px;max-width:60%}
+.meter{font-size:13px;color:var(--dim);margin-top:2px}
+.barc{font-size:13px;color:var(--dim);margin-top:6px}
+.felt{font-size:12px;color:var(--dim);text-align:center;min-height:18px;margin-top:2px}
+.flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,rgba(201,163,92,.28),transparent 65%);opacity:0;transition:opacity .12s}
+.transport{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px}
+#play{width:86px;height:86px;border-radius:50%;font-size:30px;padding:0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row.c{justify-content:center}
+.slider{display:flex;align-items:center;gap:10px;margin:4px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;font-size:14px;padding:0 14px}
+.panel{display:none;background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:14px}
+.panel.on{display:block}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:999px;background:var(--ink3);border:1px solid var(--line);min-height:52px;cursor:pointer}
+.item.cur{border-color:var(--gold)}
+.dot{width:40px;height:40px;border-radius:50%;flex:0 0 40px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid var(--gold);color:var(--gold2)}
+.item .t{flex:1;min-width:0}
+.item .n{font-size:15px}
+.item .s{font-size:12px;color:var(--dim)}
+.vf{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#5a4a2a;color:var(--gold2);font-size:11px;margin-left:6px;vertical-align:middle}
+h3{font-family:Georgia,serif;font-weight:normal;color:var(--gold2);margin:14px 4px 8px;font-size:17px}
+h3:first-child{margin-top:2px}
+.note{font-size:13px;color:var(--dim);margin:6px 4px;line-height:1.45}
+.accrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.acc{width:44px;height:44px;border-radius:50%;padding:0;min-width:44px;display:flex;align-items:center;justify-content:center;font-size:11px;position:relative}
+.acc i{display:block;border-radius:50%;background:var(--gold)}
+.acc.l3 i{width:26px;height:26px}
+.acc.l2 i{width:18px;height:18px;opacity:.85}
+.acc.l1 i{width:10px;height:10px;opacity:.7}
+.acc.l0 i{width:12px;height:12px;background:transparent;border:1.5px solid var(--dim)}
+.acc.gs{border-color:var(--gold)}
+.sep{width:8px}
+.field{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.field>span{font-size:12px;color:var(--dim);padding-left:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;align-items:center;gap:8px;background:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px;min-height:52px}
+.seg.cur{border-color:var(--gold)}
+.seg .t{flex:1;font-size:14px}
+.seg .s{font-size:12px;color:var(--dim)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim);margin:4px 2px}
+.legend b{display:inline-block;border-radius:50%;background:var(--gold);vertical-align:middle;margin-right:4px}
+footer{text-align:center;font-size:11px;color:var(--dim);margin-top:22px;letter-spacing:.4px}
+.status{font-size:12px;color:var(--gold2);min-height:16px;text-align:center;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="wrap">
+<header>
+  <h1>Ρυθμ<span>ό</span>ς</h1>
+  <div class="ver">v1.01 · build 20261221.0315</div>
+  <button class="round" id="langBtn" style="font-size:14px" aria-label="language">EN</button>
+</header>
+
+<div class="stage">
+  <svg id="dial" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
+  <div class="center">
+    <div class="bpm" id="bpmBig">120</div>
+    <div class="unit" id="unitLbl"></div>
+    <div class="rname" id="rName"></div>
+    <div class="meter" id="rMeter"></div>
+    <div class="barc" id="barC"></div>
+  </div>
+</div>
+<div class="felt" id="felt"></div>
+
+<div class="transport">
+  <button class="round" id="minus" aria-label="-">−</button>
+  <button class="gold" id="play" aria-label="play">▶</button>
+  <button class="round" id="plus" aria-label="+">+</button>
+</div>
+<div class="slider"><input type="range" id="bpmRange" min="20" max="300" step="1"><button id="tap" data-i="tap">Tap</button></div>
+<div class="status" id="status"></div>
+
+<div class="tabs" id="tabs">
+  <button data-tab="rhythms" class="sel" data-i="tRhythms"></button>
+  <button data-tab="editor" data-i="tEditor"></button>
+  <button data-tab="program" data-i="tProgram"></button>
+  <button data-tab="trainer" data-i="tTrainer"></button>
+  <button data-tab="settings" data-i="tSettings"></button>
+</div>
+
+<section class="panel on" id="p-rhythms">
+  <div class="legend"><span><span class="vf">?</span> <span data-i="verifyLegend"></span></span></div>
+  <div id="rhythmLists"></div>
+</section>
+
+<section class="panel" id="p-editor">
+  <h3 data-i="tEditor"></h3>
+  <div class="field"><span data-i="name"></span><input id="eName" maxlength="40"></div>
+  <div class="grid2">
+    <div class="field"><span data-i="beats"></span>
+      <div class="row" style="flex-wrap:nowrap"><button class="round" id="eNumM">−</button><input id="eNum" type="number" min="1" max="32" style="width:70px;text-align:center;padding:0 6px"><button class="round" id="eNumP">+</button></div></div>
+    <div class="field"><span data-i="unitNote"></span><select id="eDen"><option>2</option><option>4</option><option>8</option><option>16</option></select></div>
+  </div>
+  <div class="field"><span data-i="grouping"></span><input id="eGroup" placeholder="3+2+2" inputmode="text"></div>
+  <div class="note" id="eGroupMsg"></div>
+  <div class="note" data-i="accHelp"></div>
+  <div class="accrow" id="eAcc"></div>
+  <div class="legend"><span><b style="width:14px;height:14px"></b><span data-i="lvl3"></span></span><span><b style="width:10px;height:10px;opacity:.85"></b><span data-i="lvl2"></span></span><span><b style="width:6px;height:6px;opacity:.7"></b><span data-i="lvl1"></span></span><span><b style="width:8px;height:8px;background:transparent;border:1.5px solid var(--dim)"></b><span data-i="lvl0"></span></span></div>
+  <div class="grid2">
+    <div class="field"><span data-i="subdiv"></span><select id="eSub"></select></div>
+    <div class="field"><span data-i="sound"></span><select id="eSound"></select></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="gold" id="eApply" data-i="apply"></button><button id="eSave" data-i="saveRhythm"></button></div>
+</section>
+
+<section class="panel" id="p-program">
+  <h3 data-i="tProgram"></h3>
+  <div class="note" data-i="progHelp"></div>
+  <div class="list" id="segList"></div>
+  <h3 data-i="addSeg"></h3>
+  <div class="field"><span data-i="rhythm"></span><select id="sRhythm"></select></div>
+  <div class="grid2">
+    <div class="field"><span data-i="bars"></span><input id="sBars" type="number" min="1" max="999" value="8"></div>
+    <div class="field"><span id="sBpmLbl">BPM</span><input id="sBpm" type="number" min="20" max="300" value="120"></div>
+  </div>
+  <div class="row" style="margin-top:6px"><button id="sAdd" data-i="add"></button><label class="chk"><input type="checkbox" id="sLoop"><span data-i="loop"></span></label></div>
+  <div class="row" style="margin-top:8px"><button class="gold" id="pPlay" data-i="playProg"></button></div>
+  <h3 data-i="savedProgs"></h3>
+  <div class="row"><input id="pName" style="flex:1" data-ph="progName"><button id="pSave" data-i="save"></button></div>
+  <div class="list" id="progList" style="margin-top:8px"></div>
+</section>
+
+<section class="panel" id="p-trainer">
+  <h3 data-i="tTrainer"></h3>
+  <div class="note" data-i="trainHelp"></div>
+  <div class="grid2">
+    <div class="field"><span data-i="tStart"></span><input id="tStart" type="number" min="20" max="300" value="80"></div>
+    <div class="field"><span data-i="tTarget"></span><input id="tTarget" type="number" min="20" max="300" value="140"></div>
+    <div class="field"><span data-i="tStep"></span><input id="tStep" type="number" min="-50" max="50" value="5"></div>
+    <div class="field"><span data-i="tEvery"></span><input id="tEvery" type="number" min="1" max="64" value="4"></div>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="gold" id="tPlay" data-i="startTrainer"></button></div>
+</section>
+
+<section class="panel" id="p-settings">
+  <h3 data-i="tSettings"></h3>
+  <div class="field"><span data-i="sound"></span><select id="gSound"></select></div>
+  <div class="field"><span data-i="volume"></span><input type="range" id="vol" min="0" max="100" value="80"></div>
+  <div class="field"><span data-i="subdiv"></span><select id="gSub"></select></div>
+  <div class="field"><span data-i="tempoUnit"></span><select id="gUnit"><option value="pulse"></option><option value="group"></option></select></div>
+  <div class="note" data-i="unitHelp"></div>
+  <label class="chk"><input type="checkbox" id="gFlash"><span data-i="flash"></span></label>
+  <div class="note" data-i="keys"></div>
+</section>
+
+<footer>by Lambros Kazan · <a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">More free apps</a></footer>
+</div>
+
+<script>
+"use strict";
+(function(){
+/* ---------- i18n ---------- */
+const I={
+tap:{el:"Tap",en:"Tap"},
+tRhythms:{el:"Ρυθμοί",en:"Rhythms"},tEditor:{el:"Επεξεργασία",en:"Editor"},tProgram:{el:"Πρόγραμμα",en:"Program"},tTrainer:{el:"Εξάσκηση",en:"Trainer"},tSettings:{el:"Ρυθμίσεις",en:"Settings"},
+verifyLegend:{el:"προς έλεγχο: μέτρο/ομαδοποίηση που θέλει επιβεβαίωση",en:"to be checked: meter/grouping needs confirmation"},
+greek:{el:"Ελληνικοί",en:"Greek"},pontic:{el:"Ποντιακοί",en:"Pontic"},general:{el:"Γενικοί",en:"General"},mine:{el:"Δικοί μου",en:"My rhythms"},
+name:{el:"Όνομα",en:"Name"},beats:{el:"Παλμοί ανά μέτρο",en:"Pulses per bar"},unitNote:{el:"Αξία παλμού (παρονομαστής)",en:"Pulse value (denominator)"},
+grouping:{el:"Ομαδοποίηση (π.χ. 3+2+2)",en:"Grouping (e.g. 3+2+2)"},
+accHelp:{el:"Πάτα κάθε κύκλο για να αλλάξεις τόνο: δυνατό → μεσαίο → απαλό → σιωπή.",en:"Tap each circle to change accent: strong → medium → soft → silent."},
+lvl3:{el:"δυνατό (dum)",en:"strong (dum)"},lvl2:{el:"μεσαίο (tek)",en:"medium (tek)"},lvl1:{el:"απαλό (ka)",en:"soft (ka)"},lvl0:{el:"σιωπή",en:"silent"},
+subdiv:{el:"Υποδιαίρεση",en:"Subdivision"},sound:{el:"Ήχος",en:"Sound"},apply:{el:"Εφαρμογή",en:"Apply"},saveRhythm:{el:"Αποθήκευση ρυθμού",en:"Save rhythm"},
+progHelp:{el:"Τμήματα που παίζουν με τη σειρά: ρυθμός, μέτρα, ταχύτητα.",en:"Segments played in order: rhythm, bars, tempo."},
+addSeg:{el:"Νέο τμήμα",en:"Add segment"},rhythm:{el:"Ρυθμός",en:"Rhythm"},bars:{el:"Μέτρα",en:"Bars"},add:{el:"Προσθήκη",en:"Add"},loop:{el:"Επανάληψη",en:"Loop"},
+playProg:{el:"Παίξε το πρόγραμμα",en:"Play program"},savedProgs:{el:"Αποθηκευμένα προγράμματα",en:"Saved programs"},progName:{el:"Όνομα προγράμματος",en:"Program name"},save:{el:"Αποθήκευση",en:"Save"},
+trainHelp:{el:"Ξεκινά από την αρχική ταχύτητα και ανεβαίνει κατά Ν κάθε Μ μέτρα μέχρι τον στόχο, με τον τρέχοντα ρυθμό.",en:"Starts at the start tempo and adds N every M bars up to the target, using the current rhythm."},
+tStart:{el:"Αρχή",en:"Start"},tTarget:{el:"Στόχος",en:"Target"},tStep:{el:"Βήμα (+N)",en:"Step (+N)"},tEvery:{el:"Κάθε Μ μέτρα",en:"Every M bars"},startTrainer:{el:"Έναρξη εξάσκησης",en:"Start trainer"},
+volume:{el:"Ένταση",en:"Volume"},tempoUnit:{el:"Μονάδα ταχύτητας",en:"Tempo unit"},
+unitPulse:{el:"Παλμός (αξία παρονομαστή)",en:"Pulse (denominator note)"},unitGroup:{el:"Αισθητός χτύπος (ομάδα)",en:"Felt beat (group)"},
+unitHelp:{el:"Στους κουτσούς ρυθμούς (7/8, 9/8, 7/16) ο χορευτής νιώθει τις ομάδες (3+2+2) σαν χτύπους. Με «Αισθητός χτύπος» το BPM μετρά ομάδες (κατά μέσο όρο). Ο χρόνος κάθε παλμού μένει ίδιος.",en:"In uneven (aksak) rhythms (7/8, 9/8, 7/16) dancers feel the groups (3+2+2) as beats. With “Felt beat”, BPM counts groups (on average). Every pulse keeps the same length."},
+flash:{el:"Αναλαμπή οθόνης στο δυνατό",en:"Screen flash on strong beat"},
+keys:{el:"Πληκτρολόγιο: Space = έναρξη/στάση, ← → = ταχύτητα.",en:"Keyboard: Space = play/stop, ← → = tempo."},
+sure:{el:"Σίγουρα;",en:"Sure?"},del:{el:"Διαγραφή",en:"Delete"},load:{el:"Φόρτωση",en:"Load"},
+bar:{el:"Μέτρο",en:"Bar"},seg:{el:"Τμήμα",en:"Segment"},
+pulseLbl:{el:"παλμοί/λεπτό",en:"pulses/min"},groupLbl:{el:"χτύποι/λεπτό (ομάδες)",en:"beats/min (groups)"},
+feltTxt:{el:"αισθητό ≈ {g} χτύποι/λεπτό · {b} μέτρα/λεπτό",en:"felt ≈ {g} beats/min · {b} bars/min"},
+pulseTxt:{el:"παλμός = {p}/λεπτό",en:"pulse = {p}/min"},
+groupBad:{el:"Το άθροισμα ({s}) πρέπει να είναι {n}.",en:"The sum ({s}) must equal {n}."},
+saved:{el:"Αποθηκεύτηκε",en:"Saved"},storeErr:{el:"Δεν έγινε αποθήκευση (περιορισμός browser)",en:"Could not save (browser restriction)"},
+emptyProg:{el:"Πρόσθεσε πρώτα τμήματα.",en:"Add segments first."},
+custom:{el:"Δικός μου ρυθμός",en:"Custom rhythm"},
+sounds:{el:["Κλικ","Ξυλάκι (woodblock)","Τουμπελέκι","Νταούλι"],en:["Click","Woodblock","Toubeleki (darbuka)","Daouli"]},
+subs:{el:["Καμία","2 (ογδόα)","3 (τρίηχα)","4 (δέκατα έκτα)"],en:["None","2","3 (triplets)","4"]},
+progEnd:{el:"Τέλος προγράμματος",en:"Program finished"},
+trainerOn:{el:"Εξάσκηση",en:"Trainer"},
+noSaved:{el:"Δεν υπάρχουν ακόμη.",en:"None yet."}
+};
+let LANG="el";
+const t=k=>{const v=I[k];return v?(v[LANG]??v.el):k};
+const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+
+/* ---------- storage ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const K={lang:"lkRythmos.lang",custom:"lkRythmos.custom",progs:"lkRythmos.programs",set:"lkRythmos.settings"};
+
+/* ---------- rhythm data ----------
+ pat: one char per pulse: D=strong/dum, T=medium/tek, k=soft/ka, .=silent
+ bpm: default tempo in PULSES per minute (pulse = 1/den note)
+ sound: 0 click,1 woodblock,2 toubeleki,3 daouli
+*/
+const P=(id,cat,gr,en,num,den,groups,pat,bpm,sound,ngr,nen,o)=>Object.assign({id,cat,gr,en,num,den,groups,pat,bpm,sound,sub:0,ngr,nen,verify:false},o||{});
+const PRESETS=[
+P("kalamatianos","greek","Καλαματιανός","Kalamatianos",7,8,[3,2,2],"D.kT.T.",380,2,"Ο πιο γνωστός κουτσός ρυθμός: αργό-γρήγορο-γρήγορο.","The best known uneven rhythm: long-short-short."),
+P("syrtos8","greek","Συρτός νησιώτικος (8/8)","Island syrtos (8/8)",8,8,[3,3,2],"D..D..T.",420,2,"Ο νησιώτικος συρτός σε 3+3+2 (ρυθμός «μπαλαντί»).","Island syrtos felt as 3+3+2."),
+P("syrtos24","greek","Συρτός (2/4)","Syrtos (2/4)",2,4,[1,1],"DT",104,2,"Η απλή γραφή του συρτού σε 2/4 με ογδόα.","Plain 2/4 notation of syrtos, with eighths.",{sub:2}),
+P("balos","greek","Μπάλος","Balos",2,4,[1,1],"DT",112,2,"Νησιώτικος χορός ζευγαριών σε 2/4.","Island couple dance in 2/4.",{sub:2}),
+P("tsamiko34","greek","Τσάμικο (3/4)","Tsamiko (3/4)",3,4,[1,1,1],"D.T",84,3,"Βαρύς στεριανός χορός· νταούλι και κλαρίνο.","Heavy mainland dance; daouli and clarinet."),
+P("tsamiko64","greek","Τσάμικο (6/4)","Tsamiko (6/4)",6,4,[3,3],"D.TD.T",84,3,"Η γραφή του τσάμικου σε 6/4 (δύο μισά των 3).","Tsamiko written in 6/4 (two halves of 3)."),
+P("hasapiko","greek","Χασάπικο (αργό)","Hasapiko (slow)",4,4,[1,1,1,1],"DkTk",80,2,"Αργό χασάπικο σε 4/4.","Slow hasapiko in 4/4.",{sub:2}),
+P("hasaposerviko","greek","Χασαποσέρβικο","Hasaposerviko",2,4,[1,1],"DT",144,2,"Γρήγορο χασάπικο σε 2/4.","Fast hasapiko in 2/4.",{sub:2}),
+P("karsilamas","greek","Καρσιλαμάς","Karsilamas",9,8,[2,2,2,3],"D.T.D.T..",400,2,"Μικρασιάτικος χορός ζευγαριών, 2+2+2+3.","Asia Minor couple dance, 2+2+2+3."),
+P("zeibekiko","greek","Ζεϊμπέκικο","Zeibekiko",9,4,[2,2,2,3],"D.TkD.TkT",120,2,"9/4 σε 2+2+2+3 (συχνά νιώθεται και ως 4+5). Ελεύθερος σόλο χορός.","9/4 as 2+2+2+3 (often felt as 4+5). Free solo dance."),
+P("aptaliko","greek","Απτάλικο","Aptaliko",9,4,[2,2,2,3],"D.T.D.T.T",96,2,"Συγγενικό του ζεϊμπέκικου, σε 9/4. Η εσωτερική ομαδοποίηση διαφέρει ανά πηγή.","Related to zeibekiko, in 9/4. Inner grouping varies between sources.",{verify:true}),
+P("pentozali","greek","Πεντοζάλι","Pentozali",2,4,[1,1],"DT",150,1,"Κρητικός πολεμικός χορός σε 2/4, συχνά επιταχύνει.","Cretan war dance in 2/4, often speeds up.",{sub:2}),
+P("sousta","greek","Σούστα","Sousta",2,4,[1,1],"DT",120,1,"Κρητική/νησιώτικη σούστα σε 2/4.","Cretan/island sousta in 2/4.",{sub:2}),
+P("tsifteteli","greek","Τσιφτετέλι","Tsifteteli",8,8,[2,2,2,2],"DT.TD.T.",220,2,"4/4 γραμμένο σε ογδόα, μοτίβο τουμπελεκιού Dum-Tek-.-Tek-Dum-.-Tek-.","4/4 written in eighths, darbuka pattern Dum-Tek-.-Tek-Dum-.-Tek-.",{disp:"4/4"}),
+P("serra","pontic","Σέρρα (Πυρρίχιος)","Serra (Pyrrhichios)",7,16,[3,2,2],"D..T.T.",650,3,"Ο ποντιακός πολεμικός χορός σε 7/16, πολύ γρήγορος.","Pontic war dance in 7/16, very fast."),
+P("tik","pontic","Τικ (μονόν)","Tik (monon)",5,8,[2,3],"D.T..",380,3,"Ποντιακό τικ σε 5/8. Η σειρά των ομάδων (2+3 ή 3+2) θέλει επιβεβαίωση.","Pontic tik in 5/8. Order of groups (2+3 or 3+2) to be confirmed.",{verify:true}),
+P("kotsari","pontic","Κότσαρι","Kotsari",2,4,[1,1],"DT",150,3,"Ζωηρός ποντιακός χορός· το μέτρο θέλει επιβεβαίωση.","Lively Pontic dance; meter to be confirmed.",{sub:2,verify:true}),
+P("omal","pontic","Ομάλ","Omal",2,4,[1,1],"DT",120,3,"Ομαλός κυκλικός χορός. Υπάρχουν τοπικές παραλλαγές σε άλλα μέτρα (π.χ. 9/8).","Smooth circle dance. Local variants exist in other meters (e.g. 9/8).",{sub:2,verify:true}),
+P("trygona","pontic","Τρυγόνα","Trygona",7,16,[3,2,2],"D..T.T.",560,3,"Ποντιακός χορός σε κουτσό 7· μέτρο και ομαδοποίηση θέλουν επιβεβαίωση.","Pontic dance in uneven 7; meter and grouping to be confirmed.",{verify:true}),
+P("letsina","pontic","Λετσίνα","Letsina",5,8,[3,2],"D..T.",360,3,"Ποντιακός χορός σε 5· μέτρο και ομαδοποίηση θέλουν επιβεβαίωση.","Pontic dance in 5; meter and grouping to be confirmed.",{verify:true}),
+P("g24","general","2/4","2/4",2,4,[1,1],"DT",100,0,"",""),
+P("g34","general","3/4","3/4",3,4,[1,1,1],"DTT",100,0,"",""),
+P("g44","general","4/4","4/4",4,4,[1,1,1,1],"DTTT",100,0,"",""),
+P("g58","general","5/8 (3+2)","5/8 (3+2)",5,8,[3,2],"DkkTk",240,0,"",""),
+P("g68","general","6/8","6/8",6,8,[3,3],"DkkTkk",240,0,"",""),
+P("g128","general","12/8","12/8",12,8,[3,3,3,3],"DkkTkkTkkTkk",270,0,"","")
+];
+const LV={D:3,T:2,k:1,".":0};const LC=["." ,"k","T","D"];
+
+let customs=LS.get(K.custom,[]);if(!Array.isArray(customs))customs=[];
+let progs=LS.get(K.progs,[]);if(!Array.isArray(progs))progs=[];
+const allRhythms=()=>PRESETS.concat(customs);
+const findR=id=>allRhythms().find(r=>r.id===id);
+const rName=r=>LANG==="el"?r.gr:r.en;
+const meterTxt=r=>(r.disp?r.disp+" ("+r.num+"/"+r.den+")":r.num+"/"+r.den)+(r.groups.length>1&&r.groups.some(g=>g>1)?" · "+r.groups.join("+"):"");
+const groupStarts=r=>{const s=new Set();let a=0;for(const g of r.groups){s.add(a);a+=g}return s};
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- settings/state ---------- */
+const st=Object.assign({sound:null,vol:80,sub:null,unit:"pulse",flash:false,last:"kalamatianos"},LS.get(K.set,{}));
+LANG=LS.get(K.lang,"el")==="en"?"en":"el";
+let cur=clone(findR(st.last)||PRESETS[0]);
+let pulseBpm=cur.bpm;
+let soundIdx=cur.sound,subN=cur.sub||0;
+const saveSet=()=>{st.last=cur.id;LS.set(K.set,{vol:st.vol,unit:st.unit,flash:st.flash,last:st.last})};
+
+/* tempo unit conversion: display = pulse / factor */
+const factor=(r,unit)=>((unit||st.unit)==="group"?r.num/r.groups.length:1);
+const toDisp=(p,r)=>p/factor(r);
+const toPulse=(d,r)=>d*factor(r);
+const clampD=d=>Math.max(20,Math.min(300,d));
+
+/* ---------- pure timing (also used for tests) ---------- */
+function pulseDur(bpm){return 60/bpm}
+function barTimes(r,bpm,t0){const d=pulseDur(bpm),gs=groupStarts(r),out=[];for(let i=0;i<r.num;i++)out.push({i,t:+(t0+i*d).toFixed(6),level:LV[r.pat[i]]??0,groupStart:gs.has(i)});return out}
+
+/* ---------- audio ---------- */
+let ctx=null,master=null,noiseBuf=null;
+function ensureAudio(){
+ if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();master=ctx.createGain();master.gain.value=st.vol/100;master.connect(ctx.destination);
+  const n=ctx.sampleRate*1;noiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}
+ if(ctx.state!=="running")ctx.resume();
+}
+function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function osc(type,f0,f1,t,peak,dec,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dec);env(g,t,0.002,peak,dec);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+dec+0.05)}
+function noise(t,ftype,freq,q,peak,dec){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noiseBuf;f.type=ftype;f.frequency.value=freq;f.Q.value=q;env(g,t,0.001,peak,dec);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dec+0.05)}
+function hit(sound,level,t){
+ if(level<=0)return;
+ if(sound===0){const f=[0,900,1250,1800][level],p=[0,.35,.6,.9][level];osc("square",f,f,t,p*0.35,0.03);osc("sine",f,f,t,p*0.5,0.05)}
+ else if(sound===1){const f=[0,620,880,1150][level],p=[0,.4,.65,.95][level];osc("triangle",f*1.6,f,t,p*0.8,0.06);noise(t,"bandpass",f*2,6,p*0.5,0.03)}
+ else if(sound===2){ // toubeleki: dum / tek / ka
+  if(level===3){osc("sine",150,62,t,1.0,0.38);noise(t,"lowpass",400,1,0.25,0.06)}
+  else if(level===2){noise(t,"highpass",2600,0.8,0.7,0.07);osc("sine",820,700,t,0.25,0.05)}
+  else{noise(t,"highpass",3200,0.8,0.3,0.04)}}
+ else{ // daouli: deep boom (mallet) / light stick (vitsa)
+  if(level===3){osc("sine",95,42,t,1.0,0.6);osc("triangle",190,80,t,0.25,0.12);noise(t,"lowpass",250,1,0.35,0.12)}
+  else if(level===2){noise(t,"bandpass",3800,2,0.6,0.045);noise(t,"highpass",6000,0.7,0.25,0.02)}
+  else{noise(t,"bandpass",4200,2,0.3,0.03)}}
+}
+function subTick(t){osc("sine",2400,2400,t,0.12,0.02)}
+
+/* ---------- scheduler (look-ahead) ---------- */
+const LOOK=0.1,TICK=25;
+let timer=null,playing=false,nextT=0,pIdx=0,barN=0,segBar=0,vq=[],stopAt=null;
+let mode="free"; // free | program | trainer
+let prog=[],segI=0,loop=false;
+let tr=null;
+function loadSeg(i){const s=prog[i];const r=findR(s.rid)||cur;cur=clone(r);pulseBpm=s.pbpm;soundIdx=r.sound;subN=r.sub||0;segBar=0}
+function onBarEnd(time){
+ barN++;segBar++;
+ if(mode==="program"){
+  if(segBar>=prog[segI].bars){segI++;if(segI>=prog.length){if(loop)segI=0;else{stopAt=time;return}}loadSeg(segI)}
+ }else if(mode==="trainer"&&tr){
+  tr.cnt++;if(tr.cnt>=tr.every){tr.cnt=0;let d=toDisp(pulseBpm,cur)+tr.step;if(tr.step>0)d=Math.min(d,tr.target);else d=Math.max(d,tr.target);pulseBpm=toPulse(clampD(d),cur)}
+ }
+}
+function schedule(){
+ while(nextT<ctx.currentTime+LOOK){
+  if(stopAt!==null)break;
+  if(pIdx>=cur.num)pIdx=0;
+  const lv=LV[cur.pat[pIdx]]??0,d=pulseDur(pulseBpm);
+  hit(soundIdx,lv,nextT);
+  if(subN>1)for(let s=1;s<subN;s++)subTick(nextT+d*s/subN);
+  vq.push({t:nextT,p:pIdx,bar:barN,seg:segI,lv,rid:cur.id+"|"+cur.num+"|"+cur.pat+"|"+cur.groups.join("+"),bpm:pulseBpm});
+  nextT+=d;pIdx++;
+  if(pIdx>=cur.num){pIdx=0;onBarEnd(nextT)}
+ }
+}
+function start(m){
+ ensureAudio();stop(true);mode=m||"free";playing=true;pIdx=0;barN=0;segBar=0;vq=[];stopAt=null;
+ nextT=ctx.currentTime+0.06;timer=setInterval(schedule,TICK);schedule();
+ $("play").textContent="■";drawAll();
+}
+function stop(silent){if(timer)clearInterval(timer);timer=null;playing=false;vq=[];stopAt=null;lit=-1;$("play").textContent="▶";if(!silent){mode="free";drawDial();$("barC").textContent="";$("status").textContent=""}}
+function toggle(){if(playing)stop();else start("free")}
+
+/* ---------- UI helpers ---------- */
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+let statusTO=null;function flashStatus(s){$("status").textContent=s;clearTimeout(statusTO);statusTO=setTimeout(()=>{if(!playing||mode==="free")$("status").textContent=""},2500)}
+function twoTap(btn,fn){btn.textContent=t("del");btn.classList.add("danger");let armed=false,to=null;btn.onclick=e=>{e.stopPropagation();if(armed){clearTimeout(to);fn()}else{armed=true;btn.textContent=t("sure");to=setTimeout(()=>{armed=false;btn.textContent=t("del")},3000)}}}
+
+/* ---------- dial (SVG) ---------- */
+const NS="http://www.w3.org/2000/svg";let dots=[],lit=-1,drawnKey="";
+function dialLayout(r){
+ const n=r.num,gs=groupStarts(r),ng=r.groups.length;
+ const gapUnits=(ng>1&&ng<n)?0.9:0; // visible gap between groups
+ const total=n+gapUnits*(ng>1&&ng<n?ng:0);let pos=0;const ang=[];
+ for(let i=0;i<n;i++){if(i>0&&gs.has(i))pos+=gapUnits;ang.push(-Math.PI/2+2*Math.PI*pos/total);pos+=1}
+ return ang;
+}
+function drawDial(){
+ const svg=$("dial");while(svg.firstChild)svg.removeChild(svg.firstChild);dots=[];
+ const r=cur,ang=dialLayout(r),n=r.num,R=165,gs=groupStarts(r);
+ const ring=document.createElementNS(NS,"circle");ring.setAttribute("r",R);ring.setAttribute("fill","none");ring.setAttribute("stroke","#2c2720");ring.setAttribute("stroke-width","1.5");svg.appendChild(ring);
+ const inner=document.createElementNS(NS,"circle");inner.setAttribute("r",118);inner.setAttribute("fill","#1a1713");inner.setAttribute("stroke","#2c2720");svg.appendChild(inner);
+ const maxR=Math.min(24,Math.max(7,(2*Math.PI*R/(n*1.25))/2.2));
+ for(let i=0;i<n;i++){
+  const lv=LV[r.pat[i]]??0,a=ang[i],x=R*Math.cos(a),y=R*Math.sin(a);
+  const rad=[maxR*0.42,maxR*0.55,maxR*0.75,maxR][lv];
+  const c=document.createElementNS(NS,"circle");c.setAttribute("cx",x.toFixed(2));c.setAttribute("cy",y.toFixed(2));c.setAttribute("r",rad.toFixed(2));
+  if(lv===0){c.setAttribute("fill","#14120f");c.setAttribute("stroke","#6b6255");c.setAttribute("stroke-width","1.5")}
+  else{c.setAttribute("fill",["","#5c4d33","#8a7346","#c9a35c"][lv])}
+  c.style.transition="r .08s";svg.appendChild(c);
+  if(gs.has(i)&&r.groups.some(g=>g>1)){const m=document.createElementNS(NS,"circle");const rr=R-maxR-9;m.setAttribute("cx",(rr*Math.cos(a)).toFixed(2));m.setAttribute("cy",(rr*Math.sin(a)).toFixed(2));m.setAttribute("r","3");m.setAttribute("fill","#c9a35c");m.setAttribute("opacity",".6");svg.appendChild(m)}
+  dots.push({c,lv,rad});
+ }
+ const hl=document.createElementNS(NS,"circle");hl.setAttribute("r","0");hl.setAttribute("fill","none");hl.setAttribute("stroke","#f3ede2");hl.setAttribute("stroke-width","3");hl.id="hl";svg.appendChild(hl);
+ drawnKey=cur.id+"|"+cur.num+"|"+cur.pat+"|"+cur.groups.join("+");lit=-1;
+}
+function light(i){
+ if(i===lit)return;const hl=$("hl");
+ if(lit>=0&&dots[lit]){const d=dots[lit];d.c.setAttribute("r",d.rad.toFixed(2));if(d.lv===0)d.c.setAttribute("fill","#14120f");else d.c.setAttribute("fill",["","#5c4d33","#8a7346","#c9a35c"][d.lv])}
+ lit=i;if(i<0||!dots[i]){if(hl)hl.setAttribute("r","0");return}
+ const d=dots[i];d.c.setAttribute("r",(d.rad*1.35).toFixed(2));d.c.setAttribute("fill",d.lv===0?"#3a342b":"#f3ede2");
+ if(hl){hl.setAttribute("cx",d.c.getAttribute("cx"));hl.setAttribute("cy",d.c.getAttribute("cy"));hl.setAttribute("r",(d.rad*1.35+6).toFixed(2))}
+}
+function frame(){
+ if(playing&&ctx){
+  const now=ctx.currentTime;let e=null;
+  while(vq.length&&vq[0].t<=now)e=vq.shift();
+  if(e){
+   if(e.rid!==drawnKey){drawAll()}
+   light(e.p);
+   $("barC").textContent=t("bar")+" "+(e.bar+1)+(mode==="program"?" · "+t("seg")+" "+(e.seg+1)+"/"+prog.length:"");
+   if(Math.abs(e.bpm-shownBpm)>1e-6){shownBpm=e.bpm;showBpm()}
+   if(mode==="program")highlightSeg(e.seg);
+   if(st.flash&&e.lv===3){const f=$("flash");f.style.opacity="1";setTimeout(()=>f.style.opacity="0",90)}
+  }
+  if(stopAt!==null&&now>=stopAt){stop();flashStatus(t("progEnd"))}
+ }
+ requestAnimationFrame(frame);
+}
+let shownBpm=0;
+function showBpm(){
+ const d=toDisp(pulseBpm,cur);$("bpmBig").textContent=Math.round(d);
+ $("bpmRange").value=Math.round(d);
+ $("unitLbl").textContent=st.unit==="group"?t("groupLbl"):t("pulseLbl");
+ const aksak=cur.groups.length>1&&cur.groups.some(g=>g>1);
+ if(st.unit==="group")$("felt").textContent=fmt(t("pulseTxt"),{p:Math.round(pulseBpm)})+" · "+(pulseBpm/cur.num).toFixed(1)+(LANG==="el"?" μέτρα/λεπτό":" bars/min");
+ else $("felt").textContent=aksak?fmt(t("feltTxt"),{g:Math.round(pulseBpm*cur.groups.length/cur.num),b:(pulseBpm/cur.num).toFixed(1)}):"";
+}
+function showInfo(){
+ $("rName").innerHTML="";$("rName").append(rName(cur));if(cur.verify){const v=el("span","vf","?");v.title=t("verifyLegend");$("rName").append(v)}
+ $("rMeter").textContent=meterTxt(cur);
+}
+function drawAll(){drawDial();showInfo();shownBpm=pulseBpm;showBpm();renderLists()}
+
+/* ---------- tempo controls ---------- */
+function setDisp(d){pulseBpm=toPulse(clampD(Math.round(d)),cur);if(mode==="trainer")mode="free";shownBpm=pulseBpm;showBpm()}
+let taps=[];
+function tap(){const n=performance.now();taps=taps.filter(x=>n-x<2500);taps.push(n);if(taps.length>=2){const iv=[];for(let i=1;i<taps.length;i++)iv.push(taps[i]-taps[i-1]);const avg=iv.slice(-6).reduce((a,b)=>a+b,0)/Math.min(6,iv.length);setDisp(60000/avg)}}
+
+/* ---------- rhythm selection ---------- */
+function selectRhythm(r){
+ cur=clone(r);pulseBpm=r.bpm;soundIdx=r.sound;subN=r.sub||0;
+ if(pulseBpm>300&&st.unit==="pulse"){st.unit="group";$("gUnit").value="group";flashStatus(t("unitGroup"))}
+ if(mode!=="free"&&playing)mode="free";
+ if(pIdx>=cur.num)pIdx=0;
+ $("gSound").value=soundIdx;$("gSub").value=subN;
+ saveSet();drawAll();loadEditor();
+}
+function renderLists(){
+ const box=$("rhythmLists");box.innerHTML="";
+ const cats=[["greek",t("greek")],["pontic",t("pontic")],["general",t("general")],["mine",t("mine")]];
+ for(const [c,lab] of cats){
+  const items=c==="mine"?customs:PRESETS.filter(p=>p.cat===c);
+  if(c==="mine"&&!items.length)continue;
+  box.append(el("h3",null,lab));const L=el("div","list");
+  for(const r of items){
+   const it=el("div","item"+(r.id===cur.id?" cur":""));it.setAttribute("role","button");
+   const dt=el("div","dot",r.disp||(r.num+"/"+r.den));const tx=el("div","t");const nm=el("div","n",rName(r));if(r.verify){const v=el("span","vf","?");v.title=t("verifyLegend");nm.append(v)}
+   const sub=el("div","s",(r.groups.some(g=>g>1)?r.groups.join("+")+" · ":"")+(LANG==="el"?r.ngr:r.nen));
+   tx.append(nm,sub);it.append(dt,tx);it.onclick=()=>selectRhythm(r);
+   if(c==="mine"){const b=el("button");twoTap(b,()=>{customs=customs.filter(x=>x.id!==r.id);LS.set(K.custom,customs);renderLists();fillSegSelect()});it.append(b)}
+   L.append(it);
+  }
+  box.append(L);
+ }
+}
+
+/* ---------- editor ---------- */
+let ed=null;
+function autoGroups(n,den){if(den<=4)return Array(n).fill(1);if(n%3===0)return Array(n/3).fill(3);const g=[];let r=n;if(r>=3&&r%2===1){g.push(3);r-=3}while(r>0){if(r>=2){g.push(2);r-=2}else{g.push(1);r-=1}}return g}
+function patFromGroups(n,groups,old){const gs=new Set();let a=0;for(const x of groups){gs.add(a);a+=x}let p="";for(let i=0;i<n;i++)p+=i===0?"D":gs.has(i)?"T":(old&&old[i]==="."?".":"k");return p}
+function loadEditor(){
+ ed=clone(cur);if(!ed.custom){ed.name=rName(cur)}else ed.name=cur.gr;
+ $("eName").value=ed.name;$("eNum").value=ed.num;$("eDen").value=ed.den;$("eGroup").value=ed.groups.join("+");$("eGroupMsg").textContent="";
+ $("eSub").value=ed.sub||0;$("eSound").value=ed.sound;renderAcc();
+}
+function renderAcc(){
+ const box=$("eAcc");box.innerHTML="";const gs=new Set();let a=0;for(const x of ed.groups){gs.add(a);a+=x}
+ for(let i=0;i<ed.num;i++){
+  if(i>0&&gs.has(i)&&ed.groups.some(g=>g>1))box.append(el("span","sep"));
+  const lv=LV[ed.pat[i]]??0;const b=el("button","acc l"+lv+(gs.has(i)?" gs":""));b.append(el("i"));b.setAttribute("aria-label","pulse "+(i+1));
+  b.onclick=()=>{const nl=(lv+3)%4;ed.pat=ed.pat.slice(0,i)+LC[nl]+ed.pat.slice(i+1);renderAcc()};box.append(b);
+ }
+}
+function setNum(n){n=Math.max(1,Math.min(32,n|0||1));ed.num=n;ed.groups=autoGroups(n,ed.den);ed.pat=patFromGroups(n,ed.groups);$("eNum").value=n;$("eGroup").value=ed.groups.join("+");$("eGroupMsg").textContent="";renderAcc()}
+function parseGroups(){
+ const s=$("eGroup").value.trim();const g=s.split(/[^0-9]+/).filter(Boolean).map(Number).filter(x=>x>0);
+ const sum=g.reduce((a,b)=>a+b,0);
+ if(!g.length||sum!==ed.num){$("eGroupMsg").textContent=fmt(t("groupBad"),{s:sum,n:ed.num});return false}
+ $("eGroupMsg").textContent="";ed.groups=g;ed.pat=patFromGroups(ed.num,g,ed.pat);renderAcc();return true;
+}
+function editorRhythm(asNew){
+ const nm=$("eName").value.trim()||t("custom");
+ const r={id:asNew?"c"+Date.now().toString(36):(cur.custom?cur.id:"edit"),cat:"mine",custom:true,gr:nm,en:nm,num:ed.num,den:+$("eDen").value,groups:ed.groups.slice(),pat:ed.pat,
+  bpm:Math.round(pulseBpm),sound:+$("eSound").value,sub:+$("eSub").value,ngr:"",nen:"",verify:false};
+ if(asNew)r.id="c"+Date.now().toString(36);
+ return r;
+}
+
+/* ---------- program ---------- */
+let segs=[];
+function fillSegSelect(){const s=$("sRhythm"),v=s.value;s.innerHTML="";for(const r of allRhythms()){const o=el("option",null,rName(r)+" · "+(r.disp||r.num+"/"+r.den));o.value=r.id;s.append(o)}if(v&&findR(v))s.value=v;else s.value=cur.id;syncSegBpm()}
+function syncSegBpm(){const r=findR($("sRhythm").value)||cur;$("sBpm").value=Math.round(clampD(toDisp(r.bpm,r)));$("sBpmLbl").textContent=st.unit==="group"?t("groupLbl"):t("pulseLbl")}
+function renderSegs(){
+ const L=$("segList");L.innerHTML="";
+ segs.forEach((s,i)=>{const r=findR(s.rid);const row=el("div","seg");row.dataset.i=i;
+  const tx=el("div","t");tx.append(el("div",null,(i+1)+". "+(r?rName(r):"?")),el("div","s",s.bars+" × "+(r?(r.disp||r.num+"/"+r.den):"")+" · "+Math.round(r?toDisp(s.pbpm,r):s.pbpm)+" "+(st.unit==="group"?"♩≈":"bpm")));
+  const up=el("button","round","↑");up.style.fontSize="16px";up.onclick=()=>{if(i>0){[segs[i-1],segs[i]]=[segs[i],segs[i-1]];renderSegs()}};
+  const x=el("button","round","×");x.onclick=()=>{segs.splice(i,1);renderSegs()};
+  row.append(tx,up,x);L.append(row)});
+}
+function highlightSeg(i){document.querySelectorAll("#segList .seg").forEach(s=>s.classList.toggle("cur",+s.dataset.i===i))}
+function renderProgs(){
+ const L=$("progList");L.innerHTML="";if(!progs.length){L.append(el("div","note",t("noSaved")));return}
+ progs.forEach(p=>{const it=el("div","item");const tx=el("div","t");tx.append(el("div","n",p.name),el("div","s",p.segs.length+" · "+(p.loop?"↻":"")));
+  const ld=el("button",null,t("load"));ld.onclick=e=>{e.stopPropagation();segs=clone(p.segs);$("sLoop").checked=!!p.loop;renderSegs()};
+  const del=el("button");twoTap(del,()=>{progs=progs.filter(x=>x!==p);LS.set(K.progs,progs);renderProgs()});
+  it.append(el("div","dot",String(p.segs.length)),tx,ld,del);L.append(it)});
+}
+function playProgram(){
+ if(!segs.length){flashStatus(t("emptyProg"));return}
+ prog=clone(segs);loop=$("sLoop").checked;segI=0;loadSeg(0);start("program");
+}
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=t(e.dataset.i)});
+ document.querySelectorAll("[data-ph]").forEach(e=>{e.placeholder=t(e.dataset.ph)});
+ $("langBtn").textContent=LANG==="el"?"EN":"ΕΛ";
+ const so=t("sounds"),su=t("subs");
+ for(const id of ["gSound","eSound"]){const s=$(id),v=s.value;s.innerHTML="";so.forEach((n,i)=>{const o=el("option",null,n);o.value=i;s.append(o)});s.value=v||0}
+ for(const id of ["gSub","eSub"]){const s=$(id),v=s.value;s.innerHTML="";su.forEach((n,i)=>{const o=el("option",null,n);o.value=i===0?0:i+1;s.append(o)});s.value=v||0}
+ const u=$("gUnit");u.options[0].textContent=t("unitPulse");u.options[1].textContent=t("unitGroup");
+ $("gSound").value=soundIdx;$("gSub").value=subN;
+ if(ed){$("eSound").value=ed.sound;$("eSub").value=ed.sub||0}
+ drawAll();fillSegSelect();renderSegs();renderProgs();
+}
+
+/* ---------- wire ---------- */
+$("play").onclick=toggle;
+$("minus").onclick=()=>setDisp(Math.round(toDisp(pulseBpm,cur))-1);
+$("plus").onclick=()=>setDisp(Math.round(toDisp(pulseBpm,cur))+1);
+$("bpmRange").oninput=e=>setDisp(+e.target.value);
+$("tap").onclick=tap;
+$("langBtn").onclick=()=>{LANG=LANG==="el"?"en":"el";LS.set(K.lang,LANG);applyLang();loadEditor()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("sel",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.tab));if(b.dataset.tab==="program")fillSegSelect()};
+$("gSound").onchange=e=>{soundIdx=+e.target.value;cur.sound=soundIdx};
+$("gSub").onchange=e=>{subN=+e.target.value;cur.sub=subN};
+$("vol").value=st.vol;$("vol").oninput=e=>{st.vol=+e.target.value;if(master)master.gain.setTargetAtTime(st.vol/100,ctx.currentTime,0.01);saveSet()};
+$("gUnit").value=st.unit;$("gUnit").onchange=e=>{st.unit=e.target.value;saveSet();showBpm();syncSegBpm();renderSegs()};
+$("gFlash").checked=!!st.flash;$("gFlash").onchange=e=>{st.flash=e.target.checked;saveSet()};
+$("eNumM").onclick=()=>setNum(ed.num-1);$("eNumP").onclick=()=>setNum(ed.num+1);
+$("eNum").onchange=e=>setNum(+e.target.value);
+$("eDen").onchange=e=>{ed.den=+e.target.value};
+$("eGroup").onchange=parseGroups;$("eGroup").onkeydown=e=>{if(e.key==="Enter")parseGroups()};
+$("eApply").onclick=()=>{if(!parseGroups())return;const r=editorRhythm(false);cur=r;soundIdx=r.sound;subN=r.sub;$("gSound").value=soundIdx;$("gSub").value=subN;if(pIdx>=cur.num)pIdx=0;drawAll()};
+$("eSave").onclick=()=>{if(!parseGroups())return;const r=editorRhythm(true);customs.push(r);const ok=LS.set(K.custom,customs);flashStatus(ok?t("saved")+": "+r.gr:t("storeErr"));selectRhythm(r);fillSegSelect()};
+$("sRhythm").onchange=syncSegBpm;
+$("sAdd").onclick=()=>{const r=findR($("sRhythm").value)||cur;const bars=Math.max(1,Math.min(999,+$("sBars").value||1));const d=clampD(+$("sBpm").value||120);segs.push({rid:r.id,bars,pbpm:toPulse(d,r)});renderSegs()};
+$("pPlay").onclick=playProgram;
+$("pSave").onclick=()=>{if(!segs.length){flashStatus(t("emptyProg"));return}const nm=$("pName").value.trim()||(t("tProgram")+" "+(progs.length+1));progs.push({name:nm,segs:clone(segs),loop:$("sLoop").checked});const ok=LS.set(K.progs,progs);flashStatus(ok?t("saved"):t("storeErr"));renderProgs()};
+$("tPlay").onclick=()=>{const s=clampD(+$("tStart").value||80),tg=clampD(+$("tTarget").value||140),stp=+$("tStep").value||5,ev=Math.max(1,+$("tEvery").value||4);
+ tr={step:tg>=s?Math.abs(stp):-Math.abs(stp),target:tg,every:ev,cnt:0};pulseBpm=toPulse(s,cur);start("trainer");shownBpm=pulseBpm;showBpm();$("status").textContent=t("trainerOn")+": "+s+" → "+tg};
+document.addEventListener("keydown",e=>{const tg=e.target.tagName;if(tg==="INPUT"||tg==="SELECT"||tg==="TEXTAREA")return;
+ if(e.code==="Space"){e.preventDefault();toggle()}else if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();setDisp(Math.round(toDisp(pulseBpm,cur))+1)}else if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();setDisp(Math.round(toDisp(pulseBpm,cur))-1)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ctx&&playing&&ctx.state!=="running")ctx.resume()});
+
+if(pulseBpm>300&&st.unit==="pulse")st.unit="group";
+$("gUnit").value=st.unit;
+applyLang();loadEditor();requestAnimationFrame(frame);
+
+/* test hook (read-only helpers) */
+window.__rythmos={barTimes,presets:PRESETS,findR,factor,state:()=>({playing,mode,pIdx,barN,pulseBpm,cur:cur.id,ctxTime:ctx?ctx.currentTime:null,queued:vq.length})};
+})();
+</script>
+</body>
+</html>
