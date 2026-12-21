@@ -1,6 +1,6 @@
 {
- "name": "Πιάνο 0→100 · Piano 0→100",
- "short_name": "Piano 0→100",
+ "name": "Piano 0\u2192100",
+ "short_name": "Piano 0\u2192100",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

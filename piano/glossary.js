@@ -24,6 +24,8 @@ const show=b=>{hide();cur=b;b.classList.add('on');tip=document.createElement('di
   let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(x,vw-w-8));let y=r.top-h-10;if(y<8)y=r.bottom+10;
   tip.style.left=(x+scrollX)+'px';tip.style.top=(y+scrollY)+'px'};
 function init(root){const nx=window.PIANO?window.PIANO.nx:(s=>s);const G={};
+ /* terms defined by the lesson itself: lesson.terms = {id:{match:{el:[...],en:[...]}, def:{el,en}}} */
+ const LT=(window.PIANO_LESSONS||{})[window.LESSON_N];if(LT&&LT.terms)for(const k in LT.terms){const x=LT.terms[k];if(!x.def||!x.match){console.error('[lesson '+window.LESSON_N+'] terms.'+k+' needs match and def');continue}D[k]=[x.def.en,x.def.el];KEYS[k]=[...(x.match.el||[]),...(x.match.en||[])]}
  for(const k in KEYS)for(const term of KEYS[k]){
    // match the term with either note-name system
    G[norm(nx(term))]=k;}

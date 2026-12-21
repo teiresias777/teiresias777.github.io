@@ -1,5 +1,8 @@
 # Changelog
 
+## Piano 0→100 1.04
+- 2026-12-21 — English at /piano/, Greek at /piano/el/; lessons 1, 2, 3 and 5 online; new outline (history of the piano, Pythagoras, tuning, dances of the world, great piano schools).
+
 ## Piano 0→100
 - 2026-12-21 — New course: Piano 0→100 v1.03 (build 20261221.0449) in Music. Lessons 1–3 online; levels 1–8 outlined. Entirely free.
 

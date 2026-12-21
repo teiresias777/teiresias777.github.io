@@ -1,7 +1,10 @@
-/* Piano 0→100 · lesson content (Greek + English) · © Lambros Kazan
-   Note names are written as tokens {C} {D} … {C#} {Db}; they follow the reader's note-name setting
-   (C D E… or Ντο Ρε Μι… / Do Re Mi…). Exercises are declared with H.ex(kind, def). */
-window.PIANO_LESSONS={
+/* Piano 0→100 · Level 1 · Τα θεμέλια / Foundations · lessons 1–12 · © Lambros Kazan
+   Writers: edit ONLY this file (and src/resources/level-1.js). Guide: WRITERS.md.
+   Each lesson is a key at the start of a line:  4:{ ... },
+   Note names as tokens {C} {D} … {C#} {Db}. Exercises: H.ex(kind, def). */
+window.PIANO_LESSONS=window.PIANO_LESSONS||{};
+Object.assign(window.PIANO_LESSONS,{
+
 
 1:{
  ex:['g2','g3','c','ear'],
@@ -41,7 +44,7 @@ window.PIANO_LESSONS={
    ['How many different names do the white keys have?',['Seven','Five','Twelve'],0,'{C}, {D}, {E}, {F}, {G}, {A}, {B}: seven names that repeat in every octave.'],
    ['You move to the right on the keyboard. What happens to the sound?',['It gets lower','It stays the same','It gets higher'],2,'To the right notes get higher; to the left, lower.']]},
  teacher:[
-  {el:'Σειρά: ομάδες μαύρων → ονόματα λευκών → {C} → ψηλά/χαμηλά. Το {F} μπαίνει ως «μυστικό» εδώ και κανονικά στο μάθημα 4.',en:'Order: black groups → white key names → {C} → high/low. {F} appears here as a “secret” and properly in lesson 4.'},
+  {el:'Σειρά: ομάδες μαύρων → ονόματα λευκών → {C} → ψηλά/χαμηλά. Το {F} μπαίνει ως «μυστικό» εδώ και κανονικά στο μάθημα 5.',en:'Order: black groups → white key names → {C} → high/low. {F} appears here as a “secret” and properly in lesson 5.'},
   {el:'Εικόνα «δύο αδερφάκια» για το {C}: ταιριάζει σε 10χρονο και σε ενήλικα; Εναλλακτικά «σπιτάκι με δύο καμινάδες».',en:'“Two siblings” image for {C}: right for both a 10-year-old and an adult? Alternative: “house with two chimneys”.'},
   {el:'Το πιάνο της οθόνης καλύπτει {C}3–{C}6 (3 οκτάβες): οι ασκήσεις μετρούν 3 ομάδες των 2, 3 των 3 και 4 {C}.',en:'The on-screen piano spans {C}3–{C}6 (3 octaves): exercises count 3 groups of two, 3 of three and 4 {C}s.'},
   {el:'Άσκηση αυτιού: διαστήματα 8η, 8η, 6η, 5η, 4η, 3η μεγ., 3η μικ., 2α. Να μείνει η 2α στο πρώτο μάθημα;',en:'Ear game intervals: octave, octave, 6th, 5th, 4th, major 3rd, minor 3rd, 2nd. Keep the 2nd in lesson 1?'}]},
@@ -132,5 +135,78 @@ window.PIANO_LESSONS={
  teacher:[
   {el:'Η ανάγνωση στο πεντάγραμμο μπαίνει εδώ μόνο ως «πρώτη ματιά» με ονόματα κάτω από τις νότες· η κανονική διδασκαλία στο μάθημα 13. Να κρύβονται τα ονόματα σε επόμενα μαθήματα;',en:'Staff reading appears here only as a “first look”, with names under the notes; proper teaching is in lesson 13. Hide the names in later lessons?'},
   {el:'Τέμπο: άσκηση ρυθμού 72 (επιλογές 60/84), κομμάτια 84 με «Αργά» ≈ 60. Ανοχή στο ΤΑΠ: ±120 ms «στο χρόνο», ±220 ms «σχεδόν».',en:'Tempo: rhythm exercise 72 (60/84 selectable), pieces 84 with “Slow” ≈ 60. Tap tolerance: ±120 ms “on time”, ±220 ms “close”.'},
-  {el:'Τα «Σκαλοπάτια» και η «Ηχώ» είναι δικές μου απλές μελωδίες (όχι έργα τρίτων). Άλλαξε τίτλους/νότες αν θέλεις.',en:'“Stairs” and “Echo” are simple original melodies (no third-party works). Change titles or notes as you like.'}]}
-};
+  {el:'Τα «Σκαλοπάτια» και η «Ηχώ» είναι δικές μου απλές μελωδίες (όχι έργα τρίτων). Άλλαξε τίτλους/νότες αν θέλεις.',en:'“Stairs” and “Echo” are simple original melodies (no third-party works). Change titles or notes as you like.'}]},
+
+5:{
+ ex:['wk','allf','oct','lune'],
+ goals:{el:['Να ονομάζεις κάθε λευκό πλήκτρο, από το {C} ως το {B}, με μια ματιά','Να βρίσκεις κάθε νότα από τα «σημάδια» των μαύρων πλήκτρων','Να ξέρεις τι σημαίνει {C}4 και πώς αριθμούνται οι οκτάβες','Να ακούς τη διαφορά ανάμεσα στις χαμηλές, μεσαίες και ψηλές περιοχές'],
+        en:['Name every white key, {C} to {B}, at a glance','Find any note from the landmarks of the black keys','Know what {C}4 means and how octaves are numbered','Hear the difference between the low, middle and high registers']},
+ lede:{el:'Το {C} το ξέρεις ήδη. Σήμερα μαθαίνεις και τα υπόλοιπα έξι ονόματα, και ανακαλύπτεις ότι το πιάνο είναι ένας χάρτης με γειτονιές, όπου κάθε γειτονιά έχει τον αριθμό της.',
+       en:'You already know {C}. Today you learn the other six names, and discover that the piano is a map of neighbourhoods, each with its own number.'},
+ body:H=>[
+  H.sec({el:'Επτά ονόματα σε κύκλο',en:'Seven names in a circle'}),
+  H.p({el:'Τα λευκά πλήκτρα έχουν μόνο <b>επτά ονόματα</b>: {C}, {D}, {E}, {F}, {G}, {A}, {B}. Μετά το {B} δεν υπάρχει όγδοο όνομα· ξαναρχίζουμε από το {C}. Τα ονόματα κάνουν κύκλο, όπως οι μέρες της εβδομάδας: μετά την Κυριακή έρχεται πάλι Δευτέρα.',
+       en:'The white keys have only <b>seven names</b>: {C}, {D}, {E}, {F}, {G}, {A}, {B}. After {B} there is no eighth name; we start again from {C}. The names go round in a circle, like the days of the week: after Sunday comes Monday again.'}),
+  H.p({el:'Προς τα δεξιά τα ονόματα προχωρούν: {C}, {D}, {E}… Προς τα αριστερά πάνε ανάποδα: {C}, {B}, {A}, {G}… Δοκίμασε να τα πεις και προς τις δύο κατευθύνσεις, χωρίς να κοιτάς. Είναι η αλφάβητος της μουσικής.',
+       en:'To the right the names go forwards: {C}, {D}, {E}… To the left they go backwards: {C}, {B}, {A}, {G}… Try saying them in both directions without looking. This is the alphabet of music.'}),
+  H.note({el:'Από πού ήρθαν τα ονόματα',en:'Where the names came from'},{el:'Τον 11ο αιώνα ο μοναχός Γκουίντο από το Αρέτσο ονόμασε τις νότες με την πρώτη συλλαβή κάθε στίχου από τον λατινικό ύμνο <i>Ut queant laxis</i> για τον Άγιο Ιωάννη τον Βαπτιστή, όπου κάθε στίχος ξεκινά μία νότα πιο ψηλά: <i>ut, re, mi, fa, sol, la</i>. Το <i>si</i> προστέθηκε αργότερα, και τον 17ο αιώνα στην Ιταλία το <i>ut</i> έγινε <i>do</i>. Οι αγγλόφωνοι και οι Γερμανοί κράτησαν τα γράμματα C D E F G A B.',
+       en:'In the 11th century the monk Guido of Arezzo named the notes after the first syllable of each line of the Latin hymn <i>Ut queant laxis</i> to St John the Baptist, in which every line begins one note higher: <i>ut, re, mi, fa, sol, la</i>. <i>Si</i> was added later, and in 17th-century Italy <i>ut</i> became <i>do</i>. English and German speakers kept the letters C D E F G A B.'}),
+  H.sec({el:'Τέσσερα σημάδια',en:'Four landmarks'}),
+  H.p({el:'Δεν χρειάζεται να μετράς από το {C} κάθε φορά. Τα μαύρα πλήκτρα σού δίνουν <b>τέσσερα σημάδια</b>, ένα σε κάθε άκρη των δύο ομάδων:',en:'You do not need to count from {C} every time. The black keys give you <b>four landmarks</b>, one at each edge of the two groups:'}),
+  H.ul([{el:'<b>{C}</b>: αριστερά από τα δύο μαύρα. <b>{E}</b>: δεξιά από τα δύο μαύρα. Ανάμεσά τους, «φωλιασμένο» στη μέση, το <b>{D}</b>.',en:'<b>{C}</b>: left of the two black keys. <b>{E}</b>: right of the two. Between them, nestled in the middle, is <b>{D}</b>.'},
+   {el:'<b>{F}</b>: αριστερά από τα τρία μαύρα. <b>{B}</b>: δεξιά από τα τρία μαύρα. Μέσα στην ομάδα των τριών κάθονται το <b>{G}</b> και το <b>{A}</b>.',en:'<b>{F}</b>: left of the three black keys. <b>{B}</b>: right of the three. Inside the group of three sit <b>{G}</b> and <b>{A}</b>.'}]),
+  H.fig(H.kb({from:48,to:59,W:34,names:true,marks:{48:{label:''},52:{label:''},53:{fill:'#16161a',label:''},59:{fill:'#16161a',label:''}},aria:'landmarks C E F B'}),{el:'Κόκκινα: {C} και {E}, οι άκρες των δύο. Μαύρα: {F} και {B}, οι άκρες των τριών.',en:'Red: {C} and {E}, the edges of the two. Black: {F} and {B}, the edges of the three.'}),
+  H.p({el:'Πρόσεξε και κάτι ακόμη: ανάμεσα στο <b>{E} και το {F}</b>, και ανάμεσα στο <b>{B} και το {C}</b>, <b>δεν υπάρχει μαύρο πλήκτρο</b>. Είναι τα δύο ζευγάρια λευκών που «ακουμπούν» το ένα στο άλλο. Θα τα ξαναβρούμε όταν μιλήσουμε για τόνους και ημιτόνια.',
+       en:'Notice one more thing: between <b>{E} and {F}</b>, and between <b>{B} and {C}</b>, <b>there is no black key</b>. These are the two pairs of white keys that touch each other. We will meet them again when we talk about whole and half steps.'}),
+  H.ex('names',{id:'wk',mode:'key2name',range:['C4','B4'],rounds:10,title:{el:'Πώς λέγεται;',en:'What is it called?'},text:{el:'Ένα πλήκτρο του πιάνου θα φωτιστεί με ένα «?». Πάτα το όνομά του. Τα ονόματα στα πλήκτρα κρύβονται για λίγο: βρες το από τα σημάδια των μαύρων.',en:'One key on the piano lights up with a “?”. Tap its name. The names on the keys are hidden for a while: find it from the black-key landmarks.'}}),
+  H.ex('find',{id:'allf',title:{el:'Βρες κάθε {F}',en:'Find every {F}'},text:{el:'Πάτα όλα τα {F} του πιάνου, σε κάθε οκτάβα. Θυμήσου το σημάδι: αριστερά από τα τρία μαύρα.',en:'Press every {F} on the piano, in every octave. Remember the landmark: left of the three black keys.'},target:m=>m%12===5?'f'+Math.floor(m/12):null,done:{el:'Όλα τα {F}! Το σημάδι δουλεύει παντού.',en:'Every {F}! The landmark works everywhere.'}}),
+  H.sec({el:'Ο χάρτης των οκτάβων',en:'The octave map'}),
+  H.p({el:'Ένα πιάνο έχει 88 πλήκτρα και τα ίδια επτά ονόματα επαναλαμβάνονται ξανά και ξανά, επτά με οκτώ φορές το καθένα. Πώς ξεχωρίζουμε λοιπόν το ένα {C} από το άλλο; Τους δίνουμε έναν <b>αριθμό οκτάβας</b>, όπως οι όροφοι μιας πολυκατοικίας.',
+       en:'A piano has 88 keys, and the same seven names repeat again and again, seven or eight times each. So how do we tell one {C} from another? We give each one an <b>octave number</b>, like the floors of a building.'}),
+  H.ul([{el:'Το <b>μεσαίο {C}</b> είναι το <b>{C}4</b>. Όλες οι νότες από το {C}4 ως το {B} ακριβώς από πάνω του έχουν τον αριθμό 4: {D}4, {E}4… {B}4.',en:'<b>Middle {C}</b> is <b>{C}4</b>. Every note from {C}4 up to the {B} just above it carries the number 4: {D}4, {E}4… {B}4.'},
+   {el:'Ο αριθμός αλλάζει <b>πάντα στο {C}</b>. Το επόμενο {C} προς τα δεξιά είναι το {C}5· το πλήκτρο ακριβώς αριστερά από το {C}4 είναι το <b>{B}3</b>, όχι το {B}4.',en:'The number always changes <b>at {C}</b>. The next {C} to the right is {C}5; the key just left of {C}4 is <b>{B}3</b>, not {B}4.'},
+   {el:'Το πιάνο ξεκινά από το {A}0, το πιο βαθύ πλήκτρο, και τελειώνει στο {C}8, το πιο ψηλό.',en:'The piano starts at {A}0, its deepest key, and ends at {C}8, its highest.'}]),
+  H.fig(H.kb({from:36,to:84,W:15,names:[60],marks:{36:{label:'2'},48:{label:'3'},60:{label:'4'},72:{label:'5'},84:{label:'6'}},arrow:[H.t({el:'χαμηλά',en:'low'}),H.t({el:'ψηλά',en:'high'})],aria:'octave numbers'}),{el:'Κάθε {C} με τον αριθμό της οκτάβας του. Το {C}4 είναι το μεσαίο {C}.',en:'Every {C} with its octave number. {C}4 is middle {C}.'}),
+  H.p({el:'Αυτός ο τρόπος γραφής λέγεται <b>διεθνής αρίθμηση</b>. Θα τον βρίσκεις σε βιβλία, σε κουρδιστήρια και σε εφαρμογές. Στις ασκήσεις μας, όταν δεις «{G}4», σημαίνει το {G} πάνω από το μεσαίο {C}.',
+       en:'This way of writing is called <b>scientific pitch notation</b>. You will find it in books, tuners and apps. In our exercises, when you see “{G}4”, it means the {G} above middle {C}.'}),
+  H.ex('names',{id:'oct',mode:'name2key',octave:true,range:['C3','B5'],rounds:8,title:{el:'Βρες τη νότα και την οκτάβα της',en:'Find the note and its octave'},text:{el:'Θα δεις ένα όνομα με αριθμό, π.χ. «{E} 5». Βρες πρώτα το μεσαίο {C} (το {C}4, με την κόκκινη τελεία) και μέτρα οκτάβες από εκεί.',en:'You will see a name with a number, for example “{E} 5”. First find middle {C} ({C}4, with the red dot), then count octaves from there.'}}),
+  H.sec({el:'Γειτονιές του ήχου',en:'Neighbourhoods of sound'}),
+  H.p({el:'Κάθε περιοχή του πιάνου έχει τον δικό της χαρακτήρα. Η μουσική τις λέει <b>περιοχές</b>:',en:'Each part of the piano has its own character. Musicians call them <b>registers</b>:'}),
+  H.ul([{el:'<b>Χαμηλά</b> (οκτάβες 1–2): βαθύς, σκοτεινός ήχος, σαν βιολοντσέλο ή κοντραμπάσο. Εδώ ζουν τα μπάσα.',en:'<b>Low</b> (octaves 1–2): deep, dark sound, like a cello or a double bass. The bass lives here.'},
+   {el:'<b>Μεσαία</b> (οκτάβες 3–5): η περιοχή της ανθρώπινης φωνής. Εδώ παίζονται οι περισσότερες μελωδίες.',en:'<b>Middle</b> (octaves 3–5): the range of the human voice. Most melodies are played here.'},
+   {el:'<b>Ψηλά</b> (οκτάβες 6–7): φωτεινός, λαμπερός ήχος, σαν φλάουτο ή καμπανάκια.',en:'<b>High</b> (octaves 6–7): bright, glittering sound, like a flute or little bells.'}]),
+  H.p({el:'Η ίδια μελωδία αλλάζει διάθεση όταν την μετακινείς σε άλλη οκτάβα: τα ονόματα μένουν ίδια, αλλάζει μόνο ο «όροφος». Άκου το παρακάτω τραγούδι και μετά δοκίμασέ το στο πιάνο σου σε τρεις οκτάβες.',
+       en:'The same melody changes mood when you move it to another octave: the names stay the same, only the “floor” changes. Listen to the song below, then try it on your piano in three octaves.'}),
+  H.ex('piece',{id:'lune',title:{el:'Au clair de la lune (Στο φως του φεγγαριού)',en:'Au clair de la lune'},sub:{el:'γαλλικό παραδοσιακό, 18ος αι. · διασκευή για αρχάριους',en:'French traditional, 18th c. · arranged for beginners'},names:true,
+   abc:`X:1
+   M:4/4
+   L:1/4
+   Q:1/4=88
+   K:C
+   !1!C C C !2!D | !3!E2 !2!D2 | !1!C !3!E !2!D D | !1!C4 |]`,
+   text:{el:'Δεξί χέρι στη θέση του {C}. Άκου πρώτα, μετά πάτα «Παίξε εσύ». Μετά δοκίμασε την ίδια μελωδία ένα {C} πιο ψηλά ({C}5) και ένα πιο χαμηλά ({C}3): ίδια ονόματα, άλλος χαρακτήρας.',en:'Right hand in {C} position. Listen first, then press “You play”. Then try the same tune one {C} higher ({C}5) and one lower ({C}3): the same names, a different character.'}}),
+  H.note({el:'Το πρώτο τραγούδι που ηχογραφήθηκε',en:'The first song ever recorded'},{el:'Στις 9 Απριλίου 1860 ο Γάλλος εφευρέτης Édouard-Léon Scott de Martinville τραγούδησε την αρχή του <i>Au clair de la lune</i> σε μια συσκευή του, τον φωνοαυτογράφο. Η συσκευή μπορούσε μόνο να «ζωγραφίζει» τον ήχο σε χαρτί· το 2008 ερευνητές στην Αμερική μετέτρεψαν το σχέδιο ξανά σε ήχο. Είναι η πιο παλιά αναγνωρίσιμη ηχογράφηση ανθρώπινης φωνής και μουσικής.',
+       en:'On 9 April 1860 the French inventor Édouard-Léon Scott de Martinville sang the beginning of <i>Au clair de la lune</i> into his phonautograph. The machine could only draw sound on paper; in 2008 researchers in the United States turned the drawing back into sound. It is the oldest recognisable recording of a human voice and of music.'})],
+ culture:{el:'Πόσο ψηλά είναι ένα {A}; Το {A}4, το {A} πάνω από το μεσαίο {C}, είναι η νότα με την οποία κουρδίζονται σήμερα οι ορχήστρες: 440 παλμοί το δευτερόλεπτο. Δεν ήταν πάντα έτσι. Τη δεκαετία του 1860 η Γαλλία όρισε τα 435 Hz, και πολλές χώρες την ακολούθησαν. Τον Μάιο του 1939 αντιπρόσωποι από ευρωπαϊκές χώρες συναντήθηκαν στο Λονδίνο, στα γραφεία του BBC, και συμφώνησαν στα 440 Hz· ο Διεθνής Οργανισμός Τυποποίησης (ISO) το υιοθέτησε το 1955 και το επισημοποίησε ως πρότυπο ISO 16 το 1975. Κάθε φορά που ένας κουρδιστής κουρδίζει ένα πιάνο, ξεκινά από αυτή τη συμφωνία.',
+          en:'How high is an {A}? {A}4, the {A} above middle {C}, is the note orchestras tune to today: 440 vibrations per second. It was not always so. In the 1860s France set 435 Hz, and many countries followed. In May 1939 delegates from European countries met in London, at the BBC, and agreed on 440 Hz; the International Organization for Standardization (ISO) adopted it in 1955 and made it the standard ISO 16 in 1975. Every time a tuner tunes a piano, the work starts from that agreement.'},
+ terms:{spn:{match:{el:['διεθνής αρίθμηση','διεθνή αρίθμηση'],en:['scientific pitch notation']},def:{el:'Γράφουμε τη νότα με τον αριθμό της οκτάβας της: το μεσαίο {C} είναι το {C}4. Ο αριθμός αλλάζει σε κάθε {C}.',en:'A note written with its octave number: middle {C} is {C}4. The number changes at every {C}.'}},
+   register:{match:{el:['περιοχές','περιοχή'],en:['registers','register']},def:{el:'Ένα κομμάτι της έκτασης του οργάνου με τον δικό του χαρακτήρα: χαμηλή, μεσαία, ψηλή περιοχή.',en:'A part of an instrument’s range with its own character: low, middle, high register.'}}},
+ takeaways:{el:['Επτά ονόματα σε κύκλο: {C} {D} {E} {F} {G} {A} {B}, και πάλι {C}.','Σημάδια: {C} και {E} στις άκρες των δύο μαύρων, {F} και {B} στις άκρες των τριών.','Ανάμεσα σε {E}–{F} και {B}–{C} δεν υπάρχει μαύρο πλήκτρο.','Το μεσαίο {C} είναι το {C}4· ο αριθμός της οκτάβας αλλάζει σε κάθε {C}.','Το πιάνο πάει από το {A}0 ως το {C}8.'],
+            en:['Seven names in a circle: {C} {D} {E} {F} {G} {A} {B}, then {C} again.','Landmarks: {C} and {E} at the edges of the two black keys, {F} and {B} at the edges of the three.','There is no black key between {E}–{F} and {B}–{C}.','Middle {C} is {C}4; the octave number changes at every {C}.','The piano runs from {A}0 to {C}8.']},
+ secrets:{el:['<b>Μη μετράς από το {C}.</b> Οι πιανίστες δεν «περπατούν» {C}-{D}-{E}-{F} για να βρουν το {F}· το βλέπουν αμέσως από τα τρία μαύρα. Μάθε να «φωτογραφίζεις» το σημάδι.','<b>Πες τα ανάποδα.</b> Οι περισσότεροι μαθητές ξέρουν {C}-{D}-{E} αλλά κολλάνε στο {G}-{F}-{E}-{D}. Λέγε την αλφάβητο και προς τα κάτω, όπου κι αν βρίσκεσαι.','<b>Κλειστά μάτια.</b> Τα μαύρα πλήκτρα είναι πιο ψηλά: με το δάχτυλο νιώθεις τις ομάδες χωρίς να κοιτάς. Έτσι παίζουν οι πιανίστες όταν διαβάζουν παρτιτούρα.'],
+          en:['<b>Do not count from {C}.</b> Pianists do not walk {C}-{D}-{E}-{F} to find {F}; they see it at once from the three black keys. Learn to “photograph” the landmark.','<b>Say them backwards.</b> Most students know {C}-{D}-{E} but stall on {G}-{F}-{E}-{D}. Say the alphabet downwards too, wherever you are.','<b>Eyes closed.</b> The black keys stand higher: your finger can feel the groups without looking. That is how pianists play while reading music.']},
+ practice:{el:['Πες την αλφάβητο της μουσικής από το {C} ως το {C} και πίσω, τρεις φορές, χωρίς να κοιτάς το πιάνο.','Με το δεύτερο δάχτυλο, παίξε όλα τα {E} του πιάνου από κάτω προς τα πάνω, μετά όλα τα {B}, μετά όλα τα {G}.','Βρες το {C}4. Μετά παίξε {C}3, {C}5 και {C}2, λέγοντας τους αριθμούς φωναχτά.','Παίξε το <i>Au clair de la lune</i> σε τρεις οκτάβες: {C}3, {C}4 και {C}5. Ποια σου αρέσει περισσότερο, και γιατί;'],
+           en:['Say the musical alphabet from {C} to {C} and back, three times, without looking at the piano.','With your second finger, play every {E} on the piano from bottom to top, then every {B}, then every {G}.','Find {C}4. Then play {C}3, {C}5 and {C}2, saying the numbers aloud.','Play <i>Au clair de la lune</i> in three octaves: on {C}3, {C}4 and {C}5. Which do you like best, and why?']},
+ quiz:{el:[['Ποιο λευκό πλήκτρο είναι ακριβώς δεξιά από την ομάδα των τριών μαύρων;',['Το {F}','Το {B}','Το {E}'],1,'Το {F} είναι αριστερά από τα τρία μαύρα και το {B} δεξιά τους. Το {E} είναι δεξιά από τα δύο.'],
+   ['Πώς λέγεται στη διεθνή αρίθμηση το μεσαίο {C};',['{C}3','{C}4','{C}5'],1,'Το μεσαίο {C} είναι το {C}4, και από εκεί αριθμούνται οι υπόλοιπες οκτάβες.'],
+   ['Ποια νότα είναι ακριβώς αριστερά από το {C}4;',['Το {B}3','Το {B}4','Το {A}4'],0,'Ο αριθμός της οκτάβας αλλάζει πάντα στο {C}. Το πλήκτρο πριν από το {C}4 ανήκει στην οκτάβα 3: είναι το {B}3.']],
+  en:[['Which white key is just to the right of the group of three black keys?',['{F}','{B}','{E}'],1,'{F} is left of the three black keys and {B} is right of them. {E} is right of the two.'],
+   ['What is middle {C} called in scientific pitch notation?',['{C}3','{C}4','{C}5'],1,'Middle {C} is {C}4, and the other octaves are numbered from there.'],
+   ['Which note is just to the left of {C}4?',['{B}3','{B}4','{A}4'],0,'The octave number always changes at {C}. The key before {C}4 belongs to octave 3: it is {B}3.']]},
+ teacher:[
+  {el:'Το μάθημα ενώνει τα παλιά μαθήματα 4 («Όλα τα λευκά πλήκτρα») και 5 («Οκτάβες»), μετά την αλλαγή του περιεχομένου (το 4 είναι πλέον «Πώς γεννήθηκε το πιάνο»).',en:'This lesson merges the former lessons 4 (“All the white keys”) and 5 (“Octaves”), after the outline change (lesson 4 is now “How the piano was born”).'},
+  {el:'Ασκήσεις: «Πώς λέγεται;» 10 γύροι στο {C}4–{B}4 με κρυμμένα ονόματα πλήκτρων· «Βρες κάθε {F}» στο πιάνο της οθόνης {C}3–{C}6 (3 {F})· «νότα και οκτάβα» 8 γύροι, {C}3–{B}5.',en:'Exercises: “What is it called?” 10 rounds on {C}4–{B}4 with key names hidden; “Find every {F}” on the on-screen {C}3–{C}6 (3 {F}s); “note and octave” 8 rounds, {C}3–{B}5.'},
+  {el:'Το <i>Au clair de la lune</i> είναι γαλλικό παραδοσιακό του 18ου αιώνα (άγνωστος δημιουργός): ελεύθερο. Η εκδοχή εδώ είναι απλή διασκευή για αρχάριους στη θέση του {C}.',en:'<i>Au clair de la lune</i> is an 18th-century French traditional song (composer unknown): public domain. The version here is a simple beginner arrangement in {C} position.'}]},
+
+/* ↓ next lesson goes here ↓ */
+});
