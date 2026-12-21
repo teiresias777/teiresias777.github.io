@@ -615,7 +615,7 @@ function renderHome(){const col=$('#main .col');if(!col)return;
     <p class="lvdesc">${esc(t(L.d))}</p>
     <div class="grid100">${L.ls.map((r,i)=>{const n=lo+i,tt=esc(ltitle(n));return isReady(n)?`<a href="${url(n)}" class="${progress.done[n]?'done':''}" data-lesson="${n}"><span class="n">${n}</span><span>${tt}</span></a>`:`<span class="it"><span class="n">${n}</span><span>${tt}</span><span class="sn">${t(S.soon)}</span></span>`}).join('')}</div>`}).join('');
   col.innerHTML=`${mnavHTML()}
-  <header class="opener"><p class="kicker">${t({el:'Ένα μάθημα του Lambros Kazan',en:'A course by Lambros Kazan'})}</p>
+  <header class="opener">
    <h1>${t(S.course)}</h1><p class="orn" aria-hidden="true">❧</p></header>
    <p class="lede">${t({el:'Από την πρώτη φορά που κάθεσαι στο πιάνο ως τα πρώτα σου κλασικά και ελληνικά κομμάτια. Εκατό μαθήματα σε οκτώ επίπεδα, για παιδιά από 10 ετών και για μεγάλους, με εξήγηση, πιάνο στην οθόνη που σε ακούει, άσκηση για το δικό σου πιάνο και ένα μικρό τεστ.',en:'From the first time you sit at the piano to your first classical and Greek pieces. One hundred lessons in eight levels, for ages 10 and up, each with a clear explanation, an on-screen piano that listens to you, a task for your own piano and a short quiz.'})}</p>
    <p class="free">${t({el:'Δωρεάν, ολόκληρο.',en:'Free, all of it.'})}</p>
