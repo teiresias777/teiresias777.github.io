@@ -1,5 +1,8 @@
 # Changelog
 
+## Piano 0→100
+- 2026-12-21 — New course: Piano 0→100 v1.03 (build 20261221.0449) in Music. Lessons 1–3 online; levels 1–8 outlined. Entirely free.
+
 ## Pro tools
 - 2026-12-21 — Foodfoto Product and Foodfoto Cam added to Pro tools with new icons (Foodfoto Cam moved from Photography).
 
