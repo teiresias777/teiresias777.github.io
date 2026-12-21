@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024">
+<defs><radialGradient id="mbg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#f0ddbe"/><stop offset="1" stop-color="#966e46"/></radialGradient>
+<clipPath id="mclip"><circle cx="512" cy="512" r="452"/></clipPath>
+<linearGradient id="srg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#e2b75c"/><stop offset="1" stop-color="#a8762a"/></linearGradient>
+<filter id="srs" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter></defs>
+<rect width="1024" height="1024" fill="url(#mbg)"/>
+<g clip-path="url(#mclip)"><g transform="translate(512 512) scale(.9) translate(-512 -512)">
 <defs>
  <radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#fbf1df"/><stop offset=".55" stop-color="#ecd5b0"/><stop offset="1" stop-color="#c89a68"/></radialGradient>
  <linearGradient id="sweep" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#8a5a2e" stop-opacity="0"/><stop offset="1" stop-color="#8a5a2e" stop-opacity=".35"/></linearGradient>
@@ -99,4 +105,8 @@
 </g>
 <circle cx="512" cy="560" r="232" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
 <rect width="1024" height="1024" fill="url(#vig)"/>
+</g></g>
+<circle cx="512" cy="512" r="466" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="30"/>
+<path d="M512 46 A466 466 0 1 1 487.6 46.6" fill="none" stroke="url(#srg)" stroke-width="22" stroke-linecap="round" filter="url(#srs)"/>
+<circle cx="512" cy="46" r="19" fill="#fff6d8" stroke="#a8762a" stroke-width="4" filter="url(#srs)"/>
 </svg>
