@@ -1,5 +1,8 @@
 # Changelog
 
+## I Ching
+- 2026-12-21 — New app: I Ching · Book of Changes v1.07 (build 20261221.0341) in Learning & culture. Category counts in the top menu fixed (Learning & culture 2, Music 4).
+
 ## New app icons
 - 2026-12-21 — New detailed icons for DoF Lab, Studio Light Lab, Photography 0→100, Pythagoras · Tuner, Guitar Tuner, Piano Tuner, Metronome and Pocket Coach (catalog, browser tab and home-screen icons).
 
