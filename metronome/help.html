@@ -65,27 +65,66 @@ footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
 <div class="top"><a class="back" href="./" data-l-en="← Open the app" data-l-el="← Άνοιγμα της εφαρμογής">← Open the app</a><div class="lang" role="group" aria-label="Language"><button data-l="en" lang="en">EN</button><button data-l="el" lang="el">ΕΛ</button></div></div>
 
 <div data-lang="en" lang="en">
-<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Help</div><h1>Rhythmos · Metronome</h1><p class="ver">Version 1.01 · build 20261221.0315 · by Lambros Kazan</p></div></div>
+<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Help</div><h1>Rhythmos · Metronome</h1><p class="ver">Version 1.06 · build 20261221.0355 · by Lambros Kazan</p></div></div>
 
 <section class="card"><h2>What it does</h2>
-<p>A metronome for any meter, built for Greek and Pontic rhythms. It plays its own synthesised sounds in the browser (Web Audio), shows every pulse of the bar as a circle on a round dial and highlights the pulse that is sounding, with a bar counter underneath.</p>
-<ul style="margin-top:12px">
-<li><b>Play / stop:</b> the big ▶ button. <b>−</b> and <b>+</b> change the tempo by 1; the slider covers 20–300.</li>
-<li><b>Tap:</b> tap the button in time, at least twice; the tempo is the average of your last taps. A pause of more than 2.5 seconds starts a new count.</li>
-<li><b>Tabs:</b> Rhythms, Editor, Program, Trainer and Settings.</li>
-<li><b>Language:</b> the round EN / ΕΛ button at the top switches between Greek and English. The app remembers your choice.</li>
-</ul></section>
-
-<section class="card"><h2>Rhythms</h2>
-<p>The list is grouped into <b>Greek</b>, <b>Pontic</b>, <b>General</b> (2/4, 3/4, 4/4, 5/8, 6/8, 12/8) and <b>My rhythms</b> (those you saved). Each entry shows the meter, the grouping and a short note. Tap one to load it with its own tempo, sound and subdivision.</p>
-<p>A small <span class="vf">?</span> means <b>to be checked</b>: the meter or grouping of that dance varies between sources and still needs confirmation. Use it as a starting point and adjust it in the Editor if your teacher or region plays it differently.</p>
+<p>A metronome for any meter, built for Greek and Pontic rhythms. It plays its own synthesised sounds in the browser (Web Audio), shows every pulse of the bar as a dot on a round beat circle, lights the pulse that is sounding and counts the bars underneath.</p>
+<p>Everything is on <b>one screen</b>. On a computer or tablet the controls sit in a column on the left and the beat circle with the ▶ button on the right; on a phone the circle comes first and the controls follow below it.</p>
 </section>
 
-<section class="card"><h2>Greek and Pontic presets</h2>
-<p>From the app’s own data. “Grouping” is how the pulses of the bar are split into felt beats; a dash means every pulse is its own beat.</p>
+<section class="card"><h2>The top bar</h2>
+<ul>
+<li><b>?</b> opens the help window: the meaning of the accent circles and the “to be checked” mark, short notes on grouping, tempo unit, Program, Trainer and the keyboard, and a big <b>▶ Take the 1-minute tour</b> button.</li>
+<li><b>✦</b> turns the <b>screen flash</b> on or off: a soft gold flash on every strong pulse, useful in loud rooms. It is gold-highlighted while on.</li>
+<li><b>EN / ΕΛ</b> switches between English and Greek. The app remembers your choice.</li>
+<li><b>▶ Tour</b>, the small link under the version number, restarts the guided tour.</li>
+</ul></section>
+
+<section class="card"><h2>Guided tour</h2>
+<p>On your first visit a 10-step tour starts by itself (about one minute). It highlights each part of the screen in turn: <b>1</b> pick a rhythm, <b>2</b> play / stop, <b>3</b> tempo, <b>4</b> tempo unit, <b>5</b> the beat circle, <b>6</b> accents, <b>7</b> meter &amp; grouping, <b>8</b> sound &amp; subdivision, <b>9</b> mode, <b>10</b> help &amp; language.</p>
+<p>Some steps ask you to try something (pick a rhythm, press ▶, tap an accent circle) and move on by themselves when you do. Use <b>Next</b> / <b>Back</b> or the <kbd>←</kbd> <kbd>→</kbd> keys, and <b>Skip</b> or <kbd>Esc</kbd> to close it. You can start it again any time from the <b>▶ Tour</b> link or the button in the <b>?</b> window.</p>
+</section>
+
+<section class="card"><h2>Controls, top to bottom</h2>
+<ul>
+<li><b>Rhythm:</b> one drop-down list, grouped <b>General → Greek → Pontic → My rhythms</b>. Picking a rhythm loads it with its own tempo, sound and subdivision. A <span class="vf">?</span> in front of a name means <b>to be checked</b> (see below). When a rhythm of yours is selected, a <b>Delete</b> button appears next to the list: tap it, then <b>Sure?</b> within 3 seconds.</li>
+<li><b>Tempo:</b> <b>−</b> and <b>+</b> change it by 1, you can type the number, the slider covers 20–300, and <b>Tap</b> sets it from your taps (at least two, in time; the average of your last taps is used, and a pause of more than 2.5 seconds starts a new count).</li>
+<li><b>Sound</b> and <b>Subdivision:</b> see “Sounds and subdivision” below.</li>
+<li><b>Tempo unit:</b> Pulse or Felt beat (see “Odd meters explained”).</li>
+<li><b>Volume.</b></li>
+<li><b>Accent circles:</b> one circle per pulse. Tap a circle to cycle <span class="dots"><i class="l3"></i></span> strong (dum) → <span class="dots"><i class="l2"></i></span> medium (tek) → <span class="dots"><i class="l1"></i></span> soft (ka) → <span class="dots"><i class="l0"></i></span> silent. Gaps between circles show the groups.</li>
+<li><b>Pulses / note value / grouping:</b> <b>−</b> <b>+</b> set the pulses per bar (1–32), the drop-down sets the note value (/2, /4, /8, /16) and the box takes the grouping, e.g. <b>3+2+2</b> (press Enter). The numbers must add up to the pulses per bar, otherwise the app tells you the sum is wrong. Changing the number of pulses suggests a grouping and resets the accents.</li>
+<li><b>Name · Apply · Save:</b> type a name, <b>Apply</b> plays your changes right away without saving (the list then shows “✎ Edited (unsaved)”), and <b>Save</b> adds the rhythm to <b>My rhythms</b>.</li>
+<li><b>Mode:</b> a drop-down with <b>Free</b>, <b>Program</b> and <b>Trainer</b>. Program and Trainer open a small box right underneath (see below). Changing mode stops playback.</li>
+</ul></section>
+
+<section class="card"><h2>The beat circle and Play</h2>
+<p>Each dot on the circle is one pulse; a big dot marks the start of a group and the lit dot is where you are now. In the middle you see the tempo, its unit, the rhythm name, the meter and the bar counter. Under the circle the app shows the other value (felt beats or pulse rate, and bars per minute). The big gold <b>▶</b> button starts and stops, in whichever mode is selected.</p>
+</section>
+
+<section class="card"><h2>Presets</h2>
+<p>From the app’s own data. “Grouping” is how the pulses of the bar are split into felt beats; a dash means every pulse is its own beat. A small <span class="vf">?</span> means <b>to be checked</b>: the meter or grouping of that dance varies between sources and still needs confirmation. Use it as a starting point and adjust it with the accent circles and grouping if your teacher or region plays it differently.</p>
 <div class="tbl"><table>
 <thead><tr><th>Rhythm</th><th>Meter</th><th>Grouping</th></tr></thead>
 <tbody>
+<tr class="cat"><td colspan="3">General</td></tr>
+<tr><td>2/4</td><td>2/4</td><td>–</td></tr>
+<tr><td>3/4</td><td>3/4</td><td>–</td></tr>
+<tr><td>4/4</td><td>4/4</td><td>–</td></tr>
+<tr><td>6/8</td><td>6/8</td><td>3+3</td></tr>
+<tr><td>9/8 (3+3+3)</td><td>9/8</td><td>3+3+3</td></tr>
+<tr><td>12/8</td><td>12/8</td><td>3+3+3+3</td></tr>
+<tr><td>5/4 (3+2)</td><td>5/4</td><td>3+2</td></tr>
+<tr><td>5/8 (3+2)</td><td>5/8</td><td>3+2</td></tr>
+<tr><td>5/8 (2+3)</td><td>5/8</td><td>2+3</td></tr>
+<tr><td>7/8 (3+2+2)</td><td>7/8</td><td>3+2+2</td></tr>
+<tr><td>7/8 (2+2+3)</td><td>7/8</td><td>2+2+3</td></tr>
+<tr><td>7/4 (4+3)</td><td>7/4</td><td>4+3</td></tr>
+<tr><td>9/8 (2+2+2+3)</td><td>9/8</td><td>2+2+2+3</td></tr>
+<tr><td>10/8 (3+3+2+2)</td><td>10/8</td><td>3+3+2+2</td></tr>
+<tr><td>11/8 (2+2+3+2+2)</td><td>11/8</td><td>2+2+3+2+2</td></tr>
+<tr><td>13/8 (3+3+2+3+2)</td><td>13/8</td><td>3+3+2+3+2</td></tr>
+<tr><td>15/8 (2+2+2+3+3+3)</td><td>15/8</td><td>2+2+2+3+3+3</td></tr>
 <tr class="cat"><td colspan="3">Greek</td></tr>
 <tr><td>Kalamatianos</td><td>7/8</td><td>3+2+2</td></tr>
 <tr><td>Island syrtos (8/8)</td><td>8/8</td><td>3+3+2</td></tr>
@@ -117,23 +156,13 @@ footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
 <div class="ex"><span class="dots"><i class="l3"></i><i class="l0"></i><i class="l1"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i></span><span>Kalamatianos as the app plays it: 1 2 3 | 4 5 | 6 7: strong on 1, medium on 4 and 6, a soft “ka” on 3, the rest silent.</span></div>
 <p>The same idea gives 9/8 as 2+2+2+3 (karsilamas), 9/4 as 2+2+2+3 (zeibekiko, often felt as 4+5) and 7/16 as 3+2+2 (serra, the same shape as the kalamatianos but twice as fast).</p>
 <h3>Pulses or felt beats</h3>
-<p>In <b>Settings › Tempo unit</b> you choose what the big number counts:</p>
+<p>The <b>Tempo unit</b> list chooses what the big number counts:</p>
 <ul style="margin-top:8px">
 <li><b>Pulse (denominator note):</b> every eighth in 7/8, every sixteenth in 7/16. This is exact, but for fast rhythms the numbers get very high (a serra is hundreds of pulses per minute).</li>
 <li><b>Felt beat (group):</b> counts the groups, the steps the dancer feels. Because the groups are not equal (3 vs 2), it is an average: in 7/8 there are 3 groups for 7 pulses, so felt beats = pulses × 3 ÷ 7.</li>
 </ul>
-<p style="margin-top:10px">Switching the unit never changes the sound: every pulse keeps the same length, only the number shown changes. Under the dial the app also shows the other value (felt beats or pulse rate, and bars per minute). If a rhythm you pick would need more than 300 pulses per minute, the app switches to felt beats by itself.</p>
+<p style="margin-top:10px">Switching the unit never changes the sound: every pulse keeps the same length, only the number shown changes. If a rhythm you pick would need more than 300 pulses per minute, the app switches to felt beats by itself.</p>
 </section>
-
-<section class="card"><h2>Editor</h2>
-<ul>
-<li><b>Name</b> of the rhythm.</li>
-<li><b>Pulses per bar</b> (1–32) and <b>pulse value</b> (the denominator: 2, 4, 8 or 16). Changing the number of pulses suggests a grouping and resets the accents.</li>
-<li><b>Grouping:</b> type it like <b>3+2+2</b> and press Enter. The numbers must add up to the pulses per bar, otherwise the app tells you the sum is wrong. The first pulse of each group gets a medium accent, the first of the bar a strong one.</li>
-<li><b>Accent circles:</b> tap each circle to cycle <span class="dots"><i class="l3"></i></span> strong (dum) → <span class="dots"><i class="l2"></i></span> medium (tek) → <span class="dots"><i class="l1"></i></span> soft (ka) → <span class="dots"><i class="l0"></i></span> silent. Gaps between circles show the groups.</li>
-<li><b>Subdivision</b> and <b>Sound</b> for this rhythm.</li>
-<li><b>Apply</b> plays your changes right away without saving. <b>Save rhythm</b> adds it to <b>My rhythms</b>. To delete a saved rhythm, tap Delete, then Sure? within 3 seconds.</li>
-</ul></section>
 
 <section class="card"><h2>Sounds and subdivision</h2>
 <ul>
@@ -142,49 +171,86 @@ footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
 <li><b>Daouli:</b> deep boom of the mallet on strong, the thin stick (vitsa) on medium and soft.</li>
 <li><b>Subdivision:</b> None, 2, 3 (triplets) or 4 quiet high ticks inside each pulse.</li>
 </ul>
-<p style="margin-top:10px">Each preset comes with a suggested sound (toubeleki for most Greek rhythms, daouli for tsamiko and the Pontic ones). You can change it in Settings at any time.</p></section>
+<p style="margin-top:10px">Each preset comes with a suggested sound (toubeleki for most Greek rhythms, daouli for tsamiko and the Pontic ones, woodblock for pentozali and sousta, click for the General ones). You can change it from the Sound list at any time.</p></section>
 
-<section class="card"><h2>Program</h2>
-<p>Chain parts of a song or a dance set. Each <b>segment</b> has a rhythm, a number of <b>bars</b> and a tempo. Add segments, reorder them with ↑, remove them with ×, tick <b>Loop</b> to repeat, and press <b>Play program</b>. While it plays, the current segment is highlighted and the counter shows “Bar · Segment”. At the end you see “Program finished”. Give the program a name and press <b>Save</b> to keep it under <b>Saved programs</b>, where you can load or delete it.</p></section>
+<section class="card"><h2>Mode: Program</h2>
+<p>Choose <b>Program</b> in the Mode list to chain parts of a song or a dance set. In the box that opens, each <b>segment</b> has a rhythm, a number of <b>bars</b> and a tempo: pick them and press <b>+</b>. Reorder segments with ↑, remove them with ×, tick <b>Loop</b> to repeat, and press <b>Play program</b> (or ▶ / <kbd>Space</kbd>). While it plays, the current segment is highlighted and the counter shows “Bar · Segment”; at the end you see “Program finished”. Give the program a name and press <b>Save</b> to keep it in the list underneath, where you can load it or delete it (Delete, then Sure?).</p></section>
 
-<section class="card"><h2>Trainer</h2>
-<p>Builds speed step by step with the rhythm you have selected. Set <b>Start</b>, <b>Target</b>, <b>Step (+N)</b> and <b>Every M bars</b>, then <b>Start trainer</b>: the tempo rises by N every M bars and stays at the target. If the target is lower than the start, it slows down instead. The numbers use the tempo unit set in Settings. Changing the tempo by hand ends the trainer and keeps playing normally.</p></section>
+<section class="card"><h2>Mode: Trainer</h2>
+<p>Choose <b>Trainer</b> in the Mode list to build speed step by step with the rhythm you have selected. Set <b>Start</b>, <b>Target</b>, <b>Step (+N)</b> and <b>Every M bars</b>, then <b>Start trainer</b> (or ▶ / <kbd>Space</kbd>): the tempo rises by N every M bars and stays at the target. If the target is lower than the start, it slows down instead. The numbers use the selected tempo unit. Changing the tempo by hand ends the trainer and keeps playing normally.</p></section>
 
-<section class="card"><h2>Settings and keyboard</h2>
+<section class="card"><h2>Keyboard and saving</h2>
 <ul>
-<li><b>Sound, Volume, Subdivision</b> and <b>Tempo unit</b> (see above).</li>
-<li><b>Screen flash on strong beat:</b> a soft gold flash on every strong pulse, useful in loud rooms.</li>
-<li><b>Keyboard:</b> <kbd>Space</kbd> play/stop, <kbd>←</kbd> <kbd>↓</kbd> slower, <kbd>→</kbd> <kbd>↑</kbd> faster (by 1).</li>
-<li><b>Saving:</b> your rhythms, programs and settings are stored only in this browser on this device. Nothing is sent anywhere. Private browsing may block saving; the app tells you if it could not save.</li>
+<li><b>Keyboard:</b> <kbd>Space</kbd> play/stop (in the selected mode), <kbd>←</kbd> <kbd>↓</kbd> slower, <kbd>→</kbd> <kbd>↑</kbd> faster (by 1). During the tour: <kbd>←</kbd> <kbd>→</kbd> back / next, <kbd>Esc</kbd> close. Keys are ignored while you are typing in a box or a list has focus.</li>
+<li><b>Saving:</b> your rhythms, programs, settings, language and whether you have seen the tour are stored only in this browser on this device. Nothing is sent anywhere. Private browsing may block saving; the app tells you if it could not save.</li>
 </ul></section>
 
 <section class="card note"><h2>Sound on iPhone</h2><p>If you cannot hear anything, flip the silent (ring/silent) switch on the side of the iPhone: in silent mode Safari plays no sound from web pages. Press ▶ once after the page loads, because browsers only start audio after a tap.</p></section>
 
-<footer>Rhythmos · Metronome 1.01 · build 20261221.0315 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+<footer>Rhythmos · Metronome 1.06 · build 20261221.0355 · by Lambros Kazan<nav><a href="./">Open the app</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
 </div>
 
 <div data-lang="el" lang="el" hidden>
-<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Βοήθεια</div><h1>Ρυθμός · Μετρονόμος</h1><p class="ver">Έκδοση 1.01 · build 20261221.0315 · by Lambros Kazan</p></div></div>
+<div class="hero"><svg aria-hidden="true"><use href="#logo"/></svg><div><div class="eyebrow">Βοήθεια</div><h1>Ρυθμός · Μετρονόμος</h1><p class="ver">Έκδοση 1.06 · build 20261221.0355 · by Lambros Kazan</p></div></div>
 
 <section class="card"><h2>Τι κάνει</h2>
-<p>Μετρονόμος για κάθε μέτρο, φτιαγμένος για ελληνικούς και ποντιακούς ρυθμούς. Παίζει δικούς του συνθετικούς ήχους μέσα στο πρόγραμμα περιήγησης (Web Audio), δείχνει κάθε παλμό του μέτρου σαν κύκλο σε στρογγυλό καντράν και φωτίζει τον παλμό που ακούγεται, με μετρητή μέτρων από κάτω.</p>
-<ul style="margin-top:12px">
-<li><b>Έναρξη / στάση:</b> το μεγάλο κουμπί ▶. Τα <b>−</b> και <b>+</b> αλλάζουν την ταχύτητα κατά 1· το ρυθμιστικό πάει από 20 ως 300.</li>
-<li><b>Tap:</b> πάτα το κουμπί στον ρυθμό, τουλάχιστον δύο φορές· η ταχύτητα βγαίνει από τον μέσο όρο των τελευταίων χτυπημάτων. Παύση πάνω από 2,5 δευτερόλεπτα ξεκινά νέα μέτρηση.</li>
-<li><b>Καρτέλες:</b> Ρυθμοί, Επεξεργασία, Πρόγραμμα, Εξάσκηση και Ρυθμίσεις.</li>
-<li><b>Γλώσσα:</b> το στρογγυλό κουμπί EN / ΕΛ επάνω αλλάζει ανάμεσα σε ελληνικά και αγγλικά. Η εφαρμογή θυμάται την επιλογή σου.</li>
-</ul></section>
-
-<section class="card"><h2>Ρυθμοί</h2>
-<p>Η λίστα χωρίζεται σε <b>Ελληνικούς</b>, <b>Ποντιακούς</b>, <b>Γενικούς</b> (2/4, 3/4, 4/4, 5/8, 6/8, 12/8) και <b>Δικούς μου</b> (όσους έχεις αποθηκεύσει). Κάθε ρυθμός δείχνει μέτρο, ομαδοποίηση και μια σύντομη σημείωση. Πάτα έναν για να φορτώσει με τη δική του ταχύτητα, ήχο και υποδιαίρεση.</p>
-<p>Το μικρό <span class="vf">?</span> σημαίνει <b>προς έλεγχο</b>: το μέτρο ή η ομαδοποίηση του χορού διαφέρει ανάμεσα στις πηγές και θέλει επιβεβαίωση. Πάρ’ το σαν αφετηρία και διόρθωσέ το στην Επεξεργασία αν ο δάσκαλός σου ή ο τόπος σου τον παίζει αλλιώς.</p>
+<p>Μετρονόμος για κάθε μέτρο, φτιαγμένος για ελληνικούς και ποντιακούς ρυθμούς. Παίζει δικούς του συνθετικούς ήχους μέσα στο πρόγραμμα περιήγησης (Web Audio), δείχνει κάθε παλμό του μέτρου σαν τελεία σε έναν στρογγυλό κύκλο ρυθμού, φωτίζει τον παλμό που ακούγεται και μετρά τα μέτρα από κάτω.</p>
+<p>Όλα είναι σε <b>μία οθόνη</b>. Σε υπολογιστή ή tablet τα χειριστήρια είναι σε στήλη αριστερά και ο κύκλος με το κουμπί ▶ δεξιά· στο κινητό πρώτα ο κύκλος και από κάτω τα χειριστήρια.</p>
 </section>
 
-<section class="card"><h2>Ελληνικοί και ποντιακοί ρυθμοί</h2>
-<p>Από τα δεδομένα της εφαρμογής. «Ομαδοποίηση» είναι το πώς μοιράζονται οι παλμοί του μέτρου σε αισθητούς χτύπους· η παύλα σημαίνει ότι κάθε παλμός είναι ένας χτύπος.</p>
+<section class="card"><h2>Η επάνω μπάρα</h2>
+<ul>
+<li>Το <b>?</b> ανοίγει το παράθυρο οδηγιών: τι σημαίνουν οι κύκλοι τόνων και το σήμα «προς έλεγχο», σύντομες σημειώσεις για ομαδοποίηση, μονάδα ταχύτητας, Πρόγραμμα, Εξάσκηση και πληκτρολόγιο, και ένα μεγάλο κουμπί <b>▶ Ξενάγηση στην εφαρμογή (1 λεπτό)</b>.</li>
+<li>Το <b>✦</b> ανοίγει ή κλείνει την <b>αναλαμπή οθόνης</b>: απαλή χρυσή λάμψη σε κάθε δυνατό παλμό, χρήσιμη σε θορυβώδη χώρο. Όσο είναι ενεργό, φωτίζεται χρυσό.</li>
+<li>Το <b>EN / ΕΛ</b> αλλάζει ανάμεσα σε αγγλικά και ελληνικά. Η εφαρμογή θυμάται την επιλογή σου.</li>
+<li>Το <b>▶ Οδηγός</b>, ο μικρός σύνδεσμος κάτω από τον αριθμό έκδοσης, ξεκινά ξανά την ξενάγηση.</li>
+</ul></section>
+
+<section class="card"><h2>Ξενάγηση</h2>
+<p>Την πρώτη φορά που ανοίγεις την εφαρμογή ξεκινά μόνη της μια ξενάγηση 10 βημάτων (περίπου ένα λεπτό). Φωτίζει με τη σειρά κάθε κομμάτι της οθόνης: <b>1</b> διάλεξε ρυθμό, <b>2</b> έναρξη / στάση, <b>3</b> ταχύτητα, <b>4</b> μονάδα ταχύτητας, <b>5</b> ο κύκλος του ρυθμού, <b>6</b> τόνοι, <b>7</b> μέτρο &amp; ομαδοποίηση, <b>8</b> ήχος &amp; υποδιαίρεση, <b>9</b> λειτουργία, <b>10</b> βοήθεια &amp; γλώσσα.</p>
+<p>Σε κάποια βήματα σου ζητά να δοκιμάσεις κάτι (να διαλέξεις ρυθμό, να πατήσεις ▶, να πατήσεις έναν κύκλο τόνου) και προχωρά μόνη της όταν το κάνεις. Χρησιμοποίησε <b>Επόμενο</b> / <b>Πίσω</b> ή τα πλήκτρα <kbd>←</kbd> <kbd>→</kbd>, και <b>Τέλος</b> ή <kbd>Esc</kbd> για να κλείσει. Την ξαναξεκινάς όποτε θέλεις από τον σύνδεσμο <b>▶ Οδηγός</b> ή από το κουμπί στο παράθυρο <b>?</b>.</p>
+</section>
+
+<section class="card"><h2>Τα χειριστήρια, από πάνω προς τα κάτω</h2>
+<ul>
+<li><b>Ρυθμός:</b> μία αναδιπλούμενη λίστα, χωρισμένη σε <b>Γενικούς → Ελληνικούς → Ποντιακούς → Δικούς μου</b>. Όταν διαλέγεις ρυθμό, φορτώνει με τη δική του ταχύτητα, ήχο και υποδιαίρεση. Το <span class="vf">?</span> μπροστά από ένα όνομα σημαίνει <b>προς έλεγχο</b> (δες παρακάτω). Όταν είναι επιλεγμένος δικός σου ρυθμός, δίπλα στη λίστα εμφανίζεται κουμπί <b>Διαγραφή</b>: πάτα το και μετά <b>Σίγουρα;</b> μέσα σε 3 δευτερόλεπτα.</li>
+<li><b>Ταχύτητα:</b> τα <b>−</b> και <b>+</b> αλλάζουν κατά 1, μπορείς να γράψεις τον αριθμό, το ρυθμιστικό πάει από 20 ως 300, και το <b>Tap</b> την παίρνει από τα χτυπήματά σου (τουλάχιστον δύο, στον ρυθμό· μετρά ο μέσος όρος των τελευταίων, και παύση πάνω από 2,5 δευτερόλεπτα ξεκινά νέα μέτρηση).</li>
+<li><b>Ήχος</b> και <b>Υποδιαίρεση:</b> δες «Ήχοι και υποδιαίρεση» παρακάτω.</li>
+<li><b>Μονάδα ταχύτητας:</b> Παλμός ή Αισθητός χτύπος (δες «Οι κουτσοί ρυθμοί με απλά λόγια»).</li>
+<li><b>Ένταση.</b></li>
+<li><b>Κύκλοι τόνων:</b> ένας κύκλος για κάθε παλμό. Πάτα έναν κύκλο για να αλλάξει <span class="dots"><i class="l3"></i></span> δυνατό (dum) → <span class="dots"><i class="l2"></i></span> μεσαίο (tek) → <span class="dots"><i class="l1"></i></span> απαλό (ka) → <span class="dots"><i class="l0"></i></span> σιωπή. Τα κενά ανάμεσα στους κύκλους δείχνουν τις ομάδες.</li>
+<li><b>Παλμοί / αξία / ομαδοποίηση:</b> τα <b>−</b> <b>+</b> ορίζουν τους παλμούς ανά μέτρο (1–32), η λίστα την αξία του παλμού (/2, /4, /8, /16) και το πεδίο την ομαδοποίηση, π.χ. <b>3+2+2</b> (πάτα Enter). Οι αριθμοί πρέπει να αθροίζουν στους παλμούς του μέτρου, αλλιώς η εφαρμογή σου λέει ότι το άθροισμα είναι λάθος. Αν αλλάξεις τον αριθμό των παλμών, προτείνεται ομαδοποίηση και οι τόνοι ξαναστήνονται.</li>
+<li><b>Όνομα · Εφαρμογή · Αποθήκευση:</b> γράψε όνομα· η <b>Εφαρμογή</b> παίζει αμέσως τις αλλαγές χωρίς αποθήκευση (η λίστα δείχνει τότε «✎ Επεξεργασμένος (χωρίς αποθήκευση)») και η <b>Αποθήκευση</b> βάζει τον ρυθμό στους <b>Δικούς μου</b>.</li>
+<li><b>Λειτουργία:</b> λίστα με <b>Ελεύθερο</b>, <b>Πρόγραμμα</b> και <b>Εξάσκηση</b>. Το Πρόγραμμα και η Εξάσκηση ανοίγουν ένα μικρό πλαίσιο ακριβώς από κάτω (δες παρακάτω). Η αλλαγή λειτουργίας σταματά την αναπαραγωγή.</li>
+</ul></section>
+
+<section class="card"><h2>Ο κύκλος του ρυθμού και το ▶</h2>
+<p>Κάθε τελεία του κύκλου είναι ένας παλμός· η μεγάλη τελεία δείχνει αρχή ομάδας και η φωτισμένη το σημείο όπου βρίσκεσαι τώρα. Στη μέση βλέπεις την ταχύτητα, τη μονάδα της, το όνομα του ρυθμού, το μέτρο και τον μετρητή μέτρων. Κάτω από τον κύκλο φαίνεται και η άλλη τιμή (αισθητοί χτύποι ή παλμοί, και μέτρα το λεπτό). Το μεγάλο χρυσό κουμπί <b>▶</b> ξεκινά και σταματά, σε όποια λειτουργία έχεις διαλέξει.</p>
+</section>
+
+<section class="card"><h2>Έτοιμοι ρυθμοί</h2>
+<p>Από τα δεδομένα της εφαρμογής. «Ομαδοποίηση» είναι το πώς μοιράζονται οι παλμοί του μέτρου σε αισθητούς χτύπους· η παύλα σημαίνει ότι κάθε παλμός είναι ένας χτύπος. Το μικρό <span class="vf">?</span> σημαίνει <b>προς έλεγχο</b>: το μέτρο ή η ομαδοποίηση του χορού διαφέρει ανάμεσα στις πηγές και θέλει επιβεβαίωση. Πάρ’ το σαν αφετηρία και διόρθωσέ το με τους κύκλους τόνων και την ομαδοποίηση αν ο δάσκαλός σου ή ο τόπος σου τον παίζει αλλιώς.</p>
 <div class="tbl"><table>
 <thead><tr><th>Ρυθμός</th><th>Μέτρο</th><th>Ομαδοποίηση</th></tr></thead>
 <tbody>
+<tr class="cat"><td colspan="3">Γενικοί</td></tr>
+<tr><td>2/4</td><td>2/4</td><td>–</td></tr>
+<tr><td>3/4</td><td>3/4</td><td>–</td></tr>
+<tr><td>4/4</td><td>4/4</td><td>–</td></tr>
+<tr><td>6/8</td><td>6/8</td><td>3+3</td></tr>
+<tr><td>9/8 (3+3+3)</td><td>9/8</td><td>3+3+3</td></tr>
+<tr><td>12/8</td><td>12/8</td><td>3+3+3+3</td></tr>
+<tr><td>5/4 (3+2)</td><td>5/4</td><td>3+2</td></tr>
+<tr><td>5/8 (3+2)</td><td>5/8</td><td>3+2</td></tr>
+<tr><td>5/8 (2+3)</td><td>5/8</td><td>2+3</td></tr>
+<tr><td>7/8 (3+2+2)</td><td>7/8</td><td>3+2+2</td></tr>
+<tr><td>7/8 (2+2+3)</td><td>7/8</td><td>2+2+3</td></tr>
+<tr><td>7/4 (4+3)</td><td>7/4</td><td>4+3</td></tr>
+<tr><td>9/8 (2+2+2+3)</td><td>9/8</td><td>2+2+2+3</td></tr>
+<tr><td>10/8 (3+3+2+2)</td><td>10/8</td><td>3+3+2+2</td></tr>
+<tr><td>11/8 (2+2+3+2+2)</td><td>11/8</td><td>2+2+3+2+2</td></tr>
+<tr><td>13/8 (3+3+2+3+2)</td><td>13/8</td><td>3+3+2+3+2</td></tr>
+<tr><td>15/8 (2+2+2+3+3+3)</td><td>15/8</td><td>2+2+2+3+3+3</td></tr>
 <tr class="cat"><td colspan="3">Ελληνικοί</td></tr>
 <tr><td>Καλαματιανός</td><td>7/8</td><td>3+2+2</td></tr>
 <tr><td>Συρτός νησιώτικος (8/8)</td><td>8/8</td><td>3+3+2</td></tr>
@@ -216,23 +282,13 @@ footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
 <div class="ex"><span class="dots"><i class="l3"></i><i class="l0"></i><i class="l1"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i><span class="gap"></span><i class="l2"></i><i class="l0"></i></span><span>Ο καλαματιανός όπως τον παίζει η εφαρμογή: 1 2 3 | 4 5 | 6 7: δυνατό στο 1, μεσαίο στο 4 και στο 6, απαλό «κα» στο 3, οι υπόλοιποι σιωπή.</span></div>
 <p>Με την ίδια λογική: 9/8 ως 2+2+2+3 (καρσιλαμάς), 9/4 ως 2+2+2+3 (ζεϊμπέκικο, που συχνά νιώθεται και ως 4+5) και 7/16 ως 3+2+2 (σέρρα: το ίδιο σχήμα με τον καλαματιανό, αλλά διπλάσια ταχύτητα).</p>
 <h3>Παλμοί ή αισθητοί χτύποι</h3>
-<p>Στις <b>Ρυθμίσεις › Μονάδα ταχύτητας</b> διαλέγεις τι μετράει ο μεγάλος αριθμός:</p>
+<p>Η λίστα <b>Μονάδα ταχύτητας</b> διαλέγει τι μετράει ο μεγάλος αριθμός:</p>
 <ul style="margin-top:8px">
 <li><b>Παλμός (αξία παρονομαστή):</b> κάθε όγδοο στο 7/8, κάθε δέκατο έκτο στο 7/16. Είναι ακριβές, αλλά στους γρήγορους ρυθμούς οι αριθμοί ανεβαίνουν πολύ (η σέρρα είναι εκατοντάδες παλμοί το λεπτό).</li>
 <li><b>Αισθητός χτύπος (ομάδα):</b> μετρά τις ομάδες, τα βήματα που νιώθει ο χορευτής. Επειδή οι ομάδες δεν είναι ίσες (3 και 2), είναι μέσος όρος: στο 7/8 έχουμε 3 ομάδες σε 7 παλμούς, άρα χτύποι = παλμοί × 3 ÷ 7.</li>
 </ul>
-<p style="margin-top:10px">Η αλλαγή μονάδας δεν αλλάζει ποτέ τον ήχο: κάθε παλμός κρατά το ίδιο μήκος, αλλάζει μόνο ο αριθμός που βλέπεις. Κάτω από το καντράν φαίνεται και η άλλη τιμή (αισθητοί χτύποι ή παλμοί, και μέτρα το λεπτό). Αν ένας ρυθμός θέλει πάνω από 300 παλμούς το λεπτό, η εφαρμογή περνά μόνη της σε αισθητούς χτύπους.</p>
+<p style="margin-top:10px">Η αλλαγή μονάδας δεν αλλάζει ποτέ τον ήχο: κάθε παλμός κρατά το ίδιο μήκος, αλλάζει μόνο ο αριθμός που βλέπεις. Αν ένας ρυθμός θέλει πάνω από 300 παλμούς το λεπτό, η εφαρμογή περνά μόνη της σε αισθητούς χτύπους.</p>
 </section>
-
-<section class="card"><h2>Επεξεργασία</h2>
-<ul>
-<li><b>Όνομα</b> του ρυθμού.</li>
-<li><b>Παλμοί ανά μέτρο</b> (1–32) και <b>αξία παλμού</b> (ο παρονομαστής: 2, 4, 8 ή 16). Αν αλλάξεις τον αριθμό των παλμών, προτείνεται ομαδοποίηση και οι τόνοι ξαναστήνονται.</li>
-<li><b>Ομαδοποίηση:</b> γράψε π.χ. <b>3+2+2</b> και πάτα Enter. Οι αριθμοί πρέπει να αθροίζουν στους παλμούς του μέτρου, αλλιώς η εφαρμογή σου λέει ότι το άθροισμα είναι λάθος. Ο πρώτος παλμός κάθε ομάδας παίρνει μεσαίο τόνο, ο πρώτος του μέτρου δυνατό.</li>
-<li><b>Κύκλοι τόνων:</b> πάτα κάθε κύκλο για να αλλάξει <span class="dots"><i class="l3"></i></span> δυνατό (dum) → <span class="dots"><i class="l2"></i></span> μεσαίο (tek) → <span class="dots"><i class="l1"></i></span> απαλό (ka) → <span class="dots"><i class="l0"></i></span> σιωπή. Τα κενά ανάμεσα στους κύκλους δείχνουν τις ομάδες.</li>
-<li><b>Υποδιαίρεση</b> και <b>Ήχος</b> για τον ρυθμό.</li>
-<li>Η <b>Εφαρμογή</b> παίζει αμέσως τις αλλαγές χωρίς αποθήκευση. Η <b>Αποθήκευση ρυθμού</b> τον βάζει στους <b>Δικούς μου</b>. Για διαγραφή πάτα Διαγραφή και μετά Σίγουρα; μέσα σε 3 δευτερόλεπτα.</li>
-</ul></section>
 
 <section class="card"><h2>Ήχοι και υποδιαίρεση</h2>
 <ul>
@@ -241,25 +297,23 @@ footer a:hover{color:var(--gold2);border-color:rgba(201,163,92,.4)}
 <li><b>Νταούλι:</b> το βαθύ μπουμ του κόπανου στο δυνατό, η λεπτή βίτσα στο μεσαίο και στο απαλό.</li>
 <li><b>Υποδιαίρεση:</b> Καμία, 2 (ογδόα), 3 (τρίηχα) ή 4 (δέκατα έκτα): σιγανά ψιλά κλικ μέσα σε κάθε παλμό.</li>
 </ul>
-<p style="margin-top:10px">Κάθε έτοιμος ρυθμός έχει προτεινόμενο ήχο (τουμπελέκι στους περισσότερους ελληνικούς, νταούλι στο τσάμικο και στους ποντιακούς). Τον αλλάζεις όποτε θέλεις στις Ρυθμίσεις.</p></section>
+<p style="margin-top:10px">Κάθε έτοιμος ρυθμός έχει προτεινόμενο ήχο (τουμπελέκι στους περισσότερους ελληνικούς, νταούλι στο τσάμικο και στους ποντιακούς, ξυλάκι στο πεντοζάλι και στη σούστα, κλικ στους γενικούς). Τον αλλάζεις όποτε θέλεις από τη λίστα Ήχος.</p></section>
 
-<section class="card"><h2>Πρόγραμμα</h2>
-<p>Ενώνεις κομμάτια ενός τραγουδιού ή μια σειρά χορών. Κάθε <b>τμήμα</b> έχει ρυθμό, αριθμό <b>μέτρων</b> και ταχύτητα. Πρόσθεσε τμήματα, άλλαξε σειρά με το ↑, σβήσε με το ×, τσέκαρε <b>Επανάληψη</b> για να ξαναρχίζει και πάτα <b>Παίξε το πρόγραμμα</b>. Όσο παίζει, το τρέχον τμήμα φωτίζεται και ο μετρητής δείχνει «Μέτρο · Τμήμα». Στο τέλος εμφανίζεται «Τέλος προγράμματος». Δώσε όνομα και πάτα <b>Αποθήκευση</b> για να το κρατήσεις στα <b>Αποθηκευμένα προγράμματα</b>, απ’ όπου το φορτώνεις ή το σβήνεις.</p></section>
+<section class="card"><h2>Λειτουργία: Πρόγραμμα</h2>
+<p>Διάλεξε <b>Πρόγραμμα</b> στη λίστα Λειτουργία για να ενώσεις κομμάτια ενός τραγουδιού ή μια σειρά χορών. Στο πλαίσιο που ανοίγει, κάθε <b>τμήμα</b> έχει ρυθμό, αριθμό <b>μέτρων</b> και ταχύτητα: διάλεξέ τα και πάτα <b>+</b>. Άλλαξε σειρά με το ↑, σβήσε με το ×, τσέκαρε <b>Επανάληψη</b> για να ξαναρχίζει και πάτα <b>Παίξε το πρόγραμμα</b> (ή ▶ / <kbd>Space</kbd>). Όσο παίζει, το τρέχον τμήμα φωτίζεται και ο μετρητής δείχνει «Μέτρο · Τμήμα»· στο τέλος εμφανίζεται «Τέλος προγράμματος». Δώσε όνομα και πάτα <b>Αποθήκευση</b> για να το κρατήσεις στη λίστα από κάτω, απ’ όπου το φορτώνεις ή το σβήνεις (Διαγραφή και μετά Σίγουρα;).</p></section>
 
-<section class="card"><h2>Εξάσκηση</h2>
-<p>Ανεβάζει την ταχύτητα σιγά σιγά με τον ρυθμό που έχεις επιλέξει. Όρισε <b>Αρχή</b>, <b>Στόχο</b>, <b>Βήμα (+N)</b> και <b>Κάθε Μ μέτρα</b> και πάτα <b>Έναρξη εξάσκησης</b>: η ταχύτητα ανεβαίνει κατά N κάθε Μ μέτρα και μένει στον στόχο. Αν ο στόχος είναι χαμηλότερος από την αρχή, κατεβαίνει. Οι αριθμοί ακολουθούν τη μονάδα ταχύτητας των Ρυθμίσεων. Αν αλλάξεις την ταχύτητα με το χέρι, η εξάσκηση σταματά και ο μετρονόμος συνεχίζει κανονικά.</p></section>
+<section class="card"><h2>Λειτουργία: Εξάσκηση</h2>
+<p>Διάλεξε <b>Εξάσκηση</b> στη λίστα Λειτουργία για να ανεβάζεις την ταχύτητα σιγά σιγά με τον ρυθμό που έχεις επιλέξει. Όρισε <b>Αρχή</b>, <b>Στόχο</b>, <b>Βήμα (+N)</b> και <b>Κάθε Μ μέτρα</b> και πάτα <b>Έναρξη εξάσκησης</b> (ή ▶ / <kbd>Space</kbd>): η ταχύτητα ανεβαίνει κατά N κάθε Μ μέτρα και μένει στον στόχο. Αν ο στόχος είναι χαμηλότερος από την αρχή, κατεβαίνει. Οι αριθμοί ακολουθούν τη μονάδα ταχύτητας που έχεις διαλέξει. Αν αλλάξεις την ταχύτητα με το χέρι, η εξάσκηση σταματά και ο μετρονόμος συνεχίζει κανονικά.</p></section>
 
-<section class="card"><h2>Ρυθμίσεις και πληκτρολόγιο</h2>
+<section class="card"><h2>Πληκτρολόγιο και αποθήκευση</h2>
 <ul>
-<li><b>Ήχος, Ένταση, Υποδιαίρεση</b> και <b>Μονάδα ταχύτητας</b> (δες παραπάνω).</li>
-<li><b>Αναλαμπή οθόνης στο δυνατό:</b> απαλή χρυσή λάμψη σε κάθε δυνατό παλμό, χρήσιμη σε θορυβώδη χώρο.</li>
-<li><b>Πληκτρολόγιο:</b> <kbd>Space</kbd> έναρξη/στάση, <kbd>←</kbd> <kbd>↓</kbd> πιο αργά, <kbd>→</kbd> <kbd>↑</kbd> πιο γρήγορα (κατά 1).</li>
-<li><b>Αποθήκευση:</b> οι ρυθμοί, τα προγράμματα και οι ρυθμίσεις σου μένουν μόνο σε αυτό το πρόγραμμα περιήγησης, σε αυτή τη συσκευή. Δεν στέλνεται τίποτα πουθενά. Η ιδιωτική περιήγηση μπορεί να εμποδίσει την αποθήκευση· η εφαρμογή σε ειδοποιεί.</li>
+<li><b>Πληκτρολόγιο:</b> <kbd>Space</kbd> έναρξη/στάση (στη λειτουργία που διάλεξες), <kbd>←</kbd> <kbd>↓</kbd> πιο αργά, <kbd>→</kbd> <kbd>↑</kbd> πιο γρήγορα (κατά 1). Στην ξενάγηση: <kbd>←</kbd> <kbd>→</kbd> πίσω / επόμενο, <kbd>Esc</kbd> κλείσιμο. Τα πλήκτρα δεν δουλεύουν όσο γράφεις σε πεδίο ή όσο είναι ενεργή μια λίστα.</li>
+<li><b>Αποθήκευση:</b> οι ρυθμοί, τα προγράμματα, οι ρυθμίσεις, η γλώσσα και το αν είδες την ξενάγηση μένουν μόνο σε αυτό το πρόγραμμα περιήγησης, σε αυτή τη συσκευή. Δεν στέλνεται τίποτα πουθενά. Η ιδιωτική περιήγηση μπορεί να εμποδίσει την αποθήκευση· η εφαρμογή σε ειδοποιεί.</li>
 </ul></section>
 
 <section class="card note"><h2>Ήχος στο iPhone</h2><p>Αν δεν ακούς τίποτα, γύρισε τον διακόπτη σίγασης στο πλάι του iPhone: στη σίγαση το Safari δεν παίζει ήχο από ιστοσελίδες. Πάτα μία φορά το ▶ αφού φορτώσει η σελίδα, γιατί οι browsers ξεκινούν ήχο μόνο μετά από άγγιγμα.</p></section>
 
-<footer>Ρυθμός · Μετρονόμος 1.01 · build 20261221.0315 · by Lambros Kazan<nav><a href="./">Άνοιγμα της εφαρμογής</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a></nav></footer>
+<footer>Ρυθμός · Μετρονόμος 1.06 · build 20261221.0355 · by Lambros Kazan<nav><a href="./">Άνοιγμα της εφαρμογής</a><a href="https://teiresias777.github.io/">Περισσότερες δωρεάν εφαρμογές →</a></nav></footer>
 </div>
 </div>
 <script>
