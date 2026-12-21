@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets config for the apps site (moved from GitHub Pages)
+  "name": "apps-gallery",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
