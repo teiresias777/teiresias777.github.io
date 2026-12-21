@@ -11,6 +11,8 @@
  <linearGradient id="label" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9d2d8"/><stop offset=".25" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f5f7"/><stop offset=".85" stop-color="#d4dbe0"/><stop offset="1" stop-color="#9aa6ae"/></linearGradient>
  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".6" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
  <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd3d6"/><stop offset="1" stop-color="#0a8b96"/></linearGradient>
+ <linearGradient id="rmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+ <mask id="rm" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="820" width="1024" height="170" fill="url(#rmg)"/></mask>
  <clipPath id="bc"><path d="M352 442 Q352 372 422 372 L602 372 Q672 372 672 442 L672 780 Q672 820 632 820 L392 820 Q352 820 352 780 Z"/></clipPath>
  <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
  <filter id="b10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
@@ -20,16 +22,15 @@
 <rect width="1024" height="1024" fill="url(#wall)"/>
 <!-- seamless sweep horizon -->
 <path d="M0 700 C 300 760, 724 760, 1024 700 L1024 1024 L0 1024Z" fill="#ffffff" opacity=".85"/>
-<circle cx="512" cy="470" r="420" fill="url(#halo)"/>
+<circle cx="512" cy="470" r="400" fill="url(#halo)" filter="url(#b30)"/>
 <!-- softbox glows -->
 <rect x="40" y="120" width="70" height="420" rx="35" fill="#fff" opacity=".9" filter="url(#b30)"/>
 <rect x="914" y="120" width="70" height="420" rx="35" fill="#fff" opacity=".9" filter="url(#b30)"/>
 <rect width="1024" height="1024" fill="url(#vig)"/>
 <!-- reflection -->
-<g transform="translate(0 1648) scale(1 -1)" opacity=".28">
+<g mask="url(#rm)"><g transform="translate(0 1648) scale(1 -1)" opacity=".35">
   <path d="M352 442 Q352 372 422 372 L602 372 Q672 372 672 442 L672 780 Q672 820 632 820 L392 820 Q352 820 352 780 Z" fill="url(#glass)"/>
-</g>
-<rect x="300" y="824" width="424" height="200" fill="url(#refl)" opacity=".75"/>
+</g></g>
 <!-- contact shadow -->
 <ellipse cx="512" cy="826" rx="200" ry="22" fill="#2b3a44" opacity=".45" filter="url(#b10)"/>
 <ellipse cx="512" cy="822" rx="150" ry="9" fill="#0d1a20" opacity=".55" filter="url(#b4)"/>
@@ -44,8 +45,10 @@
   <!-- label -->
   <rect x="352" y="520" width="320" height="190" fill="url(#label)"/>
   <rect x="352" y="520" width="320" height="10" fill="#0a6672" opacity=".25"/>
-  <circle cx="512" cy="615" r="52" fill="url(#teal)"/>
-  <circle cx="512" cy="615" r="24" fill="#ffffff"/>
+  <circle cx="512" cy="615" r="58" fill="url(#teal)"/>
+  <circle cx="512" cy="615" r="40" fill="none" stroke="#fff" stroke-width="12"/>
+  <circle cx="512" cy="615" r="14" fill="#fff"/>
+  <rect x="352" y="690" width="320" height="20" fill="#0a6672" opacity=".18"/>
   <!-- speculars -->
   <rect x="386" y="412" width="40" height="358" rx="20" fill="url(#spec)" opacity=".75"/>
   <rect x="610" y="422" width="18" height="338" rx="9" fill="#fff" opacity=".55"/>
@@ -59,8 +62,8 @@
 <rect x="418" y="316" width="188" height="28" rx="10" fill="url(#silver)"/>
 <rect x="448" y="190" width="22" height="130" rx="11" fill="#fff" opacity=".7"/>
 <!-- cut-out dashed selection -->
-<rect x="282" y="120" width="460" height="760" rx="70" fill="none" stroke="#11a3ad" stroke-width="24" stroke-dasharray="58 40" stroke-linecap="round" filter="url(#ds)"/>
+<rect x="290" y="130" width="444" height="740" rx="80" fill="none" stroke="#13a7b1" stroke-opacity=".8" stroke-width="22" stroke-dasharray="46 38" stroke-linecap="round" filter="url(#ds)"/>
 <g fill="#ffffff" stroke="#11a3ad" stroke-width="16" filter="url(#ds)">
- <circle cx="282" cy="500" r="28"/><circle cx="742" cy="500" r="28"/><circle cx="512" cy="120" r="28"/><circle cx="512" cy="880" r="28"/>
+ <circle cx="314" cy="154" r="26"/><circle cx="710" cy="154" r="26"/><circle cx="314" cy="846" r="26"/><circle cx="710" cy="846" r="26"/>
 </g>
 </svg>
