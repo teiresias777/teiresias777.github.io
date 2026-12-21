@@ -1,6 +1,9 @@
 # Changelog
 
 ## Pro tools
+- 2026-12-21 — Foodfoto Product and Foodfoto Cam added to Pro tools with new icons (Foodfoto Cam moved from Photography).
+
+## Pro tools
 - 2026-12-21 — Pro tools now show all three Title Photo versions: Lightroom Classic plugin (€19.99), Mac app (€24.99) and the Bundle (€24.99, plugin free).
 
 ## Metronome 1.06
