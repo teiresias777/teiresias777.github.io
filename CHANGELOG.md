@@ -1,5 +1,8 @@
 # Changelog
 
+## Piano 0→100 1.05
+- 2026-12-21 — All 100 lessons in 8 levels (English and Greek), with exercises, musical-culture sidebars and library.
+
 ## Piano 0→100 1.04
 - 2026-12-21 — English at /piano/, Greek at /piano/el/; lessons 1, 2, 3 and 5 online; new outline (history of the piano, Pythagoras, tuning, dances of the world, great piano schools).
 
