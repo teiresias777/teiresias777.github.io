@@ -1,5 +1,8 @@
 # Changelog
 
+## Piano 0→100 1.06
+- 2026-12-21 — Small "by Lambros Kazan" under the course title.
+
 ## Piano 0→100 1.05
 - 2026-12-21 — All 100 lessons in 8 levels (English and Greek), with exercises, musical-culture sidebars and library.
 

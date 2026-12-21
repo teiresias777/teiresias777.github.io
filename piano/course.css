@@ -1,4 +1,4 @@
-/* Piano 0→100 · course styles · © Lambros Kazan · v1.05
+/* Piano 0→100 · course styles · © Lambros Kazan · v1.06
    VOICE: a conservatory course reader: calm, exact, generous with examples.
    IDEA: the same printed course handbook as Photography 0→100: numbered chapters, margin notes, plates.
    COLOUR and TYPE: paper white, ink black, one oxblood accent (the piano's felt); Source Serif 4 + Source Sans 3.
@@ -409,3 +409,5 @@ aside.culture p{font-style:italic}
 .tunewrap input{flex:1;accent-color:var(--acc)}
 .beatsread{font-variant-numeric:tabular-nums}
 .plate .fig svg{max-width:100%;height:auto}
+
+.opener .byline{margin:-6px 0 4px;font-size:13px;letter-spacing:.08em;color:var(--mut);font-style:italic}

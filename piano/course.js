@@ -1,4 +1,4 @@
-/* Piano 0→100 · shared course engine · © Lambros Kazan · v1.05 build 20261221.0646 */
+/* Piano 0→100 · shared course engine · © Lambros Kazan · v1.06 build 20261221.0707 */
 "use strict";
 (function(){
 const LANG=window.LANG==='en'?'en':'el';
@@ -1272,7 +1272,7 @@ function renderHome(){const col=$('#main .col');if(!col)return;
     <div class="grid100">${L.ls.map((r,i)=>{const n=lo+i,tt=esc(ltitle(n));return isReady(n)?`<a href="${url(n)}" class="${progress.done[n]?'done':''}" data-lesson="${n}"><span class="n">${n}</span><span>${tt}</span></a>`:`<span class="it"><span class="n">${n}</span><span>${tt}</span><span class="sn">${t(S.soon)}</span></span>`}).join('')}</div>`}).join('');
   col.innerHTML=`${mnavHTML()}
   <header class="opener">
-   <h1>${t(S.course)}</h1><p class="orn" aria-hidden="true">❧</p></header>
+   <h1>${t(S.course)}</h1><p class="byline">by Lambros Kazan</p><p class="orn" aria-hidden="true">❧</p></header>
    <p class="lede">${t({el:'Από την πρώτη φορά που κάθεσαι στο πιάνο ως τα πρώτα σου κομμάτια. Εκατό μαθήματα σε οκτώ επίπεδα, για παιδιά από 10 ετών και για μεγάλους, με εξήγηση, πιάνο στην οθόνη που σε ακούει, άσκηση για το δικό σου πιάνο και ένα μικρό τεστ.',en:'From the first time you sit at the piano to your first pieces. One hundred lessons in eight levels, for ages 10 and up, each with a clear explanation, an on-screen piano that listens to you, a task for your own piano and a short quiz.'})}</p>
    <p class="free">${t({el:'Δωρεάν, ολόκληρο.',en:'Free, all of it.'})}</p>
    <div class="progline"><a class="btn" id="startbtn" href="${url(first)}">${done?t(S.cont)+first:t(S.start)}</a><span class="pt" id="prog">${done} ${t(S.ofTotal)}</span></div>
