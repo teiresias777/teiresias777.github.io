@@ -1,5 +1,8 @@
 # Changelog
 
+## Catalog categories
+- 2026-12-21 — Catalog regrouped: Photography, Music, Mind & culture (I Ching), Kids & families (My Pontus), Everyday & work.
+
 ## I Ching
 - 2026-12-21 — New app: I Ching · Book of Changes v1.07 (build 20261221.0341) in Learning & culture. Category counts in the top menu fixed (Learning & culture 2, Music 4).
 
