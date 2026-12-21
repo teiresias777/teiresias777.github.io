@@ -1,1 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="s" cx="30%" cy="28%" r="80%"><stop offset="0" stop-color="#fff6ea"/><stop offset=".45" stop-color="#c9b8a6"/><stop offset=".85" stop-color="#2b2724"/></radialGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f0e8" stop-opacity=".32"/><stop offset="1" stop-color="#f4f0e8" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="#141517"/><path d="M14 27 L27 13 L52 34 L35 52Z" fill="url(#b)"/><path d="M15.4 9 H22.6 L28 14.4 V21.6 L22.6 27 H15.4 L10 21.6 V14.4Z" fill="#f4f0e8"/><ellipse cx="45" cy="55.5" rx="11" ry="2.4" fill="#000" opacity=".6"/><circle cx="40" cy="39" r="13" fill="url(#s)"/><path d="M50.6 31.5 A13 13 0 0 1 44 51.4" fill="none" stroke="#ff5a3c" stroke-width="2.6" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121216"/><stop offset=".62" stop-color="#232229"/><stop offset=".78" stop-color="#2e2c33"/><stop offset="1" stop-color="#0d0d10"/></linearGradient>
+ <radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6e6c8" stop-opacity=".55"/><stop offset=".5" stop-color="#b9a68a" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <radialGradient id="violet" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7b4dff" stop-opacity=".55"/><stop offset="1" stop-color="#3a1a9a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e6" stop-opacity=".55"/><stop offset=".6" stop-color="#ffe9c9" stop-opacity=".18"/><stop offset="1" stop-color="#ffe9c9" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b3d44"/><stop offset=".2" stop-color="#d8dbe0"/><stop offset=".45" stop-color="#7c8089"/><stop offset=".7" stop-color="#f4f5f7"/><stop offset="1" stop-color="#40434a"/></linearGradient>
+ <linearGradient id="shellTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1b1f"/><stop offset="1" stop-color="#55585f"/></linearGradient>
+ <radialGradient id="bowl" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fff3df"/><stop offset=".85" stop-color="#e6d3b4"/><stop offset="1" stop-color="#9c8b74"/></radialGradient>
+ <radialGradient id="plate" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c9ccd2"/><stop offset="1" stop-color="#6d717a"/></radialGradient>
+ <radialGradient id="ball" cx="50%" cy="22%" r="80%"><stop offset="0" stop-color="#fbf1e2"/><stop offset=".25" stop-color="#c9b9a6"/><stop offset=".5" stop-color="#4a4550"/><stop offset=".8" stop-color="#1d1b22"/><stop offset="1" stop-color="#0e0d12"/></radialGradient>
+ <radialGradient id="vig" cx="50%" cy="45%" r="72%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+ <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b1c20"/><stop offset=".5" stop-color="#8a8e96"/><stop offset="1" stop-color="#1b1c20"/></linearGradient>
+ <filter id="b60" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+ <filter id="b30" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+ <mask id="mRim"><circle cx="512" cy="668" r="178" fill="#fff"/><circle cx="512" cy="646" r="176" fill="#000" filter="url(#b14)"/></mask>
+ <radialGradient id="bowlShade" cx="50%" cy="100%" r="100%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#5a4630" stop-opacity=".55"/></radialGradient>
+ <clipPath id="cS"><circle cx="512" cy="668" r="178"/></clipPath>
+ <clipPath id="cBowl"><ellipse cx="512" cy="270" rx="214" ry="96"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#wall)"/>
+<!-- violet backlight on backdrop -->
+<ellipse cx="512" cy="600" rx="420" ry="300" fill="url(#violet)" opacity=".75"/>
+<!-- floor pool -->
+<ellipse cx="512" cy="838" rx="430" ry="120" fill="url(#pool)"/>
+<!-- light cone -->
+<path d="M 312 290 L 712 290 L 842 858 L 182 858 Z" fill="url(#cone)" filter="url(#b30)"/>
+<path d="M 392 290 L 632 290 L 702 668 L 322 668 Z" fill="url(#cone)" opacity=".7" filter="url(#b14)"/>
+<!-- dust motes -->
+<g fill="#fff6e0" filter="url(#b2)"><circle cx="400" cy="420" r="4" fill="#fff" opacity="0.5"/><circle cx="620" cy="390" r="3" fill="#fff" opacity="0.45"/><circle cx="560" cy="470" r="5" fill="#fff" opacity="0.35"/><circle cx="450" cy="520" r="3" fill="#fff" opacity="0.4"/><circle cx="660" cy="500" r="4" fill="#fff" opacity="0.3"/><circle cx="380" cy="480" r="3" fill="#fff" opacity="0.35"/><circle cx="590" cy="430" r="2.5" fill="#fff" opacity="0.5"/></g>
+<!-- glow around dish -->
+<ellipse cx="512" cy="290" rx="300" ry="150" fill="#fff1d6" opacity=".35" filter="url(#b60)"/>
+<!-- yoke / stand arm -->
+<rect x="490" y="-10" width="44" height="170" rx="10" fill="url(#arm)"/>
+<rect x="474" y="140" width="76" height="44" rx="12" fill="url(#arm)"/>
+<!-- dish shell (seen from below-front) -->
+<path d="M 262 270 C 262 130 762 130 762 270 Z" fill="url(#shellTop)"/>
+<path d="M 262 270 C 262 130 762 130 762 270 Z" fill="url(#shell)" opacity=".55"/>
+<ellipse cx="512" cy="282" rx="250" ry="114" fill="#141418"/>
+<ellipse cx="512" cy="270" rx="250" ry="114" fill="url(#shell)"/>
+<ellipse cx="512" cy="270" rx="232" ry="104" fill="#2a2b30"/>
+<ellipse cx="512" cy="270" rx="214" ry="96" fill="url(#bowl)"/>
+<g clip-path="url(#cBowl)">
+ <ellipse cx="512" cy="270" rx="214" ry="96" fill="url(#bowlShade)"/>
+ <ellipse cx="512" cy="274" rx="160" ry="70" fill="none" stroke="#b49c7c" stroke-opacity=".35" stroke-width="4"/>
+ <ellipse cx="512" cy="277" rx="110" ry="48" fill="none" stroke="#b49c7c" stroke-opacity=".3" stroke-width="3"/>
+ <ellipse cx="512" cy="278" rx="70" ry="30" fill="#fff" filter="url(#b14)"/>
+</g>
+<!-- deflector plate -->
+<ellipse cx="512" cy="296" rx="78" ry="34" fill="#000" opacity=".25" filter="url(#b6)"/>
+<ellipse cx="512" cy="280" rx="78" ry="34" fill="url(#plate)"/>
+<ellipse cx="512" cy="276" rx="60" ry="24" fill="#fff" opacity=".55" filter="url(#b6)"/>
+<ellipse cx="512" cy="270" rx="250" ry="114" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+<!-- sphere contact shadow -->
+<ellipse cx="512" cy="840" rx="186.9" ry="34" fill="#000" opacity=".75" filter="url(#b14)"/>
+<ellipse cx="512" cy="844" rx="106.8" ry="14" fill="#000" opacity=".9" filter="url(#b6)"/>
+<!-- sphere -->
+<circle cx="512" cy="668" r="178" fill="url(#ball)"/>
+<g clip-path="url(#cS)">
+ <!-- violet rim from behind -->
+ <rect x="334" y="490" width="356" height="356" fill="#9a6bff" opacity=".8" mask="url(#mRim)"/>
+ <!-- floor bounce -->
+ <ellipse cx="512" cy="856" rx="142.4" ry="40" fill="#d9c3a3" opacity=".25" filter="url(#b14)"/>
+ <!-- key highlight -->
+ <ellipse cx="512" cy="557.64" rx="70" ry="38" fill="#fff" opacity=".9" filter="url(#b14)"/>
+ <ellipse cx="512" cy="543.4" rx="30" ry="14" fill="#fff" filter="url(#b2)"/>
+ <!-- reflection of dish -->
+ <ellipse cx="512" cy="536.28" rx="58" ry="16" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" filter="url(#b2)"/>
+</g>
+<rect width="1024" height="1024" fill="url(#vig)"/>
+</svg>
