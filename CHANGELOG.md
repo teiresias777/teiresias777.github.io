@@ -1,5 +1,11 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.03
+- 2026-12-23 — Ages 10–11 and 12–14 (chosen at start, changeable in Σήματα). Three levels per monument (★ Εύκολη, ★★ Μέτρια, ★★★ Δύσκολη) with number locks: Thales' shadow, clock arithmetic, sequences, magic square, π, circle perimeter and area, equations, powers, Fibonacci, frequency analysis. 9 stars open the bonus «Το μυστικό αρχείο» (Morse + Caesar) with the Golden Key and the rank «Θρύλος». Build 20261223.0215.
+
+## Ο Κώδικας της Θεσσαλονίκης 1.02
+- 2026-12-23 — New colours: the deep purple-burgundy of Φάρος Ποντίων (#450f18) for background, buttons, map and icon.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.01
 - 2026-12-23 — New app in Kids & families: mystery game for kids 10+ (build 20261223.0140). Chapters 1–3 (Λευκός Πύργος · Caesar wheel, Ροτόντα · Morse with sound and tap key, Καμάρα · Polybius square), map of 8 pieces with 5 chapters coming (Κάστρα, Στοές Αγίου Δημητρίου, Αγία Σοφία, Άγιοι Απόστολοι, Λιμάνι), agent's workshop, badges, help page for parents and teachers.
 
