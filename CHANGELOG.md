@@ -1,5 +1,8 @@
 # Changelog
 
+## Haiku 1.02
+- 2026-12-22 — Photo cards now carry a very small credit line: "made with Haiku app by Lambros Kazan · teiresias777.github.io/haiku".
+
 ## Haiku 1.01
 - 2026-12-22 — New app: Haiku · Χαϊκού v1.01 (build 20261222.2300) in Mind & culture. Live 5-7-5 syllable counter (Greek and English), season words, photo cards (4:5, 1:1, 9:16), notebook, guide.
 

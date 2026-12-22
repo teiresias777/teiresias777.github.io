@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Χαϊκού · Haiku</title>
 <meta name="claude:search" content="A bilingual Greek and English haiku writing app. It counts syllables live for the 5-7-5 form, suggests season words (kigo), puts your haiku on your own photo as a shareable card, keeps a notebook of your poems and has a short guide to writing haiku. Calm Japanese-inspired paper look with round controls.">
-<!-- Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan -->
+<!-- Χαϊκού · Haiku · v1.02 · build 20261222.2335 · by Lambros Kazan -->
 <meta name="theme-color" content="#f6f2ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Χαϊκού">
@@ -142,7 +142,7 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;margin:1.6rem 0 .6rem
   <div class="card learn" id="learn"></div>
 </section>
 
-<footer>Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan<br><a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">More free apps</a></footer>
+<footer>Χαϊκού · Haiku · v1.02 · build 20261222.2335 · by Lambros Kazan<br><a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">More free apps</a></footer>
 </main>
 
 <nav>
@@ -155,7 +155,7 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;margin:1.6rem 0 .6rem
 <div class="toast" id="toast"></div>
 
 <script>
-/* Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan */
+/* Χαϊκού · Haiku · v1.02 · build 20261222.2335 · by Lambros Kazan */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = { get(k, d) { try { const v = localStorage.getItem('haiku.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem('haiku.' + k, JSON.stringify(v)); } catch (e) {} } };
@@ -288,8 +288,8 @@ function draw() {
   g.font = `${fs}px "Hiragino Mincho ProN","Noto Serif",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'top';
   g.fillStyle = IMG ? '#fff' : '#1c1a17'; if (IMG) { g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; }
   lines.forEach((t, k) => g.fillText(t, W / 2, y0 + k * lh, W * 0.86));
-  g.shadowBlur = 0; g.font = `${Math.round(W * 0.018)}px -apple-system,Arial,sans-serif`; g.fillStyle = IMG ? 'rgba(255,255,255,.8)' : '#8a847a';
-  g.fillText('by Lambros Kazan · Χαϊκού', W / 2, H - W * 0.05);
+  g.shadowBlur = 0; g.font = `${Math.round(W * 0.0125)}px -apple-system,Arial,sans-serif`; g.fillStyle = IMG ? 'rgba(255,255,255,.7)' : '#a39d93';
+  g.fillText('made with Haiku app by Lambros Kazan · teiresias777.github.io/haiku', W / 2, H - W * 0.035);
   if (!IMG) { g.strokeStyle = '#1c1a17'; g.lineWidth = W * 0.006; g.lineCap = 'round'; g.beginPath(); const cx = W / 2, cy = H * 0.2, r = W * 0.06;
     g.arc(cx, cy, r, -0.4, Math.PI * 1.75); g.stroke(); g.fillStyle = '#d97757'; g.beginPath(); g.arc(cx + r * 0.95, cy + r * 0.55, W * 0.011, 0, 7); g.fill(); }
 }
