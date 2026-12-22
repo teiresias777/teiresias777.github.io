@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ο Κώδικας της Θεσσαλονίκης</title>
+<meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.01 · build 20261223.0140 · by Lambros Kazan -->
+<meta name="theme-color" content="#10182b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Κώδικας">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#10182b;--bg2:#17223a;--line:#2a3756;--paper:#fbf6ec;--paper2:#f1e8d6;--ink:#1b2233;--mute:#8f9bb3;--pmute:#7a7160;--acc:#d97757;--gold:#e8b04b;--ok:#5fae7a;--bad:#d4614a;--sea:#1e3a5f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#e9edf5;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#1d2a48 0,transparent 70%),var(--bg)}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace}
+header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem .3rem;max-width:860px;margin:0 auto}
+header img{width:44px;height:44px;flex:none}
+header h1{font-size:1.25rem;margin:0;font-weight:700;letter-spacing:.01em}
+header small{display:block;color:var(--mute);font-size:.75rem;font-weight:400}
+.rankpill{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;color:var(--gold);white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:0 1.2rem}
+section.v{display:none;animation:fade .3s ease}
+section.v.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.dossier{background:var(--paper);color:var(--ink);border-radius:24px;padding:1.3rem 1.3rem 1.2rem;margin:1rem 0;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.dossier h2{margin:.1rem 0 .5rem;font-size:1.3rem}
+.dossier h3{margin:.2rem 0 .4rem;font-size:1.08rem}
+.dossier p{margin:.45rem 0}
+.stamp{position:absolute;top:1rem;right:1rem;border:2px solid var(--bad);color:var(--bad);border-radius:999px;padding:.15rem .7rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;transform:rotate(0deg);opacity:.85}
+.muted{color:var(--pmute)}
+.dark{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:1.1rem 1.2rem;margin:1rem 0}
+.btn{border:none;border-radius:999px;padding:.75rem 1.3rem;background:var(--acc);color:#fff;font-weight:700;font-size:1rem;box-shadow:0 4px 0 #a9543a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a9543a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #d8ccb4;box-shadow:none;font-weight:600}
+.btn.dk{background:#26345a;box-shadow:0 4px 0 #18223d}
+.btn.sm{padding:.45rem .9rem;font-size:.88rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+input.t,textarea.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.75rem 1rem;font:inherit;font-size:1.15rem;color:var(--ink);outline:none;text-transform:uppercase}
+input.t:focus,textarea.t:focus{border-color:var(--acc)}
+textarea.t{min-height:90px;resize:vertical;text-transform:none}
+.cipher{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:1.35rem;letter-spacing:.12em;background:var(--ink);color:#ffe7b8;border-radius:18px;padding:.9rem 1.1rem;word-break:break-word;line-height:1.7}
+.ml{display:inline-block;margin:0 .55em 0 0;white-space:nowrap;letter-spacing:.04em}.mw{display:inline-block;margin:0 .9em 0 .2em;color:#d97757}
+.fb{min-height:1.6em;margin:.5rem 0 0;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{background:var(--paper2);border-radius:16px;padding:.6rem .9rem;margin:.6rem 0 0;font-size:.95rem}
+.dots{display:flex;gap:.4rem;margin:.2rem 0 .8rem}
+.dots i{width:12px;height:12px;border-radius:50%;background:#dccfb6;display:block}
+.dots i.d{background:var(--ok)}.dots i.c{background:var(--acc)}
+/* map */
+.mapwrap{position:relative}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:24px}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin:1rem 0}
+.ch{display:flex;gap:.9rem;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:.9rem;color:inherit;text-align:left;width:100%}
+.ch .n{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#26345a;color:#c8d2e6}
+.ch.done .n{background:var(--ok);color:#fff}
+.ch.open .n{background:var(--acc);color:#fff}
+.ch.lock{opacity:.5}
+.ch b{display:block}
+.ch small{color:var(--mute)}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(16,24,43,.96);border-top:1px solid var(--line);display:flex;justify-content:center;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav.tabs button{background:none;border:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;padding:.3rem 1rem;border-radius:16px;min-width:88px}
+nav.tabs button svg{width:26px;height:26px}
+nav.tabs button.on{color:#fff;background:#1f2b48}
+nav.tabs button.on svg{color:var(--acc)}
+/* caesar wheel */
+.wheel{display:grid;place-items:center;margin:.4rem 0}
+.wheel svg{width:min(320px,86vw);height:auto}
+.keyctl{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.3rem 0 .6rem}
+.round{width:52px;height:52px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:1.5rem;font-weight:700}
+.keyv{font-size:1.4rem;font-weight:800;min-width:110px;text-align:center}
+/* morse */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.45rem}
+.mgrid button,.pgrid button{border:none;background:#fffdf8;border:1.5px solid #e1d6c0;border-radius:16px;padding:.45rem .2rem;color:var(--ink)}
+.mgrid button b{display:block;font-size:1.15rem}
+.mgrid button span{font-family:Menlo,monospace;font-size:.95rem;letter-spacing:.08em;color:var(--acc)}
+.mgrid button.on{background:#ffe7b8}
+.pad{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.tapkey{width:120px;height:120px;border-radius:50%;border:none;background:radial-gradient(circle at 40% 35%,#e98c6e,var(--acc) 60%,#a9543a);color:#fff;font-weight:800;box-shadow:0 6px 0 #7c3c28;font-size:1rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.tapkey.down{transform:translateY(4px);box-shadow:0 2px 0 #7c3c28}
+/* polybius */
+.pgrid{display:grid;grid-template-columns:36px repeat(5,1fr);gap:.35rem;max-width:420px;margin:.4rem auto}
+.pgrid .h{display:grid;place-items:center;font-weight:800;color:var(--acc);font-family:Menlo,monospace}
+.pgrid button{font-size:1.2rem;font-weight:700;aspect-ratio:1;border-radius:50%}
+.pgrid button.on{background:#ffe7b8;border-color:var(--acc)}
+.pgrid .emp{border-radius:50%;border:1.5px dashed #e1d6c0}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.badge{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:1rem;text-align:center}
+.badge .c{width:78px;height:78px;border-radius:50%;margin:0 auto .5rem;display:grid;place-items:center;font-size:1.05rem;font-weight:800;background:#26345a;color:#5d6b8a;font-family:Menlo,monospace}
+.badge.got .c{background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);color:#3b2a08}
+.badge small{color:var(--mute)}
+.fact{border-left:4px solid var(--acc);padding:.3rem 0 .3rem .9rem;margin:.6rem 0}
+.piece{display:flex;gap:1rem;align-items:center}
+.piece .pc{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);display:grid;place-items:center;flex:none;font-size:2rem}
+.seg{display:flex;background:#e9dfcb;border-radius:999px;padding:4px;gap:4px;margin:.3rem 0 .8rem}
+.seg button{flex:1;border:none;background:none;border-radius:999px;padding:.55rem .4rem;font-weight:700;color:var(--pmute)}
+.seg button.on{background:var(--ink);color:#fff}
+select.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.7rem 1rem;font:inherit;color:var(--ink)}
+.out{font-family:Menlo,monospace;background:var(--ink);color:#ffe7b8;border-radius:18px;padding:.9rem 1rem;min-height:3.2em;word-break:break-word;white-space:pre-wrap;letter-spacing:.06em}
+label.l{display:block;font-weight:700;margin:.7rem 0 .3rem;font-size:.92rem}
+footer{max-width:860px;margin:1.6rem auto 0;padding:0 1.2rem;color:#6b7896;font-size:.72rem;text-align:center}
+footer a{color:#8f9bb3}
+.backbar{display:flex;align-items:center;gap:.7rem;margin:.6rem 0 0}
+.backbar button{background:#1f2b48;border:none;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--ink);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.two>.dossier{margin:1rem 0 0}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="">
+  <h1>Ο Κώδικας της Θεσσαλονίκης<small>Μυστική υπηρεσία για πράκτορες 10+</small></h1>
+  <span class="rankpill" id="rankpill">Δόκιμος</span>
+</header>
+<main>
+
+<!-- WELCOME -->
+<section class="v" id="v-welcome">
+  <div class="dossier">
+    <span class="stamp">ΑΠΟΡΡΗΤΟ</span>
+    <h2>Φάκελος Νο 1</h2>
+    <p>Ο <b>Καθηγητής Αστέρης</b>, ο πιο παράξενος χαρτογράφος της Θεσσαλονίκης, έφτιαξε κάποτε έναν χάρτη με το μεγαλύτερο μυστικό της πόλης.</p>
+    <p>Πριν φύγει για ένα μακρύ ταξίδι, έκοψε τον χάρτη σε <b>8 κομμάτια</b> και τα έκρυψε σε 8 μνημεία. Δίπλα σε κάθε κομμάτι άφησε ένα μήνυμα γραμμένο σε <b>μυστικό κώδικα</b>.</p>
+    <p>Η Μυστική Υπηρεσία χρειάζεται έναν νέο πράκτορα, έξυπνο και υπομονετικό. Εσένα.</p>
+    <label class="l" for="nm">Γράψε το κωδικό σου όνομα, πράκτορα</label>
+    <input class="t" id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="π.χ. ΑΕΤΟΣ">
+    <p class="muted" style="font-size:.85rem">Το όνομα μένει μόνο σε αυτή τη συσκευή.</p>
+    <div class="row"><button class="btn" id="start">Αναλαμβάνω την αποστολή</button></div>
+  </div>
+</section>
+
+<!-- MAP / HOME -->
+<section class="v" id="v-home">
+  <div class="dark">
+    <div id="hello" style="font-weight:700;font-size:1.1rem"></div>
+    <div id="prog" style="color:var(--mute);font-size:.92rem"></div>
+  </div>
+  <div class="mapwrap" id="map"></div>
+  <div class="chlist" id="chlist"></div>
+</section>
+
+<!-- CHAPTER -->
+<section class="v" id="v-ch">
+  <div class="backbar"><button id="back" aria-label="Πίσω">←</button><div><b id="chTitle"></b><div style="color:var(--mute);font-size:.85rem" id="chSub"></div></div></div>
+  <div class="dossier" id="chStory"></div>
+  <div class="two">
+    <div class="dossier" id="chTool"></div>
+    <div class="dossier" id="chPuzzle"></div>
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section class="v" id="v-lab">
+  <div class="dossier">
+    <h2>Εργαστήριο πράκτορα</h2>
+    <p class="muted">Γράψε μυστικά μηνύματα για τους φίλους σου ή λύσε αυτά που σου στέλνουν. Οι κώδικες ξεκλειδώνουν όσο λύνεις κεφάλαια.</p>
+    <div class="seg" id="labMode"><button class="on" data-m="enc">Κρυπτογράφησε</button><button data-m="dec">Αποκρυπτογράφησε</button></div>
+    <label class="l" for="labCipher">Κώδικας</label>
+    <select class="t" id="labCipher"></select>
+    <div id="labKeyWrap"><label class="l" for="labKey">Κλειδί (πόσα γράμματα μετακινούνται)</label>
+    <select class="t" id="labKey"></select></div>
+    <label class="l" for="labIn" id="labInL">Το μήνυμά σου</label>
+    <textarea class="t" id="labIn" autocomplete="off" spellcheck="false" placeholder="Γράψε εδώ…"></textarea>
+    <label class="l">Αποτέλεσμα</label>
+    <div class="out" id="labOut"></div>
+    <div class="row" style="margin-top:.7rem"><button class="btn sm" id="labCopy">Αντιγραφή</button><button class="btn sm dk" id="labPlay" hidden>▶ Άκου το Μορς</button></div>
+    <p class="muted" style="font-size:.85rem;margin-top:.8rem">Συμβουλή πράκτορα: πες στον φίλο σου μόνο τον κώδικα και το κλειδί, ποτέ το μήνυμα.</p>
+  </div>
+</section>
+
+<!-- BADGES -->
+<section class="v" id="v-badges">
+  <div class="dossier">
+    <h2>Ο φάκελός σου</h2>
+    <div id="rankInfo"></div>
+  </div>
+  <div class="badges" id="badges"></div>
+  <div class="dossier">
+    <h3>Ρυθμίσεις</h3>
+    <div class="row"><button class="btn ghost sm" id="sound">Ήχος: ναι</button><button class="btn ghost sm" id="rename">Αλλαγή ονόματος</button><button class="btn ghost sm" id="reset">Νέο ξεκίνημα</button></div>
+    <p class="muted" style="font-size:.85rem">Η πρόοδος μένει μόνο σε αυτή τη συσκευή. Δεν υπάρχει λογαριασμός ούτε διαφημίσεις.</p>
+  </div>
+</section>
+
+</main>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.01 · build 20261223.0140 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>
+  <button data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Εργαστήριο</button>
+  <button data-v="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Σήματα</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- storage ---------- */
+const KEY='kodikas_v1';
+const S=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  return Object.assign({name:'',done:{},pz:{},sound:true},d||{})})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- alphabet & ciphers ---------- */
+const AB='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/ς/g,'Σ')}
+function lettersOnly(s){return norm(s).replace(/[^Α-Ω]/g,'')}
+function caesar(s,k){return norm(s).split('').map(c=>{const i=AB.indexOf(c);return i<0?c:AB[((i+k)%24+24)%24]}).join('')}
+const MORSE={'Α':'.-','Β':'-...','Γ':'--.','Δ':'-..','Ε':'.','Ζ':'--..','Η':'....','Θ':'-.-.','Ι':'..','Κ':'-.-','Λ':'.-..','Μ':'--','Ν':'-.','Ξ':'-..-','Ο':'---','Π':'.--.','Ρ':'.-.','Σ':'...','Τ':'-','Υ':'-.--','Φ':'..-.','Χ':'----','Ψ':'--.-','Ω':'.--'};
+const RMORSE=Object.fromEntries(Object.entries(MORSE).map(([a,b])=>[b,a]));
+function toMorse(s){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(c=>MORSE[c]||'').filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromMorse(m){return (m||'').replace(/[·•]/g,'.').replace(/[—–_]/g,'-').trim().split(/\s*\/\s*/).map(w=>w.trim().split(/\s+/).map(x=>RMORSE[x]||(x?'?':'')).join('')).join(' ')}
+function cleanMorse(m){return (m||'').replace(/[·•]/g,'.').replace(/[—–_]/g,'-').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim()}
+const PGRID=['ΑΒΓΔΕ','ΖΗΘΙΚ','ΛΜΝΞΟ','ΠΡΣΤΥ','ΦΧΨΩ'];
+function polyCode(c){for(let r=0;r<5;r++){const i=PGRID[r].indexOf(c);if(i>=0)return ''+(r+1)+(i+1)}return ''}
+function toPoly(s){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(polyCode).filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromPoly(s){return (s||'').trim().split(/\s*\/\s*/).map(w=>{const d=w.replace(/\D/g,'');let o='';for(let i=0;i+1<d.length;i+=2){const r=+d[i]-1,c=+d[i+1]-1;o+=(PGRID[r]&&PGRID[r][c])||'?'}return o}).join(' ')}
+function reverse(s){return [...norm(s)].reverse().join('')}
+
+/* ---------- sound ---------- */
+let AC=null,playing=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function beep(t0,dur,f=650,v=.18){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.setValueAtTime(v,t0+dur-.01);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.02);return o}
+function playMorse(code){if(!S.sound)return;const a=ac();if(!a)return;stopMorse();const u=.085;let t=a.currentTime+.05;const os=[];
+  for(const ch of cleanMorse(code)){if(ch==='.'){os.push(beep(t,u));t+=u*2}else if(ch==='-'){os.push(beep(t,u*3));t+=u*4}else if(ch===' '){t+=u*2}else if(ch==='/'){t+=u*4}}
+  playing=os}
+function stopMorse(){if(playing){playing.forEach(o=>{try{o&&o.stop()}catch(e){}});playing=null}}
+function chime(){if(!S.sound)return;const a=ac();if(!a)return;const t=a.currentTime+.02;[523,659,784,1047].forEach((f,i)=>beep(t+i*.11,.22,f,.12))}
+function buzz(){if(!S.sound)return;const a=ac();if(!a)return;beep(a.currentTime+.02,.18,220,.12)}
+
+/* ---------- content ---------- */
+const CIPHERS={
+ rev:{name:'Ανάποδα',sym:'↺'},
+ caesar:{name:'Κώδικας του Καίσαρα',sym:'Α→Δ'},
+ morse:{name:'Κώδικας Μορς',sym:'·—'},
+ poly:{name:'Τετράγωνο του Πολύβιου',sym:'11'}
+};
+const CH=[
+ {id:1,place:'Λευκός Πύργος',cipher:'caesar',x:520,y:330,
+  story:`<span class="stamp">ΚΕΦ. 1</span><h2>Ο Λευκός Πύργος</h2>
+  <p>Στην κορυφή της σκάλας, πίσω από μια χαλαρή πέτρα, βρίσκεις ένα σημείωμα. Τα γράμματα είναι ελληνικά, αλλά οι λέξεις δεν βγάζουν νόημα.</p>
+  <p>Στο πίσω μέρος ο Καθηγητής έχει γράψει μόνο: <i>«Όπως ο Ιούλιος Καίσαρας. Πάντα με το 3.»</i></p>`,
+  facts:['Τον 19ο αιώνα ο Πύργος ήταν φυλακή και τον έλεγαν «Πύργο του Αίματος». Λέγεται ότι το 1890 ένας κρατούμενος τον άσπρισε ολόκληρο για να κερδίσει την ελευθερία του, κι από τότε έγινε «Λευκός».',
+         'Ο Ιούλιος Καίσαρας έστελνε στους στρατηγούς του μηνύματα όπου κάθε γράμμα είχε μετακινηθεί 3 θέσεις στο αλφάβητο. Έτσι, αν έπεφταν σε εχθρούς, δεν καταλάβαιναν τίποτα.'],
+  puzzles:[
+   {t:'dec',q:'Ζέσταμα: αποκρυπτογράφησε αυτή τη λέξη. Το κλειδί είναι 1.',show:()=>caesar('ΠΥΡΓΟΣ',1),ans:'ΠΥΡΓΟΣ',hints:['Κάθε γράμμα πάει μία θέση πίσω στο αλφάβητο. Το Ρ γίνεται Π.','Η λέξη ξεκινά με «ΠΥ…».']},
+   {t:'letters',q:'Τώρα το ανάποδο: κρυπτογράφησε τη λέξη ΦΩΣ με κλειδί 2. Γράψε τι βγαίνει.',show:()=>'ΦΩΣ  →  ?',ans:caesar('ΦΩΣ',2),hints:['Κάθε γράμμα πάει 2 θέσεις μπροστά. Το Φ γίνεται Ψ.','Μετά το Ω το αλφάβητο ξαναρχίζει από το Α. Άρα Ω + 2 = Β.']},
+   {t:'dec',q:'Το σημείωμα του Καθηγητή! Αποκρυπτογράφησέ το με κλειδί 3.',show:()=>caesar('ΚΟΙΤΑ ΣΤΗΝ ΚΟΡΥΦΗ ΤΟΥ ΠΥΡΓΟΥ',3),ans:'ΚΟΙΤΑ ΣΤΗΝ ΚΟΡΥΦΗ ΤΟΥ ΠΥΡΓΟΥ',big:true,hints:['Γύρισε τον τροχό στο 3 και διάβασε κάθε γράμμα του εσωτερικού κύκλου στον εξωτερικό.','Η πρώτη λέξη είναι «ΚΟΙΤΑ».']}
+  ],
+  reward:'Στην κορυφή του Πύργου, κάτω από ένα κεραμίδι, βρίσκεις το <b>1ο κομμάτι του χάρτη</b>. Πάνω του είναι ζωγραφισμένος ένας στρογγυλός ναός και μια σειρά από τελείες και παύλες…',
+  next:'Επόμενος σταθμός: η Ροτόντα.'},
+ {id:2,place:'Ροτόντα',cipher:'morse',x:585,y:160,
+  story:`<span class="stamp">ΚΕΦ. 2</span><h2>Η Ροτόντα</h2>
+  <p>Η Ροτόντα είναι στρογγυλή σαν τύμπανο. Μέσα, ο φύλακας σού λέει ότι κάθε βράδυ ακούγεται ένα παράξενο τικ τικ από τον τοίχο: κοντά και μακριά χτυπήματα.</p>
+  <p>Είναι <b>κώδικας Μορς</b>! Η τελεία <b>·</b> είναι κοντός ήχος και η παύλα <b>—</b> μακρύς. Κάθε γράμμα έχει τον δικό του συνδυασμό.</p>`,
+  facts:['Η Ροτόντα χτίστηκε γύρω στο 300 μ.Χ. από τον αυτοκράτορα Γαλέριο. Οι τοίχοι της έχουν πάχος πάνω από 6 μέτρα, γι’ αυτό στέκεται ακόμη μετά από 1.700 χρόνια.',
+         'Έγινε εκκλησία και αργότερα τζαμί. Ο μιναρές της είναι ο μόνος που σώζεται σήμερα στη Θεσσαλονίκη.',
+         'Ο κώδικας Μορς εφευρέθηκε τον 19ο αιώνα για τον τηλέγραφο. Τα πλοία τον χρησιμοποιούσαν για να ζητήσουν βοήθεια με το περίφημο ··· ——— ···.'],
+  puzzles:[
+   {t:'dec',q:'Το πιο διάσημο μήνυμα στον κόσμο. Τι λέει; (Πάτα ▶ για να το ακούσεις.)',show:()=>toMorse('ΣΟΣ'),morse:true,ans:'ΣΟΣ',hints:['Τρεις τελείες είναι ένα γράμμα. Βρες το στον πίνακα.','Το πρώτο και το τελευταίο γράμμα είναι Σ.'],after:'Σωστά! Και στα ελληνικά και στα αγγλικά (SOS) γράφεται ακριβώς το ίδιο: ··· ——— ···'},
+   {t:'morse',q:'Στείλε τη λέξη ΝΑΙ σε Μορς. Πάτα το κόκκινο κουμπί σύντομα για τελεία και παρατεταμένα για παύλα. Μετά από κάθε γράμμα πάτα «Κενό».',show:()=>'ΝΑΙ  →  ?',ans:toMorse('ΝΑΙ'),hints:['Ν = —·   Α = ·—   Ι = ··','Πρέπει να γράψεις: —·  ·—  ··']},
+   {t:'dec',q:'Το μήνυμα από τον τοίχο! Άκουσέ το ή διάβασέ το και αποκρυπτογράφησέ το. Η κάθετη γραμμή / χωρίζει τις λέξεις.',show:()=>toMorse('ΨΑΞΕ ΤΟΝ ΜΙΝΑΡΕ'),morse:true,ans:'ΨΑΞΕ ΤΟΝ ΜΙΝΑΡΕ',big:true,hints:['Πάρε μία μία τις ομάδες. Το —— είναι Μ, το — είναι Τ.','Η πρώτη λέξη είναι «ΨΑΞΕ».']}
+  ],
+  reward:'Στη βάση του μιναρέ, μέσα σε μια μικρή μεταλλική θήκη, βρίσκεις το <b>2ο κομμάτι του χάρτη</b>. Δίπλα έχει ένα τετράγωνο γεμάτο γράμματα και τη λέξη «ΚΑΜΑΡΑ».',
+  next:'Επόμενος σταθμός: η Καμάρα.'},
+ {id:3,place:'Καμάρα',cipher:'poly',x:560,y:235,
+  story:`<span class="stamp">ΚΕΦ. 3</span><h2>Η Καμάρα</h2>
+  <p>Κάτω από την Καμάρα, ανάμεσα στα ανάγλυφα με τους στρατιώτες και τα άλογα, κάποιος έχει χαράξει μικρούς αριθμούς: 44 35 / 15 41 35…</p>
+  <p>Είναι το <b>τετράγωνο του Πολύβιου</b>: τα 24 γράμματα μπαίνουν σε ένα τετράγωνο 5×5 και κάθε γράμμα γίνεται δύο αριθμοί, πρώτα η γραμμή και μετά η στήλη.</p>`,
+  facts:['Η Καμάρα, η Αψίδα του Γαλερίου, χτίστηκε γύρω στο 300 μ.Χ. για να γιορτάσει μια νίκη του Γαλέριου κατά των Περσών. Ήταν πύλη στον δρόμο που οδηγούσε στη Ροτόντα.',
+         'Ο Πολύβιος ήταν Έλληνας ιστορικός πριν από 2.100 χρόνια. Περιέγραψε έναν τρόπο να στέλνεις γράμματα από μακριά με πυρσούς: πόσοι πυρσοί αριστερά για τη γραμμή, πόσοι δεξιά για τη στήλη. Έτσι γεννήθηκε το τετράγωνό του.'],
+  puzzles:[
+   {t:'dec',q:'Ζέσταμα: ποια λέξη κρύβουν αυτοί οι αριθμοί;',show:()=>toPoly('ΚΑΜΑΡΑ'),ans:'ΚΑΜΑΡΑ',hints:['Το 25 σημαίνει γραμμή 2, στήλη 5, δηλαδή Κ.','Η λέξη ξεκινά με «ΚΑΜ…».']},
+   {t:'digits',q:'Γράψε τη λέξη ΓΑΤΑ με αριθμούς του Πολύβιου.',show:()=>'ΓΑΤΑ  →  ?',ans:toPoly('ΓΑΤΑ'),hints:['Βρες το Γ στο τετράγωνο: είναι στη γραμμή 1, στήλη 3, άρα 13.','Το Α είναι 11 και το Τ είναι 44.']},
+   {t:'dec',q:'Το χαραγμένο μήνυμα της Καμάρας! Αποκρυπτογράφησέ το.',show:()=>toPoly('ΤΟ ΕΠΟΜΕΝΟ ΚΟΜΜΑΤΙ ΒΛΕΠΕΙ ΤΗ ΘΑΛΑΣΣΑ'),ans:'ΤΟ ΕΠΟΜΕΝΟ ΚΟΜΜΑΤΙ ΒΛΕΠΕΙ ΤΗ ΘΑΛΑΣΣΑ',big:true,hints:['Πάρε τους αριθμούς δύο δύο. Ο πρώτος είναι η γραμμή, ο δεύτερος η στήλη.','Οι δύο πρώτες λέξεις είναι «ΤΟ ΕΠΟΜΕΝΟ».']}
+  ],
+  reward:'Πίσω από ένα ανάγλυφο, σε μια σχισμή, βρίσκεις το <b>3ο κομμάτι του χάρτη</b>. Τα τρία κομμάτια ενώνονται και δείχνουν μια γραμμή που κατεβαίνει προς τη θάλασσα…',
+  next:'Η αποστολή συνεχίζεται σύντομα: Κάστρα, Στοές του Αγίου Δημητρίου, Αγία Σοφία, Άγιοι Απόστολοι και Λιμάνι.'}
+];
+const SOON=[{place:'Κάστρα',x:610,y:60},{place:'Στοές Αγ. Δημητρίου',x:470,y:125},{place:'Αγία Σοφία',x:455,y:225},{place:'Άγιοι Απόστολοι',x:320,y:175},{place:'Λιμάνι',x:225,y:300}];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function nDone(){return CH.filter(c=>S.done[c.id]).length}
+function rank(){const n=nDone();return n>=3?'Αρχιπράκτορας':n>=1?'Πράκτορας':'Δόκιμος'}
+function unlocked(id){return id===1||!!S.done[id-1]}
+function have(ci){if(ci==='rev')return true;const c=CH.find(c=>c.cipher===ci);return c&&S.done[c.id]}
+function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join('')}
+
+/* ---------- views ---------- */
+let cur='home',chId=null;
+function show(v){document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ch'&&b.dataset.v==='home')));
+  cur=v;window.scrollTo(0,0);$('#rankpill').textContent=rank();
+  if(v==='home')renderHome();if(v==='lab')renderLab();if(v==='badges')renderBadges()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+function mapSVG(){
+  const pins=CH.map(c=>{const st=S.done[c.id]?'done':unlocked(c.id)?'open':'lock';const fill=st==='done'?'#5fae7a':st==='open'?'#d97757':'#3a4768';
+    return `<g class="pin" data-id="${c.id}" style="cursor:${st==='lock'?'default':'pointer'}"><circle cx="${c.x}" cy="${c.y}" r="${st==='open'?26:22}" fill="${fill}" stroke="#fbf6ec" stroke-width="4"/>${st==='open'?`<circle cx="${c.x}" cy="${c.y}" r="26" fill="none" stroke="#d97757" stroke-width="3"><animate attributeName="r" from="26" to="44" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="1.6s" repeatCount="indefinite"/></circle>`:''}<text x="${c.x}" y="${c.y+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">${st==='done'?'✓':c.id}</text><text x="${c.x}" y="${c.y+50}" text-anchor="middle" font-size="17" font-weight="700" fill="#fbf6ec" paint-order="stroke" stroke="#10182b" stroke-width="5">${c.place}</text></g>`}).join('');
+  const soon=SOON.map(s=>`<g opacity=".55"><circle cx="${s.x}" cy="${s.y}" r="20" fill="#26345a" stroke="#6b7896" stroke-width="3" stroke-dasharray="5 5"/><text x="${s.x}" y="${s.y+6}" text-anchor="middle" font-size="17" fill="#8f9bb3">?</text><text x="${s.x}" y="${s.y+44}" text-anchor="middle" font-size="15" fill="#8f9bb3">${s.place}</text></g>`).join('');
+  return `<svg viewBox="0 0 800 460" role="img" aria-label="Χάρτης της αποστολής">
+  <defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#24314f" stroke-width="1"/></pattern></defs>
+  <rect width="800" height="460" fill="#17223a"/><rect width="800" height="460" fill="url(#g)"/>
+  <path d="M0 330 C120 320 180 345 260 335 S420 330 500 352 S640 400 800 420 L800 460 L0 460Z" fill="#1e3a5f"/>
+  <path d="M0 330 C120 320 180 345 260 335 S420 330 500 352 S640 400 800 420" fill="none" stroke="#4b6f9c" stroke-width="3"/>
+  <text x="120" y="420" font-size="20" fill="#4b6f9c" font-style="italic" letter-spacing="4">Θερμαϊκός</text>
+  <path d="M585 160 L610 60 L470 125 L455 225 L320 175 L225 300" fill="none" stroke="#3a4768" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M520 330 L560 235 L585 160" fill="none" stroke="#d97757" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity="${nDone()?1:.35}"/>
+  ${soon}${pins}
+  <g transform="translate(735 60)"><circle r="28" fill="none" stroke="#6b7896" stroke-width="2"/><path d="M0-22 6 0 0 22-6 0Z" fill="#d97757"/><text y="-32" text-anchor="middle" font-size="14" fill="#8f9bb3">Β</text></g>
+  </svg>`}
+function renderHome(){
+  $('#hello').textContent=`Πράκτορα ${S.name||'Χ'}, καλώς ήρθες στη βάση.`;
+  const n=nDone();$('#prog').textContent=n>=3?'Βρήκες 3 από τα 8 κομμάτια. Τα επόμενα κεφάλαια έρχονται σύντομα.':`Κομμάτια χάρτη: ${n} από 8. Πάτα την πορτοκαλί κουκκίδα για να συνεχίσεις.`;
+  $('#map').innerHTML=mapSVG();
+  $('#map').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const id=+p.dataset.id;if(unlocked(id))openCh(id)});
+  $('#chlist').innerHTML=CH.map(c=>{const st=S.done[c.id]?'done':unlocked(c.id)?'open':'lock';
+    return `<button class="ch ${st}" data-id="${c.id}" ${st==='lock'?'disabled':''}><span class="n">${st==='done'?'✓':c.id}</span><span><b>${c.place}</b><small>${st==='lock'?'Κλειδωμένο':CIPHERS[c.cipher].name}</small></span></button>`}).join('')+
+    SOON.map((s,i)=>`<button class="ch lock" disabled><span class="n">${i+4}</span><span><b>${s.place}</b><small>Σύντομα</small></span></button>`).join('');
+  $('#chlist').querySelectorAll('.ch[data-id]').forEach(b=>b.onclick=()=>openCh(+b.dataset.id));
+}
+
+/* ---------- chapter ---------- */
+let hintN=0;
+function openCh(id){chId=id;hintN=0;const c=CH[id-1];
+  $('#chTitle').textContent=`Κεφάλαιο ${id} · ${c.place}`;$('#chSub').textContent=CIPHERS[c.cipher].name;
+  $('#chStory').innerHTML=c.story;
+  renderTool(c);renderPuzzle();show('ch')}
+$('#back').onclick=()=>{stopMorse();show('home')};
+
+function renderTool(c){const el=$('#chTool');
+  if(c.cipher==='caesar'){
+    el.innerHTML=`<h3>Ο τροχός του Καίσαρα</h3><p class="muted" style="font-size:.92rem">Έξω είναι το κανονικό γράμμα, μέσα το κρυπτογραφημένο. Γύρισε τον τροχό με τα κουμπιά για να αλλάξεις το κλειδί.</p>
+    <div class="keyctl"><button class="round" id="kMinus" aria-label="Μείον">−</button><div class="keyv">Κλειδί <span id="kv">3</span></div><button class="round" id="kPlus" aria-label="Συν">+</button></div>
+    <div class="wheel" id="wheel"></div>
+    <label class="l" for="tryC">Δοκίμασε: γράψε κρυπτογραφημένο κείμενο</label><input class="t" id="tryC" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <div class="out" id="tryO" style="margin-top:.5rem"></div>`;
+    let k=3;const draw=()=>{$('#kv').textContent=k;$('#wheel').innerHTML=wheelSVG(k);$('#tryO').textContent=$('#tryC').value?caesar($('#tryC').value,-k):'Εδώ θα δεις το κανονικό κείμενο'};
+    $('#kMinus').onclick=()=>{k=(k+23)%24||24;if(k===24)k=23;draw()};$('#kPlus').onclick=()=>{k=k%23+1;draw()};$('#tryC').oninput=draw;draw();
+  }else if(c.cipher==='morse'){
+    el.innerHTML=`<h3>Πίνακας Μορς</h3><p class="muted" style="font-size:.92rem">Πάτα ένα γράμμα για να ακούσεις πώς ακούγεται.</p>
+    <div class="mgrid">${AB.split('').map(a=>`<button data-a="${a}"><b>${a}</b><span>${prettyMorse(MORSE[a])}</span></button>`).join('')}</div>`;
+    el.querySelectorAll('.mgrid button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.mgrid button').forEach(x=>x.classList.remove('on'));b.classList.add('on');playMorse(MORSE[b.dataset.a])});
+  }else if(c.cipher==='poly'){
+    el.innerHTML=`<h3>Το τετράγωνο του Πολύβιου</h3><p class="muted" style="font-size:.92rem">Πάτα ένα γράμμα: πρώτα διαβάζεις τη γραμμή (αριστερά), μετά τη στήλη (πάνω).</p>
+    <div class="pgrid"><span></span>${[1,2,3,4,5].map(n=>`<span class="h">${n}</span>`).join('')}
+    ${PGRID.map((r,ri)=>`<span class="h">${ri+1}</span>`+[0,1,2,3,4].map(ci=>r[ci]?`<button data-a="${r[ci]}">${r[ci]}</button>`:`<span class="emp"></span>`).join('')).join('')}</div>
+    <div class="out" id="polyO" style="text-align:center;font-size:1.2rem;margin-top:.6rem">Πάτα ένα γράμμα</div>`;
+    el.querySelectorAll('.pgrid button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.pgrid button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=polyCode(b.dataset.a);$('#polyO').textContent=`${b.dataset.a} = ${p}  (γραμμή ${p[0]}, στήλη ${p[1]})`});
+  }}
+function wheelSVG(k){const cx=160,cy=160;let s=`<svg viewBox="0 0 320 320"><circle cx="${cx}" cy="${cy}" r="152" fill="#1b2233"/><circle cx="${cx}" cy="${cy}" r="112" fill="#d97757"/><circle cx="${cx}" cy="${cy}" r="74" fill="#fbf6ec"/>`;
+  for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2-Math.PI/2;
+    const x1=cx+Math.cos(a)*132,y1=cy+Math.sin(a)*132,x2=cx+Math.cos(a)*93,y2=cy+Math.sin(a)*93;
+    s+=`<text x="${x1}" y="${y1+7}" text-anchor="middle" font-size="19" font-weight="700" fill="#fbf6ec">${AB[i]}</text><text x="${x2}" y="${y2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${AB[(i+k)%24]}</text>`}
+  s+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="15" fill="#7a7160">κλειδί</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="34" font-weight="800" fill="#1b2233">${k}</text></svg>`;return s}
+
+function renderPuzzle(){const c=CH[chId-1],el=$('#chPuzzle');let i=S.pz[c.id]||0;
+  if(S.done[c.id]||i>=c.puzzles.length){renderReward(c);return}
+  const p=c.puzzles[i];hintN=0;
+  const dots=`<div class="dots">${c.puzzles.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
+  const shown=p.show();
+  const isM=p.morse;
+  el.innerHTML=`${dots}<h3>${p.big?'Το μήνυμα του Καθηγητή':'Άσκηση '+(i+1)}</h3><p>${p.q}</p>
+   <div class="cipher" id="pzShow">${isM?prettyMorse(shown):esc(shown)}</div>
+   ${isM?'<div class="row" style="margin-top:.5rem"><button class="btn sm dk" id="pzPlay">▶ Άκου</button></div>':''}
+   ${p.t==='morse'?`<div class="pad"><button class="tapkey" id="tap">ΠΑΤΑ</button></div><div class="row" style="justify-content:center"><button class="btn sm dk" id="mDot">·</button><button class="btn sm dk" id="mDash">—</button><button class="btn sm dk" id="mSp">Κενό</button><button class="btn sm dk" id="mBk">⌫</button></div>`:''}
+   <label class="l" for="pzIn">Η απάντησή σου</label>
+   <input class="t" id="pzIn" autocomplete="off" spellcheck="false" autocapitalize="characters" ${p.t==='digits'?'inputmode="numeric"':''} ${p.t==='morse'?'style="font-family:Menlo,monospace;letter-spacing:.15em"':''}>
+   <div class="row" style="margin-top:.7rem"><button class="btn" id="pzCheck">Έλεγχος</button><button class="btn ghost sm" id="pzHint">Υπόδειξη</button></div>
+   <div class="fb" id="pzFb"></div><div id="pzHints"></div>`;
+  if(isM)$('#pzPlay').onclick=()=>playMorse(shown);
+  const inp=$('#pzIn');
+  if(p.t==='morse'){
+    const add=s=>{inp.value=(inp.value+s).replace(/\s+/g,' ').replace(/^\s/,'');};
+    $('#mDot').onclick=()=>{add('.');playMorse('.')};$('#mDash').onclick=()=>{add('-');playMorse('-')};$('#mSp').onclick=()=>add(' ');$('#mBk').onclick=()=>{inp.value=inp.value.slice(0,-1)};
+    const tap=$('#tap');let t0=0,osc=null;
+    const down=e=>{e.preventDefault();t0=performance.now();tap.classList.add('down');const a=ac();if(a&&S.sound){osc=a.createOscillator();const g=a.createGain();g.gain.value=.15;osc.frequency.value=650;osc.connect(g).connect(a.destination);osc.start()}};
+    const up=e=>{if(!t0)return;e.preventDefault();const d=performance.now()-t0;t0=0;tap.classList.remove('down');if(osc){try{osc.stop()}catch(_){}osc=null}add(d<230?'.':'-')};
+    tap.addEventListener('pointerdown',down);tap.addEventListener('pointerup',up);tap.addEventListener('pointerleave',up);tap.addEventListener('pointercancel',up);
+  }
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  $('#pzCheck').onclick=check;
+  $('#pzHint').onclick=()=>{if(hintN<p.hints.length){$('#pzHints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${esc(p.hints[hintN])}</div>`);hintN++}if(hintN>=p.hints.length)$('#pzHint').disabled=true};
+  function check(){const v=inp.value;let ok=false;
+    if(p.t==='morse')ok=cleanMorse(v).replace(/\//g,' ').replace(/\s+/g,' ')===cleanMorse(p.ans).replace(/\//g,' ').replace(/\s+/g,' ');
+    else if(p.t==='digits')ok=v.replace(/\D/g,'')===p.ans.replace(/\D/g,'');
+    else ok=lettersOnly(v)===lettersOnly(p.ans);
+    const fb=$('#pzFb');
+    if(ok){chime();fb.className='fb ok';fb.textContent=p.after||'Σωστά, πράκτορα!';$('#pzCheck').disabled=true;
+      setTimeout(()=>{S.pz[c.id]=i+1;if(i+1>=c.puzzles.length){S.done[c.id]=true;toast('Νέο σήμα: '+CIPHERS[c.cipher].name)}save();$('#rankpill').textContent=rank();renderPuzzle();$('#chPuzzle').scrollIntoView({behavior:'smooth',block:'start'})},p.after?2600:1100)}
+    else{buzz();fb.className='fb no';
+      const near=p.t==='dec'||p.t==='letters'?similar(lettersOnly(v),lettersOnly(p.ans)):0;
+      fb.textContent=!v.trim()?'Γράψε πρώτα μια απάντηση.':near>.7?'Πολύ κοντά! Έλεγξε ένα δυο γράμματα.':'Όχι ακόμη. Ξαναδοκίμασε ή πάτα «Υπόδειξη».'}}
+}
+function similar(a,b){if(!a||!b)return 0;let s=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])s++;return s/Math.max(a.length,b.length)}
+
+function renderReward(c){const el=$('#chPuzzle');
+  el.innerHTML=`<div class="dots">${c.puzzles.map(()=>'<i class="d"></i>').join('')}</div>
+  <h3>Αποστολή εξετελέσθη!</h3>
+  <div class="piece"><div class="pc">🗺️</div><p>${c.reward}</p></div>
+  <h3 style="margin-top:1rem">Ήξερες ότι…</h3>${c.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}
+  <p><b>${esc(c.next)}</b></p>
+  <div class="row"><button class="btn" id="toMap">Στον χάρτη</button><button class="btn ghost sm" id="toLab">Γράψε μυστικό μήνυμα</button></div>`;
+  $('#toMap').onclick=()=>show('home');$('#toLab').onclick=()=>{labCipher=c.cipher;show('lab')};
+}
+
+/* ---------- workshop ---------- */
+let labMode='enc',labCipher=null;
+function renderLab(){const sel=$('#labCipher');const list=Object.keys(CIPHERS).filter(have);
+  if(!labCipher||!have(labCipher))labCipher=list[list.length-1];
+  sel.innerHTML=Object.keys(CIPHERS).map(k=>`<option value="${k}" ${have(k)?'':'disabled'} ${k===labCipher?'selected':''}>${CIPHERS[k].name}${have(k)?'':' (κλειδωμένο)'}</option>`).join('');
+  const ks=$('#labKey');if(!ks.options.length)ks.innerHTML=Array.from({length:23},(_,i)=>`<option value="${i+1}" ${i+1===3?'selected':''}>${i+1}</option>`).join('');
+  labRun()}
+function labRun(){labCipher=$('#labCipher').value;$('#labKeyWrap').hidden=labCipher!=='caesar';
+  $('#labInL').textContent=labMode==='enc'?'Το μήνυμά σου':'Το μυστικό μήνυμα που πήρες';
+  $('#labIn').placeholder=labMode==='dec'&&labCipher==='morse'?'π.χ. .-- -. / ...':labMode==='dec'&&labCipher==='poly'?'π.χ. 44 15 / 31 25':'Γράψε εδώ…';
+  const v=$('#labIn').value,k=+$('#labKey').value;let o='';
+  if(labCipher==='rev')o=reverse(v);
+  else if(labCipher==='caesar')o=caesar(v,labMode==='enc'?k:-k);
+  else if(labCipher==='morse')o=labMode==='enc'?toMorse(v):fromMorse(v);
+  else if(labCipher==='poly')o=labMode==='enc'?toPoly(v):fromPoly(v);
+  $('#labOut').textContent=o;$('#labPlay').hidden=!(labCipher==='morse');}
+$('#labMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{labMode=b.dataset.m;$('#labMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));labRun()});
+$('#labCipher').onchange=labRun;$('#labKey').onchange=labRun;$('#labIn').oninput=labRun;
+$('#labPlay').onclick=()=>{const v=$('#labIn').value;playMorse(labMode==='enc'?toMorse(v):cleanMorse(v))};
+$('#labCopy').onclick=async()=>{const t=$('#labOut').textContent;if(!t){toast('Γράψε πρώτα ένα μήνυμα');return}
+  try{await navigator.clipboard.writeText(t);toast('Αντιγράφηκε!')}catch(e){const r=document.createRange();r.selectNodeContents($('#labOut'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Επιλέχθηκε, κάνε αντιγραφή')}};
+
+/* ---------- badges ---------- */
+function renderBadges(){const n=nDone();
+  $('#rankInfo').innerHTML=`<p>Κωδικό όνομα: <b>${esc(S.name||'Χ')}</b></p><p>Βαθμός: <b>${rank()}</b></p><p class="muted">Δόκιμος → Πράκτορας (1 κεφάλαιο) → Αρχιπράκτορας (3 κεφάλαια). Κομμάτια χάρτη: ${n} από 8.</p>`;
+  $('#badges').innerHTML=Object.keys(CIPHERS).map(k=>`<div class="badge ${have(k)?'got':''}"><div class="c">${CIPHERS[k].sym}</div><b>${CIPHERS[k].name}</b><br><small>${have(k)?'Το κατέχεις':'Κλειδωμένο'}</small></div>`).join('')+
+   ['Σύμβολα','Καθρέφτης','Αριθμοί'].map(x=>`<div class="badge"><div class="c">?</div><b>${x}</b><br><small>Σύντομα</small></div>`).join('');
+  $('#sound').textContent='Ήχος: '+(S.sound?'ναι':'όχι')}
+$('#sound').onclick=()=>{S.sound=!S.sound;save();renderBadges()};
+$('#rename').onclick=()=>{$('#nm').value=S.name;show('welcome');$('#tabs').hidden=true};
+let resetArm=0;$('#reset').onclick=()=>{const b=$('#reset');if(Date.now()-resetArm<4000){S.done={};S.pz={};save();resetArm=0;b.textContent='Νέο ξεκίνημα';toast('Η πρόοδος σβήστηκε');show('home')}else{resetArm=Date.now();b.textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{b.textContent='Νέο ξεκίνημα'},4000)}};
+
+/* ---------- start ---------- */
+$('#start').onclick=()=>{const v=norm($('#nm').value).trim();if(!v){$('#nm').focus();toast('Γράψε ένα κωδικό όνομα');return}S.name=v.slice(0,20);save();ac();$('#tabs').hidden=false;show('home')};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#start').click()});
+if(S.name){$('#tabs').hidden=false;show('home')}else show('welcome');
+</script>
+</body>
+</html>

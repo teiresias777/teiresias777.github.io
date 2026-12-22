@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.01
+- 2026-12-23 — New app in Kids & families: mystery game for kids 10+ (build 20261223.0140). Chapters 1–3 (Λευκός Πύργος · Caesar wheel, Ροτόντα · Morse with sound and tap key, Καμάρα · Polybius square), map of 8 pieces with 5 chapters coming (Κάστρα, Στοές Αγίου Δημητρίου, Αγία Σοφία, Άγιοι Απόστολοι, Λιμάνι), agent's workshop, badges, help page for parents and teachers.
+
 ## Haiku 1.02
 - 2026-12-22 — Photo cards now carry a very small credit line: "made with Haiku app by Lambros Kazan · teiresias777.github.io/haiku".
 
