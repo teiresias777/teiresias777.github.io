@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Χαϊκού · Haiku</title>
+<meta name="claude:search" content="A bilingual Greek and English haiku writing app. It counts syllables live for the 5-7-5 form, suggests season words (kigo), puts your haiku on your own photo as a shareable card, keeps a notebook of your poems and has a short guide to writing haiku. Calm Japanese-inspired paper look with round controls.">
+<!-- Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan -->
+<meta name="theme-color" content="#f6f2ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Χαϊκού">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f2ea'/%3E%3Cpath d='M48 20a20 20 0 1 0 2 18' fill='none' stroke='%231c1a17' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='44' r='4' fill='%23d97757'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f2ea;--paper:#fffdf8;--ink:#1c1a17;--mute:#8a847a;--line:#e5ded2;--acc:#d97757;--ok:#5a8f5c;--bad:#c4553b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+.serif{font-family:"Hiragino Mincho ProN","Noto Serif",Georgia,"Times New Roman",serif}
+header{display:flex;align-items:center;gap:.7rem;padding:1.1rem 1.2rem .4rem;max-width:720px;margin:0 auto}
+header svg{width:38px;height:38px;flex:none}
+header h1{font-size:1.35rem;margin:0;font-weight:600;letter-spacing:.02em}
+header small{display:block;color:var(--mute);font-size:.72rem;font-weight:400;letter-spacing:.04em}
+.lang{margin-left:auto;display:flex;gap:.3rem}
+.lang button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.3rem .7rem;font:inherit;font-size:.8rem;color:var(--mute);cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:0 1.2rem}
+section{display:none;animation:fade .3s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:1.2rem;margin:.9rem 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.lines .ln{display:flex;align-items:center;gap:.7rem;margin:.55rem 0}
+.lines input{flex:1;border:none;border-bottom:1px solid var(--line);background:transparent;font-size:1.3rem;padding:.45rem .1rem;color:var(--ink);outline:none;font-family:inherit}
+.lines input:focus{border-bottom-color:var(--acc)}
+.cnt{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:.95rem;color:var(--mute);transition:all .2s}
+.cnt b{font-size:1.05rem}
+.cnt.ok{border-color:var(--ok);color:var(--ok);background:#eef6ee}
+.cnt.over{border-color:var(--bad);color:var(--bad)}
+.status{text-align:center;color:var(--mute);font-size:.9rem;min-height:1.4rem;margin-top:.5rem}
+.status.ok{color:var(--ok)}
+.row{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.9rem}
+.btn{border:none;border-radius:999px;padding:.7rem 1.15rem;font:inherit;font-size:.95rem;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.seasons{display:flex;gap:.6rem;justify-content:center;margin:.4rem 0 1rem}
+.season{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;font-size:.8rem;color:var(--mute);text-align:center;line-height:1.15}
+.season span{display:block;font-size:1.5rem}
+.season.on{border-color:var(--acc);color:var(--ink);box-shadow:0 0 0 3px #f6ddd3}
+.kigo{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.kigo button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.95rem;cursor:pointer}
+.kigo button:active{background:#f6ddd3}
+.hint{color:var(--mute);font-size:.82rem;text-align:center;margin:.6rem 0 0}
+.preview{width:100%;max-width:420px;display:block;margin:.6rem auto;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.pick{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.opts{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem}
+.opts button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.4rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--mute)}
+.opts button.on{border-color:var(--ink);color:var(--ink)}
+.note{border-bottom:1px solid var(--line);padding:1rem 0;display:flex;gap:1rem;align-items:flex-start}
+.note:last-child{border-bottom:none}
+.note .poem{flex:1;font-size:1.12rem;white-space:pre-line}
+.note time{display:block;color:var(--mute);font-size:.75rem;margin-top:.35rem;font-family:-apple-system,Arial,sans-serif}
+.note .act{display:flex;flex-direction:column;gap:.35rem}
+.note .act button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.95rem}
+.empty{color:var(--mute);text-align:center;padding:2rem 0}
+.learn h2{font-size:1.15rem;margin:1.2rem 0 .3rem}
+.learn p{margin:.3rem 0 .8rem;color:#3a3630}
+.ex{font-size:1.15rem;white-space:pre-line;text-align:center;padding:1rem;border-radius:16px;background:var(--bg);margin:.6rem 0}
+.ex small{display:block;margin-top:.4rem;color:var(--mute);font-size:.75rem;font-family:-apple-system,Arial,sans-serif}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:.4rem 0 calc(.4rem + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:130px;border:none;background:none;font:inherit;font-size:.72rem;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.3rem 0}
+nav button i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1.05rem}
+nav button.on{color:var(--ink)}
+nav button.on i{background:var(--ink);color:#fff}
+footer{text-align:center;color:var(--mute);font-size:.7rem;margin:1.6rem 0 .6rem;letter-spacing:.04em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.55rem 1rem;border-radius:999px;font-size:.85rem;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M48 20a20 20 0 1 0 2 18" fill="none" stroke="#1c1a17" stroke-width="4.5" stroke-linecap="round"/><circle cx="47" cy="44" r="3.6" fill="#d97757"/></svg>
+  <h1 class="serif"><span data-t="title">Χαϊκού</span><small>by Lambros Kazan</small></h1>
+  <div class="lang"><button data-l="el">ΕΛ</button><button data-l="en">EN</button></div>
+</header>
+
+<main>
+<!-- WRITE -->
+<section id="s-write" class="on">
+  <div class="card">
+    <div class="lines serif">
+      <div class="ln"><input id="l1" autocomplete="off" autocapitalize="sentences" data-ph="ph1"><div class="cnt" id="c1"><b>0</b></div></div>
+      <div class="ln"><input id="l2" autocomplete="off" autocapitalize="sentences" data-ph="ph2"><div class="cnt" id="c2"><b>0</b></div></div>
+      <div class="ln"><input id="l3" autocomplete="off" autocapitalize="sentences" data-ph="ph3"><div class="cnt" id="c3"><b>0</b></div></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="row">
+      <button class="btn" id="save" data-t="save">Αποθήκευση</button>
+      <button class="btn acc" id="toPhoto" data-t="toPhoto">Με φωτογραφία</button>
+      <button class="btn ghost" id="clear" data-t="clear">Καθαρισμός</button>
+    </div>
+  </div>
+  <p class="hint" data-t="countHint">Ο μετρητής συλλαβών είναι κατά προσέγγιση: η ποίηση ακούγεται, δεν μετριέται μόνο.</p>
+</section>
+
+<!-- KIGO -->
+<section id="s-kigo">
+  <div class="card">
+    <p class="hint" style="margin-top:0" data-t="kigoIntro">Λέξη εποχής (kigo): μια λέξη που φέρνει την εποχή μέσα στο ποίημα. Πάτα μία για να μπει στον στίχο σου.</p>
+    <div class="seasons" id="seasons"></div>
+    <div class="kigo serif" id="kigo"></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="shuffle" data-t="shuffle">Άλλες λέξεις</button></div>
+  </div>
+</section>
+
+<!-- PHOTO -->
+<section id="s-photo">
+  <div class="card">
+    <div class="pick">
+      <label class="btn" for="file" data-t="pickPhoto">Διάλεξε φωτογραφία</label>
+      <input type="file" id="file" accept="image/*" hidden>
+      <button class="btn ghost" id="noPhoto" data-t="noPhoto">Χωρίς φωτογραφία</button>
+    </div>
+    <div class="opts" id="pos"></div>
+    <div class="opts" id="fmt"></div>
+    <canvas id="cv" class="preview" width="1080" height="1350"></canvas>
+    <div class="row" style="justify-content:center">
+      <button class="btn acc" id="share" data-t="share">Κοινοποίηση / Λήψη</button>
+    </div>
+    <p class="hint" data-t="photoHint">Η φωτογραφία μένει μόνο στη συσκευή σου, δεν ανεβαίνει πουθενά.</p>
+  </div>
+</section>
+
+<!-- NOTEBOOK -->
+<section id="s-book">
+  <div class="card" id="book"></div>
+</section>
+
+<!-- LEARN -->
+<section id="s-learn">
+  <div class="card learn" id="learn"></div>
+</section>
+
+<footer>Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan<br><a href="help.html" style="color:inherit">Help</a> · <a href="../" style="color:inherit">More free apps</a></footer>
+</main>
+
+<nav>
+  <button data-s="write" class="on"><i>✎</i><span data-t="nWrite">Γράψε</span></button>
+  <button data-s="kigo"><i>❀</i><span data-t="nKigo">Εποχή</span></button>
+  <button data-s="photo"><i>◐</i><span data-t="nPhoto">Φωτογραφία</span></button>
+  <button data-s="book"><i>☰</i><span data-t="nBook">Τετράδιο</span></button>
+  <button data-s="learn"><i>?</i><span data-t="nLearn">Μάθε</span></button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Χαϊκού · Haiku · v1.01 · build 20261222.2300 · by Lambros Kazan */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k, d) { try { const v = localStorage.getItem('haiku.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem('haiku.' + k, JSON.stringify(v)); } catch (e) {} } };
+let LANG = store.get('lang', (navigator.language || 'el').startsWith('el') ? 'el' : 'en');
+
+const T = {
+ el: { title:'Χαϊκού', ph1:'πρώτος στίχος · 5', ph2:'δεύτερος στίχος · 7', ph3:'τρίτος στίχος · 5', save:'Αποθήκευση', toPhoto:'Με φωτογραφία', clear:'Καθαρισμός',
+   countHint:'Ο μετρητής συλλαβών είναι κατά προσέγγιση: η ποίηση ακούγεται, δεν μετριέται μόνο.',
+   kigoIntro:'Λέξη εποχής (kigo): μια λέξη που φέρνει την εποχή μέσα στο ποίημα. Πάτα μία για να μπει στον στίχο σου.', shuffle:'Άλλες λέξεις',
+   pickPhoto:'Διάλεξε φωτογραφία', noPhoto:'Χωρίς φωτογραφία', share:'Κοινοποίηση / Λήψη', photoHint:'Η φωτογραφία μένει μόνο στη συσκευή σου, δεν ανεβαίνει πουθενά.',
+   nWrite:'Γράψε', nKigo:'Εποχή', nPhoto:'Φωτογραφία', nBook:'Τετράδιο', nLearn:'Μάθε',
+   ok:'5 · 7 · 5 — κάθεται.', partial:'Στόχος: 5 · 7 · 5', empty:'Γράψε τρεις στίχους.', saved:'Αποθηκεύτηκε στο τετράδιο', cleared:'Καθαρίστηκε',
+   needText:'Γράψε πρώτα το χαϊκού σου', bookEmpty:'Το τετράδιο είναι άδειο. Το πρώτο σου χαϊκού σε περιμένει.', del:'Πάτα ξανά για σβήσιμο', copied:'Αντιγράφηκε', inserted:'Μπήκε στον στίχο',
+   seasons:['Χειμώνας','Άνοιξη','Καλοκαίρι','Φθινόπωρο'], pos:['Πάνω','Κέντρο','Κάτω'], fmt:['4:5 Instagram','1:1','9:16 Story'] },
+ en: { title:'Haiku', ph1:'first line · 5', ph2:'second line · 7', ph3:'third line · 5', save:'Save', toPhoto:'With photo', clear:'Clear',
+   countHint:'The syllable counter is approximate: poetry is heard, not only counted.',
+   kigoIntro:'Season word (kigo): a word that brings the season into the poem. Tap one to add it to your line.', shuffle:'More words',
+   pickPhoto:'Choose photo', noPhoto:'No photo', share:'Share / Download', photoHint:'Your photo stays on your device; nothing is uploaded.',
+   nWrite:'Write', nKigo:'Season', nPhoto:'Photo', nBook:'Notebook', nLearn:'Learn',
+   ok:'5 · 7 · 5 — it sits.', partial:'Aim: 5 · 7 · 5', empty:'Write three lines.', saved:'Saved to notebook', cleared:'Cleared',
+   needText:'Write your haiku first', bookEmpty:'Your notebook is empty. Your first haiku is waiting.', del:'Tap again to delete', copied:'Copied', inserted:'Added to the line',
+   seasons:['Winter','Spring','Summer','Autumn'], pos:['Top','Centre','Bottom'], fmt:['4:5 Instagram','1:1','9:16 Story'] }
+};
+const KIGO = {
+ el: [
+  ['χιόνι','πάχνη','ομίχλη','τζάκι','κάστανα','γυμνό κλαδί','βοριάς','μακριά νύχτα','αχνός','κεραμίδι παγωμένο','σιωπή του χιονιού','χειμωνανθός','κουλουριασμένη γάτα','βροχή στο τζάμι','πρώτο φως στις οχτώ'],
+  ['αμυγδαλιά','χελιδόνι','λουλούδι του αγρού','πρώτη ζέστη','μπουμπούκι','λασπωμένο μονοπάτι','βιολέτα','Πάσχα','πασχαλιά','ανοιχτό παράθυρο','μέλισσα','πράσινο χορτάρι','νεροποντή','φιλύρα','κοτσύφι'],
+  ['τζιτζίκι','αρμύρα','καύσωνας','σταφίδα στον ήλιο','πεπόνι','σκιά του πεύκου','μελτέμι','αλμύρα στο δέρμα','πυγολαμπίδα','σιέστα','κολύμπι','σύκο','αυγουστιάτικο φεγγάρι','ζεστή πέτρα','καρπούζι'],
+  ['πρωτοβρόχια','κίτρινο φύλλο','τρύγος','ρόδι','κυδώνι','αποδημητικά πουλιά','σχολική τσάντα','ομίχλη στο ποτάμι','κάστανο','μούχλα','μουσκεμένο παγκάκι','αλωνάκι','σύντομη μέρα','κρασί στο βαρέλι','φύλλο στη λακκούβα']
+ ],
+ en: [
+  ['snow','frost','fog','fireplace','chestnuts','bare branch','north wind','long night','breath in the air','frozen roof','snow silence','wintersweet','curled-up cat','rain on the pane','late dawn'],
+  ['almond blossom','swallow','wildflower','first warmth','bud','muddy path','violet','Easter','lilac','open window','bee','new grass','sudden shower','linden','blackbird'],
+  ['cicada','salt air','heatwave','figs in the sun','melon','pine shade','summer wind','salt on skin','firefly','siesta','swim','ripe fig','August moon','warm stone','watermelon'],
+  ['first rain','yellow leaf','grape harvest','pomegranate','quince','migrating birds','school bag','river mist','chestnut','damp smell','wet bench','threshing floor','short day','new wine','leaf in a puddle']
+ ]
+};
+
+/* ---------- syllables ---------- */
+const GV = 'αεηιουω', ACC = /[άέήίόύώΐΰ]/;
+function strip(c) { return c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function greekSyl(word) {
+  // nuclei: vowel groups with Greek diphthongs; diaeresis splits; unaccented ι/υ after a consonant and before a vowel merges (synizesis: καρδιά, γιαγιά, ήλιος)
+  const w = word.toLowerCase(); let n = 0, i = 0;
+  const isV = ch => GV.includes(strip(ch));
+  while (i < w.length) {
+    const ch = w[i];
+    if (!isV(ch)) { i++; continue; }
+    n++;
+    const a = strip(ch), b = w[i + 1] ? strip(w[i + 1]) : '', bRaw = w[i + 1] || '';
+    const diaer = /[ϊϋΐΰ]/.test(bRaw);
+    const pair = a + b;
+    if (!diaer && ['αι','ει','οι','υι','ου','αυ','ευ','ηυ'].includes(pair) && !ACC.test(ch)) {
+      i += 2;
+      // synizesis after a diphthong: ει/οι + accented vowel (ποιος, αδειάζω)
+      const c = w[i];
+      if (c && isV(c) && ACC.test(c) && ['ει','οι'].includes(pair)) i++;
+      continue;
+    }
+    if ((a === 'ι' || a === 'υ') && !ACC.test(ch) && !/[ϊϋ]/.test(ch) && bRaw && isV(bRaw) && !/[ϊϋΐΰ]/.test(bRaw) && i > 0 && !isV(w[i - 1])) { i += 2; continue; }  // synizesis after a consonant: καρδιά, γιαγιά, ήλιος
+    i++;
+  }
+  return n;
+}
+function engSyl(word) {
+  let w = word.toLowerCase().replace(/[^a-z]/g, ''); if (!w) return 0; if (w.length <= 3) return 1;
+  w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  const m = w.match(/[aeiouy]{1,2}/g); return Math.max(1, m ? m.length : 1);
+}
+function count(line) {
+  return (line.match(/[\p{L}']+/gu) || []).reduce((s, w) => s + (/[\u0370-\u03ff\u1f00-\u1fff]/.test(w) ? greekSyl(w) : engSyl(w)), 0);
+}
+
+/* ---------- write ---------- */
+const TARGET = [5, 7, 5], L = [$('#l1'), $('#l2'), $('#l3')];
+function draft() { return L.map(x => x.value.trim()); }
+function refresh() {
+  let good = 0, filled = 0;
+  L.forEach((inp, k) => {
+    const n = count(inp.value), c = $('#c' + (k + 1));
+    c.innerHTML = '<b>' + n + '</b>'; c.className = 'cnt' + (n === TARGET[k] ? ' ok' : n > TARGET[k] ? ' over' : '');
+    if (n === TARGET[k]) good++; if (inp.value.trim()) filled++;
+  });
+  const s = $('#status'); s.className = 'status' + (good === 3 ? ' ok' : '');
+  s.textContent = good === 3 ? T[LANG].ok : filled ? T[LANG].partial : T[LANG].empty;
+  store.set('draft', draft());
+}
+L.forEach((inp, k) => { inp.addEventListener('input', refresh); inp.addEventListener('focus', () => LAST = k);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && k < 2) { e.preventDefault(); L[k + 1].focus(); } }); });
+let LAST = 0;
+$('#save').onclick = () => {
+  const d = draft(); if (!d.some(Boolean)) return toast(T[LANG].needText);
+  const book = store.get('book', []); book.unshift({ t: d, at: Date.now() }); store.set('book', book); toast(T[LANG].saved); renderBook();
+};
+$('#clear').onclick = () => { L.forEach(x => x.value = ''); refresh(); toast(T[LANG].cleared); };
+$('#toPhoto').onclick = () => { if (!draft().some(Boolean)) return toast(T[LANG].needText); go('photo'); };
+
+/* ---------- kigo ---------- */
+let SEASON = (() => { const m = new Date().getMonth(); return m < 2 || m === 11 ? 0 : m < 5 ? 1 : m < 8 ? 2 : 3; })();
+const ICONS = ['❄', '✿', '☀', '❦'];
+function renderKigo(shuffle) {
+  $('#seasons').innerHTML = T[LANG].seasons.map((n, k) => `<div class="season${k === SEASON ? ' on' : ''}" data-k="${k}"><span>${ICONS[k]}</span>${n}</div>`).join('');
+  $$('#seasons .season').forEach(e => e.onclick = () => { SEASON = +e.dataset.k; renderKigo(); });
+  let list = [...KIGO[LANG][SEASON]]; if (shuffle) list.sort(() => Math.random() - .5);
+  $('#kigo').innerHTML = list.slice(0, 10).map(w => `<button>${w}</button>`).join('');
+  $$('#kigo button').forEach(b => b.onclick = () => { const i = L[LAST]; i.value = (i.value.trim() ? i.value.trim() + ' ' : '') + b.textContent; refresh(); toast(T[LANG].inserted); go('write'); });
+}
+$('#shuffle').onclick = () => renderKigo(true);
+
+/* ---------- photo card ---------- */
+let IMG = null, POS = 2, FMT = 0;
+const FMTS = [[1080, 1350], [1080, 1080], [1080, 1920]];
+$('#file').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { IMG = im; draw(); }; im.src = r.result; }; r.readAsDataURL(f); };
+$('#noPhoto').onclick = () => { IMG = null; draw(); };
+function opts() {
+  $('#pos').innerHTML = T[LANG].pos.map((n, k) => `<button class="${k === POS ? 'on' : ''}" data-k="${k}">${n}</button>`).join('');
+  $('#fmt').innerHTML = T[LANG].fmt.map((n, k) => `<button class="${k === FMT ? 'on' : ''}" data-k="${k}">${n}</button>`).join('');
+  $$('#pos button').forEach(b => b.onclick = () => { POS = +b.dataset.k; opts(); draw(); });
+  $$('#fmt button').forEach(b => b.onclick = () => { FMT = +b.dataset.k; opts(); draw(); });
+}
+function draw() {
+  const cv = $('#cv'), [W, H] = FMTS[FMT]; cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  if (IMG) { const s = Math.max(W / IMG.width, H / IMG.height), w = IMG.width * s, h = IMG.height * s; g.drawImage(IMG, (W - w) / 2, (H - h) / 2, w, h); }
+  else { g.fillStyle = '#f6f2ea'; g.fillRect(0, 0, W, H); }
+  const lines = draft().filter(Boolean); const fs = Math.round(W * 0.052), lh = fs * 1.55, block = lines.length * lh;
+  const y0 = POS === 0 ? H * 0.12 : POS === 1 ? (H - block) / 2 : H - block - H * 0.12;
+  if (IMG) { const gr = g.createLinearGradient(0, y0 - lh * 1.2, 0, y0 + block + lh); const a = 'rgba(0,0,0,0)', b = 'rgba(0,0,0,.45)';
+    gr.addColorStop(0, a); gr.addColorStop(.3, b); gr.addColorStop(.7, b); gr.addColorStop(1, a); g.fillStyle = gr; g.fillRect(0, y0 - lh * 1.2, W, block + lh * 2.2); }
+  g.font = `${fs}px "Hiragino Mincho ProN","Noto Serif",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'top';
+  g.fillStyle = IMG ? '#fff' : '#1c1a17'; if (IMG) { g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12; }
+  lines.forEach((t, k) => g.fillText(t, W / 2, y0 + k * lh, W * 0.86));
+  g.shadowBlur = 0; g.font = `${Math.round(W * 0.018)}px -apple-system,Arial,sans-serif`; g.fillStyle = IMG ? 'rgba(255,255,255,.8)' : '#8a847a';
+  g.fillText('by Lambros Kazan · Χαϊκού', W / 2, H - W * 0.05);
+  if (!IMG) { g.strokeStyle = '#1c1a17'; g.lineWidth = W * 0.006; g.lineCap = 'round'; g.beginPath(); const cx = W / 2, cy = H * 0.2, r = W * 0.06;
+    g.arc(cx, cy, r, -0.4, Math.PI * 1.75); g.stroke(); g.fillStyle = '#d97757'; g.beginPath(); g.arc(cx + r * 0.95, cy + r * 0.55, W * 0.011, 0, 7); g.fill(); }
+}
+$('#share').onclick = () => { if (!draft().some(Boolean)) return toast(T[LANG].needText); draw();
+  $('#cv').toBlob(async b => { const f = new File([b], 'haiku.jpg', { type: 'image/jpeg' });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: T[LANG].title }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'haiku.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', .92); };
+
+/* ---------- notebook ---------- */
+function renderBook() {
+  const book = store.get('book', []), el = $('#book');
+  if (!book.length) { el.innerHTML = `<div class="empty serif">${T[LANG].bookEmpty}</div>`; return; }
+  el.innerHTML = book.map((h, k) => `<div class="note"><div class="poem serif">${h.t.map(esc).join('\n')}<time>${new Date(h.at).toLocaleDateString(LANG === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></div>
+    <div class="act"><button data-a="edit" data-k="${k}" title="✎">✎</button><button data-a="copy" data-k="${k}" title="⧉">⧉</button><button data-a="del" data-k="${k}" title="✕">✕</button></div></div>`).join('');
+  $$('#book button').forEach(b => b.onclick = async () => { const k = +b.dataset.k, bk = store.get('book', []), h = bk[k];
+    if (b.dataset.a === 'edit') { h.t.forEach((t, i) => L[i].value = t || ''); refresh(); go('write'); }
+    if (b.dataset.a === 'copy') { try { await navigator.clipboard.writeText(h.t.join('\n')); toast(T[LANG].copied); } catch (e) {} }
+    if (b.dataset.a === 'del') { if (b.dataset.sure) { bk.splice(k, 1); store.set('book', bk); renderBook(); } else { b.dataset.sure = 1; b.textContent = '?'; b.style.borderColor = 'var(--bad)'; toast(T[LANG].del); } } });
+}
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- learn ---------- */
+const LEARN = {
+ el: `<h2 class="serif">Τι είναι το χαϊκού</h2><p>Ένα πολύ μικρό ποίημα από την Ιαπωνία: τρεις στίχοι, συνήθως 5, 7 και 5 συλλαβές. Δεν εξηγεί, δείχνει. Μια στιγμή, μια εικόνα, κάτι που μόλις είδες.</p>
+ <h2 class="serif">Οι τρεις κανόνες</h2><p><b>1. Η στιγμή.</b> Γράψε για ό,τι συμβαίνει τώρα, όχι για ιδέες.<br><b>2. Η εποχή.</b> Μια λέξη που δείχνει πότε (χιόνι, τζιτζίκι, πρωτοβρόχια).<br><b>3. Η τομή.</b> Δύο εικόνες που ακουμπούν: η δεύτερη αλλάζει τη ματιά στην πρώτη.</p>
+ <h2 class="serif">Παραδείγματα</h2>
+ <div class="ex serif">Πρωινή πάχνη
+ στο σκαλάκι του φούρνου
+ ζεστό το ψωμί<small>χειμώνας · 5 · 7 · 5</small></div>
+ <div class="ex serif">Τζιτζίκι σωπά
+ σκιά του πεύκου μακραίνει
+ φτάνει ως εμάς<small>καλοκαίρι · 5 · 7 · 5</small></div>
+ <div class="ex serif">Ρόδι σκισμένο
+ στης γιαγιάς το τραπέζι
+ κόκκινη σιγή<small>φθινόπωρο · 5 · 7 · 5</small></div>
+ <h2 class="serif">Συμβουλές</h2><p>Γράψε με τις αισθήσεις: τι βλέπεις, ακούς, μυρίζεις. Κόψε τα επίθετα που δεν χρειάζονται. Το 5-7-5 είναι οδηγός, όχι φυλακή: πολλοί σύγχρονοι ποιητές γράφουν πιο σύντομα.</p>
+ <h2 class="serif">Χαϊκού και φωτογραφία</h2><p>Το χαϊκού είναι μια φωτογραφία με λέξεις: ένα κάδρο, μια στιγμή, τίποτα περιττό. Διάλεξε μια δική σου εικόνα και άφησε το ποίημα να πει αυτό που η φωτογραφία δεν λέει.</p>`,
+ en: `<h2 class="serif">What is a haiku</h2><p>A very short poem from Japan: three lines, usually 5, 7 and 5 syllables. It doesn't explain, it shows. One moment, one image, something you just saw.</p>
+ <h2 class="serif">The three rules</h2><p><b>1. The moment.</b> Write what is happening now, not ideas.<br><b>2. The season.</b> A word that tells when (snow, cicada, first rain).<br><b>3. The cut.</b> Two images side by side: the second changes how you see the first.</p>
+ <h2 class="serif">Examples</h2>
+ <div class="ex serif">Frost on the doorstep
+ the baker lifts the shutter
+ the smell of warm bread<small>winter · 5 · 7 · 5</small></div>
+ <div class="ex serif">The cicada stops
+ the shadow of the old pine
+ slowly reaching us<small>summer · 5 · 7 · 5</small></div>
+ <div class="ex serif">Split pomegranate
+ on my grandmother's table
+ a deep red silence<small>autumn · 5 · 7 · 5</small></div>
+ <h2 class="serif">Tips</h2><p>Write with the senses: what you see, hear, smell. Cut adjectives you don't need. 5-7-5 is a guide, not a cage: many modern poets write shorter.</p>
+ <h2 class="serif">Haiku and photography</h2><p>A haiku is a photograph made of words: one frame, one moment, nothing extra. Pick an image of your own and let the poem say what the photo can't.</p>`
+};
+
+/* ---------- nav, lang ---------- */
+function go(s) { $$('section').forEach(x => x.classList.toggle('on', x.id === 's-' + s)); $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  if (s === 'photo') { opts(); draw(); } if (s === 'book') renderBook(); window.scrollTo(0, 0); }
+$$('nav button').forEach(b => b.onclick = () => go(b.dataset.s));
+function setLang(l) { LANG = l; store.set('lang', l); document.documentElement.lang = l;
+  $$('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]); $$('[data-ph]').forEach(e => e.placeholder = T[l][e.dataset.ph]);
+  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); document.title = T[l].title + ' · Haiku';
+  $('#learn').innerHTML = LEARN[l]; renderKigo(); renderBook(); opts(); refresh(); }
+$$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1600); }
+store.get('draft', ['', '', '']).forEach((t, i) => L[i].value = t || '');
+setLang(LANG);
+</script>
+</body>
+</html>

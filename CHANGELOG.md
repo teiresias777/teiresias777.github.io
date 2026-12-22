@@ -1,5 +1,8 @@
 # Changelog
 
+## Haiku 1.01
+- 2026-12-22 — New app: Haiku · Χαϊκού v1.01 (build 20261222.2300) in Mind & culture. Live 5-7-5 syllable counter (Greek and English), season words, photo cards (4:5, 1:1, 9:16), notebook, guide.
+
 ## Piano 0→100 1.06
 - 2026-12-21 — Small "by Lambros Kazan" under the course title.
 
