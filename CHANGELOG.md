@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.10
+- 2026-12-23 — New «Εργαλεία» tab (toolbox icon) with four round wax-seal icons: Μυστικός κώδικας με φίλους, Φως & δόνηση, Αόρατο μελάνι, Κυνήγι θησαυρού. The big button on the home screen is gone. Build 20261223.0600.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.09
 - 2026-12-23 — Workshop tools: Morse by flashing screen, vibration and torch (Android), invisible ink revealed by rubbing the screen (also by link), and a treasure hunt maker that prints coded clue cards, decoder sheets and a parent guide. Build 20261223.0540.
 
