@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ο Κώδικας της Θεσσαλονίκης</title>
 <meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
-<!-- Ο Κώδικας της Θεσσαλονίκης · v1.04 · build 20261223.0330 · by Lambros Kazan -->
-<meta name="theme-color" content="#2c090f">
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.05 · build 20261223.0415 · by Lambros Kazan -->
+<meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κώδικας">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-:root{--bg:#450f18;--bg2:#561320;--line:#7a2b3a;--paper:#fbf6ec;--paper2:#f1e8d6;--ink:#2c090f;--mute:#c9a9a0;--pmute:#7a7160;--acc:#d97757;--gold:#e8b04b;--ok:#5fae7a;--bad:#d4614a;--sea:#1e3a5f}
+:root{--bg:#e8d6ac;--bg2:#f6ebcf;--line:#c9ad7a;--paper:#fffaf0;--paper2:#f3e7cc;--ink:#2c090f;--mute:#7a5a3a;--pmute:#7a6a50;--acc:#d97757;--gold:#b07d22;--ok:#4f9a68;--bad:#c4553b;--sea:#1e3a5f;--purple:#450f18}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:#f6ece4;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#6e1a2a 0,transparent 70%),var(--bg)}
+html,body{margin:0;background:var(--bg);color:#3b2416;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .23 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(1400px 900px at 50% 30%,#f3e6c4 0,#e6d2a4 60%,#cfb07a 100%);background-attachment:fixed}
 button{font:inherit;cursor:pointer}
 .mono{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace}
 header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem .3rem;max-width:860px;margin:0 auto}
 header img{width:44px;height:44px;flex:none}
-header h1{font-size:1.25rem;margin:0;font-weight:700;letter-spacing:.01em}
+header h1{font-size:1.25rem;margin:0;font-weight:700;letter-spacing:.01em;color:var(--purple);font-family:Georgia,"Times New Roman",serif}
 header small{display:block;color:var(--mute);font-size:.75rem;font-weight:400}
-.rankpill{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;color:var(--gold);white-space:nowrap}
+.rankpill{margin-left:auto;border:1.5px solid var(--purple);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;color:var(--purple);white-space:nowrap}
 main{max-width:860px;margin:0 auto;padding:0 1.2rem}
 section.v{display:none;animation:fade .3s ease}
 section.v.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.dossier{background:var(--paper);color:var(--ink);border-radius:24px;padding:1.3rem 1.3rem 1.2rem;margin:1rem 0;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.dossier{background:var(--paper);color:var(--ink);border-radius:24px;padding:1.3rem 1.3rem 1.2rem;margin:1rem 0;border:1px solid #dcc79a;box-shadow:0 6px 18px rgba(91,58,30,.16);position:relative}
 .dossier h2{margin:.1rem 0 .5rem;font-size:1.3rem}
 .dossier h3{margin:.2rem 0 .4rem;font-size:1.08rem}
 .dossier p{margin:.45rem 0}
@@ -38,7 +38,7 @@ section.v.on{display:block}
 .btn{border:none;border-radius:999px;padding:.75rem 1.3rem;background:var(--acc);color:#fff;font-weight:700;font-size:1rem;box-shadow:0 4px 0 #a9543a}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a9543a}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid #d8ccb4;box-shadow:none;font-weight:600}
-.btn.dk{background:#6e2433;box-shadow:0 4px 0 #3a0c14}
+.btn.dk{background:var(--purple);box-shadow:0 4px 0 #2c090f}
 .btn.sm{padding:.45rem .9rem;font-size:.88rem}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 input.t,textarea.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.75rem 1rem;font:inherit;font-size:1.15rem;color:var(--ink);outline:none;text-transform:uppercase}
@@ -57,20 +57,20 @@ textarea.t{min-height:90px;resize:vertical;text-transform:none}
 .dots i.d{background:var(--ok)}.dots i.c{background:var(--acc)}
 /* map */
 .mapwrap{position:relative}
-.mapwrap svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 8px 22px rgba(91,58,30,.28)}
 .chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin:1rem 0}
 .ch{display:flex;gap:.9rem;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:.9rem;color:inherit;text-align:left;width:100%}
-.ch .n{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#6e2433;color:#f1dcd3}
-.ch.done .n{background:var(--ok);color:#fff}
+.ch .n{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#d9c08e;color:#5b3a1e}
+.ch.done .n{background:var(--purple);color:#f3d58a}
 .ch.open .n{background:var(--acc);color:#fff}
 .ch.lock{opacity:.5}
 .ch b{display:block}
 .ch small{color:var(--mute)}
 /* tabs */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(44,9,15,.96);border-top:1px solid var(--line);display:flex;justify-content:center;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
-nav.tabs button{background:none;border:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;padding:.3rem 1rem;border-radius:16px;min-width:88px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(69,15,24,.97);border-top:1px solid #2c090f;display:flex;justify-content:center;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav.tabs button{background:none;border:none;color:#d9b9a9;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;padding:.3rem 1rem;border-radius:16px;min-width:88px}
 nav.tabs button svg{width:26px;height:26px}
-nav.tabs button.on{color:#fff;background:#5e1626}
+nav.tabs button.on{color:#fff;background:#6e1a2a}
 nav.tabs button.on svg{color:var(--acc)}
 /* caesar wheel */
 .wheel{display:grid;place-items:center;margin:.4rem 0}
@@ -96,8 +96,8 @@ nav.tabs button.on svg{color:var(--acc)}
 /* badges */
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
 .badge{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:1rem;text-align:center}
-.badge .c{width:78px;height:78px;border-radius:50%;margin:0 auto .5rem;display:grid;place-items:center;font-size:1.05rem;font-weight:800;background:#6e2433;color:#b08a85;font-family:Menlo,monospace}
-.badge.got .c{background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);color:#3b2a08}
+.badge .c{width:78px;height:78px;border-radius:50%;margin:0 auto .5rem;display:grid;place-items:center;font-size:1.05rem;font-weight:800;background:#d9c08e;color:#b08a85;font-family:Menlo,monospace}
+.badge.got .c{background:radial-gradient(circle at 40% 35%,#8a2a3a,var(--purple) 65%,#2c090f);color:#f3d58a}
 .badge small{color:var(--mute)}
 .fact{border-left:4px solid var(--acc);padding:.3rem 0 .3rem .9rem;margin:.6rem 0}
 .piece{display:flex;gap:1rem;align-items:center}
@@ -108,10 +108,10 @@ nav.tabs button.on svg{color:var(--acc)}
 select.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.7rem 1rem;font:inherit;color:var(--ink)}
 .out{font-family:Menlo,monospace;background:var(--ink);color:#ffe7b8;border-radius:18px;padding:.9rem 1rem;min-height:3.2em;word-break:break-word;white-space:pre-wrap;letter-spacing:.06em}
 label.l{display:block;font-weight:700;margin:.7rem 0 .3rem;font-size:.92rem}
-footer{max-width:860px;margin:1.6rem auto 0;padding:0 1.2rem;color:#a8837f;font-size:.72rem;text-align:center}
-footer a{color:#c9a9a0}
+footer{max-width:860px;margin:1.6rem auto 0;padding:0 1.2rem;color:#7a5a3a;font-size:.72rem;text-align:center}
+footer a{color:var(--purple)}
 .backbar{display:flex;align-items:center;gap:.7rem;margin:.6rem 0 0}
-.backbar button{background:#5e1626;border:none;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem}
+.backbar button{background:var(--purple);border:none;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--ink);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media (min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.two>.dossier{margin:1rem 0 0}}
@@ -197,7 +197,7 @@ footer a{color:#c9a9a0}
 </section>
 
 </main>
-<footer>Ο Κώδικας της Θεσσαλονίκης · v1.04 · build 20261223.0330 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.05 · build 20261223.0415 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>

@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.05
+- 2026-12-23 — Old-paper background for the whole app, easier on the eyes; the Faros purple is kept only for the title, buttons, seals, badges and the bottom bar. Build 20261223.0415.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.04
 - 2026-12-23 — Old-map look for Thessaloniki (parchment, Byzantine walls with towers, Acropolis and Heptapyrgion, Via Egnatia, Thermaic Gulf, wax-seal pins). Five new chapters: Κάστρα · symbols of the gates, Στοές Αγίου Δημητρίου · alphabet mirror (Atbash), Αγία Σοφία · numbers, Άγιοι Απόστολοι · keyword cipher, Λιμάνι · all ciphers with a decoder and the final secret. Each with 3 levels and maths for ages 10–11 and 12–14 (24 stars in all). New ciphers also in the workshop. Facts checked against sources. Build 20261223.0330.
 
