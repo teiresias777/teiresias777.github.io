@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Thessaloniki Code</title>
+<meta name="description" content="Mystery game for kids 10+: become an agent, learn secret codes (Caesar, Morse, Polybius) and find the pieces of a lost map at the monuments">
+<!-- The Thessaloniki Code · v1.11 · build 20261223.0945 · by Lambros Kazan -->
+<meta name="theme-color" content="#e8d6ac">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Code">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#e8d6ac;--bg2:#f6ebcf;--line:#c9ad7a;--paper:#fffaf0;--paper2:#f3e7cc;--ink:#2c090f;--mute:#7a5a3a;--pmute:#7a6a50;--acc:#d97757;--gold:#b07d22;--ok:#4f9a68;--bad:#c4553b;--sea:#1e3a5f;--purple:#450f18}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#3b2416;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom));min-height:100vh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .23 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(1400px 900px at 50% 30%,#f3e6c4 0,#e6d2a4 60%,#cfb07a 100%);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"SF Mono",Menlo,Consolas,"Courier New",monospace}
+header{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem .3rem;max-width:860px;margin:0 auto}
+header img{width:44px;height:44px;flex:none}
+header h1{font-size:1.25rem;margin:0;font-weight:700;letter-spacing:.01em;color:var(--purple);font-family:Georgia,"Times New Roman",serif}
+header small{display:block;color:var(--mute);font-size:.75rem;font-weight:400}
+.rankpill{margin-left:auto;border:1.5px solid var(--purple);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;font-weight:700;color:var(--purple);white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:0 1.2rem}
+section.v{display:none;animation:fade .3s ease}
+section.v.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.dossier{background:var(--paper);color:var(--ink);border-radius:24px;padding:1.3rem 1.3rem 1.2rem;margin:1rem 0;border:1px solid #dcc79a;box-shadow:0 6px 18px rgba(91,58,30,.16);position:relative}
+.dossier h2{margin:.1rem 0 .5rem;font-size:1.3rem}
+.dossier h3{margin:.2rem 0 .4rem;font-size:1.08rem}
+.dossier p{margin:.45rem 0}
+.stamp{position:absolute;top:1rem;right:1rem;border:2px solid var(--bad);color:var(--bad);border-radius:999px;padding:.15rem .7rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;transform:rotate(0deg);opacity:.85}
+.muted{color:var(--pmute)}
+.dark{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:1.1rem 1.2rem;margin:1rem 0}
+.btn{border:none;border-radius:999px;padding:.75rem 1.3rem;background:var(--acc);color:#fff;font-weight:700;font-size:1rem;box-shadow:0 4px 0 #a9543a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a9543a}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #d8ccb4;box-shadow:none;font-weight:600}
+.btn.dk{background:var(--purple);box-shadow:0 4px 0 #2c090f}
+.btn.sm{padding:.45rem .9rem;font-size:.88rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+input.t,textarea.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.75rem 1rem;font:inherit;font-size:1.15rem;color:var(--ink);outline:none;text-transform:uppercase}
+input.t:focus,textarea.t:focus{border-color:var(--acc)}
+textarea.t{min-height:90px;resize:vertical;text-transform:none}
+.cipher{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:1.35rem;letter-spacing:.12em;background:var(--ink);color:#ffe7b8;border-radius:18px;padding:.9rem 1.1rem;word-break:break-word;line-height:1.7}
+.ml{display:inline-block;margin:0 .55em 0 0;white-space:nowrap;letter-spacing:.04em}.mw{display:inline-block;margin:0 .9em 0 .2em;color:#d97757}
+.lvbar{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 .9rem}.lv{border:2px solid #e1d6c0;background:#fffdf8;color:var(--ink);border-radius:999px;padding:.45rem .85rem;font-weight:700;font-size:.88rem}.lv.on{background:var(--ink);color:#fff;border-color:var(--ink)}.lv.got:not(.on){border-color:var(--ok);color:#2f7a4a}.lv:disabled{opacity:.45}
+.agepick{display:flex;gap:.8rem;flex-wrap:wrap;margin:.3rem 0 .4rem}.agepick button{flex:1;min-width:130px;border:2px solid #dccfb6;background:#fffdf8;border-radius:22px;padding:.8rem;color:var(--ink);font-weight:800;font-size:1.1rem}.agepick button small{display:block;font-weight:500;font-size:.8rem;color:var(--pmute)}.agepick button.on{border-color:var(--acc);background:#ffe7b8}
+.ch.bonus .n{background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);color:#3b2a08}
+.fig{margin:.6rem 0}.fig>svg{width:100%;height:auto;display:block;background:#fffaf0;border-radius:16px}.figone{display:flex;justify-content:center}.figone svg{width:160px;height:160px;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px}.figone.wide svg{width:min(340px,100%);height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.55rem;margin:.6rem 0}.opts.txt{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.opt{border:2px solid #e1d6c0;background:#fffdf8;border-radius:18px;padding:.4rem;aspect-ratio:1;display:grid;place-items:center;color:var(--ink);font-size:1.4rem;font-weight:800}.opts.txt .opt{aspect-ratio:auto;min-height:64px;font-size:1.25rem}
+.opt svg{width:100%;height:100%}.opt.ok{border-color:var(--ok);background:#e3f3e7}.opt.no{border-color:var(--bad);background:#f8e1dc;opacity:.6}
+.symeq{font-size:1.7rem;font-weight:700;line-height:1.7;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px;padding:.6rem 1rem;text-align:center}
+.symseq{font-size:1.7rem;letter-spacing:.12em;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px;padding:.7rem 1rem;text-align:center;word-break:break-word}
+.latin{display:grid;gap:6px;max-width:300px;margin:0 auto}.latin span{aspect-ratio:1;display:grid;place-items:center;background:#fffaf0;border:1.5px solid #c9ad7a;border-radius:12px;font-size:1.8rem}.latin.nums span{font-size:1.5rem;font-weight:700}
+.seg.wrap{flex-wrap:wrap;border-radius:22px}.seg.wrap button{flex:1 0 30%}
+.pcard{background:#fffaf0;border:2px dashed #7a5a3a;border-radius:16px;padding:.8rem 1rem;margin:.5rem 0;color:#2c090f;break-inside:avoid}.pcard .pt{font-weight:800;color:#450f18;font-family:Georgia,serif}.pcard .pc{font:700 1.35rem/1.5 Menlo,monospace;letter-spacing:.08em;margin:.5rem 0;word-break:break-word}.pcard .pc.sy{font-family:inherit;letter-spacing:.15em}.pcard .pf{font-size:.75rem;color:#7a5a3a}.pcard.guide{border-style:solid;background:#f8e9dc}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem}.pkgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.pk{border:1px solid #c9ad7a;border-radius:6px;text-align:center;padding:2px 0;font-size:.85rem;background:#fff}.pk b{display:block}.pk span{color:#a9543a}
+@media (max-width:600px){.pkgrid{grid-template-columns:repeat(8,1fr)}}
+@media print{body{background:#fff!important;padding:0}body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}nav.tabs,.toast{display:none}.pcard{box-shadow:none}}
+.seals{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}.seals button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;color:var(--ink);font-weight:700;font-size:.82rem;line-height:1.2;padding:.3rem .1rem;border-radius:20px}.seals button svg{width:78px;height:78px;transition:transform .2s;filter:drop-shadow(0 3px 4px rgba(69,15,24,.25))}.seals button.on{background:#f3e3c3}.seals button.on svg{transform:scale(1.08)}.seals button.on span{color:#a9543a}
+@media (max-width:420px){.seals button svg{width:62px;height:62px}.seals button{font-size:.74rem}.seg button{font-size:.82rem;padding:.55rem .2rem}}
+.fb{min-height:1.6em;margin:.5rem 0 0;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{background:var(--paper2);border-radius:16px;padding:.6rem .9rem;margin:.6rem 0 0;font-size:.95rem}
+.dots{display:flex;gap:.4rem;margin:.2rem 0 .8rem}
+.dots i{width:12px;height:12px;border-radius:50%;background:#dccfb6;display:block}
+.dots i.d{background:var(--ok)}.dots i.c{background:var(--acc)}
+/* map */
+.mapwrap{position:relative}
+.mapwrap svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 8px 22px rgba(91,58,30,.28)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin:1rem 0}
+.ch{display:flex;gap:.9rem;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:.9rem;color:inherit;text-align:left;width:100%}
+.ch .n{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:#d9c08e;color:#5b3a1e}
+.ch.done .n{background:var(--purple);color:#f3d58a}
+.ch.open .n{background:var(--acc);color:#fff}
+.ch.lock{opacity:.5}
+.ch b{display:block}
+.ch small{color:var(--mute)}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(69,15,24,.97);border-top:1px solid #2c090f;display:flex;justify-content:center;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
+nav.tabs button{background:none;border:none;color:#d9b9a9;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.74rem;padding:.3rem .6rem;border-radius:16px;min-width:74px}
+nav.tabs button svg{width:26px;height:26px}
+nav.tabs button.on{color:#fff;background:#6e1a2a}
+nav.tabs button.on svg{color:var(--acc)}
+/* caesar wheel */
+.wheel{display:grid;place-items:center;margin:.4rem 0}
+.wheel svg{width:min(320px,86vw);height:auto}
+.keyctl{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.3rem 0 .6rem}
+.round{width:52px;height:52px;border-radius:50%;border:none;background:var(--ink);color:#fff;font-size:1.5rem;font-weight:700}
+.keyv{font-size:1.4rem;font-weight:800;min-width:110px;text-align:center}
+/* morse */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.45rem}
+.mgrid button,.pgrid button{border:none;background:#fffdf8;border:1.5px solid #e1d6c0;border-radius:16px;padding:.45rem .2rem;color:var(--ink)}
+.mgrid button b{display:block;font-size:1.15rem}
+.mgrid button span{font-family:Menlo,monospace;font-size:.95rem;letter-spacing:.08em;color:var(--acc)}
+.mgrid button.on{background:#ffe7b8}
+.pad{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin:.6rem 0}
+.tapkey{width:120px;height:120px;border-radius:50%;border:none;background:radial-gradient(circle at 40% 35%,#e98c6e,var(--acc) 60%,#a9543a);color:#fff;font-weight:800;box-shadow:0 6px 0 #7c3c28;font-size:1rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.tapkey.down{transform:translateY(4px);box-shadow:0 2px 0 #7c3c28}
+/* polybius */
+.pgrid{display:grid;grid-template-columns:36px repeat(5,1fr);gap:.35rem;max-width:420px;margin:.4rem auto}
+.pgrid .h{display:grid;place-items:center;font-weight:800;color:var(--acc);font-family:Menlo,monospace}
+.pgrid button{font-size:1.2rem;font-weight:700;aspect-ratio:1;border-radius:50%}
+.pgrid button.on{background:#ffe7b8;border-color:var(--acc)}
+.pgrid .emp{border-radius:50%;border:1.5px dashed #e1d6c0}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.badge{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:1rem;text-align:center}
+.badge .c{width:78px;height:78px;border-radius:50%;margin:0 auto .5rem;display:grid;place-items:center;font-size:1.05rem;font-weight:800;background:#d9c08e;color:#b08a85;font-family:Menlo,monospace}
+.badge.got .c{background:radial-gradient(circle at 40% 35%,#8a2a3a,var(--purple) 65%,#2c090f);color:#f3d58a}
+.badge small{color:var(--mute)}
+.fact{border-left:4px solid var(--acc);padding:.3rem 0 .3rem .9rem;margin:.6rem 0}
+.piece{display:flex;gap:1rem;align-items:center}
+.piece .pc{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);display:grid;place-items:center;flex:none;font-size:2rem}
+.seg{display:flex;background:#e9dfcb;border-radius:999px;padding:4px;gap:4px;margin:.3rem 0 .8rem}
+.seg button{flex:1;border:none;background:none;border-radius:999px;padding:.55rem .4rem;font-weight:700;color:var(--pmute)}
+.seg button.on{background:var(--ink);color:#fff}
+select.t{width:100%;border:2px solid #dccfb6;background:#fffdf8;border-radius:18px;padding:.7rem 1rem;font:inherit;color:var(--ink)}
+.out{font-family:Menlo,monospace;background:var(--ink);color:#ffe7b8;border-radius:18px;padding:.9rem 1rem;min-height:3.2em;word-break:break-word;white-space:pre-wrap;letter-spacing:.06em}
+label.l{display:block;font-weight:700;margin:.7rem 0 .3rem;font-size:.92rem}
+footer{max-width:860px;margin:1.6rem auto 0;padding:0 1.2rem;color:#7a5a3a;font-size:.72rem;text-align:center}
+footer a{color:var(--purple)}
+.backbar{display:flex;align-items:center;gap:.7rem;margin:.6rem 0 0}
+.backbar button{background:var(--purple);border:none;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.3rem}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--ink);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.two>.dossier{margin:1rem 0 0}}
+.lang{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--purple);color:var(--purple);font-weight:800;font-size:.8rem;text-decoration:none;letter-spacing:.02em}.lang:hover{background:var(--purple);color:#fbf6ec}
+/* v1.11 official-test look */
+#chPuzzle h3,#trBox h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em;border-bottom:2px solid var(--ink);padding-bottom:.4rem;margin-bottom:.6rem}
+.cipher{font-size:1.75rem;line-height:1.8;padding:1.1rem 1.2rem}
+.symseq,.symeq{font-size:2.6rem;padding:1rem 1.1rem;border:2px solid #c9ad7a;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e1d6c0}
+.latin{max-width:380px;gap:8px}.latin span{font-size:2.6rem;border-width:2px}.latin.nums span{font-size:2rem}
+.fig>svg{border:2px solid #c9ad7a;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e1d6c0;padding:6px}
+.figone svg{width:230px;height:230px;border:2px solid #c9ad7a}
+.opts{counter-reset:o;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.7rem}
+.opt{position:relative;counter-increment:o;font-size:2.1rem;border-width:2.5px;padding:.7rem}
+.opt::before{content:counter(o,upper-alpha);position:absolute;top:7px;left:7px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fbf6ec;font:800 .72rem/24px system-ui,sans-serif;text-align:center}
+.opts.txt .opt{font-size:1.3rem;padding:.7rem .7rem .7rem 2.3rem;text-align:left}
+.opts.txt .opt::before{top:50%;transform:translateY(-50%);left:9px}
+.cipher.sy{font-size:2.5rem;letter-spacing:.18em;line-height:1.55;font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.svg" alt="">
+  <h1>The Thessaloniki Code<small>Secret service for agents aged 10–14</small></h1>
+  <a class="lang" href="../" title="Ελληνικά" aria-label="Ελληνική έκδοση">ΕΛ</a>
+  <span class="rankpill" id="rankpill">Cadet</span>
+</header>
+<main>
+
+<!-- WELCOME -->
+<section class="v" id="v-welcome">
+  <div class="dossier">
+    <span class="stamp">TOP SECRET</span>
+    <h2>File No. 1</h2>
+    <p><b>Professor Asteris</b>, the strangest mapmaker in Thessaloniki, once drew a map that holds the city’s greatest secret.</p>
+    <p>Before leaving on a long journey, he cut the map into <b>8 pieces</b> and hid them at 8 monuments. Next to each piece he left a message written in <b>secret code</b>.</p>
+    <p>The Secret Service needs a new agent, clever and patient. You.</p>
+    <label class="l" for="nm">Write your code name, agent</label>
+    <input class="t" id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. EAGLE">
+    <p class="muted" style="font-size:.85rem">Your name stays on this device only.</p>
+    <label class="l">How old are you?</label>
+    <div class="agepick" id="agepick"><button data-a="a">10–11<small>primary-school maths</small></button><button data-a="b">12–14<small>harder puzzles</small></button></div>
+    <div class="row"><button class="btn" id="start">I accept the mission</button></div>
+  </div>
+</section>
+
+<!-- MAP / HOME -->
+<section class="v" id="v-home">
+  <div class="dark">
+    <div id="hello" style="font-weight:700;font-size:1.1rem"></div>
+    <div id="prog" style="color:var(--mute);font-size:.92rem"></div>
+  </div>
+  <div class="mapwrap" id="map"></div>
+  <div class="chlist" id="chlist"></div>
+</section>
+
+<!-- CHAPTER -->
+<section class="v" id="v-ch">
+  <div class="backbar"><button id="back" aria-label="Back">←</button><div><b id="chTitle"></b><div style="color:var(--mute);font-size:.85rem" id="chSub"></div></div></div>
+  <div class="dossier" id="chStory"></div>
+  <div class="two">
+    <div class="dossier" id="chTool"></div>
+    <div class="dossier" id="chPuzzle"></div>
+  </div>
+</section>
+
+<!-- WORKSHOP -->
+<section class="v" id="v-lab">
+  <div class="dossier" style="padding:1rem 1rem .6rem"><h2 style="margin:0 0 .6rem">Agent tools</h2><div class="seals" id="toolSeg"><button data-t="msg" class="on"><svg viewBox="0 0 80 80"><path d="M40 4l7 5 9-1 3 8 8 5-3 8 3 8-8 5-3 8-9-1-7 5-7-5-9 1-3-8-8-5 3-8-3-8 8-5 3-8 9 1z" transform="translate(0 2) scale(1 .95)" fill="#450f18"/><circle cx="40" cy="40" r="23" fill="none" stroke="#f3d58a" stroke-width="1.5" opacity=".7"/><g fill="none" stroke="#f3d58a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="29" y="37" width="22" height="16" rx="3"/><path d="M33 37v-5a7 7 0 0 1 14 0v5"/><circle cx="40" cy="44" r="2" fill="#f3d58a"/><path d="M40 46v3"/></g></svg><span>Secret code<br>with friends</span></button><button data-t="flash"><svg viewBox="0 0 80 80"><path d="M40 4l7 5 9-1 3 8 8 5-3 8 3 8-8 5-3 8-9-1-7 5-7-5-9 1-3-8-8-5 3-8-3-8 8-5 3-8 9 1z" transform="translate(0 2) scale(1 .95)" fill="#450f18"/><circle cx="40" cy="40" r="23" fill="none" stroke="#f3d58a" stroke-width="1.5" opacity=".7"/><g fill="none" stroke="#f3d58a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 54h8l-1-18h-6z"/><path d="M35 36h10l-5-6z"/><path d="M27 30l-5-3M27 36h-6M53 30l5-3M53 36h6"/><path d="M33 54h14"/></g></svg><span>Light<br>& vibration</span></button><button data-t="ink"><svg viewBox="0 0 80 80"><path d="M40 4l7 5 9-1 3 8 8 5-3 8 3 8-8 5-3 8-9-1-7 5-7-5-9 1-3-8-8-5 3-8-3-8 8-5 3-8 9 1z" transform="translate(0 2) scale(1 .95)" fill="#450f18"/><circle cx="40" cy="40" r="23" fill="none" stroke="#f3d58a" stroke-width="1.5" opacity=".7"/><g fill="none" stroke="#f3d58a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c-8 2-16 10-19 22l-2 6 6-2c12-3 20-11 22-19-2 0-4 0-7 1 2-3 2-5 0-8z"/><path d="M31 48l9-9"/></g></svg><span>Invisible<br>ink</span></button><button data-t="hunt"><svg viewBox="0 0 80 80"><path d="M40 4l7 5 9-1 3 8 8 5-3 8 3 8-8 5-3 8-9-1-7 5-7-5-9 1-3-8-8-5 3-8-3-8 8-5 3-8 9 1z" transform="translate(0 2) scale(1 .95)" fill="#450f18"/><circle cx="40" cy="40" r="23" fill="none" stroke="#f3d58a" stroke-width="1.5" opacity=".7"/><g fill="none" stroke="#f3d58a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 30l10-4 12 4 10-4v24l-10 4-12-4-10 4z"/><path d="M34 26v24M46 30v24"/><path d="M50 36l4 4M54 36l-4 4" stroke="#d97757"/></g></svg><span>Treasure<br>hunt</span></button></div></div>
+  <div class="dossier tool" id="tool-flash" hidden>
+    <h2>Morse with light and vibration</h2>
+    <p class="muted">The screen flashes your message in Morse. In the dark your friend can “read” it from far away, just like sailors with lighthouses!</p>
+    <label class="l" for="flIn">The message</label><input class="t" id="flIn" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="e.g. COME OUT">
+    <div class="out" id="flCode" style="margin-top:.5rem"></div>
+    <label class="l" for="flSp">Speed</label><input type="range" id="flSp" min="1" max="3" value="1" style="width:100%">
+    <label style="display:flex;gap:.5rem;align-items:center;margin:.6rem 0"><input type="checkbox" id="flVib" checked style="width:22px;height:22px"> And vibration (on Android phones)</label>
+    <div class="row"><button class="btn" id="flGo">💡 Start the light</button><button class="btn dk sm" id="flTorch">🔦 With the torch (Android)</button></div>
+    <p class="muted" style="font-size:.85rem;margin-top:.6rem">The torch works only on Android with Chrome and will ask for camera permission. On iPhone use the screen light. Tap anywhere to stop</p>
+  </div>
+  <div class="dossier tool" id="tool-ink" hidden>
+    <h2>Invisible ink</h2>
+    <p class="muted">Write a message that stays hidden under “paper”. Your friend has to rub the screen with a finger to make it appear!</p>
+    <label class="l" for="inkIn">The hidden message</label><textarea class="t" id="inkIn" maxlength="140" style="text-transform:none" placeholder="e.g. The treasure is under the pillow!"></textarea>
+    <div class="row" style="margin-top:.7rem"><button class="btn" id="inkShare">📤 Send to a friend</button><button class="btn dk sm" id="inkHere">Try it here</button></div>
+    <div id="inkStage" style="margin-top:1rem"></div>
+  </div>
+  <div class="dossier tool" id="tool-hunt" hidden>
+    <h2>Treasure hunt</h2>
+    <p class="muted">For parties and for home! Write where you will hide each clue. The app encrypts them and prints them on cards. Each card hides the location of</p>
+    <label class="l" for="huCi">Code</label><select class="t" id="huCi"><option value="caesar">Caesar, key 3 (10+)</option><option value="nums">Numbers A=1 (8+)</option><option value="sym">Symbols (8+)</option><option value="atbash">Alphabet mirror (10+)</option><option value="mix">A different code on every card (12+)</option></select>
+    <label class="l">Where do you hide the clues? (in order, up to 10)</label>
+    <div id="huList"></div>
+    <div class="row" style="margin-top:.6rem"><button class="btn dk sm" id="huAdd">+ One more</button><button class="btn ghost sm" id="huEx">Fill in an example</button></div>
+    <label class="l" for="huStart">First clue: where will you hand it to the kids?</label><input class="t" id="huStart" style="text-transform:none" value="In the hand of the team leader">
+    <div class="row" style="margin-top:.8rem"><button class="btn" id="huMake">🖨️ Make the cards</button></div>
+    <div id="huOut" style="margin-top:1rem"></div>
+  </div>
+  <div class="dossier tool" id="tool-msg">
+    <h2>🔐 Secret code with friends</h2>
+    <p class="muted">Hide anything you like in secret code and give it to your friends to solve, or solve what they sent you. Codes unlock as you solve chapters.</p>
+    <div class="seg" id="labMode"><button class="on" data-m="enc">Encrypt</button><button data-m="dec">Decrypt</button></div>
+    <label class="l" for="labCipher">Code</label>
+    <select class="t" id="labCipher"></select>
+    <div id="labKwWrap" hidden><label class="l" for="labKw">Keyword</label><input class="t" id="labKw" value="APOSTLES" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+    <div id="labKeyWrap"><label class="l" for="labKey">Key (how many letters they move)</label>
+    <select class="t" id="labKey"></select></div>
+    <label class="l" for="labIn" id="labInL">Your message</label>
+    <textarea class="t" id="labIn" autocomplete="off" spellcheck="false" placeholder="Write here…"></textarea>
+    <label class="l">Result</label>
+    <div class="out" id="labOut"></div>
+    <div class="row" style="margin-top:.7rem"><button class="btn sm" id="labShare">📤 Send to a friend</button><button class="btn sm ghost" id="labCopy">Copy</button><button class="btn sm dk" id="labPlay" hidden>▶ Hear the Morse</button></div>
+    <p class="muted" style="font-size:.85rem;margin-top:.8rem">Agent tip: tell your friend only the code and the key, never the message.</p>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section class="v" id="v-train">
+  <div class="dossier">
+    <h2>Agent training</h2>
+    <p class="muted">Logic puzzles that never end: drawings, symbols, numbers, letters and logic. How many can you solve in a row?</p>
+    <div class="seg wrap" id="trCat"><button data-c="mix">All</button><button data-c="draw">Drawings</button><button data-c="sym">Symbols</button><button data-c="num">Numbers</button><button data-c="let">Letters</button><button data-c="logic">Logic</button></div>
+    <div class="seg" id="trDiff"><button data-d="1">★ Easy</button><button data-d="2">★★ Medium</button><button data-d="3">★★★ Hard</button></div>
+    <div id="trStats" style="font-size:.95rem;margin:.2rem 0 .4rem"></div>
+  </div>
+  <div class="dossier" id="trBox"></div>
+</section>
+
+<!-- BADGES -->
+<section class="v" id="v-badges">
+  <div class="dossier">
+    <h2>Your file</h2>
+    <div id="rankInfo"></div>
+  </div>
+  <div class="badges" id="badges"></div>
+  <div class="dossier">
+    <h3>Settings</h3>
+    <div class="row"><button class="btn ghost sm" id="sound">Sound: on</button><button class="btn ghost sm" id="ageBtn">Age</button><button class="btn ghost sm" id="rename">Change name</button><button class="btn ghost sm" id="reset">Start over</button></div>
+    <p class="muted" style="font-size:.85rem">Progress stays on this device only. No account, no ads.</p>
+  </div>
+</section>
+
+</main>
+<footer>The Thessaloniki Code · v1.11 · build 20261223.0945 · by Lambros Kazan · <a href="../help.html">Guide for parents and teachers</a></footer>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Missions</button>
+  <button data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></svg>Tools</button>
+  <button data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></svg>Training</button>
+  <button data-v="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Badges</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- storage ---------- */
+const KEY='kodikas_en_v1';
+const S=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  const o=Object.assign({name:'',done:{},pz:{},p:{},st:{},age:'',sound:true},d||{});for(const k in o.done)if(o.done[k])o.st[k+'-1']=true;return o})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- alphabet & ciphers ---------- */
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',N=26;
+function norm(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()}
+function lettersOnly(s){return norm(s).replace(/[^A-Z]/g,'')}
+function caesar(s,k){return norm(s).split('').map(c=>{const i=AB.indexOf(c);return i<0?c:AB[((i+k)%N+N)%N]}).join('')}
+const MORSE={'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..'};
+const RMORSE=Object.fromEntries(Object.entries(MORSE).map(([a,b])=>[b,a]));
+function toMorse(s){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(c=>MORSE[c]||'').filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromMorse(m){return (m||'').replace(/[·•]/g,'.').replace(/[—–_]/g,'-').trim().split(/\s*\/\s*/).map(w=>w.trim().split(/\s+/).map(x=>RMORSE[x]||(x?'?':'')).join('')).join(' ')}
+function cleanMorse(m){return (m||'').replace(/[·•]/g,'.').replace(/[—–_]/g,'-').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim()}
+const PGRID=['ABCDE','FGHIK','LMNOP','QRSTU','VWXYZ'];
+function polyCode(c){if(c==='J')c='I';for(let r=0;r<5;r++){const i=PGRID[r].indexOf(c);if(i>=0)return ''+(r+1)+(i+1)}return ''}
+function toPoly(s){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(polyCode).filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromPoly(s){return (s||'').trim().split(/\s*\/\s*/).map(w=>{const d=w.replace(/\D/g,'');let o='';for(let i=0;i+1<d.length;i+=2){const r=+d[i]-1,c=+d[i+1]-1;o+=(PGRID[r]&&PGRID[r][c])||'?'}return o}).join(' ')}
+function reverse(s){return [...norm(s)].reverse().join('')}
+const SYMS='●○■□▲△▼▽◆◇★☆♠♣♥♦☀☁☂☾✚✿⚓⌂♪✈';
+function toSym(s){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(c=>{const i=AB.indexOf(c);return i<0?'':SYMS[i]}).filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromSym(s){return (s||'').trim().split(/\s*\/\s*/).map(w=>[...w.replace(/\s+/g,'')].map(ch=>{const i=SYMS.indexOf(ch);return i<0?'?':AB[i]}).join('')).join(' ')}
+function atbash(s){return norm(s).split('').map(c=>{const i=AB.indexOf(c);return i<0?c:AB[N-1-i]}).join('')}
+function toNums(s,sh=0){return norm(s).trim().split(/\s+/).map(w=>w.split('').map(c=>{const i=AB.indexOf(c);return i<0?'':''+(((i+sh)%N+N)%N+1)}).filter(Boolean).join(' ')).filter(Boolean).join(' / ')}
+function fromNums(s,sh=0){return (s||'').trim().split(/\s*\/\s*/).map(w=>w.trim().split(/[^0-9]+/).filter(Boolean).map(n=>{const k=+n;return k>=1&&k<=N?AB[((k-1-sh)%N+N)%N]:'?'}).join('')).join(' ')}
+function kwAlpha(k){let o='';for(const c of lettersOnly(k)+AB)if(!o.includes(c))o+=c;return o}
+function kwEnc(s,k){const K=kwAlpha(k);return norm(s).split('').map(c=>{const i=AB.indexOf(c);return i<0?c:K[i]}).join('')}
+function kwDec(s,k){const K=kwAlpha(k);return norm(s).split('').map(c=>{const i=K.indexOf(c);return i<0?c:AB[i]}).join('')}
+
+
+/* ---------- sound ---------- */
+let AC=null,playing=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function beep(t0,dur,f=650,v=.18){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);g.gain.setValueAtTime(v,t0+dur-.01);g.gain.linearRampToValueAtTime(0,t0+dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.02);return o}
+function playMorse(code){if(!S.sound)return;const a=ac();if(!a)return;stopMorse();const u=.085;let t=a.currentTime+.05;const os=[];
+  for(const ch of cleanMorse(code)){if(ch==='.'){os.push(beep(t,u));t+=u*2}else if(ch==='-'){os.push(beep(t,u*3));t+=u*4}else if(ch===' '){t+=u*2}else if(ch==='/'){t+=u*4}}
+  playing=os}
+function stopMorse(){if(playing){playing.forEach(o=>{try{o&&o.stop()}catch(e){}});playing=null}}
+function chime(){if(!S.sound)return;const a=ac();if(!a)return;const t=a.currentTime+.02;[523,659,784,1047].forEach((f,i)=>beep(t+i*.11,.22,f,.12))}
+function buzz(){if(!S.sound)return;const a=ac();if(!a)return;beep(a.currentTime+.02,.18,220,.12)}
+
+/* ---------- content ---------- */
+const CIPHERS={
+ rev:{name:'Backwards',sym:'↺'},
+ caesar:{name:'Caesar cipher',sym:'A→D'},
+ morse:{name:'Morse code',sym:'·—'},
+ poly:{name:'Polybius square',sym:'11'},
+ sym:{name:'Gate symbols',sym:'▲●'},
+ atbash:{name:'Alphabet mirror',sym:'A↔Z'},
+ nums:{name:'Numbers (A=1)',sym:'1·2'},
+ kw:{name:'Keyword',sym:'🔑'},
+ all:{name:'All the codes',sym:'★'}
+};
+const CH=[
+ {id:1,place:'White Tower',cipher:'caesar',x:520,y:330,
+  story:`<span class="stamp">CH. 1</span><h2>The White Tower</h2>
+  <p>At the top of the stairs, behind a loose stone, you find a note. The letters are English, but the words make no sense.</p>
+  <p>On the back the Professor has written only: <i>“Like Julius Caesar. Always with 3.”</i></p>`,
+  facts:['In the 19th century the Tower was a prison and was called the “Tower of Blood”. The story goes that in 1890 a prisoner whitewashed the whole tower to win his freedom, and since then it has been “White”.',
+         'Julius Caesar sent his generals messages in which every letter had moved 3 places along the alphabet. So if they fell into enemy hands, nobody understood anything.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: decrypt this word. The key is 1.',show:()=>caesar('TOWER',1),ans:'TOWER',hints:['Each letter goes one place back in the alphabet. U becomes T.','The word starts with «TO…».']},
+   {t:'letters',q:'Now the other way round: encrypt the word SKY with key 2. Write what you get.',show:()=>'SKY  →  ?',ans:caesar('SKY',2),hints:['Each letter moves 2 places forward. S becomes U.','After Z the alphabet starts again from A. So Y + 2 = A.']},
+   {t:'dec',q:'The Professor’s note! Decrypt it with key 3.',show:()=>caesar('LOOK AT THE TOP OF THE TOWER',3),ans:'LOOK AT THE TOP OF THE TOWER',big:true,hints:['Turn the wheel to 3 and read each letter of the inner ring on the outer ring.','The first word is «LOOK».']}
+  ],
+  reward:'At the top of the Tower, under a roof tile, you find the <b>1st piece of the map</b>. On it there is a drawing of a round temple and a row of dots and dashes…',
+  next:'Next stop: the Rotunda.'},
+ {id:2,place:'Rotunda',cipher:'morse',x:585,y:160,
+  story:`<span class="stamp">CH. 2</span><h2>The Rotunda</h2>
+  <p>The Rotunda is round like a drum. Inside, the guard tells you that every night a strange tick-tick comes from the wall: short and long knocks.</p>
+  <p>It is <b>Morse code</b>! The dot <b>·</b> is a short sound and the dash <b>—</b> a long one. Every letter has its own combination.</p>`,
+  facts:['The Rotunda was built around 300 AD by the emperor Galerius. Its walls are more than 6 metres thick, which is why it still stands after 1,700 years.',
+         'It became a church and later a mosque. Its minaret is the only one that survives in Thessaloniki today.',
+         'Morse code was invented in the 19th century for the telegraph. Ships used it to call for help with the famous ··· ——— ···.'],
+  puzzles:[
+   {t:'dec',q:'The most famous message in the world. What does it say? (Tap ▶ to hear it.)',show:()=>toMorse('SOS'),morse:true,ans:'SOS',hints:['Three dots make one letter. Find it in the table.','The first and the last letter are S.'],after:'Right! SOS is written exactly the same in every language: ··· ——— ···'},
+   {t:'morse',q:'Send the word YES in Morse. Tap the red button briefly for a dot and hold it for a dash. After each letter tap «Space».',show:()=>'YES  →  ?',ans:toMorse('YES'),hints:['Y = —·——   E = ·   S = ···','You need to write: —·——  ·  ···']},
+   {t:'dec',q:'The message from the wall! Listen to it or read it and decrypt it. The slash / separates the words.',show:()=>toMorse('SEARCH THE MINARET'),morse:true,ans:'SEARCH THE MINARET',big:true,hints:['Take the groups one by one. —— is M, — is T.','The first word is «SEARCH».']}
+  ],
+  reward:'At the foot of the minaret, inside a small metal box, you find the <b>2nd piece of the map</b>. Next to it there is a square full of letters and the word «ARCH».',
+  next:'Next stop: the Kamara.'},
+ {id:3,place:'Kamara',cipher:'poly',x:560,y:235,
+  story:`<span class="stamp">CH. 3</span><h2>The Kamara</h2>
+  <p>Under the Kamara, among the carvings of soldiers and horses, someone has scratched small numbers: 44 23 15 / 33 15 53 44…</p>
+  <p>It is the <b>Polybius square</b>: the 26 letters go into a 5×5 square (I and J share a box) and each letter becomes two numbers, first the row and then the column.</p>`,
+  facts:['The Kamara, the Arch of Galerius, was built around 300 AD to celebrate a victory of Galerius over the Persians. It was a gateway on the road that led to the Rotunda.',
+         'Polybius was a Greek historian 2,100 years ago. He described a way to send letters over long distances with torches: so many torches on the left for the row, so many on the right for the column. That is how his square was born.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: which word do these numbers hide?',show:()=>toPoly('ARCH'),ans:'ARCH',hints:['42 means row 4, column 2, that is R.','The word starts with «AR…».']},
+   {t:'digits',q:'Write the word CAT in Polybius numbers.',show:()=>'CAT  →  ?',ans:toPoly('CAT'),hints:['Find C in the square: it is in row 1, column 3, so 13.','A is 11 and T is 44.']},
+   {t:'dec',q:'The carved message of the Kamara! Decrypt it.',show:()=>toPoly('THE NEXT PIECE LOOKS AT THE SEA'),ans:'THE NEXT PIECE LOOKS AT THE SEA',big:true,hints:['Take the numbers two by two. The first is the row, the second the column.','The first two words are «THE NEXT».']}
+  ],
+  reward:'Behind a carving, in a crack, you find the <b>3rd piece of the map</b>. The three pieces fit together and show a line going down towards the sea…',
+  next:'The mission continues soon: Castles, Crypt of Saint Demetrius, Hagia Sophia, Holy Apostles and the Harbour.'}
+];
+const SOON=[{place:'Castles',x:610,y:60},{place:'Crypt of St Demetrius',x:470,y:125},{place:'Hagia Sophia',x:455,y:225},{place:'Holy Apostles',x:320,y:175},{place:'Harbour',x:225,y:300}];
+
+/* ---------- levels & math (v1.03) ---------- */
+const FREQ='BETWEEN THE STARS AND THE SEA';
+const LV={
+ 1:{lock:{
+   a:{t:'num',q:'Number lock! The Tower turned white in 1890. How many years passed until 2026?',ans:136,hints:['Subtract: 2026 − 1890.','From 1890 to 1990 is 100 years. How many more to 2026?']},
+   b:{t:'num',q:'Number lock! Thales’ shadow: at the same moment, a 1-metre stick casts a 2-metre shadow and the Tower casts a 68-metre shadow. How tall is the Tower?',ans:34,hints:['The shadow is twice the height, for the stick and for the Tower.','Height = shadow ÷ 2.'],after:'Right! That is how Thales of Miletus measured the height of the pyramids, 2,600 years ago.'}},
+  l2:{a:[
+   {t:'num',q:'Thales’ shadow: a 1-metre stick casts a 2-metre shadow. At the same moment the Tower casts a 68-metre shadow. How tall is it?',ans:34,hints:['The shadow is twice the height.','68 ÷ 2 = ?'],after:'Right! The White Tower is about 34 metres tall.'},
+   {t:'num',q:'The alphabet is like a clock with 26 places. X is at place 24. If you go 5 places forward, which place do you reach?',ans:3,hints:['24 + 5 = 29, but the clock has only 26 places.','When you pass 26 you start again from 1: 29 − 26 = ?']},
+   {t:'dec',q:'Decrypt with key 5.',show:()=>caesar('MEASURE THE SHADOW',5),ans:'MEASURE THE SHADOW',hints:['Turn the wheel to 5.','The first word is «MEASURE».']}],
+   b:[
+   {t:'num',q:'With key 3, how many times must you encrypt the same message again and again until it comes back as it was?',ans:26,hints:['Each time you move 3 places. You need to land exactly on whole laps: a multiple of 26. Since 3 does not divide 26, you need 26 steps of 3.','3 × ; = 24']},
+   {t:'num',q:'How many different keys does the Caesar cipher have in the English alphabet, if we do not count key 0, which changes nothing?',ans:25,hints:['The alphabet has 26 letters.','Key 26 is the same as 0.']},
+   {t:'dec',q:'Decrypt with key 7.',show:()=>caesar('NUMBERS NEVER LIE',7),ans:'NUMBERS NEVER LIE',hints:['Turn the wheel to 7.','The first word is «NUMBERS».']}]},
+  l3:{a:[
+   {t:'num',q:'The Professor forgot the key! We only know that the message starts with the word TOWER. What is the key?',show:()=>caesar('TOWER WITH A VIEW OF THE SEA',4),ans:4,hints:['T became X. Count how many places it is from T to X.','T, U, V, W, X: how many steps?']},
+   {t:'dec',q:'Now that you know the key, solve the whole message.',show:()=>caesar('TOWER WITH A VIEW OF THE SEA',4),ans:'TOWER WITH A VIEW OF THE SEA',hints:['Turn the wheel to the key you found.','The fourth word is «VIEW».']},
+   {t:'num',q:'The chest has a sequence lock: 2, 5, 8, 11, ? Which number is missing?',ans:14,hints:['How much does it grow each time?','Each time you add 3.']}],
+   b:[
+   {t:'num',q:'Break the code without a key! In English the most common letter is usually E. Count which letter appears most often in the message: that is the encrypted E. What is the key?',show:()=>caesar(FREQ,5),ans:5,hints:['The most common letter in the message is J.','How many places is it from E to J? (E, F, G, H, I, J)'],after:'Right! This is called frequency analysis. It was first described by the Arab scholar Al-Kindi, more than 1,100 years ago.'},
+   {t:'dec',q:'Now solve the message with the key you found.',show:()=>caesar(FREQ,5),ans:FREQ,hints:['Turn the wheel to the key you found.','The first word is «BETWEEN».']},
+   {t:'num',q:'You encrypt a message with key 9 and then the result again with key 19. Which single key would do the same job in one go?',ans:2,hints:['The keys add up: 9 + 19.','On the clock of 26 letters: 28 − 26 = ?']}]}},
+ 2:{lock:{
+   a:{t:'num',q:'Number lock! In Morse a dot lasts 1 beat and a dash 3 beats. How many beats do all the symbols of SOS (··· ——— ···) last together?',ans:15,hints:['Count: 3 dots, 3 dashes, 3 dots.','3×1 + 3×3 + 3×1 = ?']},
+   b:{t:'num',q:'Number lock! An agent walked all the way around the Rotunda, on the outside, and measured a perimeter of about 113 metres. What is the outer diameter? Use π ≈ 3.14 and round to a whole number.',ans:36,tol:.5,hints:['Perimeter = π × diameter, so diameter = perimeter ÷ π.','113 ÷ 3,14 ≈ 35,99']}},
+  l2:{a:[
+   {t:'num',q:'The Rotunda has a diameter of about 24 metres. The perimeter of a circle is π × diameter, and π is about 3.14. How many metres is the perimeter? Round to a whole number.',ans:75,tol:1,hints:['Do it in two parts: 3 × 24 = 72, and 0.14 × 24 = 3.36.','72 + 3.36 = 75.36. Round it.'],after:'Right! π is a little more than 3, which is why the perimeter is a little more than 3 times the diameter.'},
+   {t:'num',q:'The Rotunda was built around 300 AD. About how many years have passed until 2026?',ans:1726,hints:['Subtract: 2026 − 300.','2000 − 300 = 1700. Now add the 26.']},
+   {t:'dec',q:'Decrypt the word.',show:()=>toMorse('CIRCLE'),morse:true,ans:'CIRCLE',hints:['The first group —·—· is C.','It is something round.']}],
+   b:[
+   {t:'num',q:'The inner diameter of the Rotunda is about 24 metres and the outer one 36 metres. How many metres longer is the outer perimeter than the inner one? Use π ≈ 3.14 and round to a whole number.',ans:38,tol:.5,hints:['You do not need to find both perimeters: the difference is π × (36 − 24).','3.14 × 12 = 37.68'],after:'Right! Trick: the difference of two perimeters is π times the difference of the diameters. The walls are 6 metres thick on each side, so the difference of the diameters is 12.'},
+   {t:'num',q:'In Morse: dot = 1 unit, dash = 3 units, and between the symbols of the same letter there is a gap of 1 unit. How many units does the letter Q (——·—) last?',ans:13,hints:['Symbols: 3 dashes and 1 dot. Gaps between them: 3.','3×3 + 1 + 3 = ?']},
+   {t:'dec',q:'Decrypt the message.',show:()=>toMorse('PI EQUALS THREE POINT ONE FOUR'),morse:true,ans:'PI EQUALS THREE POINT ONE FOUR',hints:['The first word has only 2 letters: ·——· and ··','It is a famous number of the circle.']}]},
+  l3:{a:[
+   {t:'num',q:'The Rotunda lock: 1, 3, 6, 10, ? Which number is missing?',ans:15,hints:['How much does it grow each time? +2, +3, +4…','10 + 5 = ?'],after:'Right! These are called triangular numbers: with that many balls you can make a triangle.'},
+   {t:'dec',q:'Decrypt the long message.',show:()=>toMorse('THE ROTUNDA IS LIKE A DRUM'),morse:true,ans:'THE ROTUNDA IS LIKE A DRUM',hints:['The first word is «THE».','The second word is the name of the monument.']},
+   {t:'morse',q:'Send the word HI in Morse.',show:()=>'HI  →  ?',ans:toMorse('HI'),hints:['H = ····   I = ··','You need to write: ····  ··']}],
+   b:[
+   {t:'num',q:'Area of a circle = π × radius × radius. The floor of the Rotunda has a radius of about 12 metres. About how many square metres is it? Use π ≈ 3.14 and round.',ans:452,tol:1,hints:['12 × 12 = 144.','3.14 × 144 = 452.16']},
+   {t:'num',q:'With 1 symbol (dot or dash) you make 2 letters, with 2 symbols 4. How many different letters can you make in total with 1 to 4 symbols?',ans:30,hints:['With 3 symbols: 2×2×2 = 8. With 4 symbols: 16.','2 + 4 + 8 + 16 = ?'],after:'Right! All 26 English letters fit easily.'},
+   {t:'dec',q:'Decrypt the message.',show:()=>toMorse('MATHEMATICS IS MUSIC'),morse:true,ans:'MATHEMATICS IS MUSIC',hints:['The first word is «MATHEMATICS».','The last word has to do with songs.']}]}},
+ 3:{lock:{
+   a:{t:'num',q:'Number lock! The Polybius square has 5 rows and 5 columns. The English alphabet has 26 letters. How many letters are left without a box of their own?',ans:1,hints:['How many boxes are there in total? 5 × 5.','26 − 25 = ?']},
+   b:{t:'num',q:'Number lock! If the square were 6×6, how many boxes would be left empty after the 26 letters go in?',ans:10,hints:['6 × 6 = 36.','36 − 26 = ?']}},
+  l2:{a:[
+   {t:'num',q:'Polybius lived around 150 BC and the Kamara was built around 300 AD. About how many years separate them?',ans:450,hints:['From 150 BC to the birth of Christ is 150 years.','150 + 300 = ?']},
+   {t:'num',q:'Multiplication code: a letter’s number was multiplied × 2 and the result was 22. What was the original number?',ans:11,hints:['Do the opposite of multiplication.','22 ÷ 2 = ?']},
+   {t:'dec',q:'Decrypt the word.',show:()=>toPoly('COORDINATES'),ans:'COORDINATES',hints:['Take the numbers two by two.','The word starts with «COO…» and has to do with maps.']}],
+   b:[
+   {t:'num',q:'Polybius’ torches: for each letter you raise as many torches as its two numbers added together (e.g. 23 means 2 + 3 = 5 torches). How many torches do you raise in total for the word THALES?',ans:32,hints:['T=44, H=23, A=11, L=31, E=15, S=43.','8 + 5 + 2 + 4 + 6 + 7 = ?']},
+   {t:'num',q:'Equation code: a letter’s number was multiplied × 3 and then 4 was added. The result was 43. What was the number?',ans:13,hints:['Work backwards: first take away the 4.','(43 − 4) ÷ 3 = ?']},
+   {t:'dec',q:'Decrypt the message.',show:()=>toPoly('AN EQUATION WITH ONE UNKNOWN'),ans:'AN EQUATION WITH ONE UNKNOWN',hints:['Take the numbers two by two.','The second word is «EQUATION».']}]},
+  l3:{a:[
+   {t:'num',q:'Magic square: the numbers 1 to 9 go into the 9 boxes of a 3×3 square so that every row has the same sum. What is that sum?',ans:15,hints:['1 + 2 + … + 9 = 45.','The 3 rows share the 45 equally: 45 ÷ 3.']},
+   {t:'num',q:'The Kamara lock: 2, 4, 8, 16, ? Which number is missing?',ans:32,hints:['You do not add the same number each time.','Each number is the previous one × 2.']},
+   {t:'dec',q:'Decrypt the message.',show:()=>toPoly('THE CHEST OPENS WITH FIFTEEN'),ans:'THE CHEST OPENS WITH FIFTEEN',hints:['Take the numbers two by two.','The last word is a number you have already found.']}],
+   b:[
+   {t:'num',q:'We want a Polybius square for the 26 letters and the 10 digits (0–9). What is the smallest n×n square that fits them all? Write n.',ans:6,hints:['You need 26 + 10 = 36 boxes.','5×5 = 25 is not enough. 6×6 = ?']},
+   {t:'num',q:'The Kamara lock: 1, 1, 2, 3, 5, 8, 13, ? Which number is missing?',ans:21,hints:['Each number comes from the two before it.','8 + 13 = ?'],after:'Right! It is the Fibonacci sequence. You find it in pine cones, sunflowers and seashells.'},
+   {t:'dec',q:'Decrypt the message.',show:()=>toPoly('EVERY LETTER IS A PAIR'),ans:'EVERY LETTER IS A PAIR',hints:['Take the numbers two by two.','The first word is «EVERY».']}]}}
+};
+const BONUS_MSG='WELL DONE LEGEND OF THE CITY';
+const BONUS={id:9,place:'The secret archive',cipher:'combo',
+ story:`<span class="stamp">BONUS</span><h2>The secret archive</h2><p>You collected 9 stars! The Professor sends you one last message, hidden <b>twice</b>: first he wrote it with the Caesar cipher (key 3) and then he sent it in Morse.</p><p>Solve it in order: first the Morse, then the Caesar.</p>`,
+ facts:['Real cryptographers often hide a message with two codes, one on top of the other. So even if someone breaks the first, they only find gibberish.'],
+ puzzles:[
+  {t:'dec',q:'Step 1: turn the Morse into letters. They will look like gibberish, because they are still in Caesar code!',show:()=>toMorse(caesar(BONUS_MSG,3)),morse:true,ans:caesar(BONUS_MSG,3),hints:['Take the groups one by one from the table.','The first letter is '+caesar(BONUS_MSG,3)[0]+'.']},
+  {t:'dec',q:'Step 2: now solve the letters with the Caesar cipher, key 3.',show:()=>caesar(BONUS_MSG,3),ans:BONUS_MSG,big:true,hints:['Turn the wheel to 3.','The first word is «WELL».']}],
+ reward:'The Professor awards you the <b>Golden Key</b> of the Secret Service. From today you are a <b>Legend of the city</b>.',
+ next:'New chapters are coming soon.'};
+
+/* ---------- chapters 4–8 (v1.04) ---------- */
+const KW1='APOSTLES',KW2='NIPHON',FINAL='THE TREASURE IS THE HISTORY OF YOUR CITY';
+CH.push(
+ {id:4,place:'Castles',cipher:'sym',x:610,y:60,
+  story:`<span class="stamp">CH. 4</span><h2>The Castles · The secret gates</h2>
+  <p>You climb up to the walls, the highest point of the city. From here you can see the whole Thermaic Gulf. The old walls had many gates, such as the Golden Gate and the Litaia Gate, and the Professor gave each letter its own <b>symbol</b>, like the marks the guards used to carve.</p>
+  <p>On a stone of the Acropolis you find a row of carved shapes…</p>`,
+  facts:['The Heptapyrgion is also called Yedi Kule, which means “Seven Towers”. But it has ten towers!',
+   'The Acropolis was the last refuge: if enemies got into the city, the people climbed up there to protect themselves.',
+   'Around 1890 the Heptapyrgion became a prison and worked as one until 1989. Today it hosts concerts and exhibitions.',
+   'The walls of Thessaloniki, together with 14 other monuments of the city, have been on the UNESCO World Heritage List since 1988.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: which word do the symbols hide? Find each shape in the table.',show:()=>toSym('GATE'),ans:'GATE',hints:['The first symbol stands for G.','It is the way into a castle.']},
+   {t:'dec',q:'One more word from the walls.',show:()=>toSym('ACROPOLIS'),ans:'ACROPOLIS',hints:['● is A.','It is the highest, best-protected part of the city.']},
+   {t:'dec',q:'The Professor’s carved message!',show:()=>toSym('COUNT THE TOWERS'),ans:'COUNT THE TOWERS',big:true,hints:['The slash / separates the words.','The first word is «MEASURE».']}],
+  reward:'You count the towers of the Heptapyrgion: not seven, but ten! Behind the tenth, in a crack, you find the <b>4th piece of the map</b>.',
+  next:'Next stop: the Crypt of Saint Demetrius.'},
+ {id:5,place:'Crypt of St Demetrius',cipher:'atbash',x:470,y:125,
+  story:`<span class="stamp">CH. 5</span><h2>The Crypt of Saint Demetrius</h2>
+  <p>Under the great church, a stone staircase goes down into the <b>crypt</b>: dark passages with columns and arches. By the light of a candle you read letters on a wall. They look English, but it is as if you were seeing them in a <b>mirror</b>.</p>
+  <p>The Professor has written: <i>“A is Z, B is Y… The alphabet looks at itself in the mirror.”</i></p>`,
+  facts:['In Roman times the crypt was a bath, a public bathhouse of the city.',
+   'The crypt was forgotten for centuries and came to light again after the great fire of 1917, which burned a large part of Thessaloniki.',
+   'The church of Saint Demetrius, the patron saint of the city, was built in the middle of the 5th century.',
+   'The “alphabet mirror” code (Atbash) is about 2,500 years old and was first used with the Hebrew alphabet.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: solve the word with the alphabet mirror.',show:()=>atbash('CRYPT'),ans:'CRYPT',hints:['Look at the table: every letter on top has its pair underneath.','It is an underground room.']},
+   {t:'letters',q:'Now you encrypt the word SKY with the mirror. Write what you get.',show:()=>'SKY  →  ?',ans:atbash('SKY'),hints:['S becomes H.','K becomes P and Y becomes B.']},
+   {t:'dec',q:'The message on the wall of the crypt!',show:()=>atbash('FOLLOW THE LIGHT OF THE CANDLE'),ans:'FOLLOW THE LIGHT OF THE CANDLE',big:true,hints:['Each letter swaps with its pair in the mirror.','The first word is «FOLLOW».']}],
+  reward:'You follow the candlelight to the old fountain of the bath. Inside a clay jar you find the <b>5th piece of the map</b>, with a dome full of golden tiles drawn on it.',
+  next:'Next stop: Hagia Sophia.'},
+ {id:6,place:'Hagia Sophia',cipher:'nums',x:455,y:225,
+  story:`<span class="stamp">CH. 6</span><h2>Hagia Sophia</h2>
+  <p>High up in the dome shines a mosaic made of thousands of tiny pieces of gold and glass. The guard gives you a card from the Professor full of <b>numbers</b>.</p>
+  <p>The code is the simplest and the cleverest: <b>A = 1, B = 2, C = 3 … Z = 26</b>.</p>`,
+  facts:['Today’s church was built more than 1,200 years ago, modelled on Hagia Sophia in Constantinople.',
+   'The mosaic in the dome shows the Ascension and was made in the 9th century from tiles of glass and gold.',
+   'In ancient Greece letters were also numbers: α΄ meant 1, β΄ 2, ι΄ 10. Roman numerals work in a similar way: X is 10, C is 100.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: which word do the numbers hide?',show:()=>toNums('SOPHIA'),ans:'SOPHIA',hints:['19 is S, because S is the 19th letter.','It is the name of the church.']},
+   {t:'digits',q:'Write the word GOLD in numbers (A=1 … Z=26).',show:()=>'GOLD  →  ?',ans:toNums('GOLD'),hints:['G is the 7th letter.','O=15, L=12, D=4.']},
+   {t:'dec',q:'The Professor’s card!',show:()=>toNums('COUNT THE TILES'),ans:'COUNT THE TILES',big:true,hints:['The slash / separates the words.','The first word is «MEASURE».']}],
+  reward:'You count the tiles around a small star on the wall. One is loose. Behind it you find the <b>6th piece of the map</b>, and on it a word: «APOSTLES».',
+  next:'Next stop: the Holy Apostles.'},
+ {id:7,place:'Holy Apostles',cipher:'kw',x:320,y:175,
+  story:`<span class="stamp">CH. 7</span><h2>The Holy Apostles</h2>
+  <p>The church stands near the western walls, where the Litaia Gate once was. Its walls are full of brick patterns.</p>
+  <p>Here the Professor used his strongest code, the <b>keyword cipher</b>. First you write the keyword without repeated letters, then the rest of the alphabet, and that order becomes the secret alphabet. His keyword? <b>APOSTLES</b>.</p>`,
+  facts:['The church was built from 1310 to 1314, funded by Patriarch Niphon. His name is written three times on the church.',
+   'An old tradition says the church had 12 vaults, as many as the apostles, and that is where its name comes from. In fact it has 5 domes!',
+   'At first it was the main church of a monastery dedicated to the Virgin Mary.',
+   'Next to it was the Litaia Gate of the walls, which led out to the road to Liti.'],
+  puzzles:[
+   {t:'dec',q:'Warm-up: with the keyword APOSTLES, which word is this?',show:()=>kwEnc('CHURCH',KW1),ans:'CHURCH',hints:['Find each letter in the bottom row of the table and read the letter above it.','It is a building where people pray.']},
+   {t:'letters',q:'Encrypt the word TWELVE with the keyword APOSTLES.',show:()=>'TWELVE  →  ?',ans:kwEnc('TWELVE',KW1),hints:['Find T in the top row and write the letter underneath.','E becomes T, because the secret row starts A P O S T…']},
+   {t:'dec',q:'The message on the marble of the door!',show:()=>kwEnc('THE NAME WAS WRITTEN THREE TIMES',KW1),ans:'THE NAME WAS WRITTEN THREE TIMES',big:true,hints:['The keyword is APOSTLES.','The first two words are «THE NAME».']}],
+  reward:'You find all three places where Niphon’s name is written. Under the third one hides the <b>7th piece of the map</b>. All the pieces now point to an X next to the sea…',
+  next:'Last stop: the Harbour.'},
+ {id:8,place:'Harbour',cipher:'all',x:225,y:300,
+  story:`<span class="stamp">CH. 8</span><h2>The Harbour · The final secret</h2>
+  <p>You place the 7 pieces side by side. The X points to the old harbour, at the south-west edge of the city. There, inside a rusty chest, lies the <b>8th piece</b> and the Professor’s last message.</p>
+  <p>It is written with <b>all the codes together</b>: every piece in a different code. Use the decoder, where you can pick any code you like.</p>`,
+  facts:['Cassander founded the city around 316 BC and named it after his wife, Thessaloniki, who was a half-sister of Alexander the Great.',
+   'Constantine the Great stayed in Thessaloniki in 322–323 AD. Great works were built then, such as the harbour at the south-west edge of the city.',
+   'The harbour of Thessaloniki is today one of the largest in Greece.'],
+  puzzles:[
+   {t:'dec',q:'Piece 1 of 3: Caesar cipher, key 3.',show:()=>caesar('THE TREASURE',3),ans:'THE TREASURE',hints:['Choose «Caesar» in the decoder and key 3.','The second word is something precious.']},
+   {t:'dec',q:'Piece 2 of 3: Morse.',show:()=>toMorse('IS THE HISTORY'),morse:true,ans:'IS THE HISTORY',hints:['Choose «Morse» in the decoder and copy the dots and dashes.','The first word is «IS».']},
+   {t:'dec',q:'Piece 3 of 3: Polybius square.',show:()=>toPoly('OF YOUR CITY'),ans:'OF YOUR CITY',big:true,hints:['Choose «Polybius» in the decoder.','The last word is «CITY».']}],
+  reward:`You put the three pieces together: <b>«${'THE TREASURE IS THE HISTORY OF YOUR CITY'}»</b>. The map is finally complete, and the 8 pieces show all the monuments you visited. Professor Asteris wanted you to get to know your city. You did it, agent!`,
+  next:'Mission complete! Collect stars in the ★★ and ★★★ levels for the Secret archive.'}
+);
+CH[2].next='Next stop: the Castles, where the walls look out over the sea.';
+CH[2].reward='Behind a carving, in a crack, you find the <b>3rd piece of the map</b>. It shows a path climbing high up to the walls, from where you can see the whole sea…';
+SOON.length=0;
+
+Object.assign(LV,{
+ 4:{lock:{
+   a:{t:'num',q:'Number lock! The Heptapyrgion means “seven towers”, but it has 10. How many towers are extra compared with the name?',ans:3,hints:['Subtract.','10 − 7 = ?']},
+   b:{t:'num',q:'Number lock! The Heptapyrgion was a prison from 1890 to 1989. For how many years?',ans:99,hints:['1989 − 1890 = ?','Almost a century.']}},
+  l2:{a:[
+   {t:'num',q:'A guard climbs a 10-metre wall 3 times a day. How many metres does he climb in one week?',ans:210,hints:['First: how many metres a day? 3 × 10.','30 × 7 = ?']},
+   {t:'num',q:'A 200-metre wall has a tower every 20 metres, and a tower at each end. How many towers are there?',ans:11,hints:['Draw it! 200 ÷ 20 = 10 gaps between the towers.','10 gaps need 11 towers, just as 2 gaps need 3 columns.']},
+   {t:'dec',q:'Decrypt the symbols.',show:()=>toSym('GOLDEN GATE'),ans:'GOLDEN GATE',hints:['Find each shape in the table.','The second word is «GATE».']}],
+   b:[
+   {t:'num',q:'A 4-kilometre wall has a tower every 50 metres, and one at each end. How many towers are there?',ans:81,hints:['4 km = 4,000 m. How many 50 m gaps?','There are 80 gaps, and one more tower than gaps.']},
+   {t:'num',q:'Imagine the walls form a triangle with sides of 2.6 km, 2.4 km and 3 km. What is the perimeter in kilometres?',ans:8,tol:.01,hints:['Perimeter = the sum of the sides.','2.6 + 2.4 + 3 = ?']},
+   {t:'dec',q:'Decrypt the symbols.',show:()=>toSym('THE ACROPOLIS WAS THE LAST REFUGE'),ans:'THE ACROPOLIS WAS THE LAST REFUGE',hints:['The first word is «THE».','The second word is «ACROPOLIS».']}]},
+  l3:{a:[
+   {t:'num',q:'The gate lock: 100, 90, 80, 70, ? Which number is missing?',ans:60,hints:['The numbers get smaller.','Each time you take away 10.']},
+   {t:'num',q:'A scale at the gate: 2 identical stones and a 5-kilo weight weigh 17 kilos together. How much does one stone weigh?',ans:6,hints:['First take away the weight: 17 − 5.','The 2 stones weigh 12 kilos.']},
+   {t:'dec',q:'Decrypt the symbols.',show:()=>toSym('THE GATE OPENS WITH SIX'),ans:'THE GATE OPENS WITH SIX',hints:['The second word is «GATE».','The last word is a number you just found.']}],
+   b:[
+   {t:'num',q:'You want one symbol for each of the 26 letters. You have 3 shapes (circle, square, triangle). At least how many colours do you need, if each symbol is one shape in one colour?',ans:9,hints:['With 3 shapes and x colours you make 3 × x symbols.','3 × x must be at least 26. 3 × 8 = 24 is not enough.']},
+   {t:'num',q:'The number of the secret gate: if you triple it and take away 7, you get the same as if you double it and add 5. What is it?',ans:12,hints:['Write the equation: 3x − 7 = 2x + 5.','Gather the x on one side: x = 5 + 7.']},
+   {t:'dec',q:'Decrypt the symbols.',show:()=>toSym('THREE SHAPES NINE COLOURS'),ans:'THREE SHAPES NINE COLOURS',hints:['The first word is a number.','Remember the first puzzle of this level.']}]}},
+ 5:{lock:{
+   a:{t:'num',q:'Number lock! The great fire happened in 1917. How many years before 2026?',ans:109,hints:['2026 − 1917 = ?','From 1917 to 2017 is 100 years.']},
+   b:{t:'num',q:'Number lock! In the alphabet mirror, the letter at place n goes to place 27 − n. Which place does the letter at place 7 go to?',ans:20,hints:['Replace n with 7.','27 − 7 = ?']}},
+  l2:{a:[
+   {t:'num',q:'In the crypt there are 4 rows of 6 columns each. How many columns are there in total?',ans:24,hints:['Multiplication.','4 × 6 = ?']},
+   {t:'num',q:'A 15-centimetre candle burns 3 centimetres an hour. How many hours does it last?',ans:5,hints:['How many times does 3 fit into 15?','15 ÷ 3 = ?']},
+   {t:'dec',q:'Decrypt with the mirror.',show:()=>atbash('ROMAN BATH'),ans:'ROMAN BATH',hints:['Each letter swaps with its pair.','It is what the crypt was in Roman times.']}],
+   b:[
+   {t:'num',q:'If you pass a message through the alphabet mirror twice, how many places has each letter moved in the end?',ans:0,hints:['Try it: A becomes Z. Z becomes…?','Two mirrors bring you back.']},
+   {t:'num',q:'How many letters stay the same in the alphabet mirror (that is, n = 27 − n)?',ans:0,hints:['Solve the equation n = 27 − n.','2n = 27 gives n = 13.5, which is not a letter place.']},
+   {t:'dec',q:'Decrypt with the mirror.',show:()=>atbash('TWO MIRRORS BRING THE MESSAGE BACK'),ans:'TWO MIRRORS BRING THE MESSAGE BACK',hints:['The first word is a number.','Remember the first puzzle of this level.']}]},
+  l3:{a:[
+   {t:'dec',q:'Mirror writing! This message is written backwards, from the end to the beginning. Read it.',show:()=>reverse('THE SECRET IS UNDER THE GROUND'),ans:'THE SECRET IS UNDER THE GROUND',hints:['Start reading from the last letter.','The first word is «THE».']},
+   {t:'num',q:'The number 121 reads the same backwards (a palindrome). What is the smallest three-digit palindrome number?',ans:101,hints:['The first and last digits must be the same.','Start from 100. Is it a palindrome?']},
+   {t:'num',q:'In the crypt you go down 12 steps, up 5 and down another 9. How many steps below the start are you?',ans:16,hints:['You go down 12 + 9 and up 5.','21 − 5 = ?']}],
+   b:[
+   {t:'dec',q:'Double mirror: the message went through the alphabet mirror AND was written backwards. Solve it.',show:()=>reverse(atbash('THE MIRROR TELLS THE TRUTH')),ans:'THE MIRROR TELLS THE TRUTH',hints:['First turn the message backwards and then pass it through the mirror (or the other way round).','The first word is «THE».']},
+   {t:'num',q:'How many four-digit palindrome numbers are there (like 1221 or 5005)?',ans:90,hints:['They have the form abba. a can be 1–9, b can be 0–9.','9 × 10 = ?']},
+   {t:'num',q:'The crypt staircase has 20 steps of 18 centimetres. How many metres do you go down?',ans:3.6,tol:.01,hints:['20 × 18 = 360 centimetres.','100 centimetres = 1 metre.']}]}},
+ 6:{lock:{
+   a:{t:'num',q:'Number lock! A piece of mosaic has 8 rows of 9 tiles each. How many tiles are there?',ans:72,hints:['Multiplication.','8 × 9 = ?']},
+   b:{t:'num',q:'Number lock! Add up the numbers of all the letters of the word SOPHIA (A=1 … Z=26).',ans:68,hints:['S=19, O=15, P=16, H=8, I=9, A=1.','19 + 15 + 16 + 8 + 9 + 1 = ?']}},
+  l2:{a:[
+   {t:'num',q:'A square mosaic has 10-centimetre sides and tiles of 1 × 1 centimetre. How many tiles are needed?',ans:100,hints:['How many tiles fit in one row? How many rows?','10 × 10 = ?']},
+   {t:'num',q:'Add up the numbers of the letters of the word CAT (A=1).',ans:24,hints:['C=3, A=1, T=20.','3 + 1 + 20 = ?']},
+   {t:'dec',q:'Decrypt the numbers.',show:()=>toNums('GOLDEN TILES'),ans:'GOLDEN TILES',hints:['7 is G.','The second word is the little pieces of a mosaic.']}],
+   b:[
+   {t:'num',q:'A round mosaic has a radius of 5 metres. What is its area in square metres? (π ≈ 3.14)',ans:78.5,tol:.5,hints:['Area = π × radius × radius.','3.14 × 25 = ?']},
+   {t:'num',q:'A word has 3 identical letters and the sum of their numbers is 30. What is the number of the letter?',ans:10,hints:['3 × x = 30','The 10th letter is J.']},
+   {t:'dec',q:'Decrypt the numbers.',show:()=>toNums('THE SUM HIDES THE KEY'),ans:'THE SUM HIDES THE KEY',hints:['The first word is «THE».','The last word opens doors.']}]},
+  l3:{a:[
+   {t:'num',q:'The word ABC makes 1 + 2 + 3 = 6. What does the word DEF make?',ans:15,hints:['D=4, E=5, F=6.','4 + 5 + 6 = ?']},
+   {t:'num',q:'Each tile costs 2 cents. How many euros do 500 tiles cost?',ans:10,hints:['500 × 2 = 1,000 cents.','100 cents = 1 euro.']},
+   {t:'dec',q:'Decrypt the numbers.',show:()=>toNums('A THOUSAND PIECES ONE PICTURE'),ans:'A THOUSAND PIECES ONE PICTURE',hints:['The second word is a big number.','This is how a mosaic is made.']}],
+   b:[
+   {t:'dec',q:'Shifted numbers! The Professor added 5 to each number (if it went over 26, he took away 26). Solve the message.',show:()=>toNums('THE GOLD OF THE DOME',5),ans:'THE GOLD OF THE DOME',hints:['Take 5 away from each number. If you get 0 or less, add 26.','25 becomes 20, that is T.']},
+   {t:'num',q:'What is the sum 1 + 2 + 3 + … + 26 (the whole alphabet)?',ans:351,hints:['Gauss’s trick: the pairs 1+26, 2+25… all make 27.','There are 13 pairs: 13 × 27.']},
+   {t:'num',q:'A 4-letter word has an average of 10 for the numbers of its letters. What is their sum?',ans:40,hints:['Average = sum ÷ count.','Sum = 10 × 4.']}]}},
+ 7:{lock:{
+   a:{t:'num',q:'Number lock! The church was built from 1310 to 1314. How many years did the building take?',ans:4,hints:['1314 − 1310 = ?','Count on your fingers: 1311, 1312…']},
+   b:{t:'num',q:'Number lock! Tradition says 12 vaults, but the church has 5 domes. What percentage of 12 is 5? Round to a whole number.',ans:42,tol:.5,hints:['Percentage = 5 ÷ 12 × 100.','5 ÷ 12 ≈ 0.4167']}},
+  l2:{a:[
+   {t:'num',q:'12 apostles sit equally at 3 tables. How many sit at each table?',ans:4,hints:['Division.','12 ÷ 3 = ?']},
+   {t:'num',q:'How many years have passed from 1314 to 2026?',ans:712,hints:['2026 − 1314 = ?','From 1314 to 2014 is 700 years.']},
+   {t:'dec',q:'Decrypt with the keyword APOSTLES.',show:()=>kwEnc('LITAIA GATE',KW1),ans:'LITAIA GATE',hints:['Find each letter in the bottom row of the table.','It is the gate that stood next to the church.']}],
+   b:[
+   {t:'num',q:'The keyword APOSTLES has 8 letters. How many different letters does it have?',ans:7,hints:['S appears twice.','A, P, O, S, T, L, E']},
+   {t:'num',q:'In how many different ways can 3 apostles sit on 3 chairs in a row?',ans:6,hints:['For the 1st chair you have 3 choices, for the 2nd 2, for the 3rd 1.','3 × 2 × 1 = ?']},
+   {t:'dec',q:'Decrypt with the keyword APOSTLES.',show:()=>kwEnc('FIVE DOMES NOT TWELVE',KW1),ans:'FIVE DOMES NOT TWELVE',hints:['The first word is a number.','Remember what the tradition says about the vaults.']}]},
+  l3:{a:[
+   {t:'num',q:'If you double a number and add 2, you get 26. What is the number?',ans:12,hints:['Work backwards: first 26 − 2.','24 ÷ 2 = ?']},
+   {t:'num',q:'Each of the 12 apostles writes 3 messages. How many messages do they write altogether?',ans:36,hints:['Multiplication.','12 × 3 = ?']},
+   {t:'dec',q:'New keyword! Here the Professor used the name of the church’s founder: NIPHON. Write it in the keyword box and solve the message.',show:()=>kwEnc('THREE TIMES THE NAME',KW2),ans:'THREE TIMES THE NAME',hints:['Change the keyword of the table to NIPHON.','The first word is a number.']}],
+   b:[
+   {t:'dec',q:'The keyword is hidden: it is the name of the Patriarch who built the church. Find it and solve the message.',show:()=>kwEnc('THE FOUNDER SIGNS THREE TIMES',KW2),ans:'THE FOUNDER SIGNS THREE TIMES',hints:['Read the «Did you know» facts of level ★ again.','The keyword is NIPHON.']},
+   {t:'num',q:'How many different orders can you make with the 4 letters of the word SHIP?',ans:24,hints:['4 choices for the 1st letter, 3 for the 2nd…','4 × 3 × 2 × 1 = ?']},
+   {t:'num',q:'In how many ways can you choose 2 apostles out of 12 for a mission, if the order does not matter?',ans:66,hints:['With order it would be 12 × 11 = 132.','Each pair was counted twice: 132 ÷ 2.']}]}},
+ 8:{lock:{
+   a:{t:'num',q:'Number lock! The city was founded around 316 BC. About how many years have passed until 2026?',ans:2342,tol:1,hints:['Before and after Christ add up: 316 + 2026.','The answer is more than 2,300.']},
+   b:{t:'num',q:'Number lock! A ship travels 18 kilometres an hour. How many hours does it need for 81 kilometres?',ans:4.5,tol:.01,hints:['Time = distance ÷ speed.','81 ÷ 18 = ?']}},
+  l2:{a:[
+   {t:'num',q:'6 ships arrive at the harbour every day. How many arrive in 2 weeks?',ans:84,hints:['2 weeks = 14 days.','6 × 14 = ?']},
+   {t:'num',q:'A crate holds 4 rows, 5 columns and 2 layers of soap bars. How many soap bars does it hold?',ans:40,hints:['First one layer: 4 × 5.','20 × 2 = ?']},
+   {t:'dec',q:'Decrypt with the alphabet mirror.',show:()=>atbash('OPEN THE SAILS'),ans:'OPEN THE SAILS',hints:['Choose «Mirror» in the decoder.','The last word is something sailing boats have.']}],
+   b:[
+   {t:'num',q:'A ship leaves at 09:40 and sails for 2 hours and 35 minutes. What time does it arrive? Write the time with digits only, e.g. 0930.',ans:1215,hints:['09:40 + 2 hours = 11:40.','11:40 + 35 minutes: 20 minutes take you to 12:00.']},
+   {t:'num',q:'A crane lifts 3 tonnes every 4 minutes. How many tonnes does it lift in 1 hour?',ans:45,hints:['How many 4-minute periods fit into 60 minutes?','15 × 3 = ?']},
+   {t:'dec',q:'Decrypt the numbers (A=1 … Z=26).',show:()=>toNums('THE HARBOUR OF CONSTANTINE'),ans:'THE HARBOUR OF CONSTANTINE',hints:['Choose «Numbers» in the decoder.','The second word is «HARBOUR».']}]},
+  l3:{a:[
+   {t:'num',q:'The map has 8 pieces and each one is 15 × 10 centimetres. What is the area of the whole map in square centimetres?',ans:1200,hints:['One piece: 15 × 10 = 150.','150 × 8 = ?']},
+   {t:'num',q:'The last lock: 1, 2, 4, 7, 11, ? Which number is missing?',ans:16,hints:['Look how much it grows: +1, +2, +3, +4…','11 + 5 = ?']},
+   {t:'dec',q:'Decrypt the symbols.',show:()=>toSym('WELL DONE AGENT'),ans:'WELL DONE AGENT',hints:['Choose «Symbols» in the decoder.','The last word is you!']}],
+   b:[
+   {t:'dec',q:'Solve with the keyword APOSTLES.',show:()=>kwEnc('THESSALONIKI WAS THE SISTER OF ALEXANDER',KW1),ans:'THESSALONIKI WAS THE SISTER OF ALEXANDER',hints:['Choose «Keyword» in the decoder.','The first word is the name of the city.']},
+   {t:'num',q:'How many years passed from the founding of the city (316 BC) to Constantine’s stay (322 AD)?',ans:638,tol:1,hints:['Before and after Christ add up: 316 + 322.','There is no year 0, so 637 is also accepted.']},
+   {t:'num',q:'A map has a scale of 1:10,000. How many metres in real life are 5 centimetres on the map?',ans:500,hints:['5 cm × 10,000 = 50,000 centimetres.','100 centimetres = 1 metre.']}]}}
+});
+
+/* ---------- logic puzzles (v1.08) ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pk=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function shuf(r,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LINK='#2c090f',LACC='#d97757';
+function shp(k,cx,cy,s,fill,rot=0){
+  const st=fill==='e'?`fill="none" stroke="${LINK}" stroke-width="3"`:fill==='o'?`fill="${LACC}" stroke="${LINK}" stroke-width="2"`:`fill="${LINK}" stroke="${LINK}" stroke-width="2"`;
+  const tr=`transform="translate(${cx} ${cy}) rotate(${rot})"`;
+  const poly=(n,ofs=-90)=>Array.from({length:n},(_,i)=>{const a=(ofs+i*360/n)*Math.PI/180;return (s*Math.cos(a)).toFixed(1)+','+(s*Math.sin(a)).toFixed(1)}).join(' ');
+  if(k==='circle')return `<circle cx="${cx}" cy="${cy}" r="${s*.85}" ${st}/>`;
+  if(k==='square')return `<g ${tr}><rect x="${-s*.8}" y="${-s*.8}" width="${s*1.6}" height="${s*1.6}" ${st}/></g>`;
+  if(k==='triangle')return `<g ${tr}><polygon points="${poly(3)}" ${st}/></g>`;
+  if(k==='diamond')return `<g ${tr}><polygon points="${poly(4)}" ${st}/></g>`;
+  if(k==='pent')return `<g ${tr}><polygon points="${poly(5)}" ${st}/></g>`;
+  if(k==='hex')return `<g ${tr}><polygon points="${poly(6)}" ${st}/></g>`;
+  if(k==='star'){const p=Array.from({length:10},(_,i)=>{const a=(-90+i*36)*Math.PI/180,rr=i%2?s*.45:s;return (rr*Math.cos(a)).toFixed(1)+','+(rr*Math.sin(a)).toFixed(1)}).join(' ');return `<g ${tr}><polygon points="${p}" ${st}/></g>`}
+  if(k==='cross')return `<g ${tr}><path d="M${-s*.3} ${-s}h${s*.6}v${s*.7}h${s*.7}v${s*.6}h${-s*.7}v${s*.7}h${-s*.6}v${-s*.7}h${-s*.7}v${-s*.6}h${s*.7}z" ${st}/></g>`;
+  return '';}
+const svgBox=(inner,vb='0 0 100 100')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+function group(k,n,fill,cx=50,cy=50,s=13){const P={1:[[0,0]],2:[[-20,0],[20,0]],3:[[0,-18],[-20,14],[20,14]],4:[[-18,-18],[18,-18],[-18,18],[18,18]]}[n];return P.map(([x,y])=>shp(k,cx+x,cy+y,s,fill)).join('')}
+function uniqOpts(r,correct,make,n,keyf){const out=[correct],keys=new Set([keyf(correct)]);let g=0;while(out.length<n&&g<200){g++;const o=make();const k=keyf(o);if(!keys.has(k)){keys.add(k);out.push(o)}}const sh=shuf(r,out.map((o,i)=>({o,i})));return {opts:sh.map(x=>x.o),ans:sh.findIndex(x=>x.i===0)}}
+const KINDS=['circle','square','triangle','diamond','star','hex','cross'];
+const Q='<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="800" fill="#d97757" font-family="Georgia,serif">?</text>';
+
+/* 1. 3x3 matrix */
+function genMatrix(r,d){const ks=shuf(r,KINDS).slice(0,3),ns=shuf(r,[1,2,3]),fs=shuf(r,['f','e','o']);
+  const cell=(i,j)=>({k:ks[i],n:ns[j],f:d===1?'f':d===2?fs[j]:fs[(i+j)%3]});
+  const draw=c=>group(c.k,c.n,c.f);
+  let g='';for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=j*100,y=i*100;g+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>`+(i===2&&j===2?`<g transform="translate(${x} ${y})">${Q}</g>`:`<g transform="translate(${x} ${y})">${draw(cell(i,j))}</g>`)}
+  const c=cell(2,2);
+  const {opts,ans}=uniqOpts(r,c,()=>({k:r()<.5?pk(r,ks):c.k,n:r()<.5?ri(r,1,3):c.n,f:d===1?'f':(r()<.5?pk(r,['f','e','o']):c.f)}),6,o=>o.k+o.n+o.f);
+  return {t:'pick',q:'Every row and every column follows a rule. Which drawing is missing at the question mark?',fig:svgBox(g,'0 0 300 300'),opts:opts.map(o=>svgBox(draw(o))),ans,hints:['Look at what stays the same in each row (the shape?) and what changes in each column (the number?).',d>1?'Watch the colour too: each colour appears once in every row.':'The last row has one shape. How many shapes does the third column have?']}}
+/* 2. rotation sequence */
+function arrow(rot){return `<g transform="translate(50 50) rotate(${rot})"><path d="M0 -34 L16 -12 H6 V30 H-6 V-12 H-16 Z" fill="${LINK}"/><circle cx="0" cy="20" r="5" fill="${LACC}"/></g>`}
+function genRot(r,d){const steps=d===1?[pk(r,[45,90])]:d===2?[pk(r,[135,-45,-90])]:shuf(r,[[45,90],[90,-45],[135,45]])[0];const st=Array.isArray(steps[0])?steps[0]:steps;const s0=pk(r,[0,45,90,180]);
+  const seq=[s0];for(let i=1;i<5;i++)seq.push(seq[i-1]+st[(i-1)%st.length]);
+  const norm=a=>((a%360)+360)%360;const c=norm(seq[4]);
+  let g='';for(let i=0;i<4;i++)g+=`<g transform="translate(${i*100} 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${arrow(seq[i])}</g>`;g+=`<g transform="translate(400 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${Q}</g>`;
+  const {opts,ans}=uniqOpts(r,c,()=>norm(c+pk(r,[45,90,135,180,-45,-90])),4,x=>x);
+  return {t:'pick',q:'The arrow turns by a rule. What will it look like in the next box?',fig:svgBox(g,'0 0 500 100'),opts:opts.map(o=>svgBox(arrow(o))),ans,hints:['How many degrees does it turn from box to box? One eighth of a circle is 45°.',st.length>1?'The steps alternate: one small, one big.':'It turns the same amount each time.']}}
+/* 3. odd one out */
+const FPENT=[[1,0],[2,0],[0,1],[1,1],[1,2]];
+function pento(rot,mir,col=LINK){return `<g transform="translate(50 50) rotate(${rot}) scale(${mir?-1:1} 1)">${FPENT.map(([x,y])=>`<rect x="${(x-1.5)*20}" y="${(y-1.5)*20}" width="19" height="19" rx="3" fill="${col}"/>`).join('')}</g>`}
+function genOdd(r,d){let items=[],odd=ri(r,0,4);
+  if(d===1){const k=pk(r,KINDS),k2=pk(r,KINDS.filter(x=>x!==k));items=[0,1,2,3,4].map(i=>shp(i===odd?k2:k,50,50,ri(r,22,32),pk(r,['f','e','o']),ri(r,0,3)*30))}
+  else if(d===2){const sides={triangle:3,square:4,pent:5,hex:6};const ks=Object.keys(sides);items=[0,1,2,3,4].map(i=>{const k=pk(r,ks);let n=sides[k];if(i===odd)n=n+pk(r,[-1,1,2]);const dots=Array.from({length:n},(_,j)=>{const a=j*2*Math.PI/n;return `<circle cx="${50+(n>1?10*Math.cos(a):0)}" cy="${50+(n>1?10*Math.sin(a):0)}" r="3.5" fill="${LACC}"/>`}).join('');return shp(k,50,50,36,'e')+dots})}
+  else{items=[0,1,2,3,4].map(i=>pento(ri(r,0,3)*90,i===odd))}
+  return {t:'pick',q:'Which drawing does not belong with the others?',fig:'',opts:items.map(x=>svgBox(x)),ans:odd,hints:[d===1?'Look at the shape, not the colour or the size.':d===2?'Count the dots and the sides of each shape.':'Four are the same shape turned. One is mirrored: you cannot make it just by turning.',d===2?'In four shapes the number of dots equals the number of sides.':'Imagine turning each drawing on the paper.']}}
+/* 4. mirror / rotation */
+function genMirror(r,d){const base=ri(r,0,3)*90;const fig=svgBox(pento(base,false))+'';
+  if(d<3){const c={rot:(360-base)%360,m:true};const {opts,ans}=uniqOpts(r,c,()=>({rot:base+pk(r,[90,180,270,0]),m:r()<.5}),4,o=>((o.m?(360-o.rot%360):o.rot%360)%360)+'|'+o.m);
+    return {t:'pick',q:'You place the shape in front of a mirror standing next to it. Which one do you see in the mirror?',fig:`<div class="figone">${fig}</div>`,opts:opts.map(o=>svgBox(pento(o.rot,o.m))),ans,hints:['In a mirror, what is on the right goes to the left, but the top stays on top.','The right answer is not turned, only flipped left to right.']}}
+  const c={rot:base+pk(r,[90,180,270]),m:false};const {opts,ans}=uniqOpts(r,c,()=>({rot:base+pk(r,[0,90,180,270]),m:true}),4,o=>o.rot%360+'|'+o.m);
+  return {t:'pick',q:'Which one is the SAME shape, just turned on the table (not mirrored)?',fig:`<div class="figone">${fig}</div>`,opts:opts.map(o=>svgBox(pento(o.rot,o.m))),ans,hints:['Three are mirrored. Only one is made by turning the original.','Watch where the “small tooth” is compared with the “long leg”.']}}
+/* 5. count triangles */
+function genCount(r,d){const m=d===1?ri(r,2,3):d===2?ri(r,3,4):ri(r,4,5);const hor=d>1;const ansN=hor?m*(m+1):m*(m+1)/2;
+  const A=[150,10],B=[20,210],C=[280,210];let g=`<polygon points="${A} ${B} ${C}" fill="#fffaf0" stroke="${LINK}" stroke-width="3"/>`;
+  for(let i=1;i<m;i++){const x=20+260*i/m;g+=`<line x1="150" y1="10" x2="${x}" y2="210" stroke="${LINK}" stroke-width="3"/>`}
+  if(hor)g+=`<line x1="${150-130*.55}" y1="${10+200*.55}" x2="${150+130*.55}" y2="${10+200*.55}" stroke="${LINK}" stroke-width="3"/>`;
+  const {opts,ans}=uniqOpts(r,ansN,()=>Math.max(1,ansN+pk(r,[-m,-2,-1,1,2,m,m+1])),4,x=>x);
+  return {t:'pick',q:'How many triangles (of every size) are there in the drawing altogether?',fig:`<div class="figone wide">${svgBox(g,'0 0 300 220')}</div>`,opts:opts.map(String),ans,txt:true,hints:['Count the small ones first, then those made of 2 small ones together, then of 3…',hor?'The horizontal line makes a second “set” of triangles on top. Count the top set and double it.':`With ${m} small ones: ${Array.from({length:m},(_,i)=>m-i).join(' + ')}.`]}}
+/* 6. symbol equations */
+function genSymEq(r,d){const S=shuf(r,['★','●','▲','■','◆']).slice(0,3);const v=[ri(r,2,9),ri(r,2,9),ri(r,2,9)];let lines,ask,hint;
+  if(d===1){lines=[`${S[0]} + ${S[0]} = ${2*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`];ask=1;hint=`From the first row: ${S[0]} = ${2*v[0]} ÷ 2.`}
+  else if(d===2){lines=[`${S[0]} + ${S[0]} + ${S[0]} = ${3*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`,`${S[1]} + ${S[2]} = ${v[1]+v[2]}`];ask=2;hint=`First find ${S[0]}, then ${S[1]}.`}
+  else{lines=[`${S[0]} × ${S[0]} = ${v[0]*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`,`${S[1]} × ${S[2]} = ${v[1]*v[2]}`];ask=2;hint=`Which number times itself makes ${v[0]*v[0]}?`}
+  const c=v[ask];const {opts,ans}=uniqOpts(r,c,()=>Math.max(0,c+pk(r,[-3,-2,-1,1,2,3,5])),4,x=>x);
+  return {t:'pick',q:`Each symbol is a number. How much is ${S[ask]}?`,fig:`<div class="symeq">${lines.map(l=>`<div>${l}</div>`).join('')}<div>${S[ask]} = <span style="color:#d97757">?</span></div></div>`,opts:opts.map(String),ans,txt:true,hints:[hint,'Solve one row at a time, from top to bottom.']}}
+/* 7. analogy */
+function anaDraw(o){return group(o.k,o.n,o.f,50,50,o.big?16:11).replace(/<g transform="translate\(([\d.]+) ([\d.]+)\) rotate\(0\)">/g,`<g transform="translate($1 $2) rotate(${o.rot})">`)}
+function genAnalogy(r,d){const T=['fill','rot','count'];const ts=d===1?[pk(r,T)]:shuf(r,T).slice(0,2);
+  const app=(o)=>{const x={...o};for(const t of ts){if(t==='fill')x.f=x.f==='f'?'e':'f';if(t==='rot')x.rot=(x.rot+90)%360;if(t==='count')x.n=Math.min(4,x.n+1)}return x};
+  const k1=pk(r,['triangle','star','pent']),k2=pk(r,['triangle','star','pent'].filter(k=>k!==k1));
+  const A={k:k1,n:1,f:'f',rot:0,big:true},C={k:k2,n:ri(r,1,2),f:pk(r,['f','e']),rot:0,big:true};const B=app(A),Dd=app(C);
+  const cellb=(o,x)=>`<g transform="translate(${x} 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${o?anaDraw(o):Q}</g>`;
+  const g=cellb(A,0)+`<text x="125" y="60" text-anchor="middle" font-size="30" fill="${LINK}">→</text>`+cellb(B,150)+`<text x="275" y="62" text-anchor="middle" font-size="26" fill="${LINK}">whatever</text>`+cellb(C,300)+`<text x="425" y="60" text-anchor="middle" font-size="30" fill="${LINK}">→</text>`+cellb(null,450);
+  const {opts,ans}=uniqOpts(r,Dd,()=>{const x={...C};for(const t of T)if(r()<.5){if(t==='fill')x.f=x.f==='f'?'e':'f';if(t==='rot')x.rot=pk(r,[0,90,180]);if(t==='count')x.n=Math.min(4,x.n+pk(r,[0,1,2]))}return x},4,o=>o.f+o.rot%180+o.n);
+  return {t:'pick',q:'The first drawing changes and becomes the second. Make the same change to the third. What do you get?',fig:svgBox(g,'0 0 550 100'),opts:opts.map(o=>svgBox(anaDraw(o))),ans,hints:['What changed from the first to the second: the filling, the turning or the number?',ts.length>1?'Two things changed together.':'Only one thing changed.']}}
+/* 8. latin square */
+function genLatin(r,d){const n=d===1?3:4;const sym=shuf(r,['●','▲','■','★','◆']).slice(0,n);
+  let base=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n));base=shuf(r,base);const cols=shuf(r,[...Array(n).keys()]);base=base.map(row=>cols.map(c=>row[c]));
+  const qi=ri(r,0,n-1),qj=ri(r,0,n-1);const hidden=new Set();if(d===3){let g=0;while(hidden.size<3&&g<100){g++;const i=ri(r,0,n-1),j=ri(r,0,n-1);if(i!==qi&&j!==qj)hidden.add(i+','+j)}}
+  let h=`<div class="latin" style="grid-template-columns:repeat(${n},1fr)">`;for(let i=0;i<n;i++)for(let j=0;j<n;j++){h+=`<span>${i===qi&&j===qj?'<b style="color:#d97757">?</b>':hidden.has(i+','+j)?'':sym[base[i][j]]}</span>`}h+='</div>';
+  const c=base[qi][qj];return {t:'pick',q:`Symbol sudoku: in every row and every column each symbol appears once. Which one goes at the question mark?`,fig:h,opts:sym.slice(),ans:c,txt:true,hints:['Look at which symbols are already in the question mark’s row.','Then look at its column too. Only one is left.']}}
+/* 9. symbol sequences */
+function genSymSeq(r,d){const S=shuf(r,['★','●','▲','■','◆']);let seq,c,hint;
+  if(d===1){const p=ri(r,2,3);const pat=S.slice(0,p);const L=ri(r,7,9);seq=Array.from({length:L},(_,i)=>pat[i%p]);c=pat[L%p];hint='Find which part repeats.'}
+  else if(d===2){seq=[];let k=1;while(seq.length<10){seq.push(S[0]);for(let j=0;j<k;j++)seq.push(S[1]);k++}const L=ri(r,7,10);seq=seq.slice(0,L);let full=[];k=1;while(full.length<L+1){full.push(S[0]);for(let j=0;j<k;j++)full.push(S[1]);k++}c=full[L];hint=`Count how many ${S[1]} come after each ${S[0]}: 1, 2, 3…`}
+  else{const a=S.slice(0,3),b=S.slice(3,5);const L=ri(r,8,10);seq=Array.from({length:L},(_,i)=>i%2?b[((i-1)/2)%2]:a[(i/2)%3]);c=L%2?b[((L-1)/2)%2]:a[(L/2)%3];hint='These are two sequences mixed together: one in the odd places and one in the even places.'}
+  const pool=[...new Set(seq.concat([c]))];const {opts,ans}=uniqOpts(r,c,()=>pk(r,S),Math.min(4,S.length),x=>x);
+  return {t:'pick',q:'Which symbol comes next?',fig:`<div class="symseq">${seq.join(' ')} <b style="color:#d97757">?</b></div>`,opts,ans,txt:true,hints:[hint,'Write the symbols in groups to see the rule.']}}
+/* 10. number sequences */
+const PR=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];
+function genNumSeq(r,d){let s,c,h;const t=d===1?ri(r,0,4):d===2?ri(r,0,4):ri(r,0,4);
+  if(d===1){if(t===0){const a=ri(r,1,20),k=ri(r,2,9);s=[0,1,2,3,4].map(i=>a+i*k);c=a+5*k;h=`Each time you add ${k}.`}else if(t===1){const k=ri(r,2,7),a=ri(r,5*k+5,60);s=[0,1,2,3,4].map(i=>a-i*k);c=a-5*k;h=`Each time you take away ${k}.`}else if(t===2){const a=ri(r,1,4);s=[0,1,2,3,4].map(i=>a*2**i);c=a*32;h='Each number is the previous one × 2.'}else if(t===3){const a=ri(r,1,9),x=ri(r,1,4),y=ri(r,5,9);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?x:y));c=s.pop();h=`The steps alternate: +${x}, +${y}, +${x}…`}else{const a=ri(r,1,3);s=[0,1,2,3,4].map(i=>(a+i)**2);c=(a+5)**2;h='They are squares: 1×1, 2×2, 3×3…'}}
+  else if(d===2){if(t===0){const a=ri(r,1,3);s=[0,1,2,3,4].map(i=>a*3**i);c=a*243;h='Each number is the previous one × 3.'}else if(t===1){const a=ri(r,1,9),k=ri(r,1,3);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+k+i-1);c=s.pop();h='The steps grow by 1 each time.'}else if(t===2){const a=ri(r,1,4);s=[0,1,2,3,4].map(i=>(a+i)**2+1);c=(a+5)**2+1;h='They are squares plus 1.'}else if(t===3){let a=ri(r,1,3),b=ri(r,2,4);s=[a,b];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);c=s.pop();h='Each number is the sum of the two before it.'}else{const a=ri(r,1,3);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]*2+1);c=s.pop();h='Each number: double the previous one and add 1.'}}
+  else{if(t===0){const o=ri(r,0,5);s=PR.slice(o,o+5);c=PR[o+5];h='They are prime numbers: they divide only by 1 and themselves.'}else if(t===1){const a=ri(r,1,2);s=[0,1,2,3,4].map(i=>(a+i)**3);c=(a+5)**3;h='They are cubes: 1×1×1, 2×2×2…'}else if(t===2){const a=ri(r,1,9),k=ri(r,2,5),b=ri(r,20,40),m=ri(r,2,4);s=[a,b,a+k,b-m,a+2*k,b-2*m];c=a+3*k;h='Two sequences mixed together: one in the odd places, one in the even places.'}else if(t===3){const a=ri(r,2,4);s=[0,1,2,3,4].map(i=>(a+i)**2-1);c=(a+5)**2-1;h='They are squares minus 1.'}else{const a=ri(r,5,12);s=[a];for(let i=1;i<6;i++)s.push(i%2?s[i-1]*2:s[i-1]-3);c=s.pop();h='The operations alternate: × 2, − 3, × 2, − 3…'}}
+  const {opts,ans}=uniqOpts(r,c,()=>c+pk(r,[-10,-6,-3,-2,-1,1,2,3,4,6,10]),4,x=>x);
+  return {t:'pick',q:'Which number comes next?',fig:`<div class="symseq">${s.join(', ')}, <b style="color:#d97757">?</b></div>`,opts:opts.map(String),ans,txt:true,hints:['Find how the number changes from one to the next.',h]}}
+/* 11. letter sequences */
+function genLetSeq(r,d){let idx,h;
+  if(d===1){const k=ri(r,1,2),a=ri(r,0,N-6*k-1);idx=[0,1,2,3,4,5].map(i=>a+i*k);h=k===1?'The letters go one by one in alphabetical order.':'Each time you skip a letter.'}
+  else if(d===2){const k=pk(r,[3,-1,-2]);const a=k>0?ri(r,0,N-6*k-1):ri(r,-6*k,N-1);idx=[0,1,2,3,4,5].map(i=>a+i*k);h=k>0?`Each time you go ${k} letters forward.`:'The alphabet goes backwards.'}
+  else{const a=ri(r,0,4);idx=[a];for(let i=1;i<6;i++)idx.push(idx[i-1]+i);if(idx[5]>N-1){idx=idx.map(x=>x-(idx[5]-(N-1)))}h='The steps grow: +1, +2, +3, +4…'}
+  const c=AB[idx[5]];const {opts,ans}=uniqOpts(r,c,()=>AB[Math.max(0,Math.min(N-1,idx[5]+pk(r,[-2,-1,1,2,3])))],4,x=>x);
+  return {t:'pick',q:'Which letter comes next?',fig:`<div class="symseq">${idx.slice(0,5).map(i=>AB[i]).join(', ')}, <b style="color:#d97757">?</b></div>`,opts,ans,txt:true,hints:['Write the place of each letter in the alphabet (A=1, B=2…).',h]}}
+/* 12. number grid */
+function genNumGrid(r,d){const op=d===1?(a,b)=>a+b:d===2?(a,b)=>a*b:(a,b)=>(a+b)*2;const rows=[0,1,2].map(()=>{const a=ri(r,2,9),b=ri(r,2,9);return [a,b,op(a,b)]});const miss=d===3?pk(r,[0,2]):2;const c=rows[2][miss];
+  const h=`<div class="latin nums" style="grid-template-columns:repeat(3,1fr)">${rows.map((rw,i)=>rw.map((x,j)=>`<span>${i===2&&j===miss?'<b style="color:#d97757">?</b>':x}</span>`).join('')).join('')}</div>`;
+  const {opts,ans}=uniqOpts(r,c,()=>Math.max(0,c+pk(r,[-4,-2,-1,1,2,3,6])),4,x=>x);
+  return {t:'pick',q:'Every row follows the same rule. Which number is missing?',fig:h,opts:opts.map(String),ans,txt:true,hints:['Look at the first row: how do you get the third number from the first two?',d===1?'Try adding.':d===2?'Try multiplying.':'Add the first two and then do one more thing.']}}
+/* 13. word logic */
+const NM=[['Nick','','Nick','Nick'],['Maria','','Maria','Maria'],['John','','John','John'],['Helen','','Helen','Helen'],['Alex','','Alex','Alex'],['Dana','','Dana','Dana'],['Steve','','Steve','Steve'],['Zoe','','Zoe','Zoe']];
+const art=(p,cap=true)=>p[0];
+function perms(a){if(a.length<2)return [a];return a.flatMap((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).map(p=>[x].concat(p)))}
+function genLogic(r,d){const kind=d===1?pk(r,['order','syl']):d===2?pk(r,['order4','syl']):pk(r,['seat','seat','syl']);
+  if(kind==='syl'){const T=[
+     ['All agents know Morse.','is an agent.','Does this person know Morse?','Yes'],
+     ['All agents know Morse.','knows Morse.','Is this person an agent?','We don’t know'],
+     ['No pirate knows Morse.','knows Morse.','Is this person a pirate?','No'],
+     ['Some guards have keys.','is a guard.','Does this person surely have a key?','We don’t know'],
+     ['Whoever solves the puzzle gets a star.','did not get a star.','Did this person solve the puzzle?','No']];
+    const t=pk(r,d===1?T.slice(0,3):T);const p=pk(r,NM);const o=['Yes','No','We don’t know'];
+    return {t:'pick',q:`${t[0]} ${art(p)} ${t[1]} ${t[2]}`,fig:'',opts:o,ans:o.indexOf(t[3]),txt:true,hints:['Think only about what the sentences say, not what you believe.',t[3]==='We don’t know'?'Could it be either way? Then we don’t know for sure.':'Follow the rule of the first sentence.']}}
+  if(kind==='order'||kind==='order4'){const n=kind==='order'?3:4;const ps=shuf(r,NM).slice(0,n);const clues=[];for(let i=0;i<n-1;i++)clues.push(`${art(ps[i])} has more cards than ${ps[i+1][2]}.`);
+    const ask=kind==='order'?pk(r,['less','more']):'second';const c=ask==='less'?n-1:ask==='more'?0:1;const opts=shuf(r,ps.map((p,i)=>({p,i})));
+    const qt=ask==='less'?'Who has the fewest cards?':ask==='more'?'Who has the most cards?':'Who is second in cards (counting from the most)?';
+    return {t:'pick',q:shuf(r,clues).join(' ')+' '+qt,fig:'',opts:opts.map(o=>o.p[0]),ans:opts.findIndex(o=>o.i===c),txt:true,hints:['Put them in a line, from the one with the most to the one with the fewest.','Draw it: one arrow for each sentence.']}}
+  // seating
+  const n=d===3?4:3;const ps=shuf(r,NM).slice(0,n);const sol=shuf(r,[...Array(n).keys()]);const pos=i=>sol.indexOf(i);
+  const pool=[];for(let a=0;a<n;a++){for(let b=0;b<n;b++)if(a!==b){pool.push({txt:`${art(ps[a])} sits somewhere to the left of ${ps[b][2]}.`,f:P=>P.indexOf(a)<P.indexOf(b),ok:pos(a)<pos(b)});pool.push({txt:`${art(ps[a])} sits next to ${ps[b][3]}.`,f:P=>Math.abs(P.indexOf(a)-P.indexOf(b))===1,ok:Math.abs(pos(a)-pos(b))===1})}
+    pool.push({txt:`${art(ps[a])} sits at one of the ends.`,f:P=>P.indexOf(a)===0||P.indexOf(a)===n-1,ok:pos(a)===0||pos(a)===n-1});pool.push({txt:`${art(ps[a])} does not sit at an end.`,f:P=>P.indexOf(a)>0&&P.indexOf(a)<n-1,ok:pos(a)>0&&pos(a)<n-1})}
+  const good=shuf(r,pool.filter(c=>c.ok));const all=perms([...Array(n).keys()]);let chosen=[],left=all;for(const c of good){const nl=left.filter(c.f);if(nl.length<left.length){chosen.push(c);left=nl}if(left.length===1)break}
+  const askPos=ri(r,0,n-1);const c=sol[askPos];const opts=shuf(r,ps.map((p,i)=>({p,i})));
+  return {t:'pick',q:`${n} agents sit on a bench, side by side. ${chosen.map(c=>c.txt).join(' ')} Who sits in place ${askPos+1} from the left?`,fig:'',opts:opts.map(o=>o.p[0]),ans:opts.findIndex(o=>o.i===c),txt:true,hints:['Draw '+n+' boxes in a row and try out places.','Start with the sentence that tells you the most.']}}
+
+const GENS={matrix:genMatrix,rot:genRot,odd:genOdd,mirror:genMirror,count:genCount,symeq:genSymEq,analogy:genAnalogy,latin:genLatin,symseq:genSymSeq,numseq:genNumSeq,letseq:genLetSeq,numgrid:genNumGrid,logic:genLogic};
+const TCAT={draw:['matrix','rot','odd','mirror','count','analogy'],sym:['symeq','latin','symseq'],num:['numseq','numgrid'],let:['letseq'],logic:['logic']};
+const CH_LOGIC={1:'rot',2:'matrix',3:'analogy',4:'symeq',5:'mirror',6:'latin',7:'odd',8:'count'};
+function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='b'?1:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function nDone(){return CH.filter(c=>S.done[c.id]).length}
+function getCh(id){return id===9?BONUS:CH[id-1]}
+function starN(){let n=0;for(const c of CH)for(const l of [1,2,3])if(S.st[c.id+'-'+l])n++;return n}
+function rank(){const n=nDone();return S.done[9]&&n>=8?'Legend':n>=4?'Chief agent':n>=1?'Agent':'Cadet'}
+const DEV=/(^|[?&#])elegxos($|[=&])/.test(location.search+location.hash);
+function unlocked(id){if(DEV)return true;return id===9?starN()>=9:(id===1||!!S.done[id-1])}
+function have(ci){if(ci==='rev')return true;if(ci==='all')return !!S.done[8];const c=CH.find(c=>c.cipher===ci);return !!(c&&S.done[c.id])}
+function lvOpen(c,l){if(DEV)return c.id===9?l===1:true;return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
+function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';const base=l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a];const lg=logicFor(c,l);return lg?[base[0],lg].concat(base.slice(1)):base}
+function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join(' ')}
+
+/* ---------- views ---------- */
+let cur='home',chId=null;
+function show(v){document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ch'&&b.dataset.v==='home')));
+  cur=v;window.scrollTo(0,0);$('#rankpill').textContent=rank();
+  if(v==='home')renderHome();if(v==='lab')renderLab();if(v==='badges')renderBadges();if(v==='train')renderTrain()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+function mapSVG(){
+  const INK='#5b3a1e',SEAL='#450f18';
+  const done=nDone();
+  const pins=CH.map(c=>{const st=S.done[c.id]?'done':unlocked(c.id)?'open':'lock';
+    const fill=st==='done'?SEAL:st==='open'?'#d97757':'#b89a6a';
+    return `<g class="pin" data-id="${c.id}" style="cursor:${st==='lock'?'default':'pointer'}">
+      ${st==='open'?`<circle cx="${c.x}" cy="${c.y}" r="24" fill="none" stroke="#d97757" stroke-width="3"><animate attributeName="r" from="24" to="42" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="1.6s" repeatCount="indefinite"/></circle>`:''}
+      <path d="M${c.x} ${c.y-25} l6 4 7 -1 2 7 6 4 -3 6 3 6 -6 4 -2 7 -7 -1 -6 4 -6 -4 -7 1 -2 -7 -6 -4 3 -6 -3 -6 6 -4 2 -7 7 1z" fill="${fill}" stroke="${st==='lock'?INK:'#2c090f'}" stroke-width="1.5" opacity="${st==='lock'?.75:1}"/>
+      <circle cx="${c.x}" cy="${c.y}" r="13" fill="none" stroke="${st==='lock'?'#8a6a3e':'#f3d58a'}" stroke-width="1.5" opacity=".8"/>
+      <text x="${c.x}" y="${c.y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="${st==='lock'?'#5b3a1e':'#f3d58a'}" font-family="Georgia,serif">${st==='done'?'✓':st==='lock'?'🔒':c.id}</text>
+      <text x="${c.x}" y="${c.y+44}" text-anchor="middle" font-size="16" font-style="italic" font-weight="700" fill="${INK}" font-family="Georgia,'Times New Roman',serif" paint-order="stroke" stroke="#ecdcb4" stroke-width="5">${c.place}</text></g>`}).join('');
+  const soon=SOON.map(s=>`<g opacity=".8"><circle cx="${s.x}" cy="${s.y}" r="15" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="3 4"/><text x="${s.x}" y="${s.y+6}" text-anchor="middle" font-size="16" fill="${INK}" font-family="Georgia,serif">?</text><text x="${s.x}" y="${s.y+36}" text-anchor="middle" font-size="14" font-style="italic" fill="${INK}" font-family="Georgia,serif" paint-order="stroke" stroke="#ecdcb4" stroke-width="4">${s.place}</text></g>`).join('');
+  // wall path (Byzantine walls: west wall, acropolis, east wall, sea wall)
+  const wall='M232 318 L248 262 L262 205 L300 150 L352 108 L420 78 L492 52 L560 34 L622 30 L658 50 L660 92 L640 140 L618 190 L596 238 L566 286 L540 326';
+  const towers=[[248,262],[262,205],[300,150],[352,108],[420,78],[492,52],[560,34],[622,30],[658,50],[660,92],[640,140],[618,190],[596,238],[566,286],[300,322],[380,326],[460,332]]
+    .map(([x,y])=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="#d9c08e" stroke="${INK}" stroke-width="1.6"/>`).join('');
+  const waves=[];for(let r=0;r<5;r++)for(let k=0;k<9;k++){const x=40+k*90+(r%2)*45,y=372+r*18;waves.push(`<path d="M${x} ${y} q6 -5 12 0 t12 0" fill="none" stroke="#6f8a86" stroke-width="1.2" opacity=".7"/>`)}
+  return `<svg viewBox="0 0 800 460" role="img" aria-label="Old map of Thessaloniki with the walls and the monuments of the mission">
+  <defs>
+    <radialGradient id="pp" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f3e6c4"/><stop offset=".65" stop-color="#e6d2a4"/><stop offset="1" stop-color="#b98f56"/></radialGradient>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .23  0 0 0 0 .1  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="wob"><feTurbulence type="turbulence" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+    <radialGradient id="stain" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a8793f" stop-opacity="0"/><stop offset=".85" stop-color="#a8793f" stop-opacity=".06"/><stop offset="1" stop-color="#8a5a28" stop-opacity=".14"/></radialGradient>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="${INK}" stroke-width=".6" opacity=".25"/></pattern>
+  </defs>
+  <rect width="800" height="460" fill="url(#pp)"/>
+  <rect width="800" height="460" fill="#fff" filter="url(#rough)"/>
+  <circle cx="120" cy="90" r="70" fill="url(#stain)"/><circle cx="700" cy="380" r="55" fill="url(#stain)"/>
+  <g filter="url(#wob)">
+    <path d="M0 322 C90 312 170 318 232 318 L540 326 C600 334 680 360 800 392 L800 460 L0 460Z" fill="#b9c4ac" opacity=".85"/>
+    <path d="M0 322 C90 312 170 318 232 318 L540 326 C600 334 680 360 800 392" fill="none" stroke="${INK}" stroke-width="2.2"/>
+    <path d="M0 330 C90 320 170 326 232 326 L540 334 C600 342 680 368 800 400" fill="none" stroke="${INK}" stroke-width=".8" opacity=".6"/>
+    ${waves.join('')}
+    <path d="M232 318 L262 205 L300 150 L352 108 L420 78 L492 52 L560 34 L622 30 L658 50 L660 92 L640 140 L618 190 L596 238 L566 286 L540 326 Z" fill="url(#hatch)" opacity=".7"/>
+    <path d="${wall}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="${wall}" fill="none" stroke="#d9c08e" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M232 318 L540 326" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="10 4"/>
+    ${towers}
+    <path d="M592 36 h28 v-10 h-6 v4 h-5 v-4 h-6 v4 h-5 v-4 h-6z" fill="#d9c08e" stroke="${INK}" stroke-width="1.4"/>
+    <path d="M255 250 C340 245 430 238 600 226" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <text x="300" y="242" font-size="13" font-style="italic" fill="${INK}" font-family="Georgia,serif" transform="rotate(-3 300 242)" opacity=".85">Via Egnatia</text>
+    <text x="430" y="22" font-size="13" font-style="italic" fill="${INK}" font-family="Georgia,serif" opacity=".9">Acropolis · Heptapyrgion</text>
+  </g>
+  ${CH.slice(1).map((c,k)=>{const p=CH[k];const d=S.done[p.id];return `<path d="M${p.x} ${p.y} L${c.x} ${c.y}" fill="none" stroke="${d?'#a9543a':INK}" stroke-width="${d?3:2}" stroke-dasharray="2 8" stroke-linecap="round" opacity="${d?1:.5}"/>`}).join('')}
+  <g transform="translate(110 405)" opacity=".85"><path d="M-30 0 h60 l-8 12 h-44z" fill="#8a5a28" stroke="${INK}" stroke-width="1.2"/><path d="M0 0 V-38" stroke="${INK}" stroke-width="1.6"/><path d="M2 -36 q20 12 0 30z" fill="#f3e6c4" stroke="${INK}" stroke-width="1.2"/><path d="M-2 -34 q-16 10 0 26z" fill="#f3e6c4" stroke="${INK}" stroke-width="1.2"/></g>
+  <text x="250" y="432" font-size="22" font-style="italic" letter-spacing="6" fill="${INK}" font-family="Georgia,'Times New Roman',serif" opacity=".8">THERMAIC GULF</text>
+  <g transform="translate(40 26)"><rect width="210" height="58" rx="6" fill="#f3e6c4" stroke="${INK}" stroke-width="1.6"/><rect x="5" y="5" width="200" height="48" rx="4" fill="none" stroke="${INK}" stroke-width=".8"/><text x="105" y="30" text-anchor="middle" font-size="20" letter-spacing="3" font-weight="700" fill="${INK}" font-family="Georgia,'Times New Roman',serif">THESSALONIKI</text><text x="105" y="46" text-anchor="middle" font-size="11" font-style="italic" fill="${INK}" font-family="Georgia,serif">the map of Professor Asteris</text></g>
+  <g transform="translate(735 395)"><circle r="32" fill="none" stroke="${INK}" stroke-width="1.4"/><circle r="26" fill="none" stroke="${INK}" stroke-width=".6"/><path d="M0-30 7 0 0 30-7 0Z" fill="${INK}"/><path d="M-30 0 0 6 30 0 0-6Z" fill="#a9543a" opacity=".8"/><circle r="3" fill="#f3e6c4" stroke="${INK}"/><text y="-37" text-anchor="middle" font-size="13" font-weight="700" fill="${INK}" font-family="Georgia,serif">N</text></g>
+  ${soon}${pins}
+  <rect x="5" y="5" width="790" height="450" rx="18" fill="none" stroke="${INK}" stroke-width="2" opacity=".55"/>
+  </svg>`}
+function renderHome(){
+  $('#hello').textContent=`Agent ${S.name||'X'}, welcome to the base.`;
+  const n=nDone(),sn=starN(),mx=CH.length*3;$('#prog').textContent=(n>=8?'The map is complete! ':`Map pieces: ${n} of 8. Tap the orange seal to continue. `)+`Stars: ${sn} of ${mx}.`+(sn<9?' With 9 stars the Secret archive opens.':'');
+  $('#map').innerHTML=mapSVG();
+  $('#map').querySelectorAll('.pin').forEach(p=>p.onclick=()=>{const id=+p.dataset.id;if(unlocked(id))openCh(id)});
+  $('#chlist').innerHTML=CH.map(c=>{const st=S.done[c.id]?'done':unlocked(c.id)?'open':'lock';
+    return `<button class="ch ${st}" data-id="${c.id}" ${st==='lock'?'disabled':''}><span class="n">${st==='done'?'✓':c.id}</span><span><b>${c.place}</b><small>${st==='lock'?'Locked':CIPHERS[c.cipher].name+' · '+[1,2,3].map(l=>S.st[c.id+'-'+l]?'★':'☆').join('')}</small></span></button>`}).join('')+
+    `<button class="ch bonus ${unlocked(9)?'':'lock'}" data-id="9" ${unlocked(9)?'':'disabled'}><span class="n">${S.done[9]?'✓':'★'}</span><span><b>The secret archive</b><small>${unlocked(9)?(S.done[9]?'Solved · Golden Key':'Bonus · open!'):'Opens with 9 stars'}</small></span></button>`+
+    SOON.map((s,i)=>`<button class="ch lock" disabled><span class="n">${i+4}</span><span><b>${s.place}</b><small>Soon</small></span></button>`).join('');
+  $('#chlist').querySelectorAll('.ch[data-id]').forEach(b=>b.onclick=()=>openCh(+b.dataset.id));
+}
+
+/* ---------- chapter ---------- */
+let hintN=0,curLv=1;
+function openCh(id){chId=id;hintN=0;const c=getCh(id);
+  curLv=1;if(id!==9){for(const l of [1,2,3]){if(lvOpen(c,l))curLv=l;if(!S.st[c.id+'-'+l])break}}
+  $('#chTitle').textContent=id===9?'Bonus · The secret archive':`Chapter ${id} · ${c.place}`;$('#chSub').textContent=id===9?'Morse + Caesar':CIPHERS[c.cipher].name;
+  $('#chStory').innerHTML=c.story;
+  renderTool(c);renderPuzzle();show('ch')}
+$('#back').onclick=()=>{stopMorse();show('home')};
+
+function decodeAny(ci,v,k,kw){if(ci==='caesar')return caesar(v,-k);if(ci==='morse')return fromMorse(v);if(ci==='poly')return fromPoly(v);if(ci==='sym')return fromSym(v);if(ci==='atbash')return atbash(v);if(ci==='nums')return fromNums(v);if(ci==='kw')return kwDec(v,kw);if(ci==='rev')return reverse(v);return v}
+function pairGrid(f){return `<div class="mgrid">${AB.split('').map(a=>`<button data-a="${a}"><b>${a}</b><span>${f(a)}</span></button>`).join('')}</div>`}
+function renderTool2(c,el){
+  if(c.cipher==='sym'){el.innerHTML=`<h3>The gate symbols</h3><p class="muted" style="font-size:.92rem">Every letter has its own symbol. Find the shape and read the letter above it.</p>${pairGrid(a=>`<span style="font-size:1.35rem;color:#2c090f">${SYMS[AB.indexOf(a)]}</span>`)}`;return true}
+  if(c.cipher==='atbash'){el.innerHTML=`<h3>The alphabet mirror</h3><p class="muted" style="font-size:.92rem">The alphabet folds in half: the first letter pairs with the last, the second with the second-to-last… The same pair works both for hiding and for solving.</p>${pairGrid(a=>atbash(a))}`;return true}
+  if(c.cipher==='nums'){el.innerHTML=`<h3>Letters and numbers</h3><p class="muted" style="font-size:.92rem">Every letter is its place in the alphabet.</p>${pairGrid(a=>AB.indexOf(a)+1)}`;return true}
+  if(c.cipher==='kw'){el.innerHTML=`<h3>The keyword cipher</h3><p class="muted" style="font-size:.92rem">On top is the normal letter, underneath the secret one. The secret row starts with the keyword (without repeated letters) and continues with the rest of the letters.</p>
+    <label class="l" for="kwIn">Keyword</label><input class="t" id="kwIn" value="${KW1}" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <div id="kwGrid" style="margin-top:.6rem"></div>
+    <label class="l" for="kwTry">Try it: type encrypted text</label><input class="t" id="kwTry" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <div class="out" id="kwOut" style="margin-top:.5rem"></div>`;
+    const draw=()=>{const k=$('#kwIn').value||KW1;const K=kwAlpha(k);$('#kwGrid').innerHTML=pairGrid(a=>K[AB.indexOf(a)]);$('#kwOut').textContent=$('#kwTry').value?kwDec($('#kwTry').value,k):'Here you will see the plain text'};
+    $('#kwIn').oninput=draw;$('#kwTry').oninput=draw;draw();return true}
+  if(c.cipher==='all'){const opts=[['caesar','Caesar'],['morse','Morse'],['poly','Polybius'],['sym','Symbols'],['atbash','Mirror'],['nums','Numbers (A=1)'],['kw','Keyword'],['rev','Backwards']];
+    el.innerHTML=`<h3>The agent’s decoder</h3><p class="muted" style="font-size:.92rem">Choose a code, copy or type the secret piece and see the solution.</p>
+    <label class="l" for="dcC">Code</label><select class="t" id="dcC">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>
+    <div id="dcKW"><label class="l" for="dcK">Key</label><select class="t" id="dcK">${Array.from({length:23},(_,i)=>`<option ${i+1===3?'selected':''}>${i+1}</option>`).join('')}</select></div>
+    <div id="dcWW" hidden><label class="l" for="dcW">Keyword</label><input class="t" id="dcW" value="${KW1}" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>
+    <label class="l" for="dcIn">Secret piece</label><textarea class="t" id="dcIn" autocomplete="off" spellcheck="false"></textarea>
+    <div class="row" style="margin:.5rem 0"><button class="btn sm dk" id="dcPaste">Paste the piece from the puzzle</button></div>
+    <div class="out" id="dcOut"></div>`;
+    const run=()=>{const ci=$('#dcC').value;$('#dcKW').hidden=ci!=='caesar';$('#dcWW').hidden=ci!=='kw';$('#dcOut').textContent=$('#dcIn').value?decodeAny(ci,$('#dcIn').value,+$('#dcK').value,$('#dcW').value):'Here you will see the solution'};
+    ['dcC','dcK','dcW','dcIn'].forEach(id=>{$('#'+id).oninput=run;$('#'+id).onchange=run});
+    $('#dcPaste').onclick=()=>{const t=$('#pzShow');if(t){$('#dcIn').value=t.textContent.replace(/·/g,'.').replace(/—/g,'-').replace(/\/(?=\S)/g,'/ ').replace(/(\S)\//g,'$1 /');run()}};
+    run();return true}
+  return false}
+function renderTool(c){const el=$('#chTool');const ci=c.cipher==='combo'?'caesar':c.cipher;
+  if(renderTool2(c,el))return;
+  if(ci==='caesar'){
+    el.innerHTML=`<h3>Caesar’s wheel</h3><p class="muted" style="font-size:.92rem">Outside is the normal letter, inside the encrypted one. Turn the wheel with the buttons to change the key.</p>
+    <div class="keyctl"><button class="round" id="kMinus" aria-label="Minus">−</button><div class="keyv">Key <span id="kv">3</span></div><button class="round" id="kPlus" aria-label="Plus">+</button></div>
+    <div class="wheel" id="wheel"></div>
+    <label class="l" for="tryC">Try it: type encrypted text</label><input class="t" id="tryC" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <div class="out" id="tryO" style="margin-top:.5rem"></div>`;
+    let k=3;const draw=()=>{$('#kv').textContent=k;$('#wheel').innerHTML=wheelSVG(k);$('#tryO').textContent=$('#tryC').value?caesar($('#tryC').value,-k):'Here you will see the plain text'};
+    $('#kMinus').onclick=()=>{k=k<=1?23:k-1;draw()};$('#kPlus').onclick=()=>{k=k>=23?1:k+1;draw()};$('#tryC').oninput=draw;draw();
+  }
+  if(ci==='morse'||c.cipher==='combo'){
+    const h=`<h3${c.cipher==='combo'?' style="margin-top:1.2rem"':''}>Morse table</h3><p class="muted" style="font-size:.92rem">Tap a letter to hear how it sounds.</p>
+    <div class="mgrid">${AB.split('').map(a=>`<button data-a="${a}"><b>${a}</b><span>${prettyMorse(MORSE[a])}</span></button>`).join('')}</div>`;
+    if(c.cipher==='combo')el.insertAdjacentHTML('beforeend',h);else el.innerHTML=h;
+    el.querySelectorAll('.mgrid button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.mgrid button').forEach(x=>x.classList.remove('on'));b.classList.add('on');playMorse(MORSE[b.dataset.a])});
+  }else if(ci==='poly'){
+    el.innerHTML=`<h3>The Polybius square</h3><p class="muted" style="font-size:.92rem">Tap a letter: first read the row (left), then the column (top). I and J share a box.</p>
+    <div class="pgrid"><span></span>${[1,2,3,4,5].map(n=>`<span class="h">${n}</span>`).join('')}
+    ${PGRID.map((r,ri)=>`<span class="h">${ri+1}</span>`+[0,1,2,3,4].map(ci=>r[ci]?`<button data-a="${r[ci]}">${r[ci]}</button>`:`<span class="emp"></span>`).join('')).join('')}</div>
+    <div class="out" id="polyO" style="text-align:center;font-size:1.2rem;margin-top:.6rem">Tap a letter</div>`;
+    el.querySelectorAll('.pgrid button').forEach(b=>b.onclick=()=>{el.querySelectorAll('.pgrid button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=polyCode(b.dataset.a);$('#polyO').textContent=`${b.dataset.a} = ${p}  (row ${p[0]}, column ${p[1]})`});
+  }}
+function wheelSVG(k){const cx=160,cy=160;let s=`<svg viewBox="0 0 320 320"><circle cx="${cx}" cy="${cy}" r="152" fill="#2c090f"/><circle cx="${cx}" cy="${cy}" r="112" fill="#d97757"/><circle cx="${cx}" cy="${cy}" r="74" fill="#fbf6ec"/>`;
+  for(let i=0;i<N;i++){const a=(i/N)*Math.PI*2-Math.PI/2;
+    const x1=cx+Math.cos(a)*132,y1=cy+Math.sin(a)*132,x2=cx+Math.cos(a)*93,y2=cy+Math.sin(a)*93;
+    s+=`<text x="${x1}" y="${y1+7}" text-anchor="middle" font-size="19" font-weight="700" fill="#fbf6ec">${AB[i]}</text><text x="${x2}" y="${y2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${AB[(i+k)%N]}</text>`}
+  s+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="15" fill="#7a7160">key</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="34" font-weight="800" fill="#2c090f">${k}</text></svg>`;return s}
+
+const LVN={1:'★ Easy',2:'★★ Medium',3:'★★★ Hard'};
+function lvBar(c){if(c.id===9)return '';
+  return `<div class="lvbar">${[1,2,3].map(l=>{const o=lvOpen(c,l),d=S.st[c.id+'-'+l];return `<button class="lv ${l===curLv?'on':''} ${d?'got':''}" data-l="${l}" ${o?'':'disabled'}>${o?'':'🔒 '}${LVN[l]}${d?' ✓':''}</button>`}).join('')}</div>`}
+function bindLv(){document.querySelectorAll('.lvbar .lv').forEach(b=>b.onclick=()=>{curLv=+b.dataset.l;renderPuzzle()})}
+function renderPuzzle(){const c=getCh(chId),el=$('#chPuzzle'),key=c.id+'-'+curLv,list=puzzlesFor(c,curLv);let i=S.p[key]||0;
+  if(S.st[key]||i>=list.length){renderReward(c);return}
+  const p=list[i];hintN=0;
+  const dots=`<div class="dots">${list.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
+  const shown=p.show?p.show():'';
+  const isM=p.morse;
+  if(p.t==='pick'){renderPick(el,p,`${lvBar(c)}${dots}`,()=>stepDone(c,key,i,list,p),false);return}
+  const head=p.big?'✉️ The Professor’s message':p.t==='num'?'🔢 Number lock':'📝 Puzzle '+(i+1);
+  el.innerHTML=`${lvBar(c)}${dots}<h3>${head}</h3><p>${p.q}</p>
+   ${shown?`<div class="cipher${SYMS.includes([...String(shown)][0])?' sy':''}" id="pzShow">${isM?prettyMorse(shown):esc(shown)}</div>`:''}
+   ${isM?'<div class="row" style="margin-top:.5rem"><button class="btn sm dk" id="pzPlay">▶ Listen</button></div>':''}
+   ${p.t==='morse'?`<div class="pad"><button class="tapkey" id="tap">TAP</button></div><div class="row" style="justify-content:center"><button class="btn sm dk" id="mDot">·</button><button class="btn sm dk" id="mDash">—</button><button class="btn sm dk" id="mSp">Space</button><button class="btn sm dk" id="mBk">⌫</button></div>`:''}
+   <label class="l" for="pzIn">✏️ Your answer</label>
+   <input class="t" id="pzIn" autocomplete="off" spellcheck="false" autocapitalize="characters" ${p.t==='digits'||p.t==='num'?'inputmode="decimal"':''} ${p.t==='morse'?'style="font-family:Menlo,monospace;letter-spacing:.15em"':''}>
+   <div class="row" style="margin-top:.7rem"><button class="btn" id="pzCheck">✔ Check</button><button class="btn ghost sm" id="pzHint">💡 Hint</button></div>
+   <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV?`<div class="hint" style="background:#f3d9d9">🔧 Solution: <b>${esc(String(p.ans))}</b></div>`:''}`;
+  bindLv();
+  if(isM)$('#pzPlay').onclick=()=>playMorse(shown);
+  const inp=$('#pzIn');
+  if(p.t==='morse'){
+    const add=s=>{inp.value=(inp.value+s).replace(/\s+/g,' ').replace(/^\s/,'');};
+    $('#mDot').onclick=()=>{add('.');playMorse('.')};$('#mDash').onclick=()=>{add('-');playMorse('-')};$('#mSp').onclick=()=>add(' ');$('#mBk').onclick=()=>{inp.value=inp.value.slice(0,-1)};
+    const tap=$('#tap');let t0=0,osc=null;
+    const down=e=>{e.preventDefault();t0=performance.now();tap.classList.add('down');const a=ac();if(a&&S.sound){osc=a.createOscillator();const g=a.createGain();g.gain.value=.15;osc.frequency.value=650;osc.connect(g).connect(a.destination);osc.start()}};
+    const up=e=>{if(!t0)return;e.preventDefault();const d=performance.now()-t0;t0=0;tap.classList.remove('down');if(osc){try{osc.stop()}catch(_){}osc=null}add(d<230?'.':'-')};
+    tap.addEventListener('pointerdown',down);tap.addEventListener('pointerup',up);tap.addEventListener('pointerleave',up);tap.addEventListener('pointercancel',up);
+  }
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+  $('#pzCheck').onclick=check;
+  $('#pzHint').onclick=()=>{if(hintN<p.hints.length){$('#pzHints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${esc(p.hints[hintN])}</div>`);hintN++}if(hintN>=p.hints.length)$('#pzHint').disabled=true};
+  function check(){const v=inp.value;let ok=false;
+    if(p.t==='morse')ok=cleanMorse(v).replace(/\//g,' ').replace(/\s+/g,' ')===cleanMorse(p.ans).replace(/\//g,' ').replace(/\s+/g,' ');
+    else if(p.t==='digits')ok=v.replace(/\D/g,'')===p.ans.replace(/\D/g,'');
+    else if(p.t==='num'){const x=parseFloat(v.replace(',','.').replace(/[^0-9.\-]/g,''));ok=!isNaN(x)&&Math.abs(x-p.ans)<=(p.tol||0)+1e-9}
+    else ok=lettersOnly(v)===lettersOnly(p.ans);
+    const fb=$('#pzFb');
+    if(ok){chime();fb.className='fb ok';fb.textContent=p.after||'Correct, agent!';$('#pzCheck').disabled=true;
+      stepDone(c,key,i,list,p)}
+    else{buzz();fb.className='fb no';
+      const near=p.t==='dec'||p.t==='letters'?similar(lettersOnly(v),lettersOnly(p.ans)):0;
+      fb.textContent=!v.trim()?'Write an answer first.':near>.7?'Very close! Check a letter or two.':'Not yet. Try again or tap «Hint».'}}
+}
+function similar(a,b){if(!a||!b)return 0;let s=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])s++;return s/Math.max(a.length,b.length)}
+
+function stepDone(c,key,i,list,p){setTimeout(()=>{S.p[key]=i+1;if(i+1>=list.length){S.st[key]=true;
+    if(curLv===1&&!S.done[c.id]){S.done[c.id]=true;toast(c.id===9?'Golden Key!':'New badge: '+CIPHERS[c.cipher].name)}else toast('You earned '+'★'.repeat(curLv)+'!')}
+  save();$('#rankpill').textContent=rank();renderPuzzle();$('#chPuzzle').scrollIntoView({behavior:'smooth',block:'start'})},p.after?2600:1300)}
+function renderPick(el,p,top,onWin,train){let hn=0,tries=0;
+  el.innerHTML=`${top}<h3>🧩 Logic puzzle</h3><p>${p.q}</p>${p.fig?`<div class="fig">${p.fig}</div>`:''}
+   <div class="opts ${p.txt?'txt':''}">${p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+   ${train?'':'<div class="row" style="margin-top:.7rem"><button class="btn ghost sm" id="pzHint">💡 Hint</button></div>'}
+   <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV&&!train?`<div class="hint" style="background:#f3d9d9">🔧 Solution: option ${p.ans+1}</div>`:''}`;
+  const fb=el.querySelector('#pzFb');let over=false;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;const k=+b.dataset.i;
+    if(k===p.ans){over=true;b.classList.add('ok');chime();fb.className='fb ok';fb.textContent=p.after||'Correct, agent!';onWin(tries===0)}
+    else{buzz();b.classList.add('no');b.disabled=true;tries++;fb.className='fb no';
+      if(train){over=true;el.querySelector(`.opt[data-i="${p.ans}"]`).classList.add('ok');fb.textContent='Not that one. The right one is shown in green.';onWin(false,true)}
+      else fb.textContent='Not yet. Try again or tap «Hint».'}});
+  const hb=el.querySelector('#pzHint');if(hb)hb.onclick=()=>{if(hn<p.hints.length){el.querySelector('#pzHints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${esc(p.hints[hn])}</div>`);hn++}if(hn>=p.hints.length)hb.disabled=true};
+}
+/* ---------- training ---------- */
+let trCat='mix',trD=0,trCur=null;
+function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='b'?2:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
+function renderTrainPuzzle(){const box=$('#trBox');
+  renderPick(box,trCur,'',(first,lost)=>{if(lost){S.streak=0}else{S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);S.solved=(S.solved||0)+1}save();trStats();
+    box.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:.6rem"><button class="btn" id="trNext">Next puzzle →</button></div>');$('#trNext').onclick=newTrain;
+    if(!lost&&trCur.hints)box.insertAdjacentHTML('beforeend',`<div class="hint">🧠 The rule: ${esc(trCur.hints[trCur.hints.length-1])}</div>`)},true)}
+function trStats(){$('#trStats').innerHTML=`🔥 In a row: <b>${S.streak||0}</b> · 🏆 Record: <b>${S.best||0}</b> · ✔ Solved: <b>${S.solved||0}</b>`}
+function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='b'?2:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
+document.querySelectorAll('#trCat button').forEach(b=>b.onclick=()=>{trCat=b.dataset.c;renderTrain();newTrain()});
+document.querySelectorAll('#trDiff button').forEach(b=>b.onclick=()=>{trD=+b.dataset.d;renderTrain();newTrain()});
+
+function renderReward(c){const el=$('#chPuzzle'),list=puzzlesFor(c,curLv);
+  const nextLv=curLv<3&&c.id!==9?curLv+1:0;
+  if(curLv===1){
+  el.innerHTML=`${lvBar(c)}<div class="dots">${list.map(()=>'<i class="d"></i>').join('')}</div>
+  <h3>Mission accomplished! ★</h3>
+  <div class="piece"><div class="pc">${c.id===9?'🗝️':'🗺️'}</div><p>${c.reward}</p></div>
+  <h3 style="margin-top:1rem">💡 Did you know…</h3>${c.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}
+  <p><b>${esc(c.next)}</b></p>
+  <div class="row">${nextLv?`<button class="btn" id="toNext">Level ★★ Medium</button>`:''}<button class="btn ${nextLv?'ghost sm':''}" id="toMap">To the map</button>${c.id!==9?'<button class="btn ghost sm" id="toLab">🔐 Secret code with friends</button>':''}</div>`;
+  }else{
+  el.innerHTML=`${lvBar(c)}<div class="dots">${list.map(()=>'<i class="d"></i>').join('')}</div>
+  <h3>Level ${LVN[curLv]}: solved!</h3>
+  <div class="piece"><div class="pc">${'★'.repeat(curLv)}</div><p>You earned ${curLv===2?'the 2nd':'the 3rd'} star of the monument. In total you have <b>${starN()} of ${CH.length*3}</b> stars.${starN()>=9?' The <b>Secret archive</b> is open on the map!':' With 9 stars the Secret archive opens.'}</p></div>
+  <div class="row">${nextLv?`<button class="btn" id="toNext">Level ★★★ Hard</button>`:''}<button class="btn ${nextLv?'ghost sm':''}" id="toMap">To the map</button></div>`;
+  }
+  bindLv();
+  $('#toMap').onclick=()=>show('home');
+  if($('#toNext'))$('#toNext').onclick=()=>{curLv=nextLv;renderPuzzle();$('#chPuzzle').scrollIntoView({behavior:'smooth',block:'start'})};
+  if($('#toLab'))$('#toLab').onclick=()=>{labCipher=c.cipher;show('lab')};
+}
+
+/* ---------- workshop ---------- */
+let labMode='enc',labCipher=null;
+let recvC=null;
+function renderLab(){const sel=$('#labCipher');const LC=Object.keys(CIPHERS).filter(k=>k!=='all');const ok=k=>have(k)||k===recvC;const list=LC.filter(ok);
+  if(!labCipher||!ok(labCipher))labCipher=list[list.length-1];
+  sel.innerHTML=LC.map(k=>`<option value="${k}" ${ok(k)?'':'disabled'} ${k===labCipher?'selected':''}>${CIPHERS[k].name}${ok(k)?'':' (locked)'}</option>`).join('');
+  const ks=$('#labKey');if(!ks.options.length)ks.innerHTML=Array.from({length:23},(_,i)=>`<option value="${i+1}" ${i+1===3?'selected':''}>${i+1}</option>`).join('');
+  labRun()}
+function labRun(){labCipher=$('#labCipher').value;$('#labKeyWrap').hidden=labCipher!=='caesar';$('#labKwWrap').hidden=labCipher!=='kw';
+  $('#labInL').textContent=labMode==='enc'?'Your message':'The secret message you received';
+  $('#labIn').placeholder=labMode==='dec'&&labCipher==='morse'?'e.g. .-- -. / ...':labMode==='dec'&&labCipher==='poly'?'e.g. 44 15 / 31 25':'Write here…';
+  const v=$('#labIn').value,k=+$('#labKey').value;let o='';
+  if(labCipher==='rev')o=reverse(v);
+  else if(labCipher==='caesar')o=caesar(v,labMode==='enc'?k:-k);
+  else if(labCipher==='morse')o=labMode==='enc'?toMorse(v):fromMorse(v);
+  else if(labCipher==='poly')o=labMode==='enc'?toPoly(v):fromPoly(v);
+  else if(labCipher==='sym')o=labMode==='enc'?toSym(v):fromSym(v);
+  else if(labCipher==='atbash')o=atbash(v);
+  else if(labCipher==='nums')o=labMode==='enc'?toNums(v):fromNums(v);
+  else if(labCipher==='kw'){const kw=$('#labKw').value||'APOSTLES';o=labMode==='enc'?kwEnc(v,kw):kwDec(v,kw)}
+  $('#labOut').textContent=o;$('#labPlay').hidden=!(labCipher==='morse');}
+$('#labMode').querySelectorAll('button').forEach(b=>b.onclick=()=>{labMode=b.dataset.m;$('#labMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));labRun()});
+$('#labCipher').onchange=labRun;$('#labKw').oninput=labRun;$('#labKey').onchange=labRun;$('#labIn').oninput=labRun;
+$('#labPlay').onclick=()=>{const v=$('#labIn').value;playMorse(labMode==='enc'?toMorse(v):cleanMorse(v))};
+$('#labCopy').onclick=async()=>{const t=$('#labOut').textContent;if(!t){toast('Write a message first');return}
+  try{await navigator.clipboard.writeText(t);toast('Copied!')}catch(e){const r=document.createRange();r.selectNodeContents($('#labOut'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected, now copy it')}};
+
+/* ---------- badges ---------- */
+function renderBadges(){const n=nDone();
+  $('#rankInfo').innerHTML=`<p>Code name: <b>${esc(S.name||'X')}</b></p><p>Rank: <b>${rank()}</b></p><p>Stars: <b>${starN()} of ${CH.length*3}</b></p><p class="muted">Cadet → Agent (1 chapter) → Chief agent (4 chapters) → Legend (all 8 chapters + Secret archive). Map pieces: ${n} of 8.</p>`;
+  $('#badges').innerHTML=Object.keys(CIPHERS).map(k=>`<div class="badge ${have(k)?'got':''}"><div class="c">${CIPHERS[k].sym}</div><b>${CIPHERS[k].name}</b><br><small>${have(k)?'You have it':'Locked'}</small></div>`).join('')+
+   `<div class="badge ${S.done[9]?'got':''}"><div class="c">🗝️</div><b>Golden Key</b><br><small>${S.done[9]?'You have it':'9 stars + Secret archive'}</small></div>`;
+  $('#sound').textContent='Sound: '+(S.sound?'on':'off');$('#ageBtn').textContent='Age: '+(S.age==='b'?'12–14':'10–11')}
+$('#sound').onclick=()=>{S.sound=!S.sound;save();renderBadges()};
+$('#rename').onclick=()=>{$('#nm').value=S.name;markAge();show('welcome');$('#tabs').hidden=true};
+$('#ageBtn').onclick=()=>{S.age=S.age==='b'?'a':'b';save();renderBadges();toast('Puzzles for '+(S.age==='b'?'12–14':'10–11'))};
+let resetArm=0;$('#reset').onclick=()=>{const b=$('#reset');if(Date.now()-resetArm<4000){S.done={};S.pz={};S.p={};S.st={};save();resetArm=0;b.textContent='Start over';toast('Progress erased');show('home')}else{resetArm=Date.now();b.textContent='Are you sure? Tap again';setTimeout(()=>{b.textContent='Start over'},4000)}};
+
+/* ---------- start ---------- */
+document.querySelectorAll('#agepick button').forEach(b=>b.onclick=()=>{S.age=b.dataset.a;document.querySelectorAll('#agepick button').forEach(x=>x.classList.toggle('on',x===b))});
+function markAge(){document.querySelectorAll('#agepick button').forEach(x=>x.classList.toggle('on',x.dataset.a===S.age))}markAge();
+$('#start').onclick=()=>{const v=norm($('#nm').value).trim();if(!v){$('#nm').focus();toast('Write a code name');return}if(!S.age){toast('Choose your age');return}S.name=v.slice(0,20);save();ac();$('#tabs').hidden=false;show('home')};
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#start').click()});
+$('#labShare').onclick=async()=>{const t=$('#labOut').textContent;if(!t||labMode!=='enc'){toast(labMode!=='enc'?'Tap «Encrypt» first':'Write a message first');return}
+  const url=location.origin+location.pathname+'#m='+encodeURIComponent(t)+'&c='+labCipher;
+  const txt='🔐 I sent you something in secret code («'+CIPHERS[labCipher].name+'»). Can you solve it? Open it here:';
+  try{if(navigator.share){await navigator.share({title:'Secret message',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('Link copied! Send it to a friend')}catch(e){prompt('Copy the link:',url)}};
+/* ---------- extra tools (v1.09) ---------- */
+document.querySelectorAll('#toolSeg button').forEach(b=>b.onclick=()=>openTool(b.dataset.t));
+function openTool(t){document.querySelectorAll('#toolSeg button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('.tool').forEach(d=>d.hidden=d.id!=='tool-'+t);if(t==='hunt'&&!$('#huList').children.length){for(let i=0;i<4;i++)huRow('')}}
+/* flash */
+function flUnit(){return [0,300,200,130][+$('#flSp').value]}
+$('#flIn').oninput=()=>{$('#flCode').innerHTML=$('#flIn').value?prettyMorse(toMorse($('#flIn').value)):'Here you will see the Morse'};$('#flIn').oninput();
+function morseSteps(code,u){const st=[];for(const ch of cleanMorse(code)){if(ch==='.')st.push([1,u],[0,u]);else if(ch==='-')st.push([1,3*u],[0,u]);else if(ch===' ')st.push([0,2*u]);else if(ch==='/')st.push([0,4*u])}return st}
+let flStop=null;
+function runFlash(useTorch){const txt=$('#flIn').value;if(!lettersOnly(txt)){toast('Write a message first');return}const u=flUnit(),steps=morseSteps(toMorse(txt),u);
+  const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:flex-end;justify-content:center;color:#666;font:14px sans-serif;padding-bottom:30px';ov.textContent='Tap to stop';document.body.appendChild(ov);
+  let track=null,stopped=false,tm=null;
+  const setT=on=>{if(track){try{track.applyConstraints({advanced:[{torch:on}]})}catch(e){}}};
+  const end=()=>{stopped=true;clearTimeout(tm);setT(false);if(track){track.stop()}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}ov.remove()};flStop=end;ov.onclick=end;
+  const go=()=>{const vib=()=>{if($('#flVib').checked&&navigator.vibrate){const pat=[];let on=false;for(const [o,d] of steps){if(!!o===on&&pat.length)pat[pat.length-1]+=d;else{if(!pat.length&&!o){pat.push(0)}pat.push(d)}on=!!o}try{navigator.vibrate(pat)}catch(e){}}};
+    let i=0;const step=()=>{if(stopped)return;if(i>=steps.length){ov.style.background='#000';ov.textContent='End of message · tap to exit';setT(false);return}const [o,d]=steps[i++];ov.style.background=o&&!track?'#fff':'#000';setT(!!o);tm=setTimeout(step,d)};tm=setTimeout(()=>{vib();step()},800)};
+  if(useTorch){navigator.mediaDevices&&navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(st=>{track=st.getVideoTracks()[0];const cap=track.getCapabilities?track.getCapabilities():{};if(!cap.torch){track.stop();track=null;toast('The torch is not supported here · using the screen')}go()}).catch(()=>{toast('Permission not given · using the screen');go()})||go()}else go()}
+$('#flGo').onclick=()=>runFlash(false);$('#flTorch').onclick=()=>runFlash(true);
+/* invisible ink */
+const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>{try{return decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))))}catch(e){return ''}};
+function inkStage(msg){const st=$('#inkStage');st.innerHTML=`<p style="font-weight:700;margin:.2rem 0 .5rem">🪄 Rub the paper with your finger!</p><div style="position:relative;border-radius:18px;overflow:hidden;min-height:180px;border:1.5px solid #c9ad7a"><div style="padding:1.6rem 1.2rem;font:700 1.5rem/1.4 Georgia,serif;color:#450f18;text-align:center;background:#fffaf0;min-height:180px;display:grid;place-items:center">${esc(msg)}</div><canvas id="inkCv" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer"></canvas></div><div class="row" style="margin-top:.6rem"><button class="btn ghost sm" id="inkAgain">Hide it again</button></div>`;
+  const cv=$('#inkCv'),box=cv.parentElement;const paint=()=>{const w=box.clientWidth,h=box.clientHeight;cv.width=w;cv.height=h;const g=cv.getContext('2d');g.globalCompositeOperation='source-over';const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#e8d6ac');gr.addColorStop(1,'#d9c08e');g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<700;i++){g.fillStyle=`rgba(91,58,30,${Math.random()*.08})`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}g.fillStyle='#7a5a3a';g.font='italic 16px Georgia,serif';g.textAlign='center';g.fillText('~ hidden message ~',w/2,h/2)};paint();
+  let down=false;const rub=e=>{if(!down)return;const r=cv.getBoundingClientRect();const g=cv.getContext('2d');g.globalCompositeOperation='destination-out';g.beginPath();g.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);g.fill()};
+  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);rub(e)});cv.addEventListener('pointermove',rub);cv.addEventListener('pointerup',()=>down=false);$('#inkAgain').onclick=paint}
+$('#inkHere').onclick=()=>{const m=$('#inkIn').value.trim();if(!m){toast('Write a message first');return}inkStage(m)};
+$('#inkShare').onclick=async()=>{const m=$('#inkIn').value.trim();if(!m){toast('Write a message first');return}const url=location.origin+location.pathname+'#ink='+b64e(m);const txt='🪄 I sent you a message in invisible ink! Open it and rub the screen:';
+  try{if(navigator.share){await navigator.share({title:'Invisible ink',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('Link copied! Send it to a friend')}catch(e){prompt('Copy the link:',url)}};
+/* treasure hunt */
+function huRow(v){const n=$('#huList').children.length;if(n>=10){toast('Up to 10 clues');return}$('#huList').insertAdjacentHTML('beforeend',`<div class="row" style="margin:.35rem 0;flex-wrap:nowrap"><span style="font-weight:800;color:#450f18;min-width:1.6rem">${n+1}.</span><input class="t hu" style="text-transform:none;font-size:1rem;padding:.55rem .8rem" placeholder="e.g. Under the rug" value="${esc(v)}"></div>`)}
+$('#huAdd').onclick=()=>huRow('');
+$('#huEx').onclick=()=>{$('#huList').innerHTML='';['In the fridge','Under the pillow','Inside Dad’s shoe','Behind the TV','In the balcony flower pot'].forEach(huRow)};
+function huEnc(ci,t){if(ci==='caesar')return caesar(t,3);if(ci==='nums')return toNums(t);if(ci==='sym')return toSym(t);if(ci==='atbash')return atbash(t);return t}
+const HUN={caesar:'Caesar (key 3)',nums:'Numbers (A=1)',sym:'Symbols',atbash:'Alphabet mirror'};
+function huKey(ci){const cells=AB.split('').map(a=>{const v=ci==='caesar'?caesar(a,3):ci==='nums'?AB.indexOf(a)+1:ci==='sym'?SYMS[AB.indexOf(a)]:atbash(a);return `<div class="pk"><b>${a}</b><span>${v}</span></div>`}).join('');return `<div class="pcard keycard"><div class="pt">🔑 Decoder · ${HUN[ci]}</div><p style="margin:.2rem 0 .4rem;font-size:.85rem">${ci==='caesar'?'On top the normal letter, underneath the encrypted one.':ci==='atbash'?'Each letter swaps with its pair.':'On top the letter, underneath its mark.'}</p><div class="pkgrid">${cells}</div></div>`}
+$('#huMake').onclick=()=>{const places=[...document.querySelectorAll('.hu')].map(x=>x.value.trim()).filter(Boolean);if(places.length<2){toast('Write at least 2 hiding places');return}
+  const ci=$('#huCi').value;const pool=['caesar','nums','sym','atbash'];const used=new Set();
+  const cards=places.map((pl,i)=>{const c=ci==='mix'?pool[i%4]:ci;used.add(c);const last=i===places.length-1;const enc=huEnc(c,(last?'YOU WILL FIND THE TREASURE ':'SEARCH ')+pl);
+    return `<div class="pcard"><div class="pt">🗺️ Clue ${i+1} of ${places.length}</div><div class="pc ${c==='sym'?'sy':''}">${esc(enc)}</div><div class="pf">Code: ${HUN[c]} · The Thessaloniki Code</div></div>`}).join('');
+  const keys=[...used].map(huKey).join('');
+  const guide=`<div class="pcard guide"><div class="pt">For the parent (do not print this for the kids)</div><ol style="margin:.3rem 0 0 1.1rem;padding:0;font-size:.9rem"><li>Clue 1 is handed over: ${esc($('#huStart').value||'in the hand')}.</li>${places.slice(0,-1).map((pl,i)=>`<li>Clue ${i+2} is hidden: ${esc(pl)}.</li>`).join('')}<li>The treasure is hidden: ${esc(places[places.length-1])}.</li></ol><p style="font-size:.85rem;margin:.4rem 0 0">Give the kids the decoder too. Cut the cards along the lines.</p></div>`;
+  $('#huOut').innerHTML=`<div class="row" style="margin-bottom:.6rem"><button class="btn" id="huPrint">🖨️ Print</button></div><div id="printArea">${guide}<div class="pgrid2">${cards}</div>${keys}</div>`;
+  $('#huPrint').onclick=()=>{try{window.print()}catch(e){toast('Printing is not allowed here · open the app from the website')}}};
+(function(){const m=location.hash.match(/[#&]ink=([A-Za-z0-9_-]+)/);if(!m)return;const msg=b64d(m[1]);if(!msg)return;if(!S.name){S.name='FRIEND';if(!S.age)S.age='a'}
+  setTimeout(()=>{$('#tabs').hidden=false;show('lab');openTool('ink');inkStage(msg);$('#inkStage').scrollIntoView({behavior:'smooth'})},60);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+(function(){const h=location.hash;const m=h.match(/[#&]m=([^&]*)/),c=h.match(/[#&]c=([a-z]+)/);if(!m)return;
+  const msg=decodeURIComponent(m[1]);const ci=c&&CIPHERS[c[1]]?c[1]:'caesar';recvC=ci;labCipher=ci;labMode='dec';
+  $('#labMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.m==='dec'));
+  if(!S.name){S.name='FRIEND';if(!S.age)S.age='a'}
+  setTimeout(()=>{$('#tabs').hidden=false;show('lab');$('#labIn').value=msg;labRun();toast('A secret code has arrived for you! Set the right key')},50);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+if(DEV){document.body.insertAdjacentHTML('afterbegin','<div style="background:#450f18;color:#f3d58a;text-align:center;font-size:.8rem;padding:.35rem">🔧 Check mode: everything unlocked, with the answers</div>');if(!S.name)S.name='CHECK';if(!S.age)S.age='a'}
+if(S.name){$('#tabs').hidden=false;show('home')}else show('welcome');
+</script>
+</body>
+</html>

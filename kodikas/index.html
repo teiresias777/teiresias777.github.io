@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ο Κώδικας της Θεσσαλονίκης</title>
 <meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
-<!-- Ο Κώδικας της Θεσσαλονίκης · v1.10 · build 20261223.0600 · by Lambros Kazan -->
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.11 · build 20261223.0945 · by Lambros Kazan -->
 <meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κώδικας">
@@ -129,12 +129,27 @@ footer a{color:var(--purple)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--ink);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media (min-width:760px){.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.two>.dossier{margin:1rem 0 0}}
+.lang{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--purple);color:var(--purple);font-weight:800;font-size:.8rem;text-decoration:none;letter-spacing:.02em}.lang:hover{background:var(--purple);color:#fbf6ec}
+/* v1.11 official-test look */
+#chPuzzle h3,#trBox h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:.02em;border-bottom:2px solid var(--ink);padding-bottom:.4rem;margin-bottom:.6rem}
+.cipher{font-size:1.75rem;line-height:1.8;padding:1.1rem 1.2rem}
+.symseq,.symeq{font-size:2.6rem;padding:1rem 1.1rem;border:2px solid #c9ad7a;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e1d6c0}
+.latin{max-width:380px;gap:8px}.latin span{font-size:2.6rem;border-width:2px}.latin.nums span{font-size:2rem}
+.fig>svg{border:2px solid #c9ad7a;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e1d6c0;padding:6px}
+.figone svg{width:230px;height:230px;border:2px solid #c9ad7a}
+.opts{counter-reset:o;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.7rem}
+.opt{position:relative;counter-increment:o;font-size:2.1rem;border-width:2.5px;padding:.7rem}
+.opt::before{content:counter(o,upper-greek);position:absolute;top:7px;left:7px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fbf6ec;font:800 .72rem/24px system-ui,sans-serif;text-align:center}
+.opts.txt .opt{font-size:1.3rem;padding:.7rem .7rem .7rem 2.3rem;text-align:left}
+.opts.txt .opt::before{top:50%;transform:translateY(-50%);left:9px}
+.cipher.sy{font-size:2.5rem;letter-spacing:.18em;line-height:1.55;font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif}
 </style>
 </head>
 <body>
 <header>
   <img src="logo.svg" alt="">
   <h1>Ο Κώδικας της Θεσσαλονίκης<small>Μυστική υπηρεσία για πράκτορες 10–14</small></h1>
+  <a class="lang" href="en/" title="English" aria-label="English version">EN</a>
   <span class="rankpill" id="rankpill">Δόκιμος</span>
 </header>
 <main>
@@ -252,7 +267,7 @@ footer a{color:var(--purple)}
 </section>
 
 </main>
-<footer>Ο Κώδικας της Θεσσαλονίκης · v1.09 · build 20261223.0540 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.11 · build 20261223.0945 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>
@@ -912,14 +927,14 @@ function renderPuzzle(){const c=getCh(chId),el=$('#chPuzzle'),key=c.id+'-'+curLv
   const shown=p.show?p.show():'';
   const isM=p.morse;
   if(p.t==='pick'){renderPick(el,p,`${lvBar(c)}${dots}`,()=>stepDone(c,key,i,list,p),false);return}
-  const head=p.big?'Το μήνυμα του Καθηγητή':p.t==='num'?'🔢 Κλειδαριά με αριθμούς':'Άσκηση '+(i+1);
+  const head=p.big?'✉️ Το μήνυμα του Καθηγητή':p.t==='num'?'🔢 Κλειδαριά με αριθμούς':'📝 Άσκηση '+(i+1);
   el.innerHTML=`${lvBar(c)}${dots}<h3>${head}</h3><p>${p.q}</p>
-   ${shown?`<div class="cipher" id="pzShow">${isM?prettyMorse(shown):esc(shown)}</div>`:''}
+   ${shown?`<div class="cipher${SYMS.includes([...String(shown)][0])?' sy':''}" id="pzShow">${isM?prettyMorse(shown):esc(shown)}</div>`:''}
    ${isM?'<div class="row" style="margin-top:.5rem"><button class="btn sm dk" id="pzPlay">▶ Άκου</button></div>':''}
    ${p.t==='morse'?`<div class="pad"><button class="tapkey" id="tap">ΠΑΤΑ</button></div><div class="row" style="justify-content:center"><button class="btn sm dk" id="mDot">·</button><button class="btn sm dk" id="mDash">—</button><button class="btn sm dk" id="mSp">Κενό</button><button class="btn sm dk" id="mBk">⌫</button></div>`:''}
-   <label class="l" for="pzIn">Η απάντησή σου</label>
+   <label class="l" for="pzIn">✏️ Η απάντησή σου</label>
    <input class="t" id="pzIn" autocomplete="off" spellcheck="false" autocapitalize="characters" ${p.t==='digits'||p.t==='num'?'inputmode="decimal"':''} ${p.t==='morse'?'style="font-family:Menlo,monospace;letter-spacing:.15em"':''}>
-   <div class="row" style="margin-top:.7rem"><button class="btn" id="pzCheck">Έλεγχος</button><button class="btn ghost sm" id="pzHint">Υπόδειξη</button></div>
+   <div class="row" style="margin-top:.7rem"><button class="btn" id="pzCheck">✔ Έλεγχος</button><button class="btn ghost sm" id="pzHint">💡 Υπόδειξη</button></div>
    <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV?`<div class="hint" style="background:#f3d9d9">🔧 Λύση: <b>${esc(String(p.ans))}</b></div>`:''}`;
   bindLv();
   if(isM)$('#pzPlay').onclick=()=>playMorse(shown);
@@ -955,7 +970,7 @@ function stepDone(c,key,i,list,p){setTimeout(()=>{S.p[key]=i+1;if(i+1>=list.leng
 function renderPick(el,p,top,onWin,train){let hn=0,tries=0;
   el.innerHTML=`${top}<h3>🧩 Γρίφος λογικής</h3><p>${p.q}</p>${p.fig?`<div class="fig">${p.fig}</div>`:''}
    <div class="opts ${p.txt?'txt':''}">${p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
-   ${train?'':'<div class="row" style="margin-top:.7rem"><button class="btn ghost sm" id="pzHint">Υπόδειξη</button></div>'}
+   ${train?'':'<div class="row" style="margin-top:.7rem"><button class="btn ghost sm" id="pzHint">💡 Υπόδειξη</button></div>'}
    <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV&&!train?`<div class="hint" style="background:#f3d9d9">🔧 Λύση: επιλογή ${p.ans+1}</div>`:''}`;
   const fb=el.querySelector('#pzFb');let over=false;
   el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;const k=+b.dataset.i;
@@ -983,7 +998,7 @@ function renderReward(c){const el=$('#chPuzzle'),list=puzzlesFor(c,curLv);
   el.innerHTML=`${lvBar(c)}<div class="dots">${list.map(()=>'<i class="d"></i>').join('')}</div>
   <h3>Αποστολή εξετελέσθη! ★</h3>
   <div class="piece"><div class="pc">${c.id===9?'🗝️':'🗺️'}</div><p>${c.reward}</p></div>
-  <h3 style="margin-top:1rem">Ήξερες ότι…</h3>${c.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}
+  <h3 style="margin-top:1rem">💡 Ήξερες ότι…</h3>${c.facts.map(f=>`<p class="fact">${esc(f)}</p>`).join('')}
   <p><b>${esc(c.next)}</b></p>
   <div class="row">${nextLv?`<button class="btn" id="toNext">Πίστα ★★ Μέτρια</button>`:''}<button class="btn ${nextLv?'ghost sm':''}" id="toMap">Στον χάρτη</button>${c.id!==9?'<button class="btn ghost sm" id="toLab">🔐 Μυστικός κώδικας με φίλους</button>':''}</div>`;
   }else{

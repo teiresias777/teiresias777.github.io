@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.11
+- 2026-12-23 — English version «The Thessaloniki Code» at kodikas/en/, with its own English ciphers (26-letter Caesar wheel, international Morse, Polybius square with I/J sharing a box, 26 gate symbols, alphabet mirror A↔Z, A=1…Z=26, keyword APOSTLES / NIPHON), all puzzles and answers recalculated for English; progress saved separately. EN / ΕΛ switch in both versions. Official-test look in both: bigger symbols, drawings and codes, framed figures, lettered answer choices (Α Β Γ Δ / A B C D) and icons on headings and buttons. Build 20261223.0945.
+
 ## Piano Tuner 1.06
 - 2026-12-23 — Six reference sounds: Piano, Pure sine, Tuning fork, Organ, Bright 2nd+4th, Soft pulse. Strike (repeats every 3 s) or Sustain (holds the note for listening to beats), volume slider, choices remembered; the reference follows the key when you change it. Build 20261223.0925.
 
