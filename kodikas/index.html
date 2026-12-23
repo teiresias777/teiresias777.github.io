@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ο Κώδικας της Θεσσαλονίκης</title>
 <meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
-<!-- Ο Κώδικας της Θεσσαλονίκης · v1.05 · build 20261223.0415 · by Lambros Kazan -->
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.06 · build 20261223.0420 · by Lambros Kazan -->
 <meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κώδικας">
@@ -197,7 +197,7 @@ footer a{color:var(--purple)}
 </section>
 
 </main>
-<footer>Ο Κώδικας της Θεσσαλονίκης · v1.05 · build 20261223.0415 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.06 · build 20261223.0420 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>
@@ -560,9 +560,10 @@ function nDone(){return CH.filter(c=>S.done[c.id]).length}
 function getCh(id){return id===9?BONUS:CH[id-1]}
 function starN(){let n=0;for(const c of CH)for(const l of [1,2,3])if(S.st[c.id+'-'+l])n++;return n}
 function rank(){const n=nDone();return S.done[9]&&n>=8?'Θρύλος':n>=4?'Αρχιπράκτορας':n>=1?'Πράκτορας':'Δόκιμος'}
-function unlocked(id){return id===9?starN()>=9:(id===1||!!S.done[id-1])}
+const DEV=/(^|[?&#])elegxos($|[=&])/.test(location.search+location.hash);
+function unlocked(id){if(DEV)return true;return id===9?starN()>=9:(id===1||!!S.done[id-1])}
 function have(ci){if(ci==='rev')return true;if(ci==='all')return !!S.done[8];const c=CH.find(c=>c.cipher===ci);return !!(c&&S.done[c.id])}
-function lvOpen(c,l){return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
+function lvOpen(c,l){if(DEV)return c.id===9?l===1:true;return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
 function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';return l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a]}
 function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join(' ')}
 
@@ -719,7 +720,7 @@ function renderPuzzle(){const c=getCh(chId),el=$('#chPuzzle'),key=c.id+'-'+curLv
    <label class="l" for="pzIn">Η απάντησή σου</label>
    <input class="t" id="pzIn" autocomplete="off" spellcheck="false" autocapitalize="characters" ${p.t==='digits'||p.t==='num'?'inputmode="decimal"':''} ${p.t==='morse'?'style="font-family:Menlo,monospace;letter-spacing:.15em"':''}>
    <div class="row" style="margin-top:.7rem"><button class="btn" id="pzCheck">Έλεγχος</button><button class="btn ghost sm" id="pzHint">Υπόδειξη</button></div>
-   <div class="fb" id="pzFb"></div><div id="pzHints"></div>`;
+   <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV?`<div class="hint" style="background:#f3d9d9">🔧 Λύση: <b>${esc(String(p.ans))}</b></div>`:''}`;
   bindLv();
   if(isM)$('#pzPlay').onclick=()=>playMorse(shown);
   const inp=$('#pzIn');
@@ -813,6 +814,7 @@ document.querySelectorAll('#agepick button').forEach(b=>b.onclick=()=>{S.age=b.d
 function markAge(){document.querySelectorAll('#agepick button').forEach(x=>x.classList.toggle('on',x.dataset.a===S.age))}markAge();
 $('#start').onclick=()=>{const v=norm($('#nm').value).trim();if(!v){$('#nm').focus();toast('Γράψε ένα κωδικό όνομα');return}if(!S.age){toast('Διάλεξε την ηλικία σου');return}S.name=v.slice(0,20);save();ac();$('#tabs').hidden=false;show('home')};
 $('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#start').click()});
+if(DEV){document.body.insertAdjacentHTML('afterbegin','<div style="background:#450f18;color:#f3d58a;text-align:center;font-size:.8rem;padding:.35rem">🔧 Λειτουργία ελέγχου: όλα ξεκλείδωτα, με τις λύσεις</div>');if(!S.name)S.name='ΕΛΕΓΧΟΣ';if(!S.age)S.age='a'}
 if(S.name){$('#tabs').hidden=false;show('home')}else show('welcome');
 </script>
 </body>

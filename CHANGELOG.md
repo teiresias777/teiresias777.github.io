@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.06
+- 2026-12-23 — Hidden check mode for the author: everything unlocked, with the answer shown under each puzzle. Build 20261223.0420.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.05
 - 2026-12-23 — Old-paper background for the whole app, easier on the eyes; the Faros purple is kept only for the title, buttons, seals, badges and the bottom bar. Build 20261223.0415.
 
