@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.09
+- 2026-12-23 — Workshop tools: Morse by flashing screen, vibration and torch (Android), invisible ink revealed by rubbing the screen (also by link), and a treasure hunt maker that prints coded clue cards, decoder sheets and a parent guide. Build 20261223.0540.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.08
 - 2026-12-23 — Picture logic puzzles in every level of every monument (3×3 matrices, rotating arrows, mirror and rotation, analogies, symbol equations, symbol sudoku, odd one out, counting triangles). New tab «Εκπαίδευση» with endless generated puzzles in 5 categories and 3 levels, streak and record. Big «Μυστικά μηνύματα για φίλους» button and a «Στείλε σε φίλο» link that opens the message ready to decode. Build 20261223.0510.
 
