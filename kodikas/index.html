@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ο Κώδικας της Θεσσαλονίκης</title>
 <meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
-<!-- Ο Κώδικας της Θεσσαλονίκης · v1.07 · build 20261223.0425 · by Lambros Kazan -->
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.08 · build 20261223.0510 · by Lambros Kazan -->
 <meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κώδικας">
@@ -49,6 +49,14 @@ textarea.t{min-height:90px;resize:vertical;text-transform:none}
 .lvbar{display:flex;gap:.4rem;flex-wrap:wrap;margin:0 0 .9rem}.lv{border:2px solid #e1d6c0;background:#fffdf8;color:var(--ink);border-radius:999px;padding:.45rem .85rem;font-weight:700;font-size:.88rem}.lv.on{background:var(--ink);color:#fff;border-color:var(--ink)}.lv.got:not(.on){border-color:var(--ok);color:#2f7a4a}.lv:disabled{opacity:.45}
 .agepick{display:flex;gap:.8rem;flex-wrap:wrap;margin:.3rem 0 .4rem}.agepick button{flex:1;min-width:130px;border:2px solid #dccfb6;background:#fffdf8;border-radius:22px;padding:.8rem;color:var(--ink);font-weight:800;font-size:1.1rem}.agepick button small{display:block;font-weight:500;font-size:.8rem;color:var(--pmute)}.agepick button.on{border-color:var(--acc);background:#ffe7b8}
 .ch.bonus .n{background:radial-gradient(circle at 40% 35%,#f6cf7a,var(--gold) 60%,#b07d22);color:#3b2a08}
+.fig{margin:.6rem 0}.fig>svg{width:100%;height:auto;display:block;background:#fffaf0;border-radius:16px}.figone{display:flex;justify-content:center}.figone svg{width:160px;height:160px;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px}.figone.wide svg{width:min(340px,100%);height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.55rem;margin:.6rem 0}.opts.txt{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.opt{border:2px solid #e1d6c0;background:#fffdf8;border-radius:18px;padding:.4rem;aspect-ratio:1;display:grid;place-items:center;color:var(--ink);font-size:1.4rem;font-weight:800}.opts.txt .opt{aspect-ratio:auto;min-height:64px;font-size:1.25rem}
+.opt svg{width:100%;height:100%}.opt.ok{border-color:var(--ok);background:#e3f3e7}.opt.no{border-color:var(--bad);background:#f8e1dc;opacity:.6}
+.symeq{font-size:1.7rem;font-weight:700;line-height:1.7;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px;padding:.6rem 1rem;text-align:center}
+.symseq{font-size:1.7rem;letter-spacing:.12em;background:#fffaf0;border:1.5px solid #e1d6c0;border-radius:18px;padding:.7rem 1rem;text-align:center;word-break:break-word}
+.latin{display:grid;gap:6px;max-width:300px;margin:0 auto}.latin span{aspect-ratio:1;display:grid;place-items:center;background:#fffaf0;border:1.5px solid #c9ad7a;border-radius:12px;font-size:1.8rem}.latin.nums span{font-size:1.5rem;font-weight:700}
+.seg.wrap{flex-wrap:wrap;border-radius:22px}.seg.wrap button{flex:1 0 30%}
 .fb{min-height:1.6em;margin:.5rem 0 0;font-weight:700}
 .fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
 .hint{background:var(--paper2);border-radius:16px;padding:.6rem .9rem;margin:.6rem 0 0;font-size:.95rem}
@@ -68,7 +76,7 @@ textarea.t{min-height:90px;resize:vertical;text-transform:none}
 .ch small{color:var(--mute)}
 /* tabs */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(69,15,24,.97);border-top:1px solid #2c090f;display:flex;justify-content:center;gap:.4rem;padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:5}
-nav.tabs button{background:none;border:none;color:#d9b9a9;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;padding:.3rem 1rem;border-radius:16px;min-width:88px}
+nav.tabs button{background:none;border:none;color:#d9b9a9;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.74rem;padding:.3rem .6rem;border-radius:16px;min-width:74px}
 nav.tabs button svg{width:26px;height:26px}
 nav.tabs button.on{color:#fff;background:#6e1a2a}
 nav.tabs button.on svg{color:var(--acc)}
@@ -148,6 +156,7 @@ footer a{color:var(--purple)}
     <div id="hello" style="font-weight:700;font-size:1.1rem"></div>
     <div id="prog" style="color:var(--mute);font-size:.92rem"></div>
   </div>
+  <button class="btn" id="goMsg" style="width:100%;margin:0 0 1rem;font-size:1.05rem">✉️ Μυστικά μηνύματα για φίλους</button>
   <div class="mapwrap" id="map"></div>
   <div class="chlist" id="chlist"></div>
 </section>
@@ -177,9 +186,21 @@ footer a{color:var(--purple)}
     <textarea class="t" id="labIn" autocomplete="off" spellcheck="false" placeholder="Γράψε εδώ…"></textarea>
     <label class="l">Αποτέλεσμα</label>
     <div class="out" id="labOut"></div>
-    <div class="row" style="margin-top:.7rem"><button class="btn sm" id="labCopy">Αντιγραφή</button><button class="btn sm dk" id="labPlay" hidden>▶ Άκου το Μορς</button></div>
+    <div class="row" style="margin-top:.7rem"><button class="btn sm" id="labShare">📤 Στείλε σε φίλο</button><button class="btn sm ghost" id="labCopy">Αντιγραφή</button><button class="btn sm dk" id="labPlay" hidden>▶ Άκου το Μορς</button></div>
     <p class="muted" style="font-size:.85rem;margin-top:.8rem">Συμβουλή πράκτορα: πες στον φίλο σου μόνο τον κώδικα και το κλειδί, ποτέ το μήνυμα.</p>
   </div>
+</section>
+
+<!-- TRAINING -->
+<section class="v" id="v-train">
+  <div class="dossier">
+    <h2>Εκπαίδευση πράκτορα</h2>
+    <p class="muted">Γρίφοι λογικής που δεν τελειώνουν ποτέ: σχέδια, σύμβολα, αριθμοί, γράμματα και λογική. Πόσους μπορείς να λύσεις στη σειρά;</p>
+    <div class="seg wrap" id="trCat"><button data-c="mix">Όλα</button><button data-c="draw">Σχέδια</button><button data-c="sym">Σύμβολα</button><button data-c="num">Αριθμοί</button><button data-c="let">Γράμματα</button><button data-c="logic">Λογική</button></div>
+    <div class="seg" id="trDiff"><button data-d="1">★ Εύκολο</button><button data-d="2">★★ Μέτριο</button><button data-d="3">★★★ Δύσκολο</button></div>
+    <div id="trStats" style="font-size:.95rem;margin:.2rem 0 .4rem"></div>
+  </div>
+  <div class="dossier" id="trBox"></div>
 </section>
 
 <!-- BADGES -->
@@ -197,11 +218,12 @@ footer a{color:var(--purple)}
 </section>
 
 </main>
-<footer>Ο Κώδικας της Θεσσαλονίκης · v1.07 · build 20261223.0425 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.08 · build 20261223.0510 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>
   <button data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Εργαστήριο</button>
+  <button data-v="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></svg>Εκπαίδευση</button>
   <button data-v="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Σήματα</button>
 </nav>
 <div class="toast" id="toast"></div>
@@ -552,6 +574,149 @@ Object.assign(LV,{
    {t:'num',q:'Ένας χάρτης έχει κλίμακα 1:10.000. Πόσα μέτρα στην πραγματικότητα είναι 5 εκατοστά πάνω στον χάρτη;',ans:500,hints:['5 εκ. × 10.000 = 50.000 εκατοστά.','100 εκατοστά = 1 μέτρο.']}]}}
 });
 
+/* ---------- logic puzzles (v1.08) ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pk=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function shuf(r,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LINK='#2c090f',LACC='#d97757';
+function shp(k,cx,cy,s,fill,rot=0){
+  const st=fill==='e'?`fill="none" stroke="${LINK}" stroke-width="3"`:fill==='o'?`fill="${LACC}" stroke="${LINK}" stroke-width="2"`:`fill="${LINK}" stroke="${LINK}" stroke-width="2"`;
+  const tr=`transform="translate(${cx} ${cy}) rotate(${rot})"`;
+  const poly=(n,ofs=-90)=>Array.from({length:n},(_,i)=>{const a=(ofs+i*360/n)*Math.PI/180;return (s*Math.cos(a)).toFixed(1)+','+(s*Math.sin(a)).toFixed(1)}).join(' ');
+  if(k==='circle')return `<circle cx="${cx}" cy="${cy}" r="${s*.85}" ${st}/>`;
+  if(k==='square')return `<g ${tr}><rect x="${-s*.8}" y="${-s*.8}" width="${s*1.6}" height="${s*1.6}" ${st}/></g>`;
+  if(k==='triangle')return `<g ${tr}><polygon points="${poly(3)}" ${st}/></g>`;
+  if(k==='diamond')return `<g ${tr}><polygon points="${poly(4)}" ${st}/></g>`;
+  if(k==='pent')return `<g ${tr}><polygon points="${poly(5)}" ${st}/></g>`;
+  if(k==='hex')return `<g ${tr}><polygon points="${poly(6)}" ${st}/></g>`;
+  if(k==='star'){const p=Array.from({length:10},(_,i)=>{const a=(-90+i*36)*Math.PI/180,rr=i%2?s*.45:s;return (rr*Math.cos(a)).toFixed(1)+','+(rr*Math.sin(a)).toFixed(1)}).join(' ');return `<g ${tr}><polygon points="${p}" ${st}/></g>`}
+  if(k==='cross')return `<g ${tr}><path d="M${-s*.3} ${-s}h${s*.6}v${s*.7}h${s*.7}v${s*.6}h${-s*.7}v${s*.7}h${-s*.6}v${-s*.7}h${-s*.7}v${-s*.6}h${s*.7}z" ${st}/></g>`;
+  return '';}
+const svgBox=(inner,vb='0 0 100 100')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+function group(k,n,fill,cx=50,cy=50,s=13){const P={1:[[0,0]],2:[[-20,0],[20,0]],3:[[0,-18],[-20,14],[20,14]],4:[[-18,-18],[18,-18],[-18,18],[18,18]]}[n];return P.map(([x,y])=>shp(k,cx+x,cy+y,s,fill)).join('')}
+function uniqOpts(r,correct,make,n,keyf){const out=[correct],keys=new Set([keyf(correct)]);let g=0;while(out.length<n&&g<200){g++;const o=make();const k=keyf(o);if(!keys.has(k)){keys.add(k);out.push(o)}}const sh=shuf(r,out.map((o,i)=>({o,i})));return {opts:sh.map(x=>x.o),ans:sh.findIndex(x=>x.i===0)}}
+const KINDS=['circle','square','triangle','diamond','star','hex','cross'];
+const Q='<text x="50" y="66" text-anchor="middle" font-size="48" font-weight="800" fill="#d97757" font-family="Georgia,serif">?</text>';
+
+/* 1. 3x3 matrix */
+function genMatrix(r,d){const ks=shuf(r,KINDS).slice(0,3),ns=shuf(r,[1,2,3]),fs=shuf(r,['f','e','o']);
+  const cell=(i,j)=>({k:ks[i],n:ns[j],f:d===1?'f':d===2?fs[j]:fs[(i+j)%3]});
+  const draw=c=>group(c.k,c.n,c.f);
+  let g='';for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=j*100,y=i*100;g+=`<rect x="${x+4}" y="${y+4}" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>`+(i===2&&j===2?`<g transform="translate(${x} ${y})">${Q}</g>`:`<g transform="translate(${x} ${y})">${draw(cell(i,j))}</g>`)}
+  const c=cell(2,2);
+  const {opts,ans}=uniqOpts(r,c,()=>({k:r()<.5?pk(r,ks):c.k,n:r()<.5?ri(r,1,3):c.n,f:d===1?'f':(r()<.5?pk(r,['f','e','o']):c.f)}),6,o=>o.k+o.n+o.f);
+  return {t:'pick',q:'Κάθε γραμμή και κάθε στήλη ακολουθεί έναν κανόνα. Ποιο σχέδιο λείπει από το ερωτηματικό;',fig:svgBox(g,'0 0 300 300'),opts:opts.map(o=>svgBox(draw(o))),ans,hints:['Κοίτα τι μένει ίδιο σε κάθε γραμμή (το σχήμα;) και τι αλλάζει σε κάθε στήλη (το πλήθος;).',d>1?'Πρόσεξε και το χρώμα: κάθε χρώμα εμφανίζεται μία φορά σε κάθε γραμμή.':'Η τελευταία γραμμή έχει ένα σχήμα. Πόσα σχήματα έχει η τρίτη στήλη;']}}
+/* 2. rotation sequence */
+function arrow(rot){return `<g transform="translate(50 50) rotate(${rot})"><path d="M0 -34 L16 -12 H6 V30 H-6 V-12 H-16 Z" fill="${LINK}"/><circle cx="0" cy="20" r="5" fill="${LACC}"/></g>`}
+function genRot(r,d){const steps=d===1?[pk(r,[45,90])]:d===2?[pk(r,[135,-45,-90])]:shuf(r,[[45,90],[90,-45],[135,45]])[0];const st=Array.isArray(steps[0])?steps[0]:steps;const s0=pk(r,[0,45,90,180]);
+  const seq=[s0];for(let i=1;i<5;i++)seq.push(seq[i-1]+st[(i-1)%st.length]);
+  const norm=a=>((a%360)+360)%360;const c=norm(seq[4]);
+  let g='';for(let i=0;i<4;i++)g+=`<g transform="translate(${i*100} 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${arrow(seq[i])}</g>`;g+=`<g transform="translate(400 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${Q}</g>`;
+  const {opts,ans}=uniqOpts(r,c,()=>norm(c+pk(r,[45,90,135,180,-45,-90])),4,x=>x);
+  return {t:'pick',q:'Το βέλος γυρίζει με έναν κανόνα. Πώς θα είναι στο επόμενο κουτί;',fig:svgBox(g,'0 0 500 100'),opts:opts.map(o=>svgBox(arrow(o))),ans,hints:['Πόσες μοίρες γυρίζει από κουτί σε κουτί; Ένα όγδοο του κύκλου είναι 45°.',st.length>1?'Τα βήματα εναλλάσσονται: ένα μικρό, ένα μεγάλο.':'Κάθε φορά γυρίζει το ίδιο.']}}
+/* 3. odd one out */
+const FPENT=[[1,0],[2,0],[0,1],[1,1],[1,2]];
+function pento(rot,mir,col=LINK){return `<g transform="translate(50 50) rotate(${rot}) scale(${mir?-1:1} 1)">${FPENT.map(([x,y])=>`<rect x="${(x-1.5)*20}" y="${(y-1.5)*20}" width="19" height="19" rx="3" fill="${col}"/>`).join('')}</g>`}
+function genOdd(r,d){let items=[],odd=ri(r,0,4);
+  if(d===1){const k=pk(r,KINDS),k2=pk(r,KINDS.filter(x=>x!==k));items=[0,1,2,3,4].map(i=>shp(i===odd?k2:k,50,50,ri(r,22,32),pk(r,['f','e','o']),ri(r,0,3)*30))}
+  else if(d===2){const sides={triangle:3,square:4,pent:5,hex:6};const ks=Object.keys(sides);items=[0,1,2,3,4].map(i=>{const k=pk(r,ks);let n=sides[k];if(i===odd)n=n+pk(r,[-1,1,2]);const dots=Array.from({length:n},(_,j)=>{const a=j*2*Math.PI/n;return `<circle cx="${50+(n>1?10*Math.cos(a):0)}" cy="${50+(n>1?10*Math.sin(a):0)}" r="3.5" fill="${LACC}"/>`}).join('');return shp(k,50,50,36,'e')+dots})}
+  else{items=[0,1,2,3,4].map(i=>pento(ri(r,0,3)*90,i===odd))}
+  return {t:'pick',q:'Ποιο σχέδιο δεν ταιριάζει με τα άλλα;',fig:'',opts:items.map(x=>svgBox(x)),ans:odd,hints:[d===1?'Κοίτα το σχήμα, όχι το χρώμα ή το μέγεθος.':d===2?'Μέτρα τις κουκκίδες και τις πλευρές κάθε σχήματος.':'Τέσσερα είναι το ίδιο σχήμα γυρισμένο. Ένα είναι καθρεφτισμένο: δεν μπορείς να το φτιάξεις μόνο γυρίζοντας.',d===2?'Στα τέσσερα σχήματα οι κουκκίδες είναι όσες και οι πλευρές.':'Φαντάσου ότι γυρίζεις κάθε σχέδιο στο χαρτί.']}}
+/* 4. mirror / rotation */
+function genMirror(r,d){const base=ri(r,0,3)*90;const fig=svgBox(pento(base,false))+'';
+  if(d<3){const c={rot:(360-base)%360,m:true};const {opts,ans}=uniqOpts(r,c,()=>({rot:base+pk(r,[90,180,270,0]),m:r()<.5}),4,o=>((o.m?(360-o.rot%360):o.rot%360)%360)+'|'+o.m);
+    return {t:'pick',q:'Βάζεις το σχήμα μπροστά σε έναν καθρέφτη που στέκεται δίπλα του. Ποιο βλέπεις στον καθρέφτη;',fig:`<div class="figone">${fig}</div>`,opts:opts.map(o=>svgBox(pento(o.rot,o.m))),ans,hints:['Στον καθρέφτη ό,τι είναι δεξιά πάει αριστερά, αλλά το πάνω μένει πάνω.','Το σωστό δεν είναι γυρισμένο, μόνο αντεστραμμένο αριστερά-δεξιά.']}}
+  const c={rot:base+pk(r,[90,180,270]),m:false};const {opts,ans}=uniqOpts(r,c,()=>({rot:base+pk(r,[0,90,180,270]),m:true}),4,o=>o.rot%360+'|'+o.m);
+  return {t:'pick',q:'Ποιο είναι το ΙΔΙΟ σχήμα, απλώς γυρισμένο πάνω στο τραπέζι (όχι καθρεφτισμένο);',fig:`<div class="figone">${fig}</div>`,opts:opts.map(o=>svgBox(pento(o.rot,o.m))),ans,hints:['Τα τρία είναι καθρεφτισμένα. Μόνο ένα φτιάχνεται γυρίζοντας το αρχικό.','Πρόσεξε πού είναι το «μικρό δόντι» σε σχέση με το «μακρύ πόδι».']}}
+/* 5. count triangles */
+function genCount(r,d){const m=d===1?ri(r,2,3):d===2?ri(r,3,4):ri(r,4,5);const hor=d>1;const ansN=hor?m*(m+1):m*(m+1)/2;
+  const A=[150,10],B=[20,210],C=[280,210];let g=`<polygon points="${A} ${B} ${C}" fill="#fffaf0" stroke="${LINK}" stroke-width="3"/>`;
+  for(let i=1;i<m;i++){const x=20+260*i/m;g+=`<line x1="150" y1="10" x2="${x}" y2="210" stroke="${LINK}" stroke-width="3"/>`}
+  if(hor)g+=`<line x1="${150-130*.55}" y1="${10+200*.55}" x2="${150+130*.55}" y2="${10+200*.55}" stroke="${LINK}" stroke-width="3"/>`;
+  const {opts,ans}=uniqOpts(r,ansN,()=>Math.max(1,ansN+pk(r,[-m,-2,-1,1,2,m,m+1])),4,x=>x);
+  return {t:'pick',q:'Πόσα τρίγωνα (κάθε μεγέθους) υπάρχουν συνολικά στο σχέδιο;',fig:`<div class="figone wide">${svgBox(g,'0 0 300 220')}</div>`,opts:opts.map(String),ans,txt:true,hints:['Μέτρα πρώτα τα μικρά, μετά αυτά που φτιάχνονται από 2 μικρά μαζί, μετά από 3…',hor?'Η οριζόντια γραμμή φτιάχνει ένα δεύτερο «σετ» τριγώνων από πάνω. Μέτρησε το πάνω σετ και διπλασίασε.':`Με ${m} μικρά: ${Array.from({length:m},(_,i)=>m-i).join(' + ')}.`]}}
+/* 6. symbol equations */
+function genSymEq(r,d){const S=shuf(r,['★','●','▲','■','◆']).slice(0,3);const v=[ri(r,2,9),ri(r,2,9),ri(r,2,9)];let lines,ask,hint;
+  if(d===1){lines=[`${S[0]} + ${S[0]} = ${2*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`];ask=1;hint=`Από την πρώτη γραμμή: ${S[0]} = ${2*v[0]} ÷ 2.`}
+  else if(d===2){lines=[`${S[0]} + ${S[0]} + ${S[0]} = ${3*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`,`${S[1]} + ${S[2]} = ${v[1]+v[2]}`];ask=2;hint=`Βρες πρώτα το ${S[0]}, μετά το ${S[1]}.`}
+  else{lines=[`${S[0]} × ${S[0]} = ${v[0]*v[0]}`,`${S[0]} + ${S[1]} = ${v[0]+v[1]}`,`${S[1]} × ${S[2]} = ${v[1]*v[2]}`];ask=2;hint=`Ποιος αριθμός επί τον εαυτό του κάνει ${v[0]*v[0]};`}
+  const c=v[ask];const {opts,ans}=uniqOpts(r,c,()=>Math.max(0,c+pk(r,[-3,-2,-1,1,2,3,5])),4,x=>x);
+  return {t:'pick',q:`Κάθε σύμβολο είναι ένας αριθμός. Πόσο κάνει το ${S[ask]};`,fig:`<div class="symeq">${lines.map(l=>`<div>${l}</div>`).join('')}<div>${S[ask]} = <span style="color:#d97757">?</span></div></div>`,opts:opts.map(String),ans,txt:true,hints:[hint,'Λύσε μία γραμμή κάθε φορά, από πάνω προς τα κάτω.']}}
+/* 7. analogy */
+function anaDraw(o){return group(o.k,o.n,o.f,50,50,o.big?16:11).replace(/<g transform="translate\(([\d.]+) ([\d.]+)\) rotate\(0\)">/g,`<g transform="translate($1 $2) rotate(${o.rot})">`)}
+function genAnalogy(r,d){const T=['fill','rot','count'];const ts=d===1?[pk(r,T)]:shuf(r,T).slice(0,2);
+  const app=(o)=>{const x={...o};for(const t of ts){if(t==='fill')x.f=x.f==='f'?'e':'f';if(t==='rot')x.rot=(x.rot+90)%360;if(t==='count')x.n=Math.min(4,x.n+1)}return x};
+  const k1=pk(r,['triangle','star','pent']),k2=pk(r,['triangle','star','pent'].filter(k=>k!==k1));
+  const A={k:k1,n:1,f:'f',rot:0,big:true},C={k:k2,n:ri(r,1,2),f:pk(r,['f','e']),rot:0,big:true};const B=app(A),Dd=app(C);
+  const cellb=(o,x)=>`<g transform="translate(${x} 0)"><rect x="4" y="4" width="92" height="92" rx="14" fill="#fffaf0" stroke="#c9ad7a"/>${o?anaDraw(o):Q}</g>`;
+  const g=cellb(A,0)+`<text x="125" y="60" text-anchor="middle" font-size="30" fill="${LINK}">→</text>`+cellb(B,150)+`<text x="275" y="62" text-anchor="middle" font-size="26" fill="${LINK}">ό,τι</text>`+cellb(C,300)+`<text x="425" y="60" text-anchor="middle" font-size="30" fill="${LINK}">→</text>`+cellb(null,450);
+  const {opts,ans}=uniqOpts(r,Dd,()=>{const x={...C};for(const t of T)if(r()<.5){if(t==='fill')x.f=x.f==='f'?'e':'f';if(t==='rot')x.rot=pk(r,[0,90,180]);if(t==='count')x.n=Math.min(4,x.n+pk(r,[0,1,2]))}return x},4,o=>o.f+o.rot%180+o.n);
+  return {t:'pick',q:'Το πρώτο σχέδιο αλλάζει και γίνεται το δεύτερο. Κάνε την ίδια αλλαγή στο τρίτο. Ποιο βγαίνει;',fig:svgBox(g,'0 0 550 100'),opts:opts.map(o=>svgBox(anaDraw(o))),ans,hints:['Τι άλλαξε από το πρώτο στο δεύτερο: το γέμισμα, το γύρισμα ή το πλήθος;',ts.length>1?'Άλλαξαν δύο πράγματα μαζί.':'Άλλαξε ένα μόνο πράγμα.']}}
+/* 8. latin square */
+function genLatin(r,d){const n=d===1?3:4;const sym=shuf(r,['●','▲','■','★','◆']).slice(0,n);
+  let base=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%n));base=shuf(r,base);const cols=shuf(r,[...Array(n).keys()]);base=base.map(row=>cols.map(c=>row[c]));
+  const qi=ri(r,0,n-1),qj=ri(r,0,n-1);const hidden=new Set();if(d===3){let g=0;while(hidden.size<3&&g<100){g++;const i=ri(r,0,n-1),j=ri(r,0,n-1);if(i!==qi&&j!==qj)hidden.add(i+','+j)}}
+  let h=`<div class="latin" style="grid-template-columns:repeat(${n},1fr)">`;for(let i=0;i<n;i++)for(let j=0;j<n;j++){h+=`<span>${i===qi&&j===qj?'<b style="color:#d97757">?</b>':hidden.has(i+','+j)?'':sym[base[i][j]]}</span>`}h+='</div>';
+  const c=base[qi][qj];return {t:'pick',q:`Σουντόκου με σύμβολα: σε κάθε γραμμή και κάθε στήλη κάθε σύμβολο μπαίνει μία φορά. Ποιο πάει στο ερωτηματικό;`,fig:h,opts:sym.slice(),ans:c,txt:true,hints:['Κοίτα ποια σύμβολα υπάρχουν ήδη στη γραμμή του ερωτηματικού.','Μετά κοίτα και τη στήλη του. Μένει μόνο ένα.']}}
+/* 9. symbol sequences */
+function genSymSeq(r,d){const S=shuf(r,['★','●','▲','■','◆']);let seq,c,hint;
+  if(d===1){const p=ri(r,2,3);const pat=S.slice(0,p);const L=ri(r,7,9);seq=Array.from({length:L},(_,i)=>pat[i%p]);c=pat[L%p];hint='Βρες ποιο κομμάτι επαναλαμβάνεται.'}
+  else if(d===2){seq=[];let k=1;while(seq.length<10){seq.push(S[0]);for(let j=0;j<k;j++)seq.push(S[1]);k++}const L=ri(r,7,10);seq=seq.slice(0,L);let full=[];k=1;while(full.length<L+1){full.push(S[0]);for(let j=0;j<k;j++)full.push(S[1]);k++}c=full[L];hint=`Μέτρα πόσα ${S[1]} έρχονται μετά από κάθε ${S[0]}: 1, 2, 3…`}
+  else{const a=S.slice(0,3),b=S.slice(3,5);const L=ri(r,8,10);seq=Array.from({length:L},(_,i)=>i%2?b[((i-1)/2)%2]:a[(i/2)%3]);c=L%2?b[((L-1)/2)%2]:a[(L/2)%3];hint='Είναι δύο ακολουθίες μπλεγμένες: μία στις μονές θέσεις και μία στις ζυγές.'}
+  const pool=[...new Set(seq.concat([c]))];const {opts,ans}=uniqOpts(r,c,()=>pk(r,S),Math.min(4,S.length),x=>x);
+  return {t:'pick',q:'Ποιο σύμβολο έρχεται μετά;',fig:`<div class="symseq">${seq.join(' ')} <b style="color:#d97757">?</b></div>`,opts,ans,txt:true,hints:[hint,'Γράψε τα σύμβολα σε ομάδες για να δεις τον κανόνα.']}}
+/* 10. number sequences */
+const PR=[2,3,5,7,11,13,17,19,23,29,31,37,41,43];
+function genNumSeq(r,d){let s,c,h;const t=d===1?ri(r,0,4):d===2?ri(r,0,4):ri(r,0,4);
+  if(d===1){if(t===0){const a=ri(r,1,20),k=ri(r,2,9);s=[0,1,2,3,4].map(i=>a+i*k);c=a+5*k;h=`Κάθε φορά προσθέτεις ${k}.`}else if(t===1){const k=ri(r,2,7),a=ri(r,5*k+5,60);s=[0,1,2,3,4].map(i=>a-i*k);c=a-5*k;h=`Κάθε φορά αφαιρείς ${k}.`}else if(t===2){const a=ri(r,1,4);s=[0,1,2,3,4].map(i=>a*2**i);c=a*32;h='Κάθε αριθμός είναι ο προηγούμενος × 2.'}else if(t===3){const a=ri(r,1,9),x=ri(r,1,4),y=ri(r,5,9);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+(i%2?x:y));c=s.pop();h=`Τα βήματα εναλλάσσονται: +${x}, +${y}, +${x}…`}else{const a=ri(r,1,3);s=[0,1,2,3,4].map(i=>(a+i)**2);c=(a+5)**2;h='Είναι τετράγωνα: 1×1, 2×2, 3×3…'}}
+  else if(d===2){if(t===0){const a=ri(r,1,3);s=[0,1,2,3,4].map(i=>a*3**i);c=a*243;h='Κάθε αριθμός είναι ο προηγούμενος × 3.'}else if(t===1){const a=ri(r,1,9),k=ri(r,1,3);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+k+i-1);c=s.pop();h='Τα βήματα μεγαλώνουν κατά 1 κάθε φορά.'}else if(t===2){const a=ri(r,1,4);s=[0,1,2,3,4].map(i=>(a+i)**2+1);c=(a+5)**2+1;h='Είναι τετράγωνα συν 1.'}else if(t===3){let a=ri(r,1,3),b=ri(r,2,4);s=[a,b];while(s.length<6)s.push(s[s.length-1]+s[s.length-2]);c=s.pop();h='Κάθε αριθμός είναι το άθροισμα των δύο προηγούμενων.'}else{const a=ri(r,1,3);s=[a];for(let i=1;i<6;i++)s.push(s[i-1]*2+1);c=s.pop();h='Κάθε αριθμός: διπλασίασε τον προηγούμενο και πρόσθεσε 1.'}}
+  else{if(t===0){const o=ri(r,0,5);s=PR.slice(o,o+5);c=PR[o+5];h='Είναι πρώτοι αριθμοί: διαιρούνται μόνο με το 1 και τον εαυτό τους.'}else if(t===1){const a=ri(r,1,2);s=[0,1,2,3,4].map(i=>(a+i)**3);c=(a+5)**3;h='Είναι κύβοι: 1×1×1, 2×2×2…'}else if(t===2){const a=ri(r,1,9),k=ri(r,2,5),b=ri(r,20,40),m=ri(r,2,4);s=[a,b,a+k,b-m,a+2*k,b-2*m];c=a+3*k;h='Δύο ακολουθίες μπλεγμένες: μία στις μονές θέσεις, μία στις ζυγές.'}else if(t===3){const a=ri(r,2,4);s=[0,1,2,3,4].map(i=>(a+i)**2-1);c=(a+5)**2-1;h='Είναι τετράγωνα μείον 1.'}else{const a=ri(r,5,12);s=[a];for(let i=1;i<6;i++)s.push(i%2?s[i-1]*2:s[i-1]-3);c=s.pop();h='Οι πράξεις εναλλάσσονται: × 2, − 3, × 2, − 3…'}}
+  const {opts,ans}=uniqOpts(r,c,()=>c+pk(r,[-10,-6,-3,-2,-1,1,2,3,4,6,10]),4,x=>x);
+  return {t:'pick',q:'Ποιος αριθμός έρχεται μετά;',fig:`<div class="symseq">${s.join(', ')}, <b style="color:#d97757">?</b></div>`,opts:opts.map(String),ans,txt:true,hints:['Βρες πώς αλλάζει ο αριθμός από τον έναν στον επόμενο.',h]}}
+/* 11. letter sequences */
+function genLetSeq(r,d){let idx,h;
+  if(d===1){const k=ri(r,1,2),a=ri(r,0,24-6*k-1);idx=[0,1,2,3,4,5].map(i=>a+i*k);h=k===1?'Τα γράμματα πάνε ένα ένα με τη σειρά του αλφαβήτου.':'Κάθε φορά πηδάς ένα γράμμα.'}
+  else if(d===2){const k=pk(r,[3,-1,-2]);const a=k>0?ri(r,0,24-6*k-1):ri(r,-6*k,23);idx=[0,1,2,3,4,5].map(i=>a+i*k);h=k>0?`Κάθε φορά πας ${k} γράμματα μπροστά.`:'Το αλφάβητο πάει ανάποδα.'}
+  else{const a=ri(r,0,4);idx=[a];for(let i=1;i<6;i++)idx.push(idx[i-1]+i);if(idx[5]>23){idx=idx.map(x=>x-(idx[5]-23))}h='Τα βήματα μεγαλώνουν: +1, +2, +3, +4…'}
+  const c=AB[idx[5]];const {opts,ans}=uniqOpts(r,c,()=>AB[Math.max(0,Math.min(23,idx[5]+pk(r,[-2,-1,1,2,3])))],4,x=>x);
+  return {t:'pick',q:'Ποιο γράμμα έρχεται μετά;',fig:`<div class="symseq">${idx.slice(0,5).map(i=>AB[i]).join(', ')}, <b style="color:#d97757">?</b></div>`,opts,ans,txt:true,hints:['Γράψε τη θέση κάθε γράμματος στο αλφάβητο (Α=1, Β=2…).',h]}}
+/* 12. number grid */
+function genNumGrid(r,d){const op=d===1?(a,b)=>a+b:d===2?(a,b)=>a*b:(a,b)=>(a+b)*2;const rows=[0,1,2].map(()=>{const a=ri(r,2,9),b=ri(r,2,9);return [a,b,op(a,b)]});const miss=d===3?pk(r,[0,2]):2;const c=rows[2][miss];
+  const h=`<div class="latin nums" style="grid-template-columns:repeat(3,1fr)">${rows.map((rw,i)=>rw.map((x,j)=>`<span>${i===2&&j===miss?'<b style="color:#d97757">?</b>':x}</span>`).join('')).join('')}</div>`;
+  const {opts,ans}=uniqOpts(r,c,()=>Math.max(0,c+pk(r,[-4,-2,-1,1,2,3,6])),4,x=>x);
+  return {t:'pick',q:'Κάθε γραμμή ακολουθεί τον ίδιο κανόνα. Ποιος αριθμός λείπει;',fig:h,opts:opts.map(String),ans,txt:true,hints:['Κοίτα την πρώτη γραμμή: πώς βγαίνει ο τρίτος αριθμός από τους δύο πρώτους;',d===1?'Δοκίμασε πρόσθεση.':d===2?'Δοκίμασε πολλαπλασιασμό.':'Πρόσθεσε τους δύο πρώτους και μετά κάνε κάτι ακόμη.']}}
+/* 13. word logic */
+const NM=[['Νίκος','Ο','τον Νίκο','στον Νίκο'],['Μαρία','Η','τη Μαρία','στη Μαρία'],['Γιάννης','Ο','τον Γιάννη','στον Γιάννη'],['Ελένη','Η','την Ελένη','στην Ελένη'],['Άρης','Ο','τον Άρη','στον Άρη'],['Δανάη','Η','τη Δανάη','στη Δανάη'],['Στέλιος','Ο','τον Στέλιο','στον Στέλιο'],['Ζωή','Η','τη Ζωή','στη Ζωή']];
+const art=(p,cap=true)=>(cap?p[1]:p[1].toLowerCase())+' '+p[0];
+function perms(a){if(a.length<2)return [a];return a.flatMap((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).map(p=>[x].concat(p)))}
+function genLogic(r,d){const kind=d===1?pk(r,['order','syl']):d===2?pk(r,['order4','syl']):pk(r,['seat','seat','syl']);
+  if(kind==='syl'){const T=[
+     ['Όλοι οι πράκτορες ξέρουν Μορς.','είναι πράκτορας.','Ξέρει Μορς;','Ναι'],
+     ['Όλοι οι πράκτορες ξέρουν Μορς.','ξέρει Μορς.','Είναι πράκτορας;','Δεν ξέρουμε'],
+     ['Κανένας πειρατής δεν ξέρει Μορς.','ξέρει Μορς.','Είναι πειρατής;','Όχι'],
+     ['Μερικοί φύλακες έχουν κλειδιά.','είναι φύλακας.','Έχει σίγουρα κλειδί;','Δεν ξέρουμε'],
+     ['Όποιος λύσει τον γρίφο παίρνει αστέρι.','δεν πήρε αστέρι.','Έλυσε τον γρίφο;','Όχι']];
+    const t=pk(r,d===1?T.slice(0,3):T);const p=pk(r,NM);const o=['Ναι','Όχι','Δεν ξέρουμε'];
+    return {t:'pick',q:`${t[0]} ${art(p)} ${t[1]} ${t[2]}`,fig:'',opts:o,ans:o.indexOf(t[3]),txt:true,hints:['Σκέψου μόνο ό,τι λένε οι προτάσεις, όχι τι πιστεύεις εσύ.',t[3]==='Δεν ξέρουμε'?'Μπορεί να είναι και να μην είναι; Τότε δεν ξέρουμε σίγουρα.':'Ακολούθησε τον κανόνα της πρώτης πρότασης.']}}
+  if(kind==='order'||kind==='order4'){const n=kind==='order'?3:4;const ps=shuf(r,NM).slice(0,n);const clues=[];for(let i=0;i<n-1;i++)clues.push(`${art(ps[i])} έχει περισσότερες κάρτες από ${ps[i+1][2]}.`);
+    const ask=kind==='order'?pk(r,['less','more']):'second';const c=ask==='less'?n-1:ask==='more'?0:1;const opts=shuf(r,ps.map((p,i)=>({p,i})));
+    const qt=ask==='less'?'Ποιος έχει τις λιγότερες κάρτες;':ask==='more'?'Ποιος έχει τις περισσότερες κάρτες;':'Ποιος είναι δεύτερος σε κάρτες (από τους περισσότερους);';
+    return {t:'pick',q:shuf(r,clues).join(' ')+' '+qt,fig:'',opts:opts.map(o=>o.p[0]),ans:opts.findIndex(o=>o.i===c),txt:true,hints:['Βάλε τους σε μια σειρά, από αυτόν με τις περισσότερες ως αυτόν με τις λιγότερες.','Ζωγράφισέ το: ένα βελάκι για κάθε πρόταση.']}}
+  // seating
+  const n=d===3?4:3;const ps=shuf(r,NM).slice(0,n);const sol=shuf(r,[...Array(n).keys()]);const pos=i=>sol.indexOf(i);
+  const pool=[];for(let a=0;a<n;a++){for(let b=0;b<n;b++)if(a!==b){pool.push({txt:`${art(ps[a])} κάθεται κάπου αριστερά από ${ps[b][2]}.`,f:P=>P.indexOf(a)<P.indexOf(b),ok:pos(a)<pos(b)});pool.push({txt:`${art(ps[a])} κάθεται δίπλα ${ps[b][3]}.`,f:P=>Math.abs(P.indexOf(a)-P.indexOf(b))===1,ok:Math.abs(pos(a)-pos(b))===1})}
+    pool.push({txt:`${art(ps[a])} κάθεται σε μία από τις άκρες.`,f:P=>P.indexOf(a)===0||P.indexOf(a)===n-1,ok:pos(a)===0||pos(a)===n-1});pool.push({txt:`${art(ps[a])} δεν κάθεται σε άκρη.`,f:P=>P.indexOf(a)>0&&P.indexOf(a)<n-1,ok:pos(a)>0&&pos(a)<n-1})}
+  const good=shuf(r,pool.filter(c=>c.ok));const all=perms([...Array(n).keys()]);let chosen=[],left=all;for(const c of good){const nl=left.filter(c.f);if(nl.length<left.length){chosen.push(c);left=nl}if(left.length===1)break}
+  const askPos=ri(r,0,n-1);const c=sol[askPos];const opts=shuf(r,ps.map((p,i)=>({p,i})));
+  return {t:'pick',q:`${n} πράκτορες κάθονται σε ένα παγκάκι, ο ένας δίπλα στον άλλο. ${chosen.map(c=>c.txt).join(' ')} Ποιος κάθεται στη θέση ${askPos+1} από αριστερά;`,fig:'',opts:opts.map(o=>o.p[0]),ans:opts.findIndex(o=>o.i===c),txt:true,hints:['Ζωγράφισε '+n+' κουτάκια σε σειρά και δοκίμασε θέσεις.','Ξεκίνα από την πρόταση που λέει τα περισσότερα.']}}
+
+const GENS={matrix:genMatrix,rot:genRot,odd:genOdd,mirror:genMirror,count:genCount,symeq:genSymEq,analogy:genAnalogy,latin:genLatin,symseq:genSymSeq,numseq:genNumSeq,letseq:genLetSeq,numgrid:genNumGrid,logic:genLogic};
+const TCAT={draw:['matrix','rot','odd','mirror','count','analogy'],sym:['symeq','latin','symseq'],num:['numseq','numgrid'],let:['letseq'],logic:['logic']};
+const CH_LOGIC={1:'rot',2:'matrix',3:'analogy',4:'symeq',5:'mirror',6:'latin',7:'odd',8:'count'};
+function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='b'?1:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -564,7 +729,7 @@ const DEV=/(^|[?&#])elegxos($|[=&])/.test(location.search+location.hash);
 function unlocked(id){if(DEV)return true;return id===9?starN()>=9:(id===1||!!S.done[id-1])}
 function have(ci){if(ci==='rev')return true;if(ci==='all')return !!S.done[8];const c=CH.find(c=>c.cipher===ci);return !!(c&&S.done[c.id])}
 function lvOpen(c,l){if(DEV)return c.id===9?l===1:true;return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
-function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';return l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a]}
+function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';const base=l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a];const lg=logicFor(c,l);return lg?[base[0],lg].concat(base.slice(1)):base}
 function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join(' ')}
 
 /* ---------- views ---------- */
@@ -572,7 +737,7 @@ let cur='home',chId=null;
 function show(v){document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='ch'&&b.dataset.v==='home')));
   cur=v;window.scrollTo(0,0);$('#rankpill').textContent=rank();
-  if(v==='home')renderHome();if(v==='lab')renderLab();if(v==='badges')renderBadges()}
+  if(v==='home')renderHome();if(v==='lab')renderLab();if(v==='badges')renderBadges();if(v==='train')renderTrain()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
 function mapSVG(){
@@ -712,6 +877,7 @@ function renderPuzzle(){const c=getCh(chId),el=$('#chPuzzle'),key=c.id+'-'+curLv
   const dots=`<div class="dots">${list.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div>`;
   const shown=p.show?p.show():'';
   const isM=p.morse;
+  if(p.t==='pick'){renderPick(el,p,`${lvBar(c)}${dots}`,()=>stepDone(c,key,i,list,p),false);return}
   const head=p.big?'Το μήνυμα του Καθηγητή':p.t==='num'?'🔢 Κλειδαριά με αριθμούς':'Άσκηση '+(i+1);
   el.innerHTML=`${lvBar(c)}${dots}<h3>${head}</h3><p>${p.q}</p>
    ${shown?`<div class="cipher" id="pzShow">${isM?prettyMorse(shown):esc(shown)}</div>`:''}
@@ -742,14 +908,40 @@ function renderPuzzle(){const c=getCh(chId),el=$('#chPuzzle'),key=c.id+'-'+curLv
     else ok=lettersOnly(v)===lettersOnly(p.ans);
     const fb=$('#pzFb');
     if(ok){chime();fb.className='fb ok';fb.textContent=p.after||'Σωστά, πράκτορα!';$('#pzCheck').disabled=true;
-      setTimeout(()=>{S.p[key]=i+1;if(i+1>=list.length){S.st[key]=true;
-          if(curLv===1&&!S.done[c.id]){S.done[c.id]=true;toast(c.id===9?'Χρυσό Κλειδί!':'Νέο σήμα: '+CIPHERS[c.cipher].name)}else toast('Κέρδισες '+'★'.repeat(curLv)+'!')}
-        save();$('#rankpill').textContent=rank();renderPuzzle();$('#chPuzzle').scrollIntoView({behavior:'smooth',block:'start'})},p.after?2600:1100)}
+      stepDone(c,key,i,list,p)}
     else{buzz();fb.className='fb no';
       const near=p.t==='dec'||p.t==='letters'?similar(lettersOnly(v),lettersOnly(p.ans)):0;
       fb.textContent=!v.trim()?'Γράψε πρώτα μια απάντηση.':near>.7?'Πολύ κοντά! Έλεγξε ένα δυο γράμματα.':'Όχι ακόμη. Ξαναδοκίμασε ή πάτα «Υπόδειξη».'}}
 }
 function similar(a,b){if(!a||!b)return 0;let s=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])s++;return s/Math.max(a.length,b.length)}
+
+function stepDone(c,key,i,list,p){setTimeout(()=>{S.p[key]=i+1;if(i+1>=list.length){S.st[key]=true;
+    if(curLv===1&&!S.done[c.id]){S.done[c.id]=true;toast(c.id===9?'Χρυσό Κλειδί!':'Νέο σήμα: '+CIPHERS[c.cipher].name)}else toast('Κέρδισες '+'★'.repeat(curLv)+'!')}
+  save();$('#rankpill').textContent=rank();renderPuzzle();$('#chPuzzle').scrollIntoView({behavior:'smooth',block:'start'})},p.after?2600:1300)}
+function renderPick(el,p,top,onWin,train){let hn=0,tries=0;
+  el.innerHTML=`${top}<h3>🧩 Γρίφος λογικής</h3><p>${p.q}</p>${p.fig?`<div class="fig">${p.fig}</div>`:''}
+   <div class="opts ${p.txt?'txt':''}">${p.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+   ${train?'':'<div class="row" style="margin-top:.7rem"><button class="btn ghost sm" id="pzHint">Υπόδειξη</button></div>'}
+   <div class="fb" id="pzFb"></div><div id="pzHints"></div>${DEV&&!train?`<div class="hint" style="background:#f3d9d9">🔧 Λύση: επιλογή ${p.ans+1}</div>`:''}`;
+  const fb=el.querySelector('#pzFb');let over=false;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(over)return;const k=+b.dataset.i;
+    if(k===p.ans){over=true;b.classList.add('ok');chime();fb.className='fb ok';fb.textContent=p.after||'Σωστά, πράκτορα!';onWin(tries===0)}
+    else{buzz();b.classList.add('no');b.disabled=true;tries++;fb.className='fb no';
+      if(train){over=true;el.querySelector(`.opt[data-i="${p.ans}"]`).classList.add('ok');fb.textContent='Όχι αυτό. Το σωστό φαίνεται με πράσινο.';onWin(false,true)}
+      else fb.textContent='Όχι ακόμη. Ξαναδοκίμασε ή πάτα «Υπόδειξη».'}});
+  const hb=el.querySelector('#pzHint');if(hb)hb.onclick=()=>{if(hn<p.hints.length){el.querySelector('#pzHints').insertAdjacentHTML('beforeend',`<div class="hint">💡 ${esc(p.hints[hn])}</div>`);hn++}if(hn>=p.hints.length)hb.disabled=true};
+}
+/* ---------- training ---------- */
+let trCat='mix',trD=0,trCur=null;
+function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='b'?2:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
+function renderTrainPuzzle(){const box=$('#trBox');
+  renderPick(box,trCur,'',(first,lost)=>{if(lost){S.streak=0}else{S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);S.solved=(S.solved||0)+1}save();trStats();
+    box.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:.6rem"><button class="btn" id="trNext">Επόμενος γρίφος →</button></div>');$('#trNext').onclick=newTrain;
+    if(!lost&&trCur.hints)box.insertAdjacentHTML('beforeend',`<div class="hint">🧠 Ο κανόνας: ${esc(trCur.hints[trCur.hints.length-1])}</div>`)},true)}
+function trStats(){$('#trStats').innerHTML=`🔥 Στη σειρά: <b>${S.streak||0}</b> · 🏆 Ρεκόρ: <b>${S.best||0}</b> · ✔ Λυμένοι: <b>${S.solved||0}</b>`}
+function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='b'?2:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
+document.querySelectorAll('#trCat button').forEach(b=>b.onclick=()=>{trCat=b.dataset.c;renderTrain();newTrain()});
+document.querySelectorAll('#trDiff button').forEach(b=>b.onclick=()=>{trD=+b.dataset.d;renderTrain();newTrain()});
 
 function renderReward(c){const el=$('#chPuzzle'),list=puzzlesFor(c,curLv);
   const nextLv=curLv<3&&c.id!==9?curLv+1:0;
@@ -774,9 +966,10 @@ function renderReward(c){const el=$('#chPuzzle'),list=puzzlesFor(c,curLv);
 
 /* ---------- workshop ---------- */
 let labMode='enc',labCipher=null;
-function renderLab(){const sel=$('#labCipher');const LC=Object.keys(CIPHERS).filter(k=>k!=='all');const list=LC.filter(have);
-  if(!labCipher||!have(labCipher))labCipher=list[list.length-1];
-  sel.innerHTML=LC.map(k=>`<option value="${k}" ${have(k)?'':'disabled'} ${k===labCipher?'selected':''}>${CIPHERS[k].name}${have(k)?'':' (κλειδωμένο)'}</option>`).join('');
+let recvC=null;
+function renderLab(){const sel=$('#labCipher');const LC=Object.keys(CIPHERS).filter(k=>k!=='all');const ok=k=>have(k)||k===recvC;const list=LC.filter(ok);
+  if(!labCipher||!ok(labCipher))labCipher=list[list.length-1];
+  sel.innerHTML=LC.map(k=>`<option value="${k}" ${ok(k)?'':'disabled'} ${k===labCipher?'selected':''}>${CIPHERS[k].name}${ok(k)?'':' (κλειδωμένο)'}</option>`).join('');
   const ks=$('#labKey');if(!ks.options.length)ks.innerHTML=Array.from({length:23},(_,i)=>`<option value="${i+1}" ${i+1===3?'selected':''}>${i+1}</option>`).join('');
   labRun()}
 function labRun(){labCipher=$('#labCipher').value;$('#labKeyWrap').hidden=labCipher!=='caesar';$('#labKwWrap').hidden=labCipher!=='kw';
@@ -814,6 +1007,18 @@ document.querySelectorAll('#agepick button').forEach(b=>b.onclick=()=>{S.age=b.d
 function markAge(){document.querySelectorAll('#agepick button').forEach(x=>x.classList.toggle('on',x.dataset.a===S.age))}markAge();
 $('#start').onclick=()=>{const v=norm($('#nm').value).trim();if(!v){$('#nm').focus();toast('Γράψε ένα κωδικό όνομα');return}if(!S.age){toast('Διάλεξε την ηλικία σου');return}S.name=v.slice(0,20);save();ac();$('#tabs').hidden=false;show('home')};
 $('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('#start').click()});
+$('#goMsg').onclick=()=>show('lab');
+$('#labShare').onclick=async()=>{const t=$('#labOut').textContent;if(!t||labMode!=='enc'){toast(labMode!=='enc'?'Πάτα πρώτα «Κρυπτογράφησε»':'Γράψε πρώτα ένα μήνυμα');return}
+  const url=location.origin+location.pathname+'#m='+encodeURIComponent(t)+'&c='+labCipher;
+  const txt='🔐 Σου έστειλα μυστικό μήνυμα με τον κώδικα «'+CIPHERS[labCipher].name+'». Λύσε το εδώ:';
+  try{if(navigator.share){await navigator.share({title:'Μυστικό μήνυμα',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('Το λινκ αντιγράφηκε! Στείλ’ το σε φίλο')}catch(e){prompt('Αντίγραψε το λινκ:',url)}};
+(function(){const h=location.hash;const m=h.match(/[#&]m=([^&]*)/),c=h.match(/[#&]c=([a-z]+)/);if(!m)return;
+  const msg=decodeURIComponent(m[1]);const ci=c&&CIPHERS[c[1]]?c[1]:'caesar';recvC=ci;labCipher=ci;labMode='dec';
+  $('#labMode').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.m==='dec'));
+  if(!S.name){S.name='ΦΙΛΟΣ';if(!S.age)S.age='a'}
+  setTimeout(()=>{$('#tabs').hidden=false;show('lab');$('#labIn').value=msg;labRun();toast('Ήρθε μυστικό μήνυμα! Βάλε το σωστό κλειδί')},50);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 if(DEV){document.body.insertAdjacentHTML('afterbegin','<div style="background:#450f18;color:#f3d58a;text-align:center;font-size:.8rem;padding:.35rem">🔧 Λειτουργία ελέγχου: όλα ξεκλείδωτα, με τις λύσεις</div>');if(!S.name)S.name='ΕΛΕΓΧΟΣ';if(!S.age)S.age='a'}
 if(S.name){$('#tabs').hidden=false;show('home')}else show('welcome');
 </script>

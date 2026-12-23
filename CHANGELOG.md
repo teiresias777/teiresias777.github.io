@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.08
+- 2026-12-23 — Picture logic puzzles in every level of every monument (3×3 matrices, rotating arrows, mirror and rotation, analogies, symbol equations, symbol sudoku, odd one out, counting triangles). New tab «Εκπαίδευση» with endless generated puzzles in 5 categories and 3 levels, streak and record. Big «Μυστικά μηνύματα για φίλους» button and a «Στείλε σε φίλο» link that opens the message ready to decode. Build 20261223.0510.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.07
 - 2026-12-23 — Harder circle puzzles at the Rotunda: ages 10–11 now use π ≈ 3,14 with rounding; ages 12–14 find the diameter from the perimeter (divide by π) and the difference between outer and inner perimeter. Build 20261223.0425.
 
