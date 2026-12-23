@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ο Κώδικας της Θεσσαλονίκης</title>
 <meta name="description" content="Παιχνίδι μυστηρίου για παιδιά 10+: γίνε πράκτορας, μάθε μυστικούς κώδικες (Καίσαρα, Μορς, Πολύβιο) και βρες τα κομμάτια ενός χαμένου χάρτη στα μνημεία της Θεσσαλονίκης.">
-<!-- Ο Κώδικας της Θεσσαλονίκης · v1.11 · build 20261223.0945 · by Lambros Kazan -->
+<!-- Ο Κώδικας της Θεσσαλονίκης · v1.12 · build 20261223.1000 · by Lambros Kazan -->
 <meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Κώδικας">
@@ -148,7 +148,7 @@ footer a{color:var(--purple)}
 <body>
 <header>
   <img src="logo.svg" alt="">
-  <h1>Ο Κώδικας της Θεσσαλονίκης<small>Μυστική υπηρεσία για πράκτορες 10–14</small></h1>
+  <h1>Ο Κώδικας της Θεσσαλονίκης<small>Μυστική υπηρεσία για πράκτορες 10–105</small></h1>
   <a class="lang" href="en/" title="English" aria-label="English version">EN</a>
   <span class="rankpill" id="rankpill">Δόκιμος</span>
 </header>
@@ -166,7 +166,7 @@ footer a{color:var(--purple)}
     <input class="t" id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="π.χ. ΑΕΤΟΣ">
     <p class="muted" style="font-size:.85rem">Το όνομα μένει μόνο σε αυτή τη συσκευή.</p>
     <label class="l">Πόσων χρονών είσαι;</label>
-    <div class="agepick" id="agepick"><button data-a="a">10–11<small>μαθηματικά Δ'–Ε' Δημοτικού</small></button><button data-a="b">12–14<small>πιο δύσκολοι γρίφοι</small></button></div>
+    <div class="agepick" id="agepick"><button data-a="a">10–14<small>Δόκιμος → Πράκτορας</small></button><button data-a="c">15–105<small>Ειδικός · ακόμη πιο δύσκολοι γρίφοι</small></button></div>
     <div class="row"><button class="btn" id="start">Αναλαμβάνω την αποστολή</button></div>
   </div>
 </section>
@@ -267,7 +267,7 @@ footer a{color:var(--purple)}
 </section>
 
 </main>
-<footer>Ο Κώδικας της Θεσσαλονίκης · v1.11 · build 20261223.0945 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
+<footer>Ο Κώδικας της Θεσσαλονίκης · v1.12 · build 20261223.1000 · by Lambros Kazan · <a href="help.html">Οδηγίες για γονείς και δασκάλους</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Αποστολές</button>
@@ -284,6 +284,7 @@ const KEY='kodikas_v1';
 const S=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   const o=Object.assign({name:'',done:{},pz:{},p:{},st:{},age:'',sound:true},d||{});for(const k in o.done)if(o.done[k])o.st[k+'-1']=true;return o})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.age==='b'){S.age='a';save()}
 
 /* ---------- alphabet & ciphers ---------- */
 const AB='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
@@ -764,7 +765,7 @@ function genLogic(r,d){const kind=d===1?pk(r,['order','syl']):d===2?pk(r,['order
 const GENS={matrix:genMatrix,rot:genRot,odd:genOdd,mirror:genMirror,count:genCount,symeq:genSymEq,analogy:genAnalogy,latin:genLatin,symseq:genSymSeq,numseq:genNumSeq,letseq:genLetSeq,numgrid:genNumGrid,logic:genLogic};
 const TCAT={draw:['matrix','rot','odd','mirror','count','analogy'],sym:['symeq','latin','symseq'],num:['numseq','numgrid'],let:['letseq'],logic:['logic']};
 const CH_LOGIC={1:'rot',2:'matrix',3:'analogy',4:'symeq',5:'mirror',6:'latin',7:'odd',8:'count'};
-function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='b'?1:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
+function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='c'?2:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -778,7 +779,36 @@ const DEV=/(^|[?&#])elegxos($|[=&])/.test(location.search+location.hash);
 function unlocked(id){if(DEV)return true;return id===9?starN()>=9:(id===1||!!S.done[id-1])}
 function have(ci){if(ci==='rev')return true;if(ci==='all')return !!S.done[8];const c=CH.find(c=>c.cipher===ci);return !!(c&&S.done[c.id])}
 function lvOpen(c,l){if(DEV)return c.id===9?l===1:true;return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
-function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';const base=l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a];const lg=logicFor(c,l);return lg?[base[0],lg].concat(base.slice(1)):base}
+/* ---------- 15–105: expert puzzles ---------- */
+function swapMorse(s){return toMorse(s).replace(/[.-]/g,c=>c==='.'?'-':'.')}
+function polySwap(s){return toPoly(s).replace(/(\d)(\d)/g,'$2$1')}
+const EXP={
+ 1:{lock:{t:'num',q:'Κλειδαριά ειδικού! Κρυπτογραφείς ένα μήνυμα με κλειδί 10, μετά ξανά με κλειδί 10, και ξανά… Μετά από πόσες κρυπτογραφήσεις ξαναγίνεται για πρώτη φορά όπως ήταν;',ans:12,hints:['Θέλεις 10 × ν να είναι πολλαπλάσιο του 24.','Το μικρότερο κοινό πολλαπλάσιο του 10 και του 24 είναι 120. 120 ÷ 10 = ;']},
+  l2:{t:'dec',q:'Χωρίς κλειδί και χωρίς βοήθεια συχνοτήτων: το μήνυμα είναι σε κώδικα του Καίσαρα με άγνωστο κλειδί. Σπάσ’ το.',show:()=>caesar('ΚΑΝΕΝΑ ΚΛΕΙΔΙ ΔΕΝ ΜΕΝΕΙ ΚΡΥΦΟ',11),ans:'ΚΑΝΕΝΑ ΚΛΕΙΔΙ ΔΕΝ ΜΕΝΕΙ ΚΡΥΦΟ',hints:['Υπάρχουν μόνο 23 κλειδιά. Δοκίμασε την πιο σύντομη λέξη με όλα, ώσπου να βγει ελληνική λέξη.','Η τρίτη λέξη έχει 3 γράμματα και είναι άρνηση.']},
+  l3:{t:'num',q:'Ποιο κλειδί (εκτός από το 0) έχει την ιδιότητα: αν κρυπτογραφήσεις δύο φορές με αυτό, το μήνυμα γυρίζει πίσω όπως ήταν;',ans:12,hints:['Θέλεις κ + κ = 24.','Είναι ακριβώς μισός γύρος του ρολογιού των 24 γραμμάτων.']}},
+ 2:{lock:{t:'num',q:'Κλειδαριά ειδικού! Στον Μορς: τελεία = 1 μονάδα, παύλα = 3, κενό μέσα στο γράμμα = 1, κενό ανάμεσα σε γράμματα = 3. Πόσες μονάδες κρατάει ολόκληρη η λέξη ΣΟΣ;',ans:27,hints:['Σ = ··· = 1+1+1 + 2 κενά = 5. Ο = ——— = 3+3+3 + 2 κενά = 11.','5 + 11 + 5 και 2 κενά των 3 ανάμεσα στα γράμματα.']},
+  l2:{t:'dec',q:'Ο Καθηγητής άλλαξε κάθε τελεία με παύλα και κάθε παύλα με τελεία! Λύσε το μήνυμα.',show:()=>swapMorse('ΤΟ ΦΩΣ ΚΑΙ ΤΟ ΣΚΟΤΑΔΙ'),morse:true,ans:'ΤΟ ΦΩΣ ΚΑΙ ΤΟ ΣΚΟΤΑΔΙ',hints:['Γύρνα πρώτα κάθε · σε — και κάθε — σε ·, μετά διάβασε τον πίνακα.','Η πρώτη ομάδα · γίνεται —, δηλαδή Τ.']},
+  l3:{t:'num',q:'Πόσα διαφορετικά «γράμματα» Μορς με ακριβώς 5 σύμβολα υπάρχουν, αν δεν επιτρέπονται δύο παύλες στη σειρά;',ans:13,hints:['Μέτρα για 1, 2, 3 σύμβολα: 2, 3, 5… Βλέπεις κανόνα;','Κάθε αριθμός είναι το άθροισμα των δύο προηγούμενων: 2, 3, 5, 8, ;']}},
+ 3:{lock:{t:'num',q:'Κλειδαριά ειδικού! Με τους πυρσούς του Πολύβιου (π.χ. 23 = 2 + 3 = 5 πυρσοί), πόσους πυρσούς σηκώνεις συνολικά για τη λέξη ΘΕΣΣΑΛΟΝΙΚΗ;',ans:62,hints:['Θ=23, Ε=15, Σ=43, Σ=43, Α=11, Λ=31, Ο=35, Ν=33, Ι=24, Κ=25, Η=22.','5 + 6 + 7 + 7 + 2 + 4 + 8 + 6 + 6 + 7 + 4 = ;']},
+  l2:{t:'dec',q:'Παγίδα! Εδώ ο Καθηγητής έγραψε πρώτα τη στήλη και μετά τη γραμμή. Λύσε το μήνυμα.',show:()=>polySwap('ΠΡΩΤΑ Η ΣΤΗΛΗ ΜΕΤΑ Η ΓΡΑΜΜΗ'),ans:'ΠΡΩΤΑ Η ΣΤΗΛΗ ΜΕΤΑ Η ΓΡΑΜΜΗ',hints:['Αντέστρεψε κάθε ζευγάρι: το 14 γίνεται 41.','Η πρώτη λέξη είναι «ΠΡΩΤΑ».']},
+  l3:{t:'num',q:'Πόσα ορθογώνια (κάθε μεγέθους, και τα τετράγωνα μαζί) υπάρχουν σε ένα πλέγμα 5×5 σαν το τετράγωνο του Πολύβιου;',ans:225,hints:['Ένα ορθογώνιο ορίζεται από 2 οριζόντιες και 2 κάθετες γραμμές. Το πλέγμα έχει 6 + 6 γραμμές.','Τρόποι να διαλέξεις 2 από 6 γραμμές: 15. Άρα 15 × 15.']}},
+ 4:{lock:{t:'num',q:'Κλειδαριά ειδικού! ● + ■ + ▲ = 20, ● + ■ = 13, ■ + ▲ = 15. Πόσο κάνει ● × ■ × ▲;',ans:280,hints:['Από τις δύο πρώτες: ▲ = 20 − 13. Από τις δύο τελευταίες: ● = 20 − 15.','▲ = 7, ● = 5, άρα ■ = 8. 5 × 8 × 7 = ;']},
+  l2:{t:'dec',q:'Τα σύμβολα είναι γραμμένα από το τέλος προς την αρχή! Λύσε το μήνυμα.',show:()=>toSym(reverse('ΟΙ ΠΥΛΕΣ ΚΟΙΤΑΝΕ ΤΗ ΘΑΛΑΣΣΑ')),ans:'ΟΙ ΠΥΛΕΣ ΚΟΙΤΑΝΕ ΤΗ ΘΑΛΑΣΣΑ',hints:['Λύσε πρώτα τα σύμβολα, μετά διάβασε το αποτέλεσμα ανάποδα.','Η τελευταία λέξη είναι «ΘΑΛΑΣΣΑ».']},
+  l3:{t:'num',q:'Ένα κλειστό τείχος γύρω από την πόλη έχει μήκος 4 χιλιόμετρα και έναν πύργο κάθε 50 μέτρα. Πόσοι πύργοι είναι;',ans:80,hints:['Το τείχος είναι κύκλος: δεν έχει άκρες.','Σε κλειστό σχήμα, πύργοι = κενά. 4.000 ÷ 50 = ;']}},
+ 5:{lock:{t:'num',q:'Κλειδαριά ειδικού! Παίρνεις μια λέξη 6 γραμμάτων και τη «λέξη-καθρέφτη» της. Προσθέτεις τους αριθμούς όλων των γραμμάτων και των δύο λέξεων (Α=1 … Ω=24). Τι βγαίνει, όποια λέξη κι αν διαλέξεις;',ans:150,hints:['Ένα γράμμα και ο καθρέφτης του κάνουν πάντα το ίδιο άθροισμα: Α + Ω = 1 + 24.','6 ζευγάρια × 25 = ;']},
+  l2:{t:'dec',q:'Δύο κώδικες μαζί: πρώτα καθρέφτης του αλφαβήτου, μετά Καίσαρας με κλειδί 1. Λύσε το μήνυμα.',show:()=>caesar(atbash('ΔΥΟ ΚΩΔΙΚΕΣ ΣΕ ΕΝΑ'),1),ans:'ΔΥΟ ΚΩΔΙΚΕΣ ΣΕ ΕΝΑ',hints:['Ξεκίνα από το τέλος: βγάλε πρώτα τον Καίσαρα (κλειδί 1 πίσω), μετά πέρνα το από τον καθρέφτη.','Η πρώτη λέξη είναι ένας αριθμός.']},
+  l3:{t:'num',q:'Πόσοι πενταψήφιοι παλίνδρομοι αριθμοί υπάρχουν (όπως 12321);',ans:900,hints:['Έχουν τη μορφή αβγβα. Το α: 1–9, το β και το γ: 0–9.','9 × 10 × 10 = ;']}},
+ 6:{lock:{t:'num',q:'Κλειδαριά ειδικού! Πρόσθεσε τους αριθμούς όλων των γραμμάτων της λέξης ΘΕΣΣΑΛΟΝΙΚΗ (Α=1 … Ω=24).',ans:115,hints:['Θ=8, Ε=5, Σ=18, Σ=18, Α=1, Λ=11, Ο=15, Ν=13, Ι=9, Κ=10, Η=7.','8+5+18+18+1+11+15+13+9+10+7 = ;']},
+  l2:{t:'dec',q:'Αριθμοί με άγνωστη μετατόπιση! Ο Καθηγητής πρόσθεσε τον ίδιο μυστικό αριθμό σε κάθε γράμμα (μετά το 24 ξαναρχίζει από το 1). Βρες τον και λύσε το μήνυμα.',show:()=>toNums('ΤΟ ΧΡΥΣΑΦΙ ΘΕΛΕΙ ΥΠΟΜΟΝΗ',7),ans:'ΤΟ ΧΡΥΣΑΦΙ ΘΕΛΕΙ ΥΠΟΜΟΝΗ',hints:['Η πρώτη λέξη είναι πολύ συχνή λέξη 2 γραμμάτων.','Αν η πρώτη λέξη είναι «ΤΟ», το Τ (19) έγινε 2: η μετατόπιση είναι 7.']},
+  l3:{t:'num',q:'Με πόσους τρόπους γράφεται το 6 ως άθροισμα τριών θετικών ακεραίων, αν η σειρά μετράει (π.χ. 1+2+3 και 3+2+1 μετράνε για δύο);',ans:10,hints:['Φαντάσου 6 μπαλάκια σε σειρά και 2 χωρίσματα στα 5 κενά ανάμεσά τους.','Τρόποι να διαλέξεις 2 από 5: 5 × 4 ÷ 2 = ;']}},
+ 7:{lock:{t:'num',q:'Κλειδαριά ειδικού! Με πόσους διαφορετικούς τρόπους μπορείς να γράψεις στη σειρά τα 9 γράμματα της λέξης ΑΠΟΣΤΟΛΟΙ (το Ο υπάρχει 3 φορές);',ans:60480,hints:['Αν όλα τα γράμματα ήταν διαφορετικά: 9! = 362.880.','Τα 3 Ο αλλάζουν θέση μεταξύ τους με 3! = 6 τρόπους χωρίς να αλλάζει η λέξη: 362.880 ÷ 6.']},
+  l2:{t:'dec',q:'Η λέξη-κλειδί είναι κρυφή: είναι το όνομα της πόλης σου. Βρες τη και λύσε το μήνυμα.',show:()=>kwEnc('Η ΠΟΛΗ ΕΙΝΑΙ ΤΟ ΚΛΕΙΔΙ','ΘΕΣΣΑΛΟΝΙΚΗ'),ans:'Η ΠΟΛΗ ΕΙΝΑΙ ΤΟ ΚΛΕΙΔΙ',hints:['Γράψε ΘΕΣΣΑΛΟΝΙΚΗ στο κουτάκι της λέξης-κλειδιού.','Η πρώτη λέξη είναι ένα μόνο γράμμα.']},
+  l3:{t:'num',q:'Οι 12 απόστολοι χαιρετιούνται με χειραψία, ο καθένας με όλους τους άλλους από μία φορά. Πόσες χειραψίες γίνονται;',ans:66,hints:['Ο καθένας δίνει 11 χειραψίες: 12 × 11.','Κάθε χειραψία μετρήθηκε δύο φορές: 132 ÷ 2.']}},
+ 8:{lock:{t:'num',q:'Κλειδαριά ειδικού! Η πόλη ιδρύθηκε το 316 π.Χ. Πόσα χρόνια ακριβώς πέρασαν ως το 316 μ.Χ.; Πρόσεξε: δεν υπάρχει έτος 0.',ans:631,hints:['Από το 316 π.Χ. ως το 1 π.Χ. είναι 315 χρόνια, και από το 1 π.Χ. στο 1 μ.Χ. ένα ακόμη.','315 + 1 + 315 = ;']},
+  l2:{t:'dec',q:'Τελικό τεστ: το μήνυμα κρύφτηκε πρώτα με Καίσαρα (κλειδί 3) και μετά γράφτηκε με το τετράγωνο του Πολύβιου. Λύσε το.',show:()=>toPoly(caesar('ΤΟ ΤΕΛΟΣ ΕΙΝΑΙ ΜΙΑ ΑΡΧΗ',3)),ans:'ΤΟ ΤΕΛΟΣ ΕΙΝΑΙ ΜΙΑ ΑΡΧΗ',hints:['Βήμα 1: Πολύβιος σε γράμματα. Βήμα 2: Καίσαρας 3 θέσεις πίσω.','Η δεύτερη λέξη είναι «ΤΕΛΟΣ».']},
+  l3:{t:'num',q:'Το καράβι φεύγει στις 09:40. Πόσες μοίρες είναι η γωνία ανάμεσα στους δείκτες του ρολογιού εκείνη τη στιγμή (η μικρότερη γωνία);',ans:50,hints:['Ο λεπτοδείκτης στα 40 λεπτά είναι στις 240°. Ο ωροδείκτης προχωρά 30° την ώρα και 0,5° το λεπτό.','Ωροδείκτης: 9 × 30 + 40 × 0,5 = 290°. 290 − 240 = ;']}}
+};
+function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],X=S.age==='c',E=EXP[c.id];const base=l===1?c.puzzles.concat([X?E.lock:L.lock.a]):l===2?(X?L.l2.b.concat([E.l2]):L.l2.a):(X?L.l3.b.concat([E.l3]):L.l3.b);const lg=logicFor(c,l);let out=lg?[base[0],lg].concat(base.slice(1)):base;if(X&&l>1){const g=GENS[l===2?'numgrid':'logic'](rng(hashStr('x'+c.id+'-'+l)),3);g.logic=true;out=out.concat([g])}return out}
 function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join(' ')}
 
 /* ---------- views ---------- */
@@ -982,13 +1012,13 @@ function renderPick(el,p,top,onWin,train){let hn=0,tries=0;
 }
 /* ---------- training ---------- */
 let trCat='mix',trD=0,trCur=null;
-function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='b'?2:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
+function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='c'?3:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
 function renderTrainPuzzle(){const box=$('#trBox');
   renderPick(box,trCur,'',(first,lost)=>{if(lost){S.streak=0}else{S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);S.solved=(S.solved||0)+1}save();trStats();
     box.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:.6rem"><button class="btn" id="trNext">Επόμενος γρίφος →</button></div>');$('#trNext').onclick=newTrain;
     if(!lost&&trCur.hints)box.insertAdjacentHTML('beforeend',`<div class="hint">🧠 Ο κανόνας: ${esc(trCur.hints[trCur.hints.length-1])}</div>`)},true)}
 function trStats(){$('#trStats').innerHTML=`🔥 Στη σειρά: <b>${S.streak||0}</b> · 🏆 Ρεκόρ: <b>${S.best||0}</b> · ✔ Λυμένοι: <b>${S.solved||0}</b>`}
-function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='b'?2:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
+function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='c'?3:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
 document.querySelectorAll('#trCat button').forEach(b=>b.onclick=()=>{trCat=b.dataset.c;renderTrain();newTrain()});
 document.querySelectorAll('#trDiff button').forEach(b=>b.onclick=()=>{trD=+b.dataset.d;renderTrain();newTrain()});
 
@@ -1045,10 +1075,10 @@ function renderBadges(){const n=nDone();
   $('#rankInfo').innerHTML=`<p>Κωδικό όνομα: <b>${esc(S.name||'Χ')}</b></p><p>Βαθμός: <b>${rank()}</b></p><p>Αστέρια: <b>${starN()} από ${CH.length*3}</b></p><p class="muted">Δόκιμος → Πράκτορας (1 κεφάλαιο) → Αρχιπράκτορας (4 κεφάλαια) → Θρύλος (και τα 8 κεφάλαια + Μυστικό αρχείο). Κομμάτια χάρτη: ${n} από 8.</p>`;
   $('#badges').innerHTML=Object.keys(CIPHERS).map(k=>`<div class="badge ${have(k)?'got':''}"><div class="c">${CIPHERS[k].sym}</div><b>${CIPHERS[k].name}</b><br><small>${have(k)?'Το κατέχεις':'Κλειδωμένο'}</small></div>`).join('')+
    `<div class="badge ${S.done[9]?'got':''}"><div class="c">🗝️</div><b>Χρυσό Κλειδί</b><br><small>${S.done[9]?'Το κατέχεις':'9 αστέρια + Μυστικό αρχείο'}</small></div>`;
-  $('#sound').textContent='Ήχος: '+(S.sound?'ναι':'όχι');$('#ageBtn').textContent='Ηλικία: '+(S.age==='b'?'12–14':'10–11')}
+  $('#sound').textContent='Ήχος: '+(S.sound?'ναι':'όχι');$('#ageBtn').textContent='Ηλικία: '+(S.age==='c'?'15–105':'10–14')}
 $('#sound').onclick=()=>{S.sound=!S.sound;save();renderBadges()};
 $('#rename').onclick=()=>{$('#nm').value=S.name;markAge();show('welcome');$('#tabs').hidden=true};
-$('#ageBtn').onclick=()=>{S.age=S.age==='b'?'a':'b';save();renderBadges();toast('Γρίφοι για '+(S.age==='b'?'12–14':'10–11'))};
+$('#ageBtn').onclick=()=>{S.age=S.age==='c'?'a':'c';save();renderBadges();toast('Γρίφοι για '+(S.age==='c'?'15–105':'10–14'))};
 let resetArm=0;$('#reset').onclick=()=>{const b=$('#reset');if(Date.now()-resetArm<4000){S.done={};S.pz={};S.p={};S.st={};save();resetArm=0;b.textContent='Νέο ξεκίνημα';toast('Η πρόοδος σβήστηκε');show('home')}else{resetArm=Date.now();b.textContent='Σίγουρα; Πάτα ξανά';setTimeout(()=>{b.textContent='Νέο ξεκίνημα'},4000)}};
 
 /* ---------- start ---------- */

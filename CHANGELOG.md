@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.12
+- 2026-12-23 — Two age groups instead of three: 10–14 (levels ★ and ★★ from the 10–11 puzzles, ★★★ from the 12–14 puzzles) and the new 15–105 «Ειδικός / Expert»: harder lock at every monument, an extra expert puzzle in ★★ and ★★★ (swapped Morse, reversed Polybius, double ciphers, hidden keywords, unknown shifts, combinatorics), logic puzzles always at the hardest level plus one more. Greek and English. Older 12–14 saves move to 10–14. Build 20261223.1000.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.11
 - 2026-12-23 — English version «The Thessaloniki Code» at kodikas/en/, with its own English ciphers (26-letter Caesar wheel, international Morse, Polybius square with I/J sharing a box, 26 gate symbols, alphabet mirror A↔Z, A=1…Z=26, keyword APOSTLES / NIPHON), all puzzles and answers recalculated for English; progress saved separately. EN / ΕΛ switch in both versions. Official-test look in both: bigger symbols, drawings and codes, framed figures, lettered answer choices (Α Β Γ Δ / A B C D) and icons on headings and buttons. Build 20261223.0945.
 

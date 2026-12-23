@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Thessaloniki Code</title>
 <meta name="description" content="Mystery game for kids 10+: become an agent, learn secret codes (Caesar, Morse, Polybius) and find the pieces of a lost map at the monuments">
-<!-- The Thessaloniki Code · v1.11 · build 20261223.0945 · by Lambros Kazan -->
+<!-- The Thessaloniki Code · v1.12 · build 20261223.1000 · by Lambros Kazan -->
 <meta name="theme-color" content="#e8d6ac">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Code">
@@ -148,7 +148,7 @@ footer a{color:var(--purple)}
 <body>
 <header>
   <img src="../logo.svg" alt="">
-  <h1>The Thessaloniki Code<small>Secret service for agents aged 10–14</small></h1>
+  <h1>The Thessaloniki Code<small>Secret service for agents aged 10–105</small></h1>
   <a class="lang" href="../" title="Ελληνικά" aria-label="Ελληνική έκδοση">ΕΛ</a>
   <span class="rankpill" id="rankpill">Cadet</span>
 </header>
@@ -166,7 +166,7 @@ footer a{color:var(--purple)}
     <input class="t" id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. EAGLE">
     <p class="muted" style="font-size:.85rem">Your name stays on this device only.</p>
     <label class="l">How old are you?</label>
-    <div class="agepick" id="agepick"><button data-a="a">10–11<small>primary-school maths</small></button><button data-a="b">12–14<small>harder puzzles</small></button></div>
+    <div class="agepick" id="agepick"><button data-a="a">10–14<small>Cadet → Agent</small></button><button data-a="c">15–105<small>Expert · even harder puzzles</small></button></div>
     <div class="row"><button class="btn" id="start">I accept the mission</button></div>
   </div>
 </section>
@@ -267,7 +267,7 @@ footer a{color:var(--purple)}
 </section>
 
 </main>
-<footer>The Thessaloniki Code · v1.11 · build 20261223.0945 · by Lambros Kazan · <a href="../help.html">Guide for parents and teachers</a></footer>
+<footer>The Thessaloniki Code · v1.12 · build 20261223.1000 · by Lambros Kazan · <a href="../help.html">Guide for parents and teachers</a></footer>
 
 <nav class="tabs" id="tabs" hidden>
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Missions</button>
@@ -284,6 +284,7 @@ const KEY='kodikas_en_v1';
 const S=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   const o=Object.assign({name:'',done:{},pz:{},p:{},st:{},age:'',sound:true},d||{});for(const k in o.done)if(o.done[k])o.st[k+'-1']=true;return o})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(S.age==='b'){S.age='a';save()}
 
 /* ---------- alphabet & ciphers ---------- */
 const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',N=26;
@@ -764,7 +765,7 @@ function genLogic(r,d){const kind=d===1?pk(r,['order','syl']):d===2?pk(r,['order
 const GENS={matrix:genMatrix,rot:genRot,odd:genOdd,mirror:genMirror,count:genCount,symeq:genSymEq,analogy:genAnalogy,latin:genLatin,symseq:genSymSeq,numseq:genNumSeq,letseq:genLetSeq,numgrid:genNumGrid,logic:genLogic};
 const TCAT={draw:['matrix','rot','odd','mirror','count','analogy'],sym:['symeq','latin','symseq'],num:['numseq','numgrid'],let:['letseq'],logic:['logic']};
 const CH_LOGIC={1:'rot',2:'matrix',3:'analogy',4:'symeq',5:'mirror',6:'latin',7:'odd',8:'count'};
-function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='b'?1:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
+function logicFor(c,l){const k=CH_LOGIC[c.id];if(!k)return null;const age=S.age==='c'?2:0;const d=Math.min(3,l+age);const p=GENS[k](rng(hashStr(c.id+'-'+l+'-'+(S.age||'a'))),d);p.logic=true;return p}
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -778,7 +779,36 @@ const DEV=/(^|[?&#])elegxos($|[=&])/.test(location.search+location.hash);
 function unlocked(id){if(DEV)return true;return id===9?starN()>=9:(id===1||!!S.done[id-1])}
 function have(ci){if(ci==='rev')return true;if(ci==='all')return !!S.done[8];const c=CH.find(c=>c.cipher===ci);return !!(c&&S.done[c.id])}
 function lvOpen(c,l){if(DEV)return c.id===9?l===1:true;return c.id===9?l===1:(l===1||!!S.st[c.id+'-'+(l-1)])}
-function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],a=S.age==='b'?'b':'a';const base=l===1?c.puzzles.concat([L.lock[a]]):l===2?L.l2[a]:L.l3[a];const lg=logicFor(c,l);return lg?[base[0],lg].concat(base.slice(1)):base}
+/* ---------- 15–105: expert puzzles ---------- */
+function swapMorse(s){return toMorse(s).replace(/[.-]/g,c=>c==='.'?'-':'.')}
+function polySwap(s){return toPoly(s).replace(/(\d)(\d)/g,'$2$1')}
+const EXP={
+ 1:{lock:{t:'num',q:'Expert lock! You encrypt a message with key 10, then again with key 10, and again… After how many encryptions does it first come back exactly as it was?',ans:13,hints:['You need 10 × n to be a multiple of 26.','The least common multiple of 10 and 26 is 130. 130 ÷ 10 = ?']},
+  l2:{t:'dec',q:'No key and no frequency help: this message is in Caesar code with an unknown key. Break it.',show:()=>caesar('NO KEY STAYS HIDDEN FOREVER',11),ans:'NO KEY STAYS HIDDEN FOREVER',hints:['There are only 25 keys. Try the shortest word with all of them until an English word appears.','The first word has 2 letters and means the opposite of yes.']},
+  l3:{t:'num',q:'Which key (other than 0) has this property: if you encrypt twice with it, the message comes back as it was?',ans:13,hints:['You need k + k = 26.','It is exactly half a turn of the 26-letter clock.']}},
+ 2:{lock:{t:'num',q:'Expert lock! In Morse: dot = 1 unit, dash = 3, gap inside a letter = 1, gap between letters = 3. How many units does the whole word SOS last?',ans:27,hints:['S = ··· = 1+1+1 + 2 gaps = 5. O = ——— = 3+3+3 + 2 gaps = 11.','5 + 11 + 5 plus 2 gaps of 3 between the letters.']},
+  l2:{t:'dec',q:'The Professor swapped every dot for a dash and every dash for a dot! Solve the message.',show:()=>swapMorse('LIGHT AND DARK SWAP PLACES'),morse:true,ans:'LIGHT AND DARK SWAP PLACES',hints:['First turn every · into — and every — into ·, then read the table.','The first group becomes ·—··, that is L.']},
+  l3:{t:'num',q:'How many different Morse “letters” with exactly 5 symbols are there, if two dashes in a row are not allowed?',ans:13,hints:['Count for 1, 2, 3 symbols: 2, 3, 5… Do you see a rule?','Each number is the sum of the two before it: 2, 3, 5, 8, ?']}},
+ 3:{lock:{t:'num',q:'Expert lock! With Polybius’ torches (e.g. 23 = 2 + 3 = 5 torches), how many torches do you raise in total for the word THESSALONIKI?',ans:71,hints:['T=44, H=23, E=15, S=43, S=43, A=11, L=31, O=34, N=33, I=24, K=25, I=24.','8 + 5 + 6 + 7 + 7 + 2 + 4 + 7 + 6 + 6 + 7 + 6 = ?']},
+  l2:{t:'dec',q:'A trap! Here the Professor wrote the column first and then the row. Solve the message.',show:()=>polySwap('FIRST THE COLUMN THEN THE ROW'),ans:'FIRST THE COLUMN THEN THE ROW',hints:['Reverse every pair: 12 becomes 21.','The first word is «FIRST».']},
+  l3:{t:'num',q:'How many rectangles (of every size, squares included) are there in a 5×5 grid like the Polybius square?',ans:225,hints:['A rectangle is set by 2 horizontal and 2 vertical lines. The grid has 6 + 6 lines.','Ways to choose 2 of 6 lines: 15. So 15 × 15.']}},
+ 4:{lock:{t:'num',q:'Expert lock! ● + ■ + ▲ = 20, ● + ■ = 13, ■ + ▲ = 15. What is ● × ■ × ▲?',ans:280,hints:['From the first two: ▲ = 20 − 13. From the last two: ● = 20 − 15.','▲ = 7, ● = 5, so ■ = 8. 5 × 8 × 7 = ?']},
+  l2:{t:'dec',q:'The symbols are written from the end to the beginning! Solve the message.',show:()=>toSym(reverse('THE GATES FACE THE SEA')),ans:'THE GATES FACE THE SEA',hints:['First solve the symbols, then read the result backwards.','The last word is «SEA».']},
+  l3:{t:'num',q:'A closed wall around the city is 4 kilometres long and has a tower every 50 metres. How many towers are there?',ans:80,hints:['The wall is a loop: it has no ends.','On a closed loop, towers = gaps. 4,000 ÷ 50 = ?']}},
+ 5:{lock:{t:'num',q:'Expert lock! Take any 6-letter word and its “mirror word”. Add up the numbers of all the letters of both words (A=1 … Z=26). What do you get, whatever word you choose?',ans:162,hints:['A letter and its mirror always add up to the same: A + Z = 1 + 26.','6 pairs × 27 = ?']},
+  l2:{t:'dec',q:'Two codes together: first the alphabet mirror, then Caesar with key 1. Solve the message.',show:()=>caesar(atbash('TWO CODES IN ONE'),1),ans:'TWO CODES IN ONE',hints:['Start from the end: first undo the Caesar (key 1 back), then pass it through the mirror.','The first word is a number.']},
+  l3:{t:'num',q:'How many five-digit palindrome numbers are there (like 12321)?',ans:900,hints:['They have the form abcba. a: 1–9, b and c: 0–9.','9 × 10 × 10 = ?']}},
+ 6:{lock:{t:'num',q:'Expert lock! Add up the numbers of all the letters of the word THESSALONIKI (A=1 … Z=26).',ans:142,hints:['T=20, H=8, E=5, S=19, S=19, A=1, L=12, O=15, N=14, I=9, K=11, I=9.','20+8+5+19+19+1+12+15+14+9+11+9 = ?']},
+  l2:{t:'dec',q:'Numbers with an unknown shift! The Professor added the same secret number to every letter (after 26 it starts again from 1). Find it and solve the message.',show:()=>toNums('GOLD NEEDS PATIENCE',7),ans:'GOLD NEEDS PATIENCE',hints:['The message is about the treasure of the dome. The first word might be «GOLD».','If the first word is «GOLD», G (7) became 14: the shift is 7.']},
+  l3:{t:'num',q:'In how many ways can 6 be written as the sum of three positive whole numbers, if order matters (e.g. 1+2+3 and 3+2+1 count as two)?',ans:10,hints:['Imagine 6 balls in a row and 2 dividers in the 5 gaps between them.','Ways to choose 2 of 5: 5 × 4 ÷ 2 = ?']}},
+ 7:{lock:{t:'num',q:'Expert lock! In how many different orders can you write the 8 letters of the word APOSTLES (S appears twice)?',ans:20160,hints:['If all letters were different: 8! = 40,320.','The 2 S’s can swap places without changing the word: 40,320 ÷ 2.']},
+  l2:{t:'dec',q:'The keyword is hidden: it is the name of your city. Find it and solve the message.',show:()=>kwEnc('THE CITY IS THE KEY','THESSALONIKI'),ans:'THE CITY IS THE KEY',hints:['Write THESSALONIKI in the keyword box.','The first word is «THE».']},
+  l3:{t:'num',q:'The 12 apostles greet each other with a handshake, each one with every other once. How many handshakes happen?',ans:66,hints:['Each one gives 11 handshakes: 12 × 11.','Each handshake was counted twice: 132 ÷ 2.']}},
+ 8:{lock:{t:'num',q:'Expert lock! The city was founded in 316 BC. Exactly how many years passed until 316 AD? Careful: there is no year 0.',ans:631,hints:['From 316 BC to 1 BC is 315 years, and from 1 BC to 1 AD one more.','315 + 1 + 315 = ?']},
+  l2:{t:'dec',q:'Final test: the message was first hidden with Caesar (key 3) and then written with the Polybius square. Solve it.',show:()=>toPoly(caesar('THE END IS A NEW START',3)),ans:'THE END IS A NEW START',hints:['Step 1: Polybius into letters. Step 2: Caesar 3 places back.','The second word is «END».']},
+  l3:{t:'num',q:'The ship leaves at 09:40. How many degrees is the angle between the clock hands at that moment (the smaller angle)?',ans:50,hints:['At 40 minutes the minute hand is at 240°. The hour hand moves 30° an hour and 0.5° a minute.','Hour hand: 9 × 30 + 40 × 0.5 = 290°. 290 − 240 = ?']}}
+};
+function puzzlesFor(c,l){if(c.id===9)return c.puzzles;const L=LV[c.id],X=S.age==='c',E=EXP[c.id];const base=l===1?c.puzzles.concat([X?E.lock:L.lock.a]):l===2?(X?L.l2.b.concat([E.l2]):L.l2.a):(X?L.l3.b.concat([E.l3]):L.l3.b);const lg=logicFor(c,l);let out=lg?[base[0],lg].concat(base.slice(1)):base;if(X&&l>1){const g=GENS[l===2?'numgrid':'logic'](rng(hashStr('x'+c.id+'-'+l)),3);g.logic=true;out=out.concat([g])}return out}
 function prettyMorse(m){return String(m).trim().split(/\s+/).map(t=>t==='/'?'<span class="mw">/</span>':`<span class="ml">${esc(t).replace(/\./g,'·').replace(/-/g,'—')}</span>`).join(' ')}
 
 /* ---------- views ---------- */
@@ -982,13 +1012,13 @@ function renderPick(el,p,top,onWin,train){let hn=0,tries=0;
 }
 /* ---------- training ---------- */
 let trCat='mix',trD=0,trCur=null;
-function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='b'?2:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
+function newTrain(){const cats=trCat==='mix'?Object.keys(TCAT):[trCat];const kinds=TCAT[pk(Math.random,cats)];const k=pk(Math.random,kinds);const d=trD||(S.age==='c'?3:1);trCur=GENS[k](rng(Math.floor(Math.random()*4e9)),d);renderTrainPuzzle()}
 function renderTrainPuzzle(){const box=$('#trBox');
   renderPick(box,trCur,'',(first,lost)=>{if(lost){S.streak=0}else{S.streak=(S.streak||0)+1;S.best=Math.max(S.best||0,S.streak);S.solved=(S.solved||0)+1}save();trStats();
     box.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:.6rem"><button class="btn" id="trNext">Next puzzle →</button></div>');$('#trNext').onclick=newTrain;
     if(!lost&&trCur.hints)box.insertAdjacentHTML('beforeend',`<div class="hint">🧠 The rule: ${esc(trCur.hints[trCur.hints.length-1])}</div>`)},true)}
 function trStats(){$('#trStats').innerHTML=`🔥 In a row: <b>${S.streak||0}</b> · 🏆 Record: <b>${S.best||0}</b> · ✔ Solved: <b>${S.solved||0}</b>`}
-function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='b'?2:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
+function renderTrain(){document.querySelectorAll('#trCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===trCat));const dd=trD||(S.age==='c'?3:1);document.querySelectorAll('#trDiff button').forEach(b=>b.classList.toggle('on',+b.dataset.d===dd));trStats();if(!trCur)newTrain()}
 document.querySelectorAll('#trCat button').forEach(b=>b.onclick=()=>{trCat=b.dataset.c;renderTrain();newTrain()});
 document.querySelectorAll('#trDiff button').forEach(b=>b.onclick=()=>{trD=+b.dataset.d;renderTrain();newTrain()});
 
@@ -1045,10 +1075,10 @@ function renderBadges(){const n=nDone();
   $('#rankInfo').innerHTML=`<p>Code name: <b>${esc(S.name||'X')}</b></p><p>Rank: <b>${rank()}</b></p><p>Stars: <b>${starN()} of ${CH.length*3}</b></p><p class="muted">Cadet → Agent (1 chapter) → Chief agent (4 chapters) → Legend (all 8 chapters + Secret archive). Map pieces: ${n} of 8.</p>`;
   $('#badges').innerHTML=Object.keys(CIPHERS).map(k=>`<div class="badge ${have(k)?'got':''}"><div class="c">${CIPHERS[k].sym}</div><b>${CIPHERS[k].name}</b><br><small>${have(k)?'You have it':'Locked'}</small></div>`).join('')+
    `<div class="badge ${S.done[9]?'got':''}"><div class="c">🗝️</div><b>Golden Key</b><br><small>${S.done[9]?'You have it':'9 stars + Secret archive'}</small></div>`;
-  $('#sound').textContent='Sound: '+(S.sound?'on':'off');$('#ageBtn').textContent='Age: '+(S.age==='b'?'12–14':'10–11')}
+  $('#sound').textContent='Sound: '+(S.sound?'on':'off');$('#ageBtn').textContent='Age: '+(S.age==='c'?'15–105':'10–14')}
 $('#sound').onclick=()=>{S.sound=!S.sound;save();renderBadges()};
 $('#rename').onclick=()=>{$('#nm').value=S.name;markAge();show('welcome');$('#tabs').hidden=true};
-$('#ageBtn').onclick=()=>{S.age=S.age==='b'?'a':'b';save();renderBadges();toast('Puzzles for '+(S.age==='b'?'12–14':'10–11'))};
+$('#ageBtn').onclick=()=>{S.age=S.age==='c'?'a':'c';save();renderBadges();toast('Puzzles for '+(S.age==='c'?'15–105':'10–14'))};
 let resetArm=0;$('#reset').onclick=()=>{const b=$('#reset');if(Date.now()-resetArm<4000){S.done={};S.pz={};S.p={};S.st={};save();resetArm=0;b.textContent='Start over';toast('Progress erased');show('home')}else{resetArm=Date.now();b.textContent='Are you sure? Tap again';setTimeout(()=>{b.textContent='Start over'},4000)}};
 
 /* ---------- start ---------- */
