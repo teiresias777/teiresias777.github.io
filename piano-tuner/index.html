@@ -68,6 +68,7 @@ tbody tr:last-child td{border-bottom:0}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
 ::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.snd{margin-top:14px;text-align:left}.seg.six{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg.six button{min-height:40px;font-size:13px}.vol{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--mut)}.vol input{width:100%;accent-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -239,7 +240,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <div class="tg" id="hz"></div>
   <div class="lvl" id="lvl"><i></i></div>
   <div class="ctl"><button class="go" id="micBtn">🎤 Microphone</button><button id="testBtn">🔊 Test tone</button><button id="refBtn">🎵 Reference tone</button></div>
-  <div class="msg" id="msg"></div>
+  <div class="snd"><p class="lab">Reference sound</p><div class="seg six" id="snd"><button data-s="piano">Piano</button><button data-s="sine">Pure sine</button><button data-s="fork">Tuning fork</button><button data-s="organ">Organ</button><button data-s="bright">Bright 2nd+4th</button><button data-s="pulse">Soft pulse</button></div>
+<div class="row" style="margin-top:10px"><div class="seg" id="rmode" style="flex:0 0 46%"><button data-m="strike">Strike</button><button data-m="hold">Sustain</button></div><label class="vol">Volume<input type="range" id="rvol" min="0.05" max="1" step="0.05" value="0.6"></label></div></div>
+<div class="msg" id="msg"></div>
   <div class="test" id="test"><label class="sm" for="testF">Test tone <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
 </section>
 <section class="panel set" style="margin-top:0">
@@ -309,7 +312,7 @@ footer nav a:hover{text-decoration:none;border-color:rgba(233,207,148,.4);color:
 <section class="panel" id="v-offs" hidden><h3>Offsets from equal temperament</h3><p class="sm" style="margin:6px 0 0">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th>Note</th><th>Cents</th><th>Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
 <section class="panel" id="v-listen" hidden><h3>Hear the temperament</h3><p class="sm" style="margin:6px 0 0">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
 <section class="panel" id="v-sess" hidden><h3>Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy">📋 Copy report</button><button id="csv">📄 Copy as CSV</button><button id="reset">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th>Key</th><th>Target Hz</th><th>Measured</th><th>Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0">Data stays on this device only.</p></section>
-<footer><div class="fv"><b>Piano Tuner 1.05</b> · build 20261212.1130 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
+<footer><div class="fv"><b>Piano Tuner 1.06</b> · build 20261223.0925 · by Lambros Kazan</div><nav><a href="help.html">Help</a><a href="https://teiresias777.github.io/">More free apps →</a></nav></footer>
 </div>
 <script>
 {
@@ -319,7 +322,7 @@ const oct=m=>Math.floor(m/12)-1,PN=m=>NL[((m%12)+12)%12]+oct(m),isB=m=>[1,3,6,8,
 const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
 const TN=new Proxy([],{get:(o,k)=>k==='length'?TEMPS.length:(k==='map'?((f)=>TEMPS.map((x,i)=>f(x.n,i))):(TEMPS[k]?TEMPS[k].n:undefined))});
 const TD=new Proxy([],{get:(o,k)=>TEMPS[k]?TEMPS[k].d:undefined});
-let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{},pr:0,prPct:0,pianos:{},cur:'My piano'};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'));if(!S.tv2){const M={0:0,1:16,2:15,3:1,4:5,5:6,6:17};S.temp=M[S.temp]??0;if(S.pianos)Object.values(S.pianos).forEach(P=>{P.temp=M[P.temp]??0});S.tv2=1}}catch(e){}
+let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{},pr:0,prPct:0,pianos:{},cur:'My piano',snd:'piano',rmode:'strike',rvol:0.6};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'));if(!S.tv2){const M={0:0,1:16,2:15,3:1,4:5,5:6,6:17};S.temp=M[S.temp]??0;if(S.pianos)Object.values(S.pianos).forEach(P=>{P.temp=M[P.temp]??0});S.tv2=1}}catch(e){}
 const PK=['sess','temp','str','strC','a4','pr','prPct','key','part','tol'];
 const save=()=>{try{S.pianos=S.pianos||{};S.pianos[S.cur||'My piano']=JSON.parse(JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))));localStorage.setItem('piano-tuner',JSON.stringify(S))}catch(e){}};
 const mf=m=>S.a4*Math.pow(2,(m-69)/12);
@@ -361,7 +364,7 @@ function drawKb(){const W=26,whites=[];let x=0;let h='';for(let m=21;m<=108;m++)
 x=0;for(let m=21;m<=108;m++){if(!isB(m)){x+=W;continue}const st=S.sess[m];h+=`<button class="kbk ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x-8}px;width:16px" aria-label="${PN(m)}"></button>`}
 $('#kbi').style.width=(whites.length*W)+'px';$('#kbi').innerHTML=h;$('#kbi').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setKey(+b.dataset.k));
 const el=$('#kbi').querySelector('.sel');if(el){const kb=$('#kb');const L=el.offsetLeft-kb.clientWidth/2;kb.scrollLeft=Math.max(0,L)}}
-function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(stopRef&&!refTm){stopRef();stopRef=null;$('#refBtn').classList.remove('on')}drawTop();drawKb()}
+function setKey(k){S.key=Math.max(21,Math.min(108,k));save();good=0;setBP();if(typeof refOn!=='undefined'&&refOn)startRef();drawTop();drawKb()}
 let good=0,stopRef=null;
 function syncTest(){const f=Math.max(25,Math.min(4200,pT(S.key)*partOf(S.key)));$('#testF').value=f.toFixed(1);$('#testV').textContent=f.toFixed(1);if(testOsc)testOsc.frequency.value=f}
 function drawTop(){const m=S.key,p=partOf(m);syncTest();{const L=[-1,-.5,.5,1];$('#labs').innerHTML=L.map(v=>{const a=v*81*Math.PI/180,r=93;return `<text x="${(150+Math.sin(a)*r).toFixed(1)}" y="${(140-Math.cos(a)*r+5).toFixed(1)}" text-anchor="middle">${v>0?'+':'−'}${Math.abs(v*S.scale)}</text>`}).join('');$('#sL').style.display=$('#sR').style.display='none';$('#prInfo').textContent=prC()?`Overpull +${prC().toFixed(1)} ¢ added to every target (${S.prPct}% of ${S.pr} ¢). Tune again at normal pitch afterwards.`:'For a piano far below pitch: enter how flat it is and an overpull. Targets are raised so the piano settles near pitch.'}$('#kN').textContent=PN(m);$('#tg').innerHTML=`Target <b>${pT(m).toFixed(3)} Hz</b>${p>1?` · measuring partial ${p} (${(pT(m)*p).toFixed(2)} Hz)`:''}<br>temperament ${fmt(pOff(m))} · stretch ${fmt(stretchC(m))}`;
@@ -387,7 +390,7 @@ function pianoNoteOLD(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{con
 function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${c[0]}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
 function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=`Measured <b>${K.length}</b> of 88 keys · within ±${S.tol}¢ tolerance: <b>${ok}</b>`;
 $('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
-$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.05 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Piano Tuner 1.06 · ${new Date().toLocaleString('en-GB')}\nTemperament: ${TN[S.temp]} · A4=${S.a4} Hz · stretch: ${$('#str').selectedOptions[0].textContent}\n\nKey\tTarget Hz\tMeasured Hz\tOffset ¢\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ Copied',()=>$('#copy').textContent='Not allowed here')}catch(e){$('#copy').textContent='Not allowed here'}};
 $('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ New session';delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent='Sure? Tap again'}};
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
 /* settings */
@@ -399,7 +402,22 @@ $('#temp').onchange=e=>{S.temp=+e.target.value;all()};$('#a4').onchange=e=>{cons
 $('#str').onchange=e=>{S.str=e.target.value;all()};$('#strC').onchange=e=>{S.strC=Math.max(0,Math.min(250,+e.target.value));all()};$('#adv').onchange=e=>{S.adv=e.target.checked;save()};
 $('#part').onclick=e=>{const b=e.target.closest('button');if(b){S.part=+b.dataset.p;all()}};$('#scale').onclick=e=>{const b=e.target.closest('button');if(b){S.scale=+b.dataset.s;all()}};$('#tol').onclick=e=>{const b=e.target.closest('button');if(b){S.tol=+b.dataset.t;all();drawSess()}};
 $('#kPrev').onclick=()=>setKey(S.key-1);$('#kNext').onclick=()=>setKey(S.key+1);
-let refTm=null;$('#refBtn').onclick=()=>{if(refTm){clearInterval(refTm);refTm=null;if(stopRef){stopRef();stopRef=null}$('#refBtn').classList.remove('on');return}const go=()=>{if(stopRef)stopRef();const a=ac();stopRef=pianoNote(pT(S.key),a.currentTime+.02,3.2,.5)};go();refTm=setInterval(go,3000);$('#refBtn').classList.add('on')};
+function voice(kind,f,t0,v){const a=ac(),out=a.createGain(),nodes=[];out.gain.value=0;out.connect(a.destination);
+const P={sine:[[1,1]],organ:[[1,1],[2,.5],[3,.12],[4,.3]],bright:[[1,.6],[2,.9],[3,.2],[4,.8],[5,.1],[6,.15],[8,.25]],fork:[[1,1],[6.27,.06]],pulse:[[1,1],[2,.15]]}[kind];
+P.forEach(([h,amp])=>{if(f*h>16000)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*h;g.gain.value=amp;o.connect(g).connect(out);o.start(t0);nodes.push(o)});
+const norm=v*.22/Math.sqrt(P.reduce((x,[,m])=>x+m*m,0));
+if(kind==='fork'){out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(norm,t0+.03);out.gain.setTargetAtTime(0,t0+.3,2.2)}
+else if(kind==='pulse'){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=2;lg.gain.value=norm/2;out.gain.setValueAtTime(norm/2,t0);l.connect(lg).connect(out.gain);l.start(t0);nodes.push(l)}
+else{out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(norm,t0+.06)}
+return ()=>{const n=a.currentTime;out.gain.cancelScheduledValues(n);out.gain.setValueAtTime(out.gain.value,n);out.gain.linearRampToValueAtTime(0,n+.08);nodes.forEach(o=>{try{o.stop(n+.1)}catch(e){}})}}
+function playRef(){const a=ac(),t=a.currentTime+.02,f=pT(S.key),v=+S.rvol||.6;if(S.snd==='piano')return pianoNote(f,t,3.2,.8*v);return voice(S.snd,f,t,v)}
+function refOff(){if(refTm){clearInterval(refTm);refTm=null}if(stopRef){stopRef();stopRef=null}$('#refBtn').classList.remove('on')}
+let refTm=null,refOn=false;$('#refBtn').onclick=()=>{if(refOn){refOn=false;refOff();return}refOn=true;startRef()};
+function startRef(){refOff();const go=()=>{if(stopRef)stopRef();stopRef=playRef()};go();if(S.rmode==='strike'||S.snd==='piano'||S.snd==='fork')refTm=setInterval(go,3000);$('#refBtn').classList.add('on')}
+function syncSnd(){$('#snd').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.snd));$('#rmode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.rmode));$('#rvol').value=S.rvol}
+$('#snd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.s;save();syncSnd();if(refOn)startRef();else{const st=playRef();setTimeout(st,1500)}};
+$('#rmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rmode=b.dataset.m;save();syncSnd();if(refOn)startRef()};
+$('#rvol').oninput=e=>{S.rvol=+e.target.value;save()};syncSnd();
 $('#ticks').innerHTML=[...Array(11)].map((_,i)=>{const a=(-81+i*16.2)*Math.PI/180,r2=i%5?104:94;return `<line x1="${150+Math.sin(a)*112}" y1="${140-Math.cos(a)*112}" x2="${150+Math.sin(a)*r2}" y2="${140-Math.cos(a)*r2}" stroke="#5b606d" stroke-width="2"/>`}).join('');
 drawListen();
 /* ===== pianos / jobs, pitch raise, CSV (1.04) ===== */

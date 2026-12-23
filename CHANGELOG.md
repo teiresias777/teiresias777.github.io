@@ -1,5 +1,8 @@
 # Changelog
 
+## Piano Tuner 1.06
+- 2026-12-23 — Six reference sounds: Piano, Pure sine, Tuning fork, Organ, Bright 2nd+4th, Soft pulse. Strike (repeats every 3 s) or Sustain (holds the note for listening to beats), volume slider, choices remembered; the reference follows the key when you change it. Build 20261223.0925.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.10
 - 2026-12-23 — New «Εργαλεία» tab (toolbox icon) with four round wax-seal icons: Μυστικός κώδικας με φίλους, Φως & δόνηση, Αόρατο μελάνι, Κυνήγι θησαυρού. The big button on the home screen is gone. Build 20261223.0600.
 
