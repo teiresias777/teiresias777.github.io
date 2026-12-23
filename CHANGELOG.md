@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Κώδικας της Θεσσαλονίκης 1.07
+- 2026-12-23 — Harder circle puzzles at the Rotunda: ages 10–11 now use π ≈ 3,14 with rounding; ages 12–14 find the diameter from the perimeter (divide by π) and the difference between outer and inner perimeter. Build 20261223.0425.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.06
 - 2026-12-23 — Hidden check mode for the author: everything unlocked, with the answer shown under each puzzle. Build 20261223.0420.
 
