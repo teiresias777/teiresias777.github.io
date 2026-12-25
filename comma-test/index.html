@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Comma Pro</title>
+
+
+<meta name="apple-mobile-web-app-title" content="Piano Tuner">
+<meta name="claude:search" content="Specialised piano tuner for professional tuners: microphone input, colour-coded 88-key keyboard, historical temperaments (Werckmeister, Kirnberger, Vallotti, meantone), adjustable stretch, measurement on the 2nd or 4th partial, fine ±10 cent scale, beat-rate tables and chord playback. Piano tuning app, ETD, electronic tuning device.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="logo.svg">
+
+
+
+<style>
+:root{color-scheme:dark;
+--bg:#07080c;--ink:#f4f1ea;--mut:#9a9ca6;--mut2:#6d707b;
+--acc:#E9CF94;--acc2:#C9A55A;--gold:linear-gradient(135deg,#F3DEAA 0%,#E9CF94 35%,#C9A55A 100%);
+--ok:#4BE3A0;--blu:#7AA7FF;--red:#FF7A6B;--amb:#F5B25B;
+--glass:rgba(255,255,255,.04);--glass2:rgba(255,255,255,.065);--line:rgba(255,255,255,.08);--hair:rgba(255,255,255,.06);
+--r:22px;--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -20px rgba(0,0,0,.7),0 12px 24px -12px rgba(0,0,0,.6);
+--fh:-apple-system,"SF Pro Display",-apple-system,system-ui,-apple-system,"Segoe UI",sans-serif;--fb:-apple-system,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh}
+body{position:relative}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(900px 520px at 12% -8%,rgba(233,207,148,.13),transparent 62%),
+ radial-gradient(760px 480px at 105% 8%,rgba(122,167,255,.08),transparent 60%),
+ radial-gradient(900px 600px at 50% 115%,rgba(201,165,90,.07),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+b,strong{font-weight:600}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:9px 18px;background:var(--glass2);font-weight:500;font-size:15px;letter-spacing:-.005em;
+ box-shadow:0 1px 0 rgba(255,255,255,.07) inset;transition:background .18s,border-color .18s,box-shadow .18s,transform .12s,color .18s;-webkit-tap-highlight-color:transparent}
+button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14)}
+button:active{transform:scale(.98)}
+button.on{background:var(--gold);color:#1a1408;border-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+button:focus:not(:focus-visible){outline:none}
+select,input[type=number]{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:10px 14px;font-size:16px;color:var(--ink);width:100%;
+ box-shadow:0 1px 0 rgba(255,255,255,.04),inset 0 1px 2px rgba(0,0,0,.4);transition:border-color .18s}
+select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23E9CF94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 15px center}
+select option{background:#15161c;color:var(--ink)}
+select:hover,input[type=number]:hover{border-color:rgba(255,255,255,.16)}
+input[type=number]{font-family:var(--fh);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc2);margin:0;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.sm{font-size:13px;color:var(--mut)}
+.card,.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.panel{padding:22px;margin-top:14px}
+.panel h3{font-size:21px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.row label{display:grid;gap:7px;font-size:12px;font-weight:500;color:var(--mut);flex:1 1 160px;letter-spacing:.02em}
+.lab{font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--hair);text-align:start;white-space:nowrap}
+th{color:var(--mut2);font-weight:600;font-size:11px;letter-spacing:.09em;text-transform:uppercase;border-bottom-color:rgba(255,255,255,.12)}
+th:not(:first-child){text-align:end}
+td:first-child{font-family:var(--fh);font-weight:600;color:var(--ink)}
+td.n{font-family:var(--fh);font-weight:500;font-variant-numeric:tabular-nums;text-align:end;letter-spacing:.01em}
+tbody tr{transition:background .15s}tbody tr:hover{background:rgba(255,255,255,.025)}
+tbody tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
+::-webkit-scrollbar{height:8px;width:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.snd{margin-top:14px;text-align:left}.seg.six{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg.six button{min-height:40px;font-size:13px}.vol{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--mut)}.vol input{width:100%;accent-color:var(--acc)}
+</style>
+<link rel="stylesheet" href="pro.css">
+<link rel="stylesheet" href="paper.css">
+<meta name="robots" content="noindex,nofollow">
+<style>#proTabs [data-pv=records],#proTabs [data-pv=card]{display:none!important}#testNote{position:fixed;top:0;left:0;right:0;z-index:9999;background:#d97757;color:#fff;font:600 11px/1.6 -apple-system,system-ui,sans-serif;text-align:center;padding:2px 6px calc(2px + 0px);padding-top:calc(2px + env(safe-area-inset-top))}body{padding-top:18px}</style>
+<script>try{var v=localStorage.getItem("stretch-pro-view");if(v==="records"||v==="card")localStorage.setItem("stretch-pro-view","tune")}catch(e){}</script>
+<script>try{var m=localStorage.getItem("stretch-theme")||"paper";if(m==="paper"||(m==="auto"&&!matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("theme-paper")}catch(e){document.documentElement.classList.add("theme-paper")}</script>
+</head>
+<body>
+<div class="wrap">
+<div id="langBox" class="lang-box" style="position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:60"><button id="langBtn" class="lang-btn" aria-haspopup="true" aria-expanded="false" data-ia="language" style="width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:12px;font-weight:600;letter-spacing:.04em">EN</button><div id="langMenu" class="lang-menu" role="menu" hidden style="position:absolute;right:0;top:52px;min-width:180px;padding:6px;border-radius:18px;background:#15161c;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 48px -12px rgba(0,0,0,.85)"></div></div>
+<style>
+/* ---------- hero ---------- */
+header.hero{padding:40px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{width:64px;height:64px;border-radius:17px;box-shadow:0 14px 30px -10px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 40px -6px rgba(233,207,148,.25);flex:none}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);opacity:.9;margin:0 0 8px}
+header.hero h1{font-size:clamp(36px,7.4vw,60px);font-weight:700;letter-spacing:-.035em}
+header.hero h1 span{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.value{margin:12px 0 0;color:var(--mut);font-size:clamp(15px,2vw,17px);max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:500;color:var(--mut);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:7px;vertical-align:1px}
+/* ---------- keyboard ---------- */
+.kbcard{padding:14px 14px 12px;margin-top:6px}
+.kbhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 6px 12px;flex-wrap:wrap}
+.kbhead h2{font-size:15px;font-weight:600;letter-spacing:-.005em}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.case{border-radius:14px;padding:0 0 0;background:linear-gradient(#17130e,#0b0a08);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.6),0 18px 30px -18px rgba(0,0,0,.9);overflow:hidden;position:relative}
+.case::before{content:"";display:block;height:14px;background:linear-gradient(180deg,#1b1510 0,#120e0a 100%);border-bottom:1px solid rgba(233,207,148,.18)}
+.felt{height:7px;background:linear-gradient(180deg,#7a1622,#5a0d16 60%,#3c070d);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.6);position:relative;z-index:3}
+.felt::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.kb{position:relative;height:170px;overflow-x:auto;overflow-y:hidden;background:#050505;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(233,207,148,.35) transparent}
+.kb::-webkit-scrollbar-thumb{background:rgba(233,207,148,.3)}
+.kb .in{position:relative;height:calc(100% - 4px)}
+.kw{position:absolute;top:0;height:100%;padding:0;min-height:0;cursor:pointer;border:0;border-radius:0 0 6px 6px;
+ background:linear-gradient(180deg,#d9d3c4 0,#f7f3e8 6%,#fdfaf2 55%,#f1ebdc 90%,#e3dac6 100%);
+ box-shadow:inset -1px 0 0 rgba(0,0,0,.22),inset 1px 0 0 rgba(255,255,255,.8),inset 0 -5px 0 rgba(160,140,100,.22),0 3px 4px rgba(0,0,0,.45);
+ transition:background .2s,box-shadow .2s,transform .08s}
+.kw:hover{background:linear-gradient(180deg,#d9d3c4 0,#fffdf6 8%,#fffdf7 60%,#f5efe1 100%);border:0}
+.kw:active{transform:translateY(1px);box-shadow:inset -1px 0 0 rgba(0,0,0,.22),inset 0 -2px 0 rgba(160,140,100,.25),0 1px 2px rgba(0,0,0,.4)}
+.kbk{position:absolute;top:0;height:62%;z-index:2;padding:0;min-height:0;cursor:pointer;border:0;border-radius:0 0 4px 4px;
+ background:linear-gradient(90deg,#000 0,#26272c 18%,#1a1b1f 50%,#0c0c0e 82%,#000 100%);
+ box-shadow:inset 0 -9px 0 -2px #2c2d33,inset 0 -10px 0 -1px #000,0 4px 6px rgba(0,0,0,.65),2px 2px 3px rgba(0,0,0,.45);
+ transition:box-shadow .2s,background .2s,transform .08s}
+.kbk::after{content:"";position:absolute;left:3px;right:3px;top:0;height:62%;border-radius:0 0 2px 2px;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.13) 70%,rgba(255,255,255,.02));pointer-events:none}
+.kbk:hover{background:linear-gradient(90deg,#000 0,#33343a 18%,#24252a 50%,#111114 82%,#000 100%);border:0}
+.kbk:active{transform:translateY(1px)}
+.kw.t{background:linear-gradient(180deg,#b9dccb 0,#e3f8ec 8%,#d2f6e3 60%,#a9ecc9 100%);box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -26px 26px -14px rgba(75,227,160,.75),0 3px 4px rgba(0,0,0,.45)}
+.kbk.t{background:linear-gradient(90deg,#03140c,#13563a 25%,#0f4a31 60%,#04170e);box-shadow:inset 0 -12px 14px -6px rgba(75,227,160,.85),0 0 10px rgba(75,227,160,.35),0 4px 6px rgba(0,0,0,.6)}
+.kw.o{background:linear-gradient(180deg,#d8c3a2 0,#fbecd2 8%,#fde4bd 60%,#f6c987 100%);box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -26px 26px -14px rgba(245,178,91,.85),0 3px 4px rgba(0,0,0,.45)}
+.kbk.o{background:linear-gradient(90deg,#170c02,#5b3510 25%,#4a2a0c 60%,#170c02);box-shadow:inset 0 -12px 14px -6px rgba(245,178,91,.85),0 4px 6px rgba(0,0,0,.6)}
+.kw.sel{z-index:1;box-shadow:inset -1px 0 0 rgba(0,0,0,.2),inset 0 -6px 0 #C9A55A,inset 0 -40px 34px -18px rgba(233,207,148,.95),0 0 18px 2px rgba(233,207,148,.55)}
+.kbk.sel{z-index:3;box-shadow:inset 0 -6px 0 #E9CF94,inset 0 -22px 18px -8px rgba(233,207,148,.7),0 0 16px 3px rgba(233,207,148,.55)}
+.kw small{position:absolute;bottom:9px;left:0;right:0;font:600 9px/1 var(--fh);color:#8a826f;text-align:center;letter-spacing:.02em}
+.kw.sel small{color:#6b5320}
+.hint{margin:10px 6px 0;font-size:12px;color:var(--mut2)}
+</style>
+<div id="testNote">Comma Pro · δοκιμαστική έκδοση web 1.01 · test version</div>
+<header class="hero">
+  <div class="brand"><img src="icon-256.png" alt="" width="64" height="64"><div style="padding-right:52px">
+    <p class="eyebrow"><span data-i="eyebrow">Piano tuning aid for professionals</span> · by Lambros Kazan</p>
+    <h1>Comma <span>Pro</span></h1>
+  </div></div>
+  <div style="flex:1 1 380px;max-width:520px">
+    <p class="value" data-i="value" style="margin:0 0 12px">A precision electronic tuning device on your iPhone — historical temperaments, stretch, partial measurement and beat-rate tables for every key of the 88.</p>
+    <div class="chips"><span class="chip" data-i="chipDev"><i></i>On-device analysis</span><span class="chip" data-i="chipTemps">18 temperaments</span><span class="chip" data-i="chipTol">±0.5 ¢ tolerance</span></div>
+  </div>
+</header>
+<section class="card kbcard">
+  <div class="kbhead"><h2 data-i="kbTitle">Keyboard · A0–C8</h2><div class="legend"><span data-i="inTune"><i style="background:#4BE3A0;box-shadow:0 0 8px #4BE3A0"></i>In tune</span><span data-i="outTol"><i style="background:#F5B25B"></i>Out of tolerance</span><span data-i="selected"><i style="background:#E9CF94;box-shadow:0 0 8px #E9CF94"></i>Selected</span></div></div>
+  <div class="case"><div class="felt"></div><div class="kb" id="kb" aria-label="88-key keyboard" data-ia="kbAria"><div class="in" id="kbi"></div></div></div>
+  <p class="hint" data-i="kbHint">Tap a key to select it · scroll sideways for the full range.</p>
+</section>
+
+<style>
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.meter{position:relative;overflow:hidden;background:
+ radial-gradient(120% 80% at 50% 0%,rgba(233,207,148,.08),transparent 55%),
+ radial-gradient(90% 70% at 50% 100%,rgba(255,255,255,.03),transparent 70%),rgba(255,255,255,.035);
+ border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 22px 20px;text-align:center;transition:box-shadow .35s,border-color .35s}
+.meter::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 55% at 50% 38%,rgba(75,227,160,.16),transparent 70%);opacity:0;transition:opacity .35s}
+.meter.good{border-color:rgba(75,227,160,.45);box-shadow:0 0 0 1px rgba(75,227,160,.25),0 0 60px -6px rgba(75,227,160,.35),var(--shadow)}
+.meter.good::before{opacity:1}
+.meter > *{position:relative}
+.mtop{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-bottom:4px}
+.mtop .st{display:inline-flex;align-items:center;gap:7px;opacity:0;transition:opacity .3s}.meter.good .mtop .st{opacity:1}
+.mtop .st i{width:7px;height:7px;border-radius:50%;background:var(--mut2)}
+.meter.good .mtop .st i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.meter.good .mtop .st b{color:var(--ok)}
+.mtop .st b{font-weight:600;color:var(--mut)}
+.meter svg{width:100%;max-width:520px;display:block;margin:0 auto}
+#ticks line{stroke:rgba(255,255,255,.55);stroke-width:1.6}
+.fine line{stroke:rgba(255,255,255,.2);stroke-width:1}
+.slab{font:600 11px var(--fh);fill:#7d808b;font-variant-numeric:tabular-nums}
+.kname{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:-6px}
+.kname b{font-family:var(--fh);font-weight:700;font-size:clamp(56px,13vw,92px);line-height:1;letter-spacing:-.04em;min-width:2.2em;
+ background:linear-gradient(180deg,#fffaf0,#e7dcc6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kname button{width:48px;height:48px;min-height:48px;padding:0;font-size:14px;color:var(--acc);display:grid;place-items:center}
+.cents{font-family:var(--fh);font-size:clamp(34px,7vw,46px);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;margin-top:4px;color:var(--ink);transition:color .25s;text-shadow:0 0 0 transparent}
+.meter.good .cents{color:var(--ok);text-shadow:0 0 24px rgba(75,227,160,.45)}
+.tg{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:6px;font-variant-numeric:tabular-nums}
+.tg b{color:var(--acc);font-family:var(--fh);font-weight:600}
+#hz{min-height:1.5em;margin-top:2px;color:var(--mut2)}
+.lvl{height:4px;max-width:280px;margin:14px auto 0;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.lvl i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#4BE3A0,#E9CF94 65%,#FF7A6B);transition:width .08s}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ctl button{flex:0 1 auto}
+.ctl .go{background:var(--gold);color:#1a1408;font-weight:600;border-color:transparent;padding:11px 24px;
+ box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.15) inset,0 10px 30px -8px rgba(233,207,148,.55),0 0 0 1px rgba(201,165,90,.5)}
+.ctl .go:hover{filter:brightness(1.06)}
+.ctl .go.on{background:linear-gradient(135deg,#ff9384,#e8584a);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 30px -8px rgba(255,122,107,.6)}
+#refBtn.on,#testBtn.on{background:rgba(233,207,148,.14);color:var(--acc);border-color:rgba(233,207,148,.4)}
+.msg{font-size:13px;color:var(--mut);min-height:1.3em;margin-top:12px;max-width:52ch;margin-left:auto;margin-right:auto}
+.test{display:none;margin:14px auto 0;max-width:420px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line)}.test.on{display:block}
+.test label b{font-family:var(--fh);color:var(--acc);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:32px;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#C9A55A,#E9CF94);opacity:.9}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#C9A55A,#E9CF94)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-9px;background:#fbf6ea;border:0;box-shadow:0 0 0 4px rgba(233,207,148,.25),0 2px 6px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fbf6ea;border:0;box-shadow:0 0 0 4px rgba(233,207,148,.25),0 2px 6px rgba(0,0,0,.6)}
+/* settings */
+.set{padding:22px}
+.set h3{font-size:17px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.set h3 small{font:500 11px var(--fb);color:var(--mut2);letter-spacing:.12em;text-transform:uppercase}
+.seg{display:flex;gap:3px;padding:4px;border-radius:15px;background:rgba(0,0,0,.32);border:1px solid var(--hair);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.seg button{flex:1 1 0;padding:6px 6px;min-height:40px;font-size:14px;font-weight:500;border-radius:11px;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--mut);font-family:var(--fh);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.seg button.on{background:linear-gradient(180deg,rgba(233,207,148,.24),rgba(201,165,90,.14));color:#F6E3B4;border-color:rgba(233,207,148,.35);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 4px 14px -4px rgba(233,207,148,.35)}
+.chk{display:flex;gap:12px;align-items:center;margin-top:18px;font-size:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--hair);cursor:pointer;min-height:48px}
+#tdesc{margin:14px 2px 0;line-height:1.55}
+</style>
+<style>
+#testBtn,#test{display:none!important}
+.cents{font-size:clamp(50px,13vw,72px)!important;font-weight:700!important}
+.slab{font-size:14px!important;font-weight:700!important;fill:rgba(255,255,255,.8)}
+#labs text{font:700 14px -apple-system,sans-serif;fill:rgba(255,255,255,.8)}
+#kN{font-size:clamp(52px,13vw,80px)!important}
+.tg{font-size:14px!important}
+.strobe{height:22px;max-width:340px;margin:6px auto 0;border-radius:11px;overflow:hidden;position:relative;background:#050608;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.strobe i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(233,207,148,.85) 0 10px,transparent 10px 20px);opacity:.25;transition:opacity .2s}
+.strobe.on i{opacity:.9}.meter.good .strobe i{background:repeating-linear-gradient(90deg,rgba(75,227,160,.9) 0 10px,transparent 10px 20px)}
+#pnoDel{min-width:48px}
+</style>
+<div class="main">
+<section class="meter" id="meter" aria-live="polite">
+  <div class="mtop"><span data-i="devCents">Deviation · cents</span><span class="st"><i></i><b data-i="inTune">In tune</b></span></div>
+  <svg viewBox="0 0 300 158" aria-hidden="true">
+    <defs>
+      <linearGradient id="arcG" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#7AA7FF"/><stop offset=".42" stop-color="#9fb9e8" stop-opacity=".55"/><stop offset=".5" stop-color="#4BE3A0"/><stop offset=".58" stop-color="#f0a99c" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A6B"/></linearGradient>
+      <linearGradient id="ndG" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="24"><stop offset="0" stop-color="#C9A55A"/><stop offset=".7" stop-color="#F3DEAA"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+      <radialGradient id="hubG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3d2"/><stop offset=".45" stop-color="#E9CF94"/><stop offset="1" stop-color="#8d7036"/></radialGradient>
+      <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="158"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="nglow" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="158"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="M22 140 A128 128 0 0 1 278 140" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+    <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="12"/>
+    <path d="M30 140 A120 120 0 0 1 270 140" fill="none" stroke="url(#arcG)" stroke-width="3" opacity=".55"/>
+    <path id="arcStrobe" d="M17 140 A133 133 0 0 1 283 140" fill="none" stroke="#C9A55A" stroke-width="5" stroke-dasharray="5 7" opacity=".0" style="transition:opacity .4s,stroke .3s"/>
+    <path id="zone" d="M142 20.3 A120 120 0 0 1 158 20.3" fill="none" stroke="#4BE3A0" stroke-width="12" filter="url(#glow)" opacity=".95"/>
+    <g class="fine"><line x1="39.57" y1="116.04" x2="44.46" y2="117.10"/><line x1="41.10" y1="109.84" x2="45.92" y2="111.17"/><line x1="42.98" y1="103.73" x2="47.71" y2="105.34"/><line x1="45.20" y1="97.74" x2="49.84" y2="99.61"/><line x1="50.64" y1="86.19" x2="55.03" y2="88.57"/><line x1="53.84" y1="80.66" x2="58.09" y2="83.28"/><line x1="57.35" y1="75.32" x2="61.45" y2="78.18"/><line x1="61.15" y1="70.18" x2="65.08" y2="73.27"/><line x1="69.60" y1="60.60" x2="73.15" y2="64.11"/><line x1="74.21" y1="56.18" x2="77.57" y2="59.89"/><line x1="79.07" y1="52.03" x2="82.21" y2="55.93"/><line x1="84.16" y1="48.17" x2="87.07" y2="52.23"/><line x1="94.94" y1="41.32" x2="97.38" y2="45.69"/><line x1="100.61" y1="38.37" x2="102.79" y2="42.86"/><line x1="106.43" y1="35.74" x2="108.36" y2="40.35"/><line x1="112.39" y1="33.44" x2="114.06" y2="38.16"/><line x1="124.66" y1="29.88" x2="125.78" y2="34.75"/><line x1="130.92" y1="28.62" x2="131.77" y2="33.55"/><line x1="137.25" y1="27.72" x2="137.81" y2="32.69"/><line x1="143.61" y1="27.18" x2="143.90" y2="32.17"/><line x1="156.39" y1="27.18" x2="156.10" y2="32.17"/><line x1="162.75" y1="27.72" x2="162.19" y2="32.69"/><line x1="169.08" y1="28.62" x2="168.23" y2="33.55"/><line x1="175.34" y1="29.88" x2="174.22" y2="34.75"/><line x1="187.61" y1="33.44" x2="185.94" y2="38.16"/><line x1="193.57" y1="35.74" x2="191.64" y2="40.35"/><line x1="199.39" y1="38.37" x2="197.21" y2="42.86"/><line x1="205.06" y1="41.32" x2="202.62" y2="45.69"/><line x1="215.84" y1="48.17" x2="212.93" y2="52.23"/><line x1="220.93" y1="52.03" x2="217.79" y2="55.93"/><line x1="225.79" y1="56.18" x2="222.43" y2="59.89"/><line x1="230.40" y1="60.60" x2="226.85" y2="64.11"/><line x1="238.85" y1="70.18" x2="234.92" y2="73.27"/><line x1="242.65" y1="75.32" x2="238.55" y2="78.18"/><line x1="246.16" y1="80.66" x2="241.91" y2="83.28"/><line x1="249.36" y1="86.19" x2="244.97" y2="88.57"/><line x1="254.80" y1="97.74" x2="250.16" y2="99.61"/><line x1="257.02" y1="103.73" x2="252.29" y2="105.34"/><line x1="258.90" y1="109.84" x2="254.08" y2="111.17"/><line x1="260.43" y1="116.04" x2="255.54" y2="117.10"/></g>
+    <g id="ticks"></g><g id="labs"></g>
+    <text x="150" y="12" text-anchor="middle" class="slab" style="fill:#4BE3A0">0</text>
+    <g id="needleG" style="transition:transform .1s ease-out;transform-origin:150px 140px"><line x1="150" y1="152" x2="150" y2="26" stroke="url(#ndG)" stroke-width="2.6" stroke-linecap="round" filter="url(#nglow)"/></g>
+    <circle cx="150" cy="140" r="10" fill="#0b0c10" stroke="rgba(255,255,255,.12)"/>
+    <circle cx="150" cy="140" r="6.5" fill="url(#hubG)"/>
+    <circle cx="150" cy="140" r="1.8" fill="#2a2214"/>
+    <text x="18" y="156" class="slab" id="sL">−10</text><text x="282" y="156" text-anchor="end" class="slab" id="sR">+10</text>
+  </svg>
+  <div class="kname"><button id="kPrev" aria-label="Previous key" data-ia="prevKey">◀</button><b id="kN">A4</b><button id="kNext" aria-label="Next key" data-ia="nextKey">▶</button><button id="kAuto" class="kauto" aria-pressed="false" title="Auto: follow the note you play">AUTO</button></div>
+  <div class="strobe" id="strobe" aria-hidden="true"><i></i></div>
+  <div class="cents" id="cents">—</div>
+  <div class="tg" id="tg"></div>
+  <div class="tg" id="hz"></div>
+  <div class="lvl" id="lvl"><i></i></div>
+  <div class="ctl"><button class="go" id="micBtn">🎤 Microphone</button><button id="testBtn">🔊 Test tone</button><button id="refBtn" data-i="refTone" data-pre="🎵 ">🎵 Reference tone</button></div>
+  <div class="snd"><p class="lab" data-i="refSound">Reference sound</p><div class="seg six" id="snd"><button data-s="piano" data-i="sPiano">Piano</button><button data-s="sine" data-i="sSine">Pure sine</button><button data-s="fork" data-i="sFork">Tuning fork</button><button data-s="organ" data-i="sOrgan">Organ</button><button data-s="bright" data-i="sBright">Bright 2nd+4th</button><button data-s="pulse" data-i="sPulse">Soft pulse</button></div>
+<div class="row" style="margin-top:10px"><div class="seg" id="rmode" style="flex:0 0 46%"><button data-m="strike" data-i="strike">Strike</button><button data-m="hold" data-i="sustain">Sustain</button></div><label class="vol" data-i="volume">Volume<input type="range" id="rvol" min="0.05" max="1" step="0.05" value="0.6"></label></div></div>
+<div class="msg" id="msg"></div>
+  <div class="test" id="test"><label class="sm" for="testF" data-i="testTone">Test tone <b id="testV">440.0</b> Hz</label><input type="range" id="testF" min="25" max="4200" step="0.1" value="440"></div>
+</section>
+<section class="panel set" style="margin-top:0">
+  <h3 data-i="setup">Tuning setup <small data-i="settings">Settings</small></h3>
+  <div class="row"><label data-i="pianoJob">Piano / job<select id="pno"></select></label><button id="pnoNew" data-i="newP" data-pre="＋ " style="align-self:end">＋ New</button><button id="pnoDel" style="align-self:end" aria-label="Delete this piano" data-ia="delPiano">🗑</button></div>
+  <div class="row" id="pnoNewRow" style="display:none;margin-top:8px"><label data-i="nameLbl">Name (e.g. client, model, place)<input id="pnoName" maxlength="40" style="background:var(--pan2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;font-size:16px"></label><button id="pnoOk" data-i="create" style="align-self:end">Create</button></div>
+  <div class="row"><label data-i="temperament">Temperament<select id="temp"></select></label><label style="flex:0 1 112px">A4 (Hz)<input type="number" id="a4" min="415" max="466" step="0.1" value="440"></label></div>
+  <div class="row" style="margin-top:12px"><label data-i="stretch">Stretch<select id="str"><option value="0" data-i="strNone">None</option><option value="0.75" data-i="strGrand">Grand (light)</option><option value="1" data-i="strUpright">Upright (medium)</option><option value="1.35" data-i="strSpinet">Spinet / small upright (heavy)</option><option value="m" data-i="strMeas">Measured (this piano)</option><option value="c" data-i="strCustom">Custom…</option></select></label><label id="strCL" style="flex:0 1 112px;display:none" data-i="amount">Amount %<input type="number" id="strC" min="0" max="250" step="5" value="100"></label></div>
+  <p class="lab" data-i="measPart">Measure on partial</p><div class="seg" id="part"><button data-p="0" data-i="auto">Auto</button><button data-p="1" data-i="p1">1st</button><button data-p="2" data-i="p2">2nd</button><button data-p="4" data-i="p4">4th</button></div><p class="lab" data-i="ndL">Arc</p><div class="seg" id="ndl"><button data-n="fast" data-i="ndFast">Fast</button><button data-n="normal" data-i="ndNormal">Normal</button><button data-n="calm" data-i="ndCalm">Calm</button></div>
+  <p class="lab" data-i="needle">Needle scale</p><div class="seg" id="scale"><button data-s="10">±10 ¢</button><button data-s="50">±50 ¢</button></div>
+  <p class="lab" data-i="tolLbl">“In tune” tolerance</p><div class="seg" id="tol"><button data-t="0.5">±0.5 ¢</button><button data-t="1">±1 ¢</button><button data-t="2">±2 ¢</button></div>
+  <label class="chk" data-i="adv"><input type="checkbox" id="adv"> Auto-advance to the next key once in tune</label>
+  <p class="lab" data-i="orderTitle">Tuning order</p><div class="seg" id="order"><button data-o="pro">F3–F4 → ↑ → ↓</button><button data-o="up">A0 → C8</button><button data-o="down">C8 → A0</button></div>
+  <p class="lab" data-i="prTitle">Pitch raise (overpull)</p><div class="row"><label data-i="prFlat">Piano is flat by (¢)<input type="number" id="prFlat" min="0" max="300" step="1" value="0"></label><label data-i="overpull">Overpull<select id="prPct"><option value="0" data-i="off">Off</option><option value="15">15 %</option><option value="20">20 %</option><option value="25">25 %</option><option value="30">30 %</option><option value="35">35 %</option></select></label></div>
+  <p class="sm" id="prInfo" style="margin:6px 0 0"></p>
+  <p class="sm" id="tdesc"></p>
+</section>
+</div>
+
+<style>
+/* ---------- tabs & panels ---------- */
+.tabs{display:inline-flex;gap:3px;margin-top:28px;padding:4px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(0,0,0,.4);overflow-x:auto;max-width:100%;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid transparent;background:transparent;box-shadow:none;color:var(--mut);padding:8px 18px;min-height:44px;font-size:14px}
+.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tabs button.on{background:var(--gold);color:#1a1408;font-weight:600;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 6px 18px -6px rgba(233,207,148,.55)}
+.tabs + .panel,.tabs ~ .panel{margin-top:12px}
+.panel > .sm:first-of-type{margin-top:6px!important}
+.panel h3 + p.sm{max-width:72ch}
+#bt td.n{font-weight:600}
+/* offsets chart */
+.offs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;text-align:center;font-size:11px;height:150px;margin:16px 0 6px;padding:12px 8px 8px;border-radius:16px;background:
+ linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)) 0 calc(100% - 46px)/100% 1px no-repeat,rgba(0,0,0,.22);border:1px solid var(--hair)}
+.offs div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.offs i{display:block;margin:2px auto 6px;width:min(70%,26px);border-radius:6px 6px 3px 3px;min-height:3px}
+.offs i[style*="--ok"]{background:linear-gradient(180deg,#8ff0c4,#4BE3A0 45%,#1f9e69)!important;box-shadow:0 0 14px -2px rgba(75,227,160,.55)}
+.offs i[style*="--red"]{background:linear-gradient(180deg,#ffb0a5,#FF7A6B 45%,#c24a3d)!important;box-shadow:0 0 14px -2px rgba(255,122,107,.5)}
+.offs b{font:600 13px var(--fh);color:var(--ink)}
+.offs span{color:var(--mut);font:500 10.5px var(--fh);font-variant-numeric:tabular-nums}
+/* chords */
+.chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.chords button{border-radius:16px;min-height:64px;text-align:start;padding:14px 16px;font-family:var(--fh);font-weight:600;font-size:15px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 20px -14px rgba(0,0,0,.8)}
+.chords button:hover{border-color:rgba(233,207,148,.35);background:linear-gradient(180deg,rgba(233,207,148,.1),rgba(233,207,148,.03));color:#F6E3B4}
+#sum{font-size:15px;color:var(--mut)}#sum b{font-family:var(--fh);color:var(--acc);font-size:18px;font-variant-numeric:tabular-nums}
+#v-sess .row{margin:12px 0 4px}
+#copy{background:var(--gold);color:#1a1408;font-weight:600;border-color:transparent;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 8px 24px -8px rgba(233,207,148,.5)}
+footer{color:var(--mut2);font-size:13px;text-align:center;padding:44px 0 calc(44px + env(safe-area-inset-bottom));border-top:1px solid var(--hair);margin-top:40px;font-variant-numeric:tabular-nums}
+footer .fv{color:var(--mut)}footer .fv b{font-family:var(--fh);color:var(--ink)}
+footer nav{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-weight:500}
+footer nav a:hover{text-decoration:none;border-color:rgba(233,207,148,.4);color:var(--acc)}
+@media(max-width:520px){
+ header.hero{padding-top:26px}
+ .brand{gap:14px}.brand img{width:52px;height:52px;border-radius:14px}
+ .eyebrow{font-size:10.5px;letter-spacing:.1em}
+ .panel,.set,.meter{padding:18px 16px}
+ .kbcard{padding:12px 10px 10px}
+ .kb{height:150px}
+ .ctl button{padding:9px 14px;font-size:14px}
+ .ctl .go{flex-basis:100%}
+ th,td{padding:9px 9px}
+ .offs{gap:3px;padding:10px 4px 6px}
+ .offs b{font-size:11px}.offs span{font-size:9px}
+}
+</style>
+<nav class="tabs" id="tabs"><button data-v="beats" class="on" data-i="tabBeats">Beats</button><button data-v="offs" data-i="tabOffs">Offsets</button><button data-v="listen" data-i="tabChords">Chords</button><button data-v="sess" data-i="tabSess">Session &amp; report</button></nav>
+<section class="panel" id="v-beats"><h3 data-i="beatsTitle">Beat rates in the F3–F4 temperament octave</h3><p class="sm" style="margin:6px 0 12px"><span data-i="beatsDesc1">Beats per second of the coincident partials, with the selected temperament and stretch</span> (<span style="color:var(--ink)" data-i="wide">+ wide</span>, <span style="color:var(--blu)" data-i="narrow">− narrow</span>, <span style="color:var(--ok)" data-i="pure">≈ pure</span>). <span data-i="beatsDesc2">Useful for aural checks.</span></p><div class="scroll"><table id="bt"><thead><tr><th data-i="thFrom">From</th><th>P5 3:2</th><th>P4 4:3</th><th>M3 5:4</th><th>m3 6:5</th><th>M6 5:3</th><th>M10 5:2</th><th>M17 5:1</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-offs" hidden><h3 data-i="offsTitle">Offsets from equal temperament</h3><p class="sm" style="margin:6px 0 0" data-i="offsDesc">Cents per note, with A at 0. The same in every octave (stretch not included).</p><div class="offs" id="offs"></div><div class="scroll" style="margin-top:10px"><table id="ot"><thead><tr><th data-i="thNote">Note</th><th data-i="thCents">Cents</th><th data-i="thHz4">Hz in octave 4</th></tr></thead><tbody></tbody></table></div></section>
+<section class="panel" id="v-listen" hidden><h3 data-i="chordsTitle">Hear the temperament</h3><p class="sm" style="margin:6px 0 0" data-i="chordsDesc">The same chords in the selected temperament. Switch temperament and listen again.</p><div class="chords" id="chords"></div></section>
+<section class="panel" id="v-sess" hidden><h3 data-i="sessTitle">Tuning session</h3><p id="sum" style="margin:10px 0"></p><div class="row"><button id="copy" data-i="copyRep" data-pre="📋 ">📋 Copy report</button><button id="csv" data-i="copyCsv" data-pre="📄 ">📄 Copy as CSV</button><button id="reset" data-i="newSess" data-pre="🗑️ ">🗑️ New session</button></div><div class="scroll" style="margin-top:10px"><table id="st"><thead><tr><th data-i="thKey">Key</th><th data-i="thTarget">Target Hz</th><th data-i="thMeas">Measured</th><th data-i="thOffset">Offset</th></tr></thead><tbody></tbody></table></div><p class="sm" style="margin:12px 0 0" data-i="dataLocal">Data stays on this device only.</p></section>
+<footer><div class="fv"><b>Comma Pro 1.10</b> · web test 1.01 · build 20261225.2127 · by Lambros Kazan</div><nav><a href="help.html" data-i="help">Help</a></nav></footer>
+</div>
+<script>
+{
+/* ===== i18n (10 languages) ===== */
+const I18N={};
+I18N.en={
+eyebrow:'Piano tuning aid for professionals',
+value:'A precision electronic tuning device on your iPhone — historical temperaments, stretch, partial measurement and beat-rate tables for every key of the 88.',
+chipDev:'On-device analysis',chipTemps:'18 temperaments',chipTol:'±0.5 ¢ tolerance',
+kbTitle:'Keyboard · A0–C8',inTune:'In tune',outTol:'Out of tolerance',selected:'Selected',kbAria:'88-key keyboard',
+kbHint:'Tap a key to select it · scroll sideways for the full range.',
+devCents:'Deviation · cents',prevKey:'Previous key',nextKey:'Next key',
+mic:'Microphone',stop:'Stop',testTone:'Test tone',stopTone:'Stop tone',refTone:'Reference tone',refSound:'Reference sound',
+sPiano:'Piano',sSine:'Pure sine',sFork:'Tuning fork',sOrgan:'Organ',sBright:'Bright 2nd+4th',sPulse:'Soft pulse',
+strike:'Strike',sustain:'Sustain',volume:'Volume',
+listening:'Listening… strike the selected key firmly.',
+micDenied:'Microphone access is off. Open Settings › Comma Pro › Microphone, turn it on, then come back.',
+micFail:'The microphone could not start. Close other apps that use it and try again, or use the Test tone.',
+testPlaying:'Test tone playing; move the slider and watch the needle. If you hear nothing on iPhone, flip the silent switch on the side (so the orange is not showing).',
+louder:'Listening… play louder or closer to the microphone.',
+noPitch:'Sound detected but no clear pitch; strike the key again.',
+hearing:'{f} Hz · hearing {h}, not {k}',
+fund:'{v} fundamental',
+target:'Target',measPartial:'measuring partial {p} ({f} Hz)',tempW:'temperament',strW:'stretch',
+setup:'Tuning setup',settings:'Settings',pianoJob:'Piano / job',newP:'New',delPiano:'Delete this piano',
+nameLbl:'Name (e.g. client, model, place)',create:'Create',sure:'Sure?',myPiano:'My piano',
+temperament:'Temperament',stretch:'Stretch',strNone:'None',strGrand:'Grand (light)',strUpright:'Upright (medium)',
+strSpinet:'Spinet / small upright (heavy)',strCustom:'Custom…',strMeas:'Measured (this piano)',amount:'Amount %',
+measPart:'Measure on partial',ndL:'Arc',ndFast:'Fast',ndNormal:'Normal',ndCalm:'Calm',auto:'Auto',p1:'1st',p2:'2nd',p4:'4th',
+needle:'Needle scale',tolLbl:'“In tune” tolerance',adv:'Auto-advance to the next key once in tune',
+prTitle:'Pitch raise (overpull)',prFlat:'Piano is flat by (¢)',overpull:'Overpull',off:'Off',
+prOn:'Overpull +{v} ¢ added to every target ({pct}% of {pr} ¢). Tune again at normal pitch afterwards.',
+prOff:'For a piano far below pitch: enter how flat it is and an overpull. Targets are raised so the piano settles near pitch.',
+aStays:'A stays at {a} Hz.',
+tabBeats:'Beats',tabOffs:'Offsets',tabChords:'Chords',tabSess:'Session & report',
+beatsTitle:'Beat rates in the F3–F4 temperament octave',
+beatsDesc1:'Beats per second of the coincident partials, with the selected temperament and stretch',
+wide:'+ wide',narrow:'− narrow',pure:'≈ pure',beatsDesc2:'Useful for aural checks.',
+thFrom:'From',
+offsTitle:'Offsets from equal temperament',offsDesc:'Cents per note, with A at 0. The same in every octave (stretch not included).',
+thNote:'Note',thCents:'Cents',thHz4:'Hz in octave 4',
+chordsTitle:'Hear the temperament',chordsDesc:'The same chords in the selected temperament. Switch temperament and listen again.',
+major:'{n} major',wolf:'wolf',chromatic:'Chromatic scale',
+sessTitle:'Tuning session',sum:'Measured <b>{n}</b> of 88 keys · within ±{tol}¢ tolerance: <b>{ok}</b>',
+copyRep:'Copy report',copyCsv:'Copy as CSV',newSess:'New session',sureAgain:'Sure? Tap again',copied:'Copied',notAllowed:'Not allowed here',
+thKey:'Key',thTarget:'Target Hz',thMeas:'Measured',thOffset:'Offset',dataLocal:'Data stays on this device only.',
+rTemp:'Temperament',rStretch:'stretch',rMeasHz:'Measured Hz',rOffset:'Offset ¢',
+help:'Help',language:'Language'
+};
+I18N.el={
+eyebrow:'Βοήθημα κουρδίσματος πιάνου για επαγγελματίες',
+value:'Ακριβής ηλεκτρονική συσκευή κουρδίσματος στο iPhone σας — ιστορικοί συγκερασμοί, stretch, μέτρηση σε αρμονικές και πίνακες διακροτημάτων για καθένα από τα 88 πλήκτρα.',
+chipDev:'Ανάλυση στη συσκευή',chipTemps:'18 συγκερασμοί',chipTol:'Ανοχή ±0.5 ¢',
+kbTitle:'Πληκτρολόγιο · A0–C8',inTune:'Κουρδισμένο',outTol:'Εκτός ανοχής',selected:'Επιλεγμένο',kbAria:'Πληκτρολόγιο 88 πλήκτρων',
+kbHint:'Πατήστε ένα πλήκτρο για να το επιλέξετε · σύρετε οριζόντια για όλη την έκταση.',
+devCents:'Απόκλιση · cents',prevKey:'Προηγούμενο πλήκτρο',nextKey:'Επόμενο πλήκτρο',
+mic:'Μικρόφωνο',stop:'Διακοπή',testTone:'Δοκιμαστικός τόνος',stopTone:'Διακοπή τόνου',refTone:'Τόνος αναφοράς',refSound:'Ήχος αναφοράς',
+sPiano:'Πιάνο',sSine:'Καθαρή ημιτονοειδής',sFork:'Διαπασών',sOrgan:'Όργανο',sBright:'Φωτεινός 2η+4η',sPulse:'Απαλός παλμός',
+strike:'Κρούση',sustain:'Διαρκής',volume:'Ένταση',
+listening:'Ακούω… χτυπήστε δυνατά το επιλεγμένο πλήκτρο.',
+micDenied:'Η πρόσβαση στο μικρόφωνο είναι απενεργοποιημένη. Ανοίξτε Ρυθμίσεις › Comma Pro › Μικρόφωνο, ενεργοποιήστε την και επιστρέψτε.',
+micFail:'Το μικρόφωνο δεν μπόρεσε να ξεκινήσει. Κλείστε άλλες εφαρμογές που το χρησιμοποιούν και δοκιμάστε ξανά ή χρησιμοποιήστε τον δοκιμαστικό τόνο.',
+testPlaying:'Παίζει ο δοκιμαστικός τόνος· μετακινήστε το ρυθμιστικό και παρακολουθήστε τη βελόνα. Αν δεν ακούτε τίποτα στο iPhone, γυρίστε τον διακόπτη σίγασης στο πλάι (να μη φαίνεται το πορτοκαλί).',
+louder:'Ακούω… παίξτε πιο δυνατά ή πιο κοντά στο μικρόφωνο.',
+noPitch:'Ακούγεται ήχος αλλά χωρίς καθαρό τονικό ύψος· χτυπήστε ξανά το πλήκτρο.',
+hearing:'{f} Hz · ακούγεται {h}, όχι {k}',
+fund:'θεμελιώδης {v}',
+target:'Στόχος',measPartial:'μέτρηση στην {p}η αρμονική ({f} Hz)',tempW:'συγκερασμός',strW:'stretch',
+setup:'Ρύθμιση κουρδίσματος',settings:'Ρυθμίσεις',pianoJob:'Πιάνο / εργασία',newP:'Νέο',delPiano:'Διαγραφή αυτού του πιάνου',
+nameLbl:'Όνομα (π.χ. πελάτης, μοντέλο, τοποθεσία)',create:'Δημιουργία',sure:'Σίγουρα;',myPiano:'Το πιάνο μου',
+temperament:'Συγκερασμός',stretch:'Stretch',strNone:'Χωρίς',strGrand:'Πιάνο με ουρά (ελαφρύ)',strUpright:'Όρθιο (μέτριο)',
+strSpinet:'Σπινέτο / μικρό όρθιο (έντονο)',strCustom:'Προσαρμοσμένο…',strMeas:'Μετρημένο (αυτό το πιάνο)',amount:'Ποσοστό %',
+measPart:'Μέτρηση σε αρμονική',ndL:'Τόξο',ndFast:'Γρήγορη',ndNormal:'Κανονική',ndCalm:'Ήρεμη',auto:'Αυτόματα',p1:'1η',p2:'2η',p4:'4η',
+needle:'Κλίμακα βελόνας',tolLbl:'Ανοχή «κουρδισμένου»',adv:'Αυτόματη μετάβαση στο επόμενο πλήκτρο μόλις κουρδιστεί',
+prTitle:'Ανέβασμα τόνου (overpull)',prFlat:'Το πιάνο είναι χαμηλά κατά (¢)',overpull:'Overpull',off:'Ανενεργό',
+prOn:'Overpull +{v} ¢ προστίθεται σε κάθε στόχο ({pct}% των {pr} ¢). Στη συνέχεια κουρδίστε ξανά στον κανονικό τόνο.',
+prOff:'Για πιάνο πολύ κάτω από τον τόνο: δώστε πόσο χαμηλά είναι και ένα overpull. Οι στόχοι ανεβαίνουν, ώστε το πιάνο να σταθεροποιηθεί κοντά στον σωστό τόνο.',
+aStays:'Το A μένει στα {a} Hz.',
+tabBeats:'Διακροτήματα',tabOffs:'Αποκλίσεις',tabChords:'Συγχορδίες',tabSess:'Συνεδρία & αναφορά',
+beatsTitle:'Ρυθμοί διακροτημάτων στην οκτάβα συγκερασμού F3–F4',
+beatsDesc1:'Διακροτήματα ανά δευτερόλεπτο των συμπιπτουσών αρμονικών, με τον επιλεγμένο συγκερασμό και stretch',
+wide:'+ ευρύ',narrow:'− στενό',pure:'≈ καθαρό',beatsDesc2:'Χρήσιμο για ελέγχους με το αυτί.',
+thFrom:'Από',
+offsTitle:'Αποκλίσεις από τον ίσο συγκερασμό',offsDesc:'Cents ανά νότα, με το A στο 0. Ίδιες σε κάθε οκτάβα (χωρίς stretch).',
+thNote:'Νότα',thCents:'Cents',thHz4:'Hz στην 4η οκτάβα',
+chordsTitle:'Ακούστε τον συγκερασμό',chordsDesc:'Οι ίδιες συγχορδίες στον επιλεγμένο συγκερασμό. Αλλάξτε συγκερασμό και ακούστε ξανά.',
+major:'{n} μείζονα',wolf:'λύκος',chromatic:'Χρωματική κλίμακα',
+sessTitle:'Συνεδρία κουρδίσματος',sum:'Μετρήθηκαν <b>{n}</b> από 88 πλήκτρα · εντός ανοχής ±{tol}¢: <b>{ok}</b>',
+copyRep:'Αντιγραφή αναφοράς',copyCsv:'Αντιγραφή ως CSV',newSess:'Νέα συνεδρία',sureAgain:'Σίγουρα; Πατήστε ξανά',copied:'Αντιγράφηκε',notAllowed:'Δεν επιτρέπεται εδώ',
+thKey:'Πλήκτρο',thTarget:'Στόχος Hz',thMeas:'Μέτρηση',thOffset:'Απόκλιση',dataLocal:'Τα δεδομένα μένουν μόνο σε αυτή τη συσκευή.',
+rTemp:'Συγκερασμός',rStretch:'stretch',rMeasHz:'Μέτρηση Hz',rOffset:'Απόκλιση ¢',
+help:'Βοήθεια',language:'Γλώσσα',
+temps:[
+['Ίσος συγκερασμός (σύγχρονο πιάνο)','Όλα τα ημιτόνια ίσα, 2^(1/12). Ο καθιερωμένος σύγχρονος συγκερασμός.'],
+['Werckmeister III (1691)','Τέσσερις πέμπτες, C-G, G-D, D-A και B-F#, στενεύουν κατά 1/4 του Πυθαγόρειου κόμματος (περίπου 5,9 cents)· οι άλλες οκτώ είναι καθαρές. Οι τονικότητες κοντά στο C είναι γλυκές, οι απομακρυσμένες πιο λαμπερές και πιο πυθαγόρειες.'],
+['Werckmeister IV (1691)','Πέντε πέμπτες (C-G, D-A, E-B, F#-C#, Bb-F) στενεύουν κατά 1/3 του Πυθαγόρειου κόμματος (περίπου 7,8 cents) και δύο (G#-D#, Eb-Bb) διευρύνονται κατά 1/3 κόμματος· οι υπόλοιπες είναι καθαρές. Έντονες αντιθέσεις στον χαρακτήρα των τονικοτήτων.'],
+['Werckmeister V (1691)','Πέντε πέμπτες (D-A, A-E, F#-C#, C#-G#, F-C) στενεύουν κατά 1/4 του Πυθαγόρειου κόμματος και η G#-D# διευρύνεται κατά 1/4 κόμματος· οι άλλες είναι καθαρές. Οι C-G και G-D είναι καθαρές, οπότε η C μείζονα είναι λιγότερο γλυκιά απ’ ό,τι στο Werckmeister III.'],
+['Kirnberger II (1771)','Οι D-A και A-E στενεύουν η καθεμία κατά 1/2 συντονικού κόμματος (περίπου 10,8 cents) και η F#-C# κατά ένα σχίσμα (περίπου 2 cents)· όλες οι άλλες πέμπτες είναι καθαρές. Καθαρές τρίτες C-E, G-B, D-F#· οι πέμπτες D-A και A-E ακούγονται τραχιές.'],
+['Kirnberger III (1779)','Οι C-G, G-D, D-A και A-E στενεύουν κατά 1/4 συντονικού κόμματος (περίπου 5,4 cents, όπως στο μεσοτονικό) και η F#-C# κατά ένα σχίσμα· οι υπόλοιπες είναι καθαρές. Καθαρή τρίτη C-E· όσο απομακρύνεστε από το C, οι τονικότητες γίνονται όλο και πιο πυθαγόρειες.'],
+['Vallotti (περ. 1754, σύγχρονη μορφή)','Οι έξι πέμπτες F-C-G-D-A-E-B στενεύουν κατά 1/6 του Πυθαγόρειου κόμματος (περίπου 3,9 cents)· οι έξι από B-F# έως Bb-F είναι καθαρές. Ήπιος, σχεδόν συμμετρικός «καλός» συγκερασμός· η περιγραφή του ίδιου του Vallotti χρησιμοποιούσε 1/6 συντονικού κόμματος συν ένα σχίσμα, ενώ αυτή είναι η καθιερωμένη σύγχρονη μορφή.'],
+['Young No. 2 (1799)','Οι έξι πέμπτες C-G-D-A-E-B-F# στενεύουν κατά 1/6 του Πυθαγόρειου κόμματος (περίπου 3,9 cents)· οι έξι από F#-C# έως F-C είναι καθαρές. Ίδια μορφή με τον Vallotti, μετατοπισμένη κατά μία πέμπτη, ώστε η C μείζονα να είναι η πιο γλυκιά.'],
+['Young No. 1 (1800)','Οι C-G, G-D, D-A, A-E στενεύουν κατά 3/16 συντονικού κόμματος (περίπου 4,0 cents)· οι F#-C#, C#-G#, G#-Eb, Eb-Bb είναι καθαρές· οι E-B, B-F#, Bb-F, F-C μοιράζονται το υπόλοιπο (περίπου 1,8 cents στενότερη η καθεμία). Ομαλή διαβάθμιση του χαρακτήρα των τονικοτήτων.'],
+['Kellner (1975)','Πέντε πέμπτες, C-G, G-D, D-A, A-E και B-F#, στενεύουν κατά 1/5 του Πυθαγόρειου κόμματος (περίπου 4,7 cents)· οι άλλες επτά είναι καθαρές. Η ανασύσταση ενός συγκερασμού του Bach από τον Herbert Anton Kellner.'],
+['Bach-Lehman (2005)','Οι F-C, C-G, G-D, D-A, A-E στενεύουν κατά 1/6 του Πυθαγόρειου κόμματος (περίπου 3,9 cents)· οι E-B, B-F#, F#-C# είναι καθαρές· οι C#-G#, G#-D#, D#-A# στενεύουν κατά 1/12 κόμματος (περίπου 2 cents)· η Bb-F διευρύνεται κατά 1/12 κόμματος. Η ερμηνεία του Bradley Lehman για τις έλικες στη σελίδα τίτλου του «Καλά συγκερασμένου κλειδοκύμβαλου» του Bach.'],
+['Neidhardt «Grosse Stadt» (1724)','Οι C-G, G-D, D-A στενεύουν κατά 1/6 του Πυθαγόρειου κόμματος (περίπου 3,9 cents)· οι A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F κατά 1/12 κόμματος (περίπου 2 cents, όπως στον ίσο συγκερασμό)· οι E-B, Ab-Eb και F-C είναι καθαρές. Ήπιος, σχεδόν ίσος «καλός» συγκερασμός «για μεγάλη πόλη».'],
+['Μεσοτονικό 1/6 κόμματος Silbermann (περ. 1740)','Έντεκα πέμπτες στενεύουν κατά 1/6 συντονικού κόμματος (περίπου 3,6 cents)· ο λύκος G#-Eb είναι περίπου 16,0 cents ευρύτερος. Συνδέεται με τον οργανοποιό Gottfried Silbermann· πιο ήπιες τρίτες από το μεσοτονικό 1/4 κόμματος, χρησιμοποιήσιμο σε περισσότερες τονικότητες.'],
+['Μεσοτονικό 1/5 κόμματος','Έντεκα πέμπτες στενεύουν κατά 1/5 συντονικού κόμματος (περίπου 4,3 cents)· ο λύκος G#-Eb είναι περίπου 23,9 cents ευρύτερος. Χαρακτήρας ανάμεσα στο μεσοτονικό 1/4 και 1/6 κόμματος.'],
+['Μεσοτονικό 2/7 κόμματος (Zarlino 1558)','Έντεκα πέμπτες στενεύουν κατά 2/7 συντονικού κόμματος (περίπου 6,1 cents), οπότε οι μεγάλες τρίτες είναι ελαφρώς στενές και οι μικρές τρίτες ελαφρώς ευρείες· ο λύκος G#-Eb είναι περίπου 44,1 cents ευρύτερος. Περιγράφεται από τον Zarlino.'],
+['Μεσοτονικό 1/4 κόμματος (Aaron 1523)','Έντεκα πέμπτες στενεύουν κατά 1/4 συντονικού κόμματος (περίπου 5,4 cents), δίνοντας οκτώ καθαρές μεγάλες τρίτες· ο λύκος G#-Eb είναι περίπου 35,7 cents ευρύτερος. Πολύ γλυκό στις τονικότητες κοντά στο C, άχρηστο στις απομακρυσμένες.'],
+['Πυθαγόρειο κούρδισμα','Έντεκα καθαρές πέμπτες· ολόκληρο το Πυθαγόρειο κόμμα (23,5 cents) πέφτει στον λύκο G#-Eb. Οι μεγάλες τρίτες είναι πολύ ευρείες (περίπου 22 cents πάνω από τις καθαρές), οι πέμπτες απόλυτα ήρεμες.'],
+['Φυσικό κούρδισμα σε C','Καθαρές τρίτες και πέμπτες στη C μείζονα· οι απομακρυσμένες τονικότητες ακούγονται πολύ φάλτσες.']
+]};
+I18N.de={
+eyebrow:'Stimmhilfe für Klavierstimmer',
+value:'Ein präzises elektronisches Stimmgerät auf Ihrem iPhone — historische Temperaturen, Spreizung, Messung auf Teiltönen und Schwebungstabellen für jede der 88 Tasten.',
+chipDev:'Analyse auf dem Gerät',chipTemps:'18 Temperaturen',chipTol:'Toleranz ±0.5 ¢',
+kbTitle:'Klaviatur · A0–C8',inTune:'Gestimmt',outTol:'Außerhalb der Toleranz',selected:'Ausgewählt',kbAria:'Klaviatur mit 88 Tasten',
+kbHint:'Taste antippen zum Auswählen · seitlich wischen für den ganzen Tonumfang.',
+devCents:'Abweichung · Cent',prevKey:'Vorherige Taste',nextKey:'Nächste Taste',
+mic:'Mikrofon',stop:'Stopp',testTone:'Testton',stopTone:'Testton aus',refTone:'Referenzton',refSound:'Referenzklang',
+sPiano:'Klavier',sSine:'Reiner Sinus',sFork:'Stimmgabel',sOrgan:'Orgel',sBright:'Hell 2.+4.',sPulse:'Sanfter Puls',
+strike:'Anschlag',sustain:'Halten',volume:'Lautstärke',
+listening:'Hört zu … die gewählte Taste kräftig anschlagen.',
+micDenied:'Der Mikrofonzugriff ist aus. Öffnen Sie Einstellungen › Comma Pro › Mikrofon, schalten Sie ihn ein und kehren Sie dann zurück.',
+micFail:'Das Mikrofon konnte nicht starten. Schließen Sie andere Apps, die es verwenden, und versuchen Sie es erneut, oder nutzen Sie den Testton.',
+testPlaying:'Testton läuft; Regler bewegen und die Nadel beobachten. Wenn Sie auf dem iPhone nichts hören, den Stummschalter an der Seite umlegen (Orange nicht sichtbar).',
+louder:'Hört zu … lauter oder näher am Mikrofon spielen.',
+noPitch:'Klang erkannt, aber keine eindeutige Tonhöhe; Taste erneut anschlagen.',
+hearing:'{f} Hz · erkannt: {h}, nicht {k}',
+fund:'Grundton {v}',
+target:'Ziel',measPartial:'Messung auf Teilton {p} ({f} Hz)',tempW:'Temperatur',strW:'Spreizung',
+setup:'Stimmvorgaben',settings:'Einstellungen',pianoJob:'Instrument / Auftrag',newP:'Neu',delPiano:'Dieses Instrument löschen',
+nameLbl:'Name (z. B. Kunde, Modell, Ort)',create:'Anlegen',sure:'Sicher?',myPiano:'Mein Klavier',
+temperament:'Temperatur',stretch:'Spreizung',strNone:'Keine',strGrand:'Flügel (leicht)',strUpright:'Klavier (mittel)',
+strSpinet:'Kleinklavier / Spinett (stark)',strCustom:'Eigener Wert…',strMeas:'Measured',amount:'Anteil %',
+measPart:'Messung auf Teilton',ndL:'Bogen',ndFast:'Schnell',ndNormal:'Normal',ndCalm:'Ruhig',auto:'Auto',p1:'1.',p2:'2.',p4:'4.',
+needle:'Skala der Nadel',tolLbl:'Toleranz für „gestimmt“',adv:'Automatisch zur nächsten Taste, sobald gestimmt',
+prTitle:'Hochstimmen (Überziehen)',prFlat:'Klavier ist zu tief um (¢)',overpull:'Überziehen',off:'Aus',
+prOn:'Überziehen: +{v} ¢ auf jedes Ziel ({pct} % von {pr} ¢). Danach noch einmal auf normaler Tonhöhe stimmen.',
+prOff:'Für ein Klavier weit unter Tonhöhe: angeben, wie tief es ist, und ein Überziehen wählen. Die Ziele werden angehoben, damit sich das Klavier nahe der Tonhöhe einpendelt.',
+aStays:'A bleibt bei {a} Hz.',
+tabBeats:'Schwebungen',tabOffs:'Abweichungen',tabChords:'Akkorde',tabSess:'Sitzung & Bericht',
+beatsTitle:'Schwebungsraten in der Temperaturoktave F3–F4',
+beatsDesc1:'Schwebungen pro Sekunde der koinzidierenden Teiltöne, mit gewählter Temperatur und Spreizung',
+wide:'+ weit',narrow:'− eng',pure:'≈ rein',beatsDesc2:'Nützlich für Kontrollen nach Gehör.',
+thFrom:'Von',
+offsTitle:'Abweichungen von der gleichstufigen Temperatur',offsDesc:'Cent pro Ton, A bei 0. In jeder Oktave gleich (ohne Spreizung).',
+thNote:'Ton',thCents:'Cent',thHz4:'Hz in Oktave 4',
+chordsTitle:'Die Temperatur hören',chordsDesc:'Dieselben Akkorde in der gewählten Temperatur. Temperatur wechseln und erneut hören.',
+major:'{n}-Dur',wolf:'Wolf',chromatic:'Chromatische Tonleiter',
+sessTitle:'Stimmsitzung',sum:'Gemessen: <b>{n}</b> von 88 Tasten · innerhalb ±{tol}¢ Toleranz: <b>{ok}</b>',
+copyRep:'Bericht kopieren',copyCsv:'Als CSV kopieren',newSess:'Neue Sitzung',sureAgain:'Sicher? Noch einmal tippen',copied:'Kopiert',notAllowed:'Hier nicht erlaubt',
+thKey:'Taste',thTarget:'Ziel Hz',thMeas:'Gemessen',thOffset:'Abweichung',dataLocal:'Die Daten bleiben nur auf diesem Gerät.',
+rTemp:'Temperatur',rStretch:'Spreizung',rMeasHz:'Gemessen Hz',rOffset:'Abweichung ¢',
+help:'Hilfe',language:'Sprache',
+temps:[
+['Gleichstufige Temperatur (modernes Klavier)','Alle Halbtöne gleich groß, 2^(1/12). Die heutige Standardtemperatur.'],
+['Werckmeister III (1691)','Vier Quinten (C-G, G-D, D-A und B-F#) sind um 1/4 pythagoreisches Komma (etwa 5,9 Cent) verkleinert; die übrigen acht sind rein. Tonarten nahe C klingen weich, entfernte heller und pythagoreischer.'],
+['Werckmeister IV (1691)','Fünf Quinten (C-G, D-A, E-B, F#-C#, Bb-F) sind um 1/3 pythagoreisches Komma (etwa 7,8 Cent) verkleinert, zwei (G#-D#, Eb-Bb) um 1/3 Komma vergrößert; die übrigen sind rein. Stark kontrastierende Tonartencharaktere.'],
+['Werckmeister V (1691)','Fünf Quinten (D-A, A-E, F#-C#, C#-G#, F-C) sind um 1/4 pythagoreisches Komma verkleinert, G#-D# ist um 1/4 Komma vergrößert; die übrigen sind rein. C-G und G-D sind rein, daher klingt C-Dur weniger süß als in Werckmeister III.'],
+['Kirnberger II (1771)','D-A und A-E sind je um 1/2 syntonisches Komma (etwa 10,8 Cent) verkleinert, F#-C# um ein Schisma (etwa 2 Cent); alle anderen Quinten sind rein. Reine Terzen C-E, G-B, D-F#; die Quinten D-A und A-E klingen rau.'],
+['Kirnberger III (1779)','C-G, G-D, D-A und A-E sind um 1/4 syntonisches Komma (etwa 5,4 Cent, wie in der Mitteltönigkeit) verkleinert, F#-C# um ein Schisma; die übrigen sind rein. Reine Terz C-E; je weiter von C entfernt, desto pythagoreischer werden die Tonarten.'],
+['Vallotti (um 1754, moderne Form)','Die sechs Quinten F-C-G-D-A-E-B sind um 1/6 pythagoreisches Komma (etwa 3,9 Cent) verkleinert; die sechs von B-F# bis Bb-F sind rein. Eine sanfte, nahezu symmetrische wohltemperierte Stimmung; Vallottis eigene Beschreibung verwendete 1/6 syntonisches Komma plus ein Schisma, dies ist die heute übliche Form.'],
+['Young Nr. 2 (1799)','Die sechs Quinten C-G-D-A-E-B-F# sind um 1/6 pythagoreisches Komma (etwa 3,9 Cent) verkleinert; die sechs von F#-C# bis F-C sind rein. Gleiche Form wie Vallotti, aber um eine Quinte verschoben, sodass C-Dur am süßesten klingt.'],
+['Young Nr. 1 (1800)','C-G, G-D, D-A, A-E sind um 3/16 syntonisches Komma (etwa 4,0 Cent) verkleinert; F#-C#, C#-G#, G#-Eb, Eb-Bb sind rein; E-B, B-F#, Bb-F, F-C teilen sich den Rest (je etwa 1,8 Cent enger). Gleichmäßig abgestufte Tonartencharaktere.'],
+['Kellner (1975)','Fünf Quinten (C-G, G-D, D-A, A-E und B-F#) sind um 1/5 pythagoreisches Komma (etwa 4,7 Cent) verkleinert; die anderen sieben sind rein. Herbert Anton Kellners Rekonstruktion einer Bach-Stimmung.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E sind um 1/6 pythagoreisches Komma (etwa 3,9 Cent) verkleinert; E-B, B-F#, F#-C# sind rein; C#-G#, G#-D#, D#-A# sind um 1/12 Komma (etwa 2 Cent) verkleinert; Bb-F ist um 1/12 Komma vergrößert. Bradley Lehmans Deutung der Schleifen auf dem Titelblatt von Bachs „Wohltemperiertem Klavier“.'],
+['Neidhardt „Große Stadt“ (1724)','C-G, G-D, D-A sind um 1/6 pythagoreisches Komma (etwa 3,9 Cent) verkleinert; A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F um 1/12 Komma (etwa 2 Cent, wie gleichstufig); E-B, Ab-Eb und F-C sind rein. Eine milde, fast gleichstufige wohltemperierte Stimmung „für die große Stadt“.'],
+['Silbermann, 1/6-Komma-mitteltönig (um 1740)','Elf Quinten sind um 1/6 syntonisches Komma (etwa 3,6 Cent) verkleinert; die Wolfsquinte G#-Eb ist etwa 16,0 Cent zu groß. Mit dem Orgelbauer Gottfried Silbermann verbunden; mildere Terzen als bei 1/4 Komma, in mehr Tonarten brauchbar.'],
+['1/5-Komma-mitteltönig','Elf Quinten sind um 1/5 syntonisches Komma (etwa 4,3 Cent) verkleinert; die Wolfsquinte G#-Eb ist etwa 23,9 Cent zu groß. Im Charakter zwischen 1/4 und 1/6 Komma.'],
+['2/7-Komma-mitteltönig (Zarlino 1558)','Elf Quinten sind um 2/7 syntonisches Komma (etwa 6,1 Cent) verkleinert; große Terzen werden dadurch leicht zu eng, kleine Terzen leicht zu weit; die Wolfsquinte G#-Eb ist etwa 44,1 Cent zu groß. Von Zarlino beschrieben.'],
+['1/4-Komma-mitteltönig (Aaron 1523)','Elf Quinten sind um 1/4 syntonisches Komma (etwa 5,4 Cent) verkleinert, was acht reine große Terzen ergibt; die Wolfsquinte G#-Eb ist etwa 35,7 Cent zu groß. Sehr süß in Tonarten nahe C, in entfernten unbrauchbar.'],
+['Pythagoreisch','Elf reine Quinten; das ganze pythagoreische Komma (23,5 Cent) fällt auf die Wolfsquinte G#-Eb. Große Terzen sind sehr weit (etwa 22 Cent über rein), die Quinten vollkommen ruhig.'],
+['Reine Stimmung in C','Reine Terzen und Quinten in C-Dur; entfernte Tonarten klingen stark verstimmt.']
+]};
+I18N.fr={
+eyebrow:'Aide à l’accord du piano pour professionnels',
+value:'Un accordeur électronique de précision sur votre iPhone — tempéraments historiques, étirement, mesure sur les partiels et tables de battements pour chacune des 88 touches.',
+chipDev:'Analyse sur l’appareil',chipTemps:'18 tempéraments',chipTol:'Tolérance ±0.5 ¢',
+kbTitle:'Clavier · A0–C8',inTune:'Juste',outTol:'Hors tolérance',selected:'Sélectionnée',kbAria:'Clavier de 88 touches',
+kbHint:'Touchez une touche pour la sélectionner · faites défiler latéralement pour toute l’étendue.',
+devCents:'Écart · cents',prevKey:'Touche précédente',nextKey:'Touche suivante',
+mic:'Micro',stop:'Arrêt',testTone:'Son test',stopTone:'Arrêter le son',refTone:'Son de référence',refSound:'Timbre de référence',
+sPiano:'Piano',sSine:'Sinus pur',sFork:'Diapason',sOrgan:'Orgue',sBright:'Brillant 2e+4e',sPulse:'Pulsation douce',
+strike:'Frappé',sustain:'Tenu',volume:'Volume',
+listening:'À l’écoute… frappez fermement la touche sélectionnée.',
+micDenied:'L’accès au micro est désactivé. Ouvrez Réglages › Comma Pro › Micro, activez-le, puis revenez.',
+micFail:'Le micro n’a pas pu démarrer. Fermez les autres apps qui l’utilisent et réessayez, ou utilisez le son test.',
+testPlaying:'Son test en cours ; déplacez le curseur et observez l’aiguille. Si vous n’entendez rien sur iPhone, basculez le bouton silence sur le côté (l’orange ne doit pas être visible).',
+louder:'À l’écoute… jouez plus fort ou plus près du micro.',
+noPitch:'Son détecté mais sans hauteur nette ; frappez à nouveau la touche.',
+hearing:'{f} Hz · entendu {h}, et non {k}',
+fund:'fondamentale {v}',
+target:'Cible',measPartial:'mesure sur le partiel {p} ({f} Hz)',tempW:'tempérament',strW:'étirement',
+setup:'Réglage de l’accord',settings:'Réglages',pianoJob:'Piano / intervention',newP:'Nouveau',delPiano:'Supprimer ce piano',
+nameLbl:'Nom (ex. client, modèle, lieu)',create:'Créer',sure:'Sûr ?',myPiano:'Mon piano',
+temperament:'Tempérament',stretch:'Étirement',strNone:'Aucun',strGrand:'Piano à queue (léger)',strUpright:'Piano droit (moyen)',
+strSpinet:'Spinet / petit droit (fort)',strCustom:'Personnalisé…',strMeas:'Measured',amount:'Quantité %',
+measPart:'Mesure sur le partiel',ndL:'Arc',ndFast:'Rapide',ndNormal:'Normale',ndCalm:'Calme',auto:'Auto',p1:'1er',p2:'2e',p4:'4e',
+needle:'Échelle de l’aiguille',tolLbl:'Tolérance « juste »',adv:'Passer automatiquement à la touche suivante une fois juste',
+prTitle:'Remontée du diapason (overpull)',prFlat:'Le piano est bas de (¢)',overpull:'Overpull',off:'Désactivé',
+prOn:'Overpull de +{v} ¢ ajouté à chaque cible ({pct} % de {pr} ¢). Réaccordez ensuite au diapason normal.',
+prOff:'Pour un piano très en dessous du diapason : indiquez de combien il est bas et un overpull. Les cibles sont relevées pour que le piano se stabilise près du diapason.',
+aStays:'Le A reste à {a} Hz.',
+tabBeats:'Battements',tabOffs:'Écarts',tabChords:'Accords',tabSess:'Session et rapport',
+beatsTitle:'Battements dans l’octave de partition F3–F4',
+beatsDesc1:'Battements par seconde des partiels coïncidents, avec le tempérament et l’étirement choisis',
+wide:'+ large',narrow:'− étroit',pure:'≈ pur',beatsDesc2:'Utile pour les vérifications à l’oreille.',
+thFrom:'Depuis',
+offsTitle:'Écarts par rapport au tempérament égal',offsDesc:'Cents par note, A à 0. Identiques dans chaque octave (sans étirement).',
+thNote:'Note',thCents:'Cents',thHz4:'Hz à l’octave 4',
+chordsTitle:'Écouter le tempérament',chordsDesc:'Les mêmes accords dans le tempérament choisi. Changez de tempérament et réécoutez.',
+major:'{n} majeur',wolf:'loup',chromatic:'Gamme chromatique',
+sessTitle:'Session d’accord',sum:'Touches mesurées : <b>{n}</b> sur 88 · dans la tolérance ±{tol}¢ : <b>{ok}</b>',
+copyRep:'Copier le rapport',copyCsv:'Copier en CSV',newSess:'Nouvelle session',sureAgain:'Sûr ? Touchez encore',copied:'Copié',notAllowed:'Non autorisé ici',
+thKey:'Touche',thTarget:'Cible Hz',thMeas:'Mesuré',thOffset:'Écart',dataLocal:'Les données restent uniquement sur cet appareil.',
+rTemp:'Tempérament',rStretch:'étirement',rMeasHz:'Mesuré Hz',rOffset:'Écart ¢',
+help:'Aide',language:'Langue',
+temps:[
+['Tempérament égal (piano moderne)','Tous les demi-tons égaux, 2^(1/12). Le tempérament moderne standard.'],
+['Werckmeister III (1691)','Quatre quintes, C-G, G-D, D-A et B-F#, sont rétrécies de 1/4 de comma pythagoricien (environ 5,9 cents) ; les huit autres sont pures. Les tonalités proches de C sont douces, les tonalités éloignées plus brillantes et plus pythagoriciennes.'],
+['Werckmeister IV (1691)','Cinq quintes (C-G, D-A, E-B, F#-C#, Bb-F) sont rétrécies de 1/3 de comma pythagoricien (environ 7,8 cents) et deux (G#-D#, Eb-Bb) élargies de 1/3 de comma ; les autres sont pures. Couleurs tonales très contrastées.'],
+['Werckmeister V (1691)','Cinq quintes (D-A, A-E, F#-C#, C#-G#, F-C) sont rétrécies de 1/4 de comma pythagoricien et G#-D# est élargie de 1/4 de comma ; les autres sont pures. C-G et G-D sont pures, si bien que C majeur est moins doux que dans Werckmeister III.'],
+['Kirnberger II (1771)','D-A et A-E sont rétrécies chacune de 1/2 comma syntonique (environ 10,8 cents) et F#-C# d’un schisma (environ 2 cents) ; toutes les autres quintes sont pures. Tierces pures C-E, G-B, D-F# ; les quintes D-A et A-E sonnent rudes.'],
+['Kirnberger III (1779)','C-G, G-D, D-A et A-E sont rétrécies de 1/4 de comma syntonique (environ 5,4 cents, comme dans le mésotonique) et F#-C# d’un schisma ; les autres sont pures. Tierce C-E pure ; plus on s’éloigne de C, plus les tonalités deviennent pythagoriciennes.'],
+['Vallotti (vers 1754, forme moderne)','Les six quintes F-C-G-D-A-E-B sont rétrécies de 1/6 de comma pythagoricien (environ 3,9 cents) ; les six de B-F# à Bb-F sont pures. Un tempérament inégal doux, presque symétrique ; la description de Vallotti lui-même utilisait 1/6 de comma syntonique plus un schisma, ceci est la forme moderne standard.'],
+['Young n° 2 (1799)','Les six quintes C-G-D-A-E-B-F# sont rétrécies de 1/6 de comma pythagoricien (environ 3,9 cents) ; les six de F#-C# à F-C sont pures. Même forme que Vallotti mais décalée d’une quinte, pour que C majeur soit le plus doux.'],
+['Young n° 1 (1800)','C-G, G-D, D-A, A-E sont rétrécies de 3/16 de comma syntonique (environ 4,0 cents) ; F#-C#, C#-G#, G#-Eb, Eb-Bb sont pures ; E-B, B-F#, Bb-F, F-C se partagent le reste (environ 1,8 cent plus étroites chacune). Couleurs tonales graduées et régulières.'],
+['Kellner (1975)','Cinq quintes, C-G, G-D, D-A, A-E et B-F#, sont rétrécies de 1/5 de comma pythagoricien (environ 4,7 cents) ; les sept autres sont pures. La reconstruction par Herbert Anton Kellner d’un tempérament de Bach.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E sont rétrécies de 1/6 de comma pythagoricien (environ 3,9 cents) ; E-B, B-F#, F#-C# sont pures ; C#-G#, G#-D#, D#-A# sont rétrécies de 1/12 de comma (environ 2 cents) ; Bb-F est élargie de 1/12 de comma. La lecture par Bradley Lehman des boucles de la page de titre du Clavier bien tempéré de Bach.'],
+['Neidhardt « Grosse Stadt » (1724)','C-G, G-D, D-A sont rétrécies de 1/6 de comma pythagoricien (environ 3,9 cents) ; A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F de 1/12 de comma (environ 2 cents, comme au tempérament égal) ; E-B, Ab-Eb et F-C sont pures. Un tempérament inégal doux, presque égal, « pour une grande ville ».'],
+['Mésotonique 1/6 de comma Silbermann (vers 1740)','Onze quintes rétrécies de 1/6 de comma syntonique (environ 3,6 cents) ; la quinte du loup G#-Eb est trop large d’environ 16,0 cents. Associé au facteur d’orgues Gottfried Silbermann ; tierces plus douces qu’au 1/4 de comma, utilisable dans davantage de tonalités.'],
+['Mésotonique 1/5 de comma','Onze quintes rétrécies de 1/5 de comma syntonique (environ 4,3 cents) ; la quinte du loup G#-Eb est trop large d’environ 23,9 cents. Caractère intermédiaire entre 1/4 et 1/6 de comma.'],
+['Mésotonique 2/7 de comma (Zarlino 1558)','Onze quintes rétrécies de 2/7 de comma syntonique (environ 6,1 cents), ce qui rend les tierces majeures légèrement étroites et les tierces mineures légèrement larges ; la quinte du loup G#-Eb est trop large d’environ 44,1 cents. Décrit par Zarlino.'],
+['Mésotonique 1/4 de comma (Aaron 1523)','Onze quintes rétrécies de 1/4 de comma syntonique (environ 5,4 cents), ce qui donne huit tierces majeures pures ; la quinte du loup G#-Eb est trop large d’environ 35,7 cents. Très doux dans les tonalités proches de C, inutilisable dans les tonalités éloignées.'],
+['Pythagoricien','Onze quintes pures ; tout le comma pythagoricien (23,5 cents) tombe sur la quinte du loup G#-Eb. Les tierces majeures sont très larges (environ 22 cents au-dessus de pures), les quintes parfaitement calmes.'],
+['Intonation juste en C','Tierces et quintes pures en C majeur ; les tonalités éloignées sonnent très faux.']
+]};
+I18N.it={
+eyebrow:'Ausilio per l’accordatura del pianoforte per professionisti',
+value:'Un accordatore elettronico di precisione sul tuo iPhone — temperamenti storici, stretch, misura sulle parziali e tabelle dei battimenti per ciascuno degli 88 tasti.',
+chipDev:'Analisi sul dispositivo',chipTemps:'18 temperamenti',chipTol:'Tolleranza ±0.5 ¢',
+kbTitle:'Tastiera · A0–C8',inTune:'Intonato',outTol:'Fuori tolleranza',selected:'Selezionato',kbAria:'Tastiera a 88 tasti',
+kbHint:'Tocca un tasto per selezionarlo · scorri lateralmente per tutta l’estensione.',
+devCents:'Scostamento · cent',prevKey:'Tasto precedente',nextKey:'Tasto successivo',
+mic:'Microfono',stop:'Stop',testTone:'Tono di prova',stopTone:'Ferma il tono',refTone:'Tono di riferimento',refSound:'Suono di riferimento',
+sPiano:'Pianoforte',sSine:'Sinusoide pura',sFork:'Diapason',sOrgan:'Organo',sBright:'Brillante 2ª+4ª',sPulse:'Pulsazione morbida',
+strike:'Percosso',sustain:'Tenuto',volume:'Volume',
+listening:'In ascolto… colpisci con decisione il tasto selezionato.',
+micDenied:'L’accesso al microfono è disattivato. Apri Impostazioni › Comma Pro › Microfono, attivalo e poi torna qui.',
+micFail:'Impossibile avviare il microfono. Chiudi le altre app che lo usano e riprova, oppure usa il tono di prova.',
+testPlaying:'Tono di prova in riproduzione; muovi il cursore e osserva l’ago. Se su iPhone non senti nulla, sposta l’interruttore silenzioso sul lato (in modo che l’arancione non sia visibile).',
+louder:'In ascolto… suona più forte o più vicino al microfono.',
+noPitch:'Suono rilevato ma senza un’altezza chiara; colpisci di nuovo il tasto.',
+hearing:'{f} Hz · rilevato {h}, non {k}',
+fund:'fondamentale {v}',
+target:'Obiettivo',measPartial:'misura sulla parziale {p} ({f} Hz)',tempW:'temperamento',strW:'stretch',
+setup:'Impostazione dell’accordatura',settings:'Impostazioni',pianoJob:'Pianoforte / lavoro',newP:'Nuovo',delPiano:'Elimina questo pianoforte',
+nameLbl:'Nome (es. cliente, modello, luogo)',create:'Crea',sure:'Sicuro?',myPiano:'Il mio pianoforte',
+temperament:'Temperamento',stretch:'Stretch',strNone:'Nessuno',strGrand:'Coda (leggero)',strUpright:'Verticale (medio)',
+strSpinet:'Spinetta / verticale piccolo (forte)',strCustom:'Personalizzato…',strMeas:'Measured',amount:'Quantità %',
+measPart:'Misura sulla parziale',ndL:'Arco',ndFast:'Veloce',ndNormal:'Normale',ndCalm:'Calmo',auto:'Auto',p1:'1ª',p2:'2ª',p4:'4ª',
+needle:'Scala dell’ago',tolLbl:'Tolleranza «intonato»',adv:'Passa automaticamente al tasto successivo quando è intonato',
+prTitle:'Innalzamento del diapason (overpull)',prFlat:'Il pianoforte è calante di (¢)',overpull:'Overpull',off:'Spento',
+prOn:'Overpull +{v} ¢ aggiunto a ogni obiettivo ({pct}% di {pr} ¢). Poi accorda di nuovo all’intonazione normale.',
+prOff:'Per un pianoforte molto sotto il diapason: indica di quanto è calante e un overpull. Gli obiettivi vengono alzati perché il pianoforte si assesti vicino al diapason.',
+aStays:'L’A resta a {a} Hz.',
+tabBeats:'Battimenti',tabOffs:'Scostamenti',tabChords:'Accordi',tabSess:'Sessione e rapporto',
+beatsTitle:'Battimenti nell’ottava di temperamento F3–F4',
+beatsDesc1:'Battimenti al secondo delle parziali coincidenti, con il temperamento e lo stretch selezionati',
+wide:'+ largo',narrow:'− stretto',pure:'≈ puro',beatsDesc2:'Utile per i controlli a orecchio.',
+thFrom:'Da',
+offsTitle:'Scostamenti dal temperamento equabile',offsDesc:'Cent per nota, con A a 0. Uguali in ogni ottava (stretch escluso).',
+thNote:'Nota',thCents:'Cent',thHz4:'Hz nell’ottava 4',
+chordsTitle:'Ascolta il temperamento',chordsDesc:'Gli stessi accordi nel temperamento selezionato. Cambia temperamento e ascolta di nuovo.',
+major:'{n} maggiore',wolf:'lupo',chromatic:'Scala cromatica',
+sessTitle:'Sessione di accordatura',sum:'Misurati <b>{n}</b> tasti su 88 · entro la tolleranza ±{tol}¢: <b>{ok}</b>',
+copyRep:'Copia rapporto',copyCsv:'Copia come CSV',newSess:'Nuova sessione',sureAgain:'Sicuro? Tocca di nuovo',copied:'Copiato',notAllowed:'Non consentito qui',
+thKey:'Tasto',thTarget:'Obiettivo Hz',thMeas:'Misurato',thOffset:'Scostamento',dataLocal:'I dati restano solo su questo dispositivo.',
+rTemp:'Temperamento',rStretch:'stretch',rMeasHz:'Misurato Hz',rOffset:'Scostamento ¢',
+help:'Aiuto',language:'Lingua',
+temps:[
+['Temperamento equabile (pianoforte moderno)','Tutti i semitoni uguali, 2^(1/12). Il temperamento moderno standard.'],
+['Werckmeister III (1691)','Quattro quinte, C-G, G-D, D-A e B-F#, sono ristrette di 1/4 di comma pitagorico (circa 5,9 cent); le altre otto sono pure. Le tonalità vicine a C sono morbide, quelle lontane più brillanti e pitagoriche.'],
+['Werckmeister IV (1691)','Cinque quinte (C-G, D-A, E-B, F#-C#, Bb-F) sono ristrette di 1/3 di comma pitagorico (circa 7,8 cent) e due (G#-D#, Eb-Bb) allargate di 1/3 di comma; le altre sono pure. Colori tonali fortemente contrastanti.'],
+['Werckmeister V (1691)','Cinque quinte (D-A, A-E, F#-C#, C#-G#, F-C) sono ristrette di 1/4 di comma pitagorico e G#-D# è allargata di 1/4 di comma; le altre sono pure. C-G e G-D sono pure, quindi C maggiore è meno dolce che in Werckmeister III.'],
+['Kirnberger II (1771)','D-A e A-E sono ristrette ciascuna di 1/2 comma sintonico (circa 10,8 cent) e F#-C# di uno schisma (circa 2 cent); tutte le altre quinte sono pure. Terze pure C-E, G-B, D-F#; le quinte D-A e A-E suonano aspre.'],
+['Kirnberger III (1779)','C-G, G-D, D-A e A-E sono ristrette di 1/4 di comma sintonico (circa 5,4 cent, come nel mesotonico) e F#-C# di uno schisma; le altre sono pure. Terza C-E pura; allontanandosi da C le tonalità diventano sempre più pitagoriche.'],
+['Vallotti (1754 ca., forma moderna)','Le sei quinte F-C-G-D-A-E-B sono ristrette di 1/6 di comma pitagorico (circa 3,9 cent); le sei da B-F# a Bb-F sono pure. Un buon temperamento morbido, quasi simmetrico; la descrizione originale di Vallotti usava 1/6 di comma sintonico più uno schisma, questa è la forma moderna standard.'],
+['Young n. 2 (1799)','Le sei quinte C-G-D-A-E-B-F# sono ristrette di 1/6 di comma pitagorico (circa 3,9 cent); le sei da F#-C# a F-C sono pure. Stessa forma di Vallotti ma spostata di una quinta, così che C maggiore sia la più dolce.'],
+['Young n. 1 (1800)','C-G, G-D, D-A, A-E sono ristrette di 3/16 di comma sintonico (circa 4,0 cent); F#-C#, C#-G#, G#-Eb, Eb-Bb sono pure; E-B, B-F#, Bb-F, F-C si dividono il resto (circa 1,8 cent più strette ciascuna). Colori tonali graduati e regolari.'],
+['Kellner (1975)','Cinque quinte, C-G, G-D, D-A, A-E e B-F#, sono ristrette di 1/5 di comma pitagorico (circa 4,7 cent); le altre sette sono pure. La ricostruzione di un temperamento di Bach proposta da Herbert Anton Kellner.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E sono ristrette di 1/6 di comma pitagorico (circa 3,9 cent); E-B, B-F#, F#-C# sono pure; C#-G#, G#-D#, D#-A# sono ristrette di 1/12 di comma (circa 2 cent); Bb-F è allargata di 1/12 di comma. La lettura di Bradley Lehman dei riccioli sul frontespizio del Clavicembalo ben temperato di Bach.'],
+['Neidhardt «Grosse Stadt» (1724)','C-G, G-D, D-A sono ristrette di 1/6 di comma pitagorico (circa 3,9 cent); A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F di 1/12 di comma (circa 2 cent, come nell’equabile); E-B, Ab-Eb e F-C sono pure. Un buon temperamento morbido, quasi equabile, «per la grande città».'],
+['Mesotonico a 1/6 di comma Silbermann (1740 ca.)','Undici quinte ristrette di 1/6 di comma sintonico (circa 3,6 cent); la quinta del lupo G#-Eb è larga di circa 16,0 cent. Associato al costruttore d’organi Gottfried Silbermann; terze più morbide del mesotonico a 1/4 di comma, utilizzabile in più tonalità.'],
+['Mesotonico a 1/5 di comma','Undici quinte ristrette di 1/5 di comma sintonico (circa 4,3 cent); la quinta del lupo G#-Eb è larga di circa 23,9 cent. Carattere intermedio tra 1/4 e 1/6 di comma.'],
+['Mesotonico a 2/7 di comma (Zarlino 1558)','Undici quinte ristrette di 2/7 di comma sintonico (circa 6,1 cent): le terze maggiori risultano leggermente strette e le terze minori leggermente larghe; la quinta del lupo G#-Eb è larga di circa 44,1 cent. Descritto da Zarlino.'],
+['Mesotonico a 1/4 di comma (Aaron 1523)','Undici quinte ristrette di 1/4 di comma sintonico (circa 5,4 cent), con otto terze maggiori pure; la quinta del lupo G#-Eb è larga di circa 35,7 cent. Molto dolce nelle tonalità vicine a C, inutilizzabile in quelle lontane.'],
+['Pitagorico','Undici quinte pure; l’intero comma pitagorico (23,5 cent) cade sulla quinta del lupo G#-Eb. Le terze maggiori sono molto larghe (circa 22 cent sopra le pure), le quinte perfettamente ferme.'],
+['Intonazione naturale in C','Terze e quinte pure in C maggiore; le tonalità lontane suonano molto stonate.']
+]};
+I18N.es={
+eyebrow:'Ayuda de afinación de pianos para profesionales',
+value:'Un afinador electrónico de precisión en tu iPhone: temperamentos históricos, estiramiento, medición en parciales y tablas de batimientos para cada una de las 88 teclas.',
+chipDev:'Análisis en el dispositivo',chipTemps:'18 temperamentos',chipTol:'Tolerancia ±0.5 ¢',
+kbTitle:'Teclado · A0–C8',inTune:'Afinada',outTol:'Fuera de tolerancia',selected:'Seleccionada',kbAria:'Teclado de 88 teclas',
+kbHint:'Toca una tecla para seleccionarla · desliza de lado para ver toda la extensión.',
+devCents:'Desviación · cents',prevKey:'Tecla anterior',nextKey:'Tecla siguiente',
+mic:'Micrófono',stop:'Detener',testTone:'Tono de prueba',stopTone:'Detener tono',refTone:'Tono de referencia',refSound:'Sonido de referencia',
+sPiano:'Piano',sSine:'Senoidal pura',sFork:'Diapasón',sOrgan:'Órgano',sBright:'Brillante 2.º+4.º',sPulse:'Pulso suave',
+strike:'Golpe',sustain:'Sostenido',volume:'Volumen',
+listening:'Escuchando… golpea con firmeza la tecla seleccionada.',
+micDenied:'El acceso al micrófono está desactivado. Abre Ajustes › Comma Pro › Micrófono, actívalo y vuelve.',
+micFail:'No se pudo iniciar el micrófono. Cierra otras apps que lo estén usando e inténtalo de nuevo, o usa el tono de prueba.',
+testPlaying:'Tono de prueba sonando; mueve el control deslizante y observa la aguja. Si no oyes nada en el iPhone, cambia el interruptor de silencio del lateral (que no se vea el naranja).',
+louder:'Escuchando… toca más fuerte o más cerca del micrófono.',
+noPitch:'Se detecta sonido, pero sin una altura clara; golpea la tecla otra vez.',
+hearing:'{f} Hz · se oye {h}, no {k}',
+fund:'fundamental {v}',
+target:'Objetivo',measPartial:'midiendo el parcial {p} ({f} Hz)',tempW:'temperamento',strW:'estiramiento',
+setup:'Configuración de afinación',settings:'Ajustes',pianoJob:'Piano / trabajo',newP:'Nuevo',delPiano:'Eliminar este piano',
+nameLbl:'Nombre (p. ej. cliente, modelo, lugar)',create:'Crear',sure:'¿Seguro?',myPiano:'Mi piano',
+temperament:'Temperamento',stretch:'Estiramiento',strNone:'Ninguno',strGrand:'Piano de cola (ligero)',strUpright:'Piano vertical (medio)',
+strSpinet:'Espineta / vertical pequeño (fuerte)',strCustom:'Personalizado…',strMeas:'Measured',amount:'Cantidad %',
+measPart:'Medir en el parcial',ndL:'Arco',ndFast:'Rápida',ndNormal:'Normal',ndCalm:'Tranquila',auto:'Auto',p1:'1.º',p2:'2.º',p4:'4.º',
+needle:'Escala de la aguja',tolLbl:'Tolerancia de «afinada»',adv:'Pasar automáticamente a la siguiente tecla al quedar afinada',
+prTitle:'Subida de afinación (overpull)',prFlat:'El piano está bajo en (¢)',overpull:'Overpull',off:'Desactivado',
+prOn:'Overpull de +{v} ¢ añadido a cada objetivo ({pct} % de {pr} ¢). Después, vuelve a afinar a la altura normal.',
+prOff:'Para un piano muy por debajo del diapasón: indica cuánto está bajo y un overpull. Los objetivos se elevan para que el piano se asiente cerca de la altura correcta.',
+aStays:'El A se mantiene en {a} Hz.',
+tabBeats:'Batimientos',tabOffs:'Desviaciones',tabChords:'Acordes',tabSess:'Sesión e informe',
+beatsTitle:'Batimientos en la octava de temperamento F3–F4',
+beatsDesc1:'Batimientos por segundo de los parciales coincidentes, con el temperamento y el estiramiento seleccionados',
+wide:'+ amplio',narrow:'− estrecho',pure:'≈ puro',beatsDesc2:'Útil para comprobaciones de oído.',
+thFrom:'Desde',
+offsTitle:'Desviaciones respecto al temperamento igual',offsDesc:'Cents por nota, con A en 0. Iguales en todas las octavas (sin estiramiento).',
+thNote:'Nota',thCents:'Cents',thHz4:'Hz en la octava 4',
+chordsTitle:'Escucha el temperamento',chordsDesc:'Los mismos acordes en el temperamento seleccionado. Cambia de temperamento y vuelve a escuchar.',
+major:'{n} mayor',wolf:'lobo',chromatic:'Escala cromática',
+sessTitle:'Sesión de afinación',sum:'Medidas <b>{n}</b> de 88 teclas · dentro de la tolerancia ±{tol}¢: <b>{ok}</b>',
+copyRep:'Copiar informe',copyCsv:'Copiar como CSV',newSess:'Nueva sesión',sureAgain:'¿Seguro? Toca otra vez',copied:'Copiado',notAllowed:'No permitido aquí',
+thKey:'Tecla',thTarget:'Objetivo Hz',thMeas:'Medido',thOffset:'Desviación',dataLocal:'Los datos se quedan solo en este dispositivo.',
+rTemp:'Temperamento',rStretch:'estiramiento',rMeasHz:'Medido Hz',rOffset:'Desviación ¢',
+help:'Ayuda',language:'Idioma',
+temps:[
+['Temperamento igual (piano moderno)','Todos los semitonos iguales, 2^(1/12). El temperamento moderno estándar.'],
+['Werckmeister III (1691)','Cuatro quintas, C-G, G-D, D-A y B-F#, se estrechan 1/4 de coma pitagórica (unos 5,9 cents); las otras ocho son puras. Las tonalidades cercanas a C son suaves; las lejanas, más brillantes y pitagóricas.'],
+['Werckmeister IV (1691)','Cinco quintas (C-G, D-A, E-B, F#-C#, Bb-F) se estrechan 1/3 de coma pitagórica (unos 7,8 cents) y dos (G#-D#, Eb-Bb) se ensanchan 1/3 de coma; el resto son puras. Colores tonales muy contrastados.'],
+['Werckmeister V (1691)','Cinco quintas (D-A, A-E, F#-C#, C#-G#, F-C) se estrechan 1/4 de coma pitagórica y G#-D# se ensancha 1/4 de coma; las demás son puras. C-G y G-D son puras, por lo que C mayor resulta menos dulce que en Werckmeister III.'],
+['Kirnberger II (1771)','D-A y A-E se estrechan cada una 1/2 coma sintónica (unos 10,8 cents) y F#-C# un esquisma (unos 2 cents); todas las demás quintas son puras. Terceras puras C-E, G-B, D-F#; las quintas D-A y A-E suenan ásperas.'],
+['Kirnberger III (1779)','C-G, G-D, D-A y A-E se estrechan 1/4 de coma sintónica (unos 5,4 cents, como en el mesotónico) y F#-C# un esquisma; el resto son puras. Tercera C-E pura; cuanto más lejos de C, más pitagóricas se vuelven las tonalidades.'],
+['Vallotti (c. 1754, forma moderna)','Las seis quintas F-C-G-D-A-E-B se estrechan 1/6 de coma pitagórica (unos 3,9 cents); las seis de B-F# a Bb-F son puras. Un buen temperamento suave y casi simétrico; la descripción original de Vallotti usaba 1/6 de coma sintónica más un esquisma; esta es la forma moderna estándar.'],
+['Young n.º 2 (1799)','Las seis quintas C-G-D-A-E-B-F# se estrechan 1/6 de coma pitagórica (unos 3,9 cents); las seis de F#-C# a F-C son puras. La misma forma que Vallotti, desplazada una quinta para que C mayor sea la más dulce.'],
+['Young n.º 1 (1800)','C-G, G-D, D-A, A-E se estrechan 3/16 de coma sintónica (unos 4,0 cents); F#-C#, C#-G#, G#-Eb, Eb-Bb son puras; E-B, B-F#, Bb-F, F-C se reparten el resto (unos 1,8 cents más estrechas cada una). Colores tonales graduados y uniformes.'],
+['Kellner (1975)','Cinco quintas, C-G, G-D, D-A, A-E y B-F#, se estrechan 1/5 de coma pitagórica (unos 4,7 cents); las otras siete son puras. Reconstrucción de un temperamento de Bach por Herbert Anton Kellner.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E se estrechan 1/6 de coma pitagórica (unos 3,9 cents); E-B, B-F#, F#-C# son puras; C#-G#, G#-D#, D#-A# se estrechan 1/12 de coma (unos 2 cents); Bb-F se ensancha 1/12 de coma. La lectura de Bradley Lehman de los lazos de la portada de El clave bien temperado de Bach.'],
+['Neidhardt «Grosse Stadt» (1724)','C-G, G-D, D-A se estrechan 1/6 de coma pitagórica (unos 3,9 cents); A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F, 1/12 de coma (unos 2 cents, como en el temperamento igual); E-B, Ab-Eb y F-C son puras. Un buen temperamento suave, casi igual, «para la gran ciudad».'],
+['Mesotónico de 1/6 de coma de Silbermann (c. 1740)','Once quintas estrechadas 1/6 de coma sintónica (unos 3,6 cents); la quinta del lobo G#-Eb es unos 16,0 cents más amplia. Asociado al organero Gottfried Silbermann; terceras más suaves que en el de 1/4 de coma, utilizable en más tonalidades.'],
+['Mesotónico de 1/5 de coma','Once quintas estrechadas 1/5 de coma sintónica (unos 4,3 cents); la quinta del lobo G#-Eb es unos 23,9 cents más amplia. De carácter intermedio entre 1/4 y 1/6 de coma.'],
+['Mesotónico de 2/7 de coma (Zarlino 1558)','Once quintas estrechadas 2/7 de coma sintónica (unos 6,1 cents), con terceras mayores algo estrechas y terceras menores algo amplias; la quinta del lobo G#-Eb es unos 44,1 cents más amplia. Descrito por Zarlino.'],
+['Mesotónico de 1/4 de coma (Aaron 1523)','Once quintas estrechadas 1/4 de coma sintónica (unos 5,4 cents), lo que da ocho terceras mayores puras; la quinta del lobo G#-Eb es unos 35,7 cents más amplia. Muy dulce en tonalidades cercanas a C, inutilizable en las lejanas.'],
+['Pitagórico','Once quintas puras; toda la coma pitagórica (23,5 cents) recae en la quinta del lobo G#-Eb. Las terceras mayores son muy amplias (unos 22 cents por encima de las puras) y las quintas, perfectamente quietas.'],
+['Entonación justa en C','Terceras y quintas puras en C mayor; las tonalidades lejanas suenan muy desafinadas.']
+]};
+I18N.pt={
+eyebrow:'Auxílio de afinação de pianos para profissionais',
+value:'Um afinador eletrônico de precisão no seu iPhone — temperamentos históricos, stretch, medição em parciais e tabelas de batimentos para cada uma das 88 teclas.',
+chipDev:'Análise no dispositivo',chipTemps:'18 temperamentos',chipTol:'Tolerância ±0.5 ¢',
+kbTitle:'Teclado · A0–C8',inTune:'Afinada',outTol:'Fora da tolerância',selected:'Selecionada',kbAria:'Teclado de 88 teclas',
+kbHint:'Toque numa tecla para selecioná-la · deslize para os lados para ver toda a extensão.',
+devCents:'Desvio · cents',prevKey:'Tecla anterior',nextKey:'Próxima tecla',
+mic:'Microfone',stop:'Parar',testTone:'Tom de teste',stopTone:'Parar tom',refTone:'Tom de referência',refSound:'Som de referência',
+sPiano:'Piano',sSine:'Senoide pura',sFork:'Diapasão',sOrgan:'Órgão',sBright:'Brilhante 2º+4º',sPulse:'Pulso suave',
+strike:'Ataque',sustain:'Sustentado',volume:'Volume',
+listening:'Ouvindo… toque com firmeza a tecla selecionada.',
+micDenied:'O acesso ao microfone está desativado. Abra Ajustes › Comma Pro › Microfone, ative-o e volte.',
+micFail:'Não foi possível iniciar o microfone. Feche outros apps que o estejam usando e tente de novo, ou use o tom de teste.',
+testPlaying:'Tom de teste tocando; mova o controle e observe o ponteiro. Se não ouvir nada no iPhone, mude a chave de silêncio na lateral (o laranja não deve aparecer).',
+louder:'Ouvindo… toque mais forte ou mais perto do microfone.',
+noPitch:'Som detectado, mas sem altura definida; toque a tecla de novo.',
+hearing:'{f} Hz · ouvindo {h}, não {k}',
+fund:'fundamental {v}',
+target:'Alvo',measPartial:'medindo o parcial {p} ({f} Hz)',tempW:'temperamento',strW:'stretch',
+setup:'Configuração da afinação',settings:'Ajustes',pianoJob:'Piano / serviço',newP:'Novo',delPiano:'Excluir este piano',
+nameLbl:'Nome (ex.: cliente, modelo, local)',create:'Criar',sure:'Certeza?',myPiano:'Meu piano',
+temperament:'Temperamento',stretch:'Stretch',strNone:'Nenhum',strGrand:'Piano de cauda (leve)',strUpright:'Piano vertical (médio)',
+strSpinet:'Espineta / vertical pequeno (forte)',strCustom:'Personalizado…',strMeas:'Measured',amount:'Quantidade %',
+measPart:'Medir no parcial',ndL:'Arco',ndFast:'Rápido',ndNormal:'Normal',ndCalm:'Calmo',auto:'Auto',p1:'1º',p2:'2º',p4:'4º',
+needle:'Escala do ponteiro',tolLbl:'Tolerância de “afinada”',adv:'Avançar automaticamente para a próxima tecla quando afinada',
+prTitle:'Subida de afinação (overpull)',prFlat:'O piano está baixo em (¢)',overpull:'Overpull',off:'Desligado',
+prOn:'Overpull de +{v} ¢ somado a cada alvo ({pct}% de {pr} ¢). Depois, afine novamente na altura normal.',
+prOff:'Para um piano muito abaixo do diapasão: informe quanto está baixo e um overpull. Os alvos sobem para que o piano se acomode perto da altura correta.',
+aStays:'O A permanece em {a} Hz.',
+tabBeats:'Batimentos',tabOffs:'Desvios',tabChords:'Acordes',tabSess:'Sessão e relatório',
+beatsTitle:'Batimentos na oitava de temperamento F3–F4',
+beatsDesc1:'Batimentos por segundo dos parciais coincidentes, com o temperamento e o stretch selecionados',
+wide:'+ largo',narrow:'− estreito',pure:'≈ puro',beatsDesc2:'Útil para verificações de ouvido.',
+thFrom:'De',
+offsTitle:'Desvios em relação ao temperamento igual',offsDesc:'Cents por nota, com A em 0. Iguais em todas as oitavas (sem stretch).',
+thNote:'Nota',thCents:'Cents',thHz4:'Hz na oitava 4',
+chordsTitle:'Ouça o temperamento',chordsDesc:'Os mesmos acordes no temperamento selecionado. Troque de temperamento e ouça de novo.',
+major:'{n} maior',wolf:'lobo',chromatic:'Escala cromática',
+sessTitle:'Sessão de afinação',sum:'Medidas <b>{n}</b> de 88 teclas · dentro da tolerância ±{tol}¢: <b>{ok}</b>',
+copyRep:'Copiar relatório',copyCsv:'Copiar como CSV',newSess:'Nova sessão',sureAgain:'Certeza? Toque de novo',copied:'Copiado',notAllowed:'Não permitido aqui',
+thKey:'Tecla',thTarget:'Alvo Hz',thMeas:'Medido',thOffset:'Desvio',dataLocal:'Os dados ficam somente neste dispositivo.',
+rTemp:'Temperamento',rStretch:'stretch',rMeasHz:'Medido Hz',rOffset:'Desvio ¢',
+help:'Ajuda',language:'Idioma',
+temps:[
+['Temperamento igual (piano moderno)','Todos os semitons iguais, 2^(1/12). O temperamento moderno padrão.'],
+['Werckmeister III (1691)','Quatro quintas, C-G, G-D, D-A e B-F#, são estreitadas em 1/4 de coma pitagórica (cerca de 5,9 cents); as outras oito são puras. As tonalidades próximas de C são suaves; as distantes, mais brilhantes e pitagóricas.'],
+['Werckmeister IV (1691)','Cinco quintas (C-G, D-A, E-B, F#-C#, Bb-F) são estreitadas em 1/3 de coma pitagórica (cerca de 7,8 cents) e duas (G#-D#, Eb-Bb) alargadas em 1/3 de coma; as demais são puras. Cores tonais muito contrastantes.'],
+['Werckmeister V (1691)','Cinco quintas (D-A, A-E, F#-C#, C#-G#, F-C) são estreitadas em 1/4 de coma pitagórica e G#-D# é alargada em 1/4 de coma; as outras são puras. C-G e G-D são puras, por isso C maior soa menos doce que no Werckmeister III.'],
+['Kirnberger II (1771)','D-A e A-E são estreitadas cada uma em 1/2 coma sintônica (cerca de 10,8 cents) e F#-C# em um esquisma (cerca de 2 cents); todas as outras quintas são puras. Terças puras C-E, G-B, D-F#; as quintas D-A e A-E soam ásperas.'],
+['Kirnberger III (1779)','C-G, G-D, D-A e A-E são estreitadas em 1/4 de coma sintônica (cerca de 5,4 cents, como no mesotônico) e F#-C# em um esquisma; as demais são puras. Terça C-E pura; quanto mais longe de C, mais pitagóricas ficam as tonalidades.'],
+['Vallotti (c. 1754, forma moderna)','As seis quintas F-C-G-D-A-E-B são estreitadas em 1/6 de coma pitagórica (cerca de 3,9 cents); as seis de B-F# a Bb-F são puras. Um bom temperamento suave, quase simétrico; a descrição do próprio Vallotti usava 1/6 de coma sintônica mais um esquisma; esta é a forma moderna padrão.'],
+['Young nº 2 (1799)','As seis quintas C-G-D-A-E-B-F# são estreitadas em 1/6 de coma pitagórica (cerca de 3,9 cents); as seis de F#-C# a F-C são puras. Mesma forma do Vallotti, deslocada uma quinta, para que C maior seja a mais doce.'],
+['Young nº 1 (1800)','C-G, G-D, D-A, A-E são estreitadas em 3/16 de coma sintônica (cerca de 4,0 cents); F#-C#, C#-G#, G#-Eb, Eb-Bb são puras; E-B, B-F#, Bb-F, F-C dividem o restante (cerca de 1,8 cent mais estreitas cada). Cores tonais graduais e uniformes.'],
+['Kellner (1975)','Cinco quintas, C-G, G-D, D-A, A-E e B-F#, são estreitadas em 1/5 de coma pitagórica (cerca de 4,7 cents); as outras sete são puras. Reconstrução de um temperamento de Bach por Herbert Anton Kellner.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E são estreitadas em 1/6 de coma pitagórica (cerca de 3,9 cents); E-B, B-F#, F#-C# são puras; C#-G#, G#-D#, D#-A# são estreitadas em 1/12 de coma (cerca de 2 cents); Bb-F é alargada em 1/12 de coma. A leitura de Bradley Lehman dos laços na folha de rosto de O Cravo Bem Temperado de Bach.'],
+['Neidhardt “Grosse Stadt” (1724)','C-G, G-D, D-A são estreitadas em 1/6 de coma pitagórica (cerca de 3,9 cents); A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F em 1/12 de coma (cerca de 2 cents, como no temperamento igual); E-B, Ab-Eb e F-C são puras. Um bom temperamento suave, quase igual, “para a cidade grande”.'],
+['Mesotônico de 1/6 de coma de Silbermann (c. 1740)','Onze quintas estreitadas em 1/6 de coma sintônica (cerca de 3,6 cents); a quinta do lobo G#-Eb é cerca de 16,0 cents mais larga. Associado ao organeiro Gottfried Silbermann; terças mais suaves que no de 1/4 de coma, utilizável em mais tonalidades.'],
+['Mesotônico de 1/5 de coma','Onze quintas estreitadas em 1/5 de coma sintônica (cerca de 4,3 cents); a quinta do lobo G#-Eb é cerca de 23,9 cents mais larga. Caráter intermediário entre 1/4 e 1/6 de coma.'],
+['Mesotônico de 2/7 de coma (Zarlino 1558)','Onze quintas estreitadas em 2/7 de coma sintônica (cerca de 6,1 cents), deixando as terças maiores ligeiramente estreitas e as terças menores ligeiramente largas; a quinta do lobo G#-Eb é cerca de 44,1 cents mais larga. Descrito por Zarlino.'],
+['Mesotônico de 1/4 de coma (Aaron 1523)','Onze quintas estreitadas em 1/4 de coma sintônica (cerca de 5,4 cents), resultando em oito terças maiores puras; a quinta do lobo G#-Eb é cerca de 35,7 cents mais larga. Muito doce nas tonalidades próximas de C, inutilizável nas distantes.'],
+['Pitagórico','Onze quintas puras; toda a coma pitagórica (23,5 cents) recai sobre a quinta do lobo G#-Eb. As terças maiores são muito largas (cerca de 22 cents acima das puras) e as quintas, perfeitamente estáveis.'],
+['Entoação justa em C','Terças e quintas puras em C maior; as tonalidades distantes soam muito desafinadas.']
+]};
+I18N.ja={
+eyebrow:'プロのためのピアノ調律支援ツール',
+value:'iPhone で使える高精度の電子チューナー。歴史的音律、ストレッチ、倍音での測定、88 鍵すべてのうなり表に対応。',
+chipDev:'端末内で解析',chipTemps:'18 種類の音律',chipTol:'許容誤差 ±0.5 ¢',
+kbTitle:'鍵盤 · A0–C8',inTune:'一致',outTol:'許容範囲外',selected:'選択中',kbAria:'88 鍵の鍵盤',
+kbHint:'鍵をタップして選択 · 横にスクロールすると全音域を表示します。',
+devCents:'偏差 · セント',prevKey:'前の鍵',nextKey:'次の鍵',
+mic:'マイク',stop:'停止',testTone:'テストトーン',stopTone:'トーン停止',refTone:'基準音',refSound:'基準音の音色',
+sPiano:'ピアノ',sSine:'純正弦波',sFork:'音叉',sOrgan:'オルガン',sBright:'明るい 2+4倍音',sPulse:'ソフトパルス',
+strike:'打鍵',sustain:'持続',volume:'音量',
+listening:'聴いています… 選択した鍵をしっかり打鍵してください。',
+micDenied:'マイクへのアクセスがオフです。設定 › Comma Pro › マイク を開いてオンにし、アプリに戻ってください。',
+micFail:'マイクを開始できませんでした。マイクを使用している他のアプリを閉じて再試行するか、テストトーンを使ってください。',
+testPlaying:'テストトーン再生中。スライダーを動かして針を確認してください。iPhone で何も聞こえない場合は、側面の消音スイッチを切り替えてください(オレンジが見えない状態に)。',
+louder:'聴いています… もっと強く、またはマイクの近くで弾いてください。',
+noPitch:'音は検出されましたが、音高がはっきりしません。もう一度打鍵してください。',
+hearing:'{f} Hz · 検出された音は {h}({k} ではありません)',
+fund:'基音 {v}',
+target:'目標',measPartial:'第{p}倍音で測定({f} Hz)',tempW:'音律',strW:'ストレッチ',
+setup:'調律の設定',settings:'設定',pianoJob:'ピアノ / 作業',newP:'新規',delPiano:'このピアノを削除',
+nameLbl:'名前(例:顧客、機種、場所)',create:'作成',sure:'削除?',myPiano:'マイピアノ',
+temperament:'音律',stretch:'ストレッチ',strNone:'なし',strGrand:'グランド(弱)',strUpright:'アップライト(中)',
+strSpinet:'スピネット / 小型アップライト(強)',strCustom:'カスタム…',strMeas:'Measured',amount:'量 %',
+measPart:'測定する倍音',ndL:'回転帯',ndFast:'速い',ndNormal:'標準',ndCalm:'穏やか',auto:'自動',p1:'第1',p2:'第2',p4:'第4',
+needle:'針のスケール',tolLbl:'「一致」の許容誤差',adv:'合ったら自動的に次の鍵へ進む',
+prTitle:'ピッチ上げ(オーバープル)',prFlat:'ピアノの低さ(¢)',overpull:'オーバープル',off:'オフ',
+prOn:'すべての目標にオーバープル +{v} ¢ を加算({pr} ¢ の {pct}%)。その後、通常のピッチでもう一度調律してください。',
+prOff:'ピッチが大きく下がったピアノ用:どれだけ低いかとオーバープル量を入力します。ピアノが正しいピッチ付近に落ち着くよう、目標が引き上げられます。',
+aStays:'A は {a} Hz のままです。',
+tabBeats:'うなり',tabOffs:'偏差',tabChords:'和音',tabSess:'セッションとレポート',
+beatsTitle:'割り振りオクターブ F3–F4 のうなり',
+beatsDesc1:'一致する倍音の毎秒のうなり数。選択した音律とストレッチを反映',
+wide:'+ 広い',narrow:'− 狭い',pure:'≈ 純正',beatsDesc2:'耳による確認に役立ちます。',
+thFrom:'起点',
+offsTitle:'平均律からの偏差',offsDesc:'各音のセント値(A を 0 とする)。どのオクターブでも同じです(ストレッチは含みません)。',
+thNote:'音',thCents:'セント',thHz4:'第4オクターブの Hz',
+chordsTitle:'音律を聴く',chordsDesc:'選択した音律で同じ和音を鳴らします。音律を切り替えて聴き比べてください。',
+major:'{n} メジャー',wolf:'ウルフ',chromatic:'半音階',
+sessTitle:'調律セッション',sum:'測定済み <b>{n}</b> / 88 鍵 · 許容誤差 ±{tol}¢ 以内:<b>{ok}</b>',
+copyRep:'レポートをコピー',copyCsv:'CSV でコピー',newSess:'新しいセッション',sureAgain:'よろしいですか?もう一度タップ',copied:'コピーしました',notAllowed:'ここでは許可されていません',
+thKey:'鍵',thTarget:'目標 Hz',thMeas:'測定値',thOffset:'偏差',dataLocal:'データはこの端末にのみ保存されます。',
+rTemp:'音律',rStretch:'ストレッチ',rMeasHz:'測定値 Hz',rOffset:'偏差 ¢',
+help:'ヘルプ',language:'言語',
+temps:[
+['平均律(現代のピアノ)','すべての半音が等しい 2^(1/12)。現代の標準的な音律。'],
+['Werckmeister III(1691)','4 つの5度(C-G、G-D、D-A、B-F#)をピタゴラス・コンマの 1/4(約 5.9 セント)狭め、残り 8 つは純正。C に近い調は柔らかく、遠い調ほど明るくピタゴラス的になる。'],
+['Werckmeister IV(1691)','5 つの5度(C-G、D-A、E-B、F#-C#、Bb-F)をピタゴラス・コンマの 1/3(約 7.8 セント)狭め、2 つ(G#-D#、Eb-Bb)を 1/3 コンマ広げ、残りは純正。調ごとの性格の対比が強い。'],
+['Werckmeister V(1691)','5 つの5度(D-A、A-E、F#-C#、C#-G#、F-C)をピタゴラス・コンマの 1/4 狭め、G#-D# を 1/4 コンマ広げ、ほかは純正。C-G と G-D が純正なので、C メジャーは Werckmeister III より甘さが少ない。'],
+['Kirnberger II(1771)','D-A と A-E をそれぞれシントニック・コンマの 1/2(約 10.8 セント)、F#-C# をスキスマ(約 2 セント)狭め、ほかの5度はすべて純正。C-E、G-B、D-F# は純正3度。D-A と A-E の5度は粗く響く。'],
+['Kirnberger III(1779)','C-G、G-D、D-A、A-E をシントニック・コンマの 1/4(約 5.4 セント、ミーントーンと同じ)、F#-C# をスキスマ狭め、残りは純正。C-E は純正3度。C から離れるほど調はピタゴラス的になる。'],
+['Vallotti(1754 年頃、現代の形)','F-C-G-D-A-E-B の 6 つの5度をピタゴラス・コンマの 1/6(約 3.9 セント)狭め、B-F# から Bb-F までの 6 つは純正。穏やかでほぼ対称なウェル・テンペラメント。Vallotti 自身の記述はシントニック・コンマの 1/6 とスキスマを用いたが、これは標準的な現代の形。'],
+['Young 第2法(1799)','C-G-D-A-E-B-F# の 6 つの5度をピタゴラス・コンマの 1/6(約 3.9 セント)狭め、F#-C# から F-C までの 6 つは純正。Vallotti と同じ形を5度ひとつ分ずらし、C メジャーが最も甘くなる。'],
+['Young 第1法(1800)','C-G、G-D、D-A、A-E をシントニック・コンマの 3/16(約 4.0 セント)狭め、F#-C#、C#-G#、G#-Eb、Eb-Bb は純正、E-B、B-F#、Bb-F、F-C が残りを分担(各約 1.8 セント狭い)。調の性格がなめらかに段階的に変化する。'],
+['Kellner(1975)','5 つの5度(C-G、G-D、D-A、A-E、B-F#)をピタゴラス・コンマの 1/5(約 4.7 セント)狭め、ほかの 7 つは純正。Herbert Anton Kellner によるバッハの音律の復元。'],
+['Bach-Lehman(2005)','F-C、C-G、G-D、D-A、A-E をピタゴラス・コンマの 1/6(約 3.9 セント)狭め、E-B、B-F#、F#-C# は純正、C#-G#、G#-D#、D#-A# を 1/12 コンマ(約 2 セント)狭め、Bb-F は 1/12 コンマ広い。バッハ『平均律クラヴィーア曲集』表紙の渦巻き模様を Bradley Lehman が読み解いたもの。'],
+['Neidhardt「Grosse Stadt」(1724)','C-G、G-D、D-A をピタゴラス・コンマの 1/6(約 3.9 セント)、A-E、B-F#、F#-C#、C#-G#、Eb-Bb、Bb-F を 1/12 コンマ(約 2 セント、平均律と同じ)狭め、E-B、Ab-Eb、F-C は純正。穏やかで平均律に近い「大都市用」のウェル・テンペラメント。'],
+['Silbermann 1/6 コンマ・ミーントーン(1740 年頃)','11 の5度をシントニック・コンマの 1/6(約 3.6 セント)狭め、ウルフ G#-Eb は約 16.0 セント広い。オルガン製作者 Gottfried Silbermann にちなむ。1/4 コンマより3度が穏やかで、より多くの調で使える。'],
+['1/5 コンマ・ミーントーン','11 の5度をシントニック・コンマの 1/5(約 4.3 セント)狭め、ウルフ G#-Eb は約 23.9 セント広い。性格は 1/4 と 1/6 コンマの中間。'],
+['2/7 コンマ・ミーントーン(Zarlino 1558)','11 の5度をシントニック・コンマの 2/7(約 6.1 セント)狭めるため、長3度はわずかに狭く、短3度はわずかに広い。ウルフ G#-Eb は約 44.1 セント広い。Zarlino が記述。'],
+['1/4 コンマ・ミーントーン(Aaron 1523)','11 の5度をシントニック・コンマの 1/4(約 5.4 セント)狭め、8 つの純正長3度が得られる。ウルフ G#-Eb は約 35.7 セント広い。C に近い調ではとても甘く、遠い調では使えない。'],
+['ピタゴラス音律','11 の純正5度。ピタゴラス・コンマ全体(23.5 セント)がウルフ G#-Eb に集まる。長3度は非常に広く(純正より約 22 セント高い)、5度は完全に静か。'],
+['C の純正律','C メジャーで3度と5度が純正。遠い調はひどく音程が外れて聞こえる。']
+]};
+I18N.zh={
+eyebrow:'专业钢琴调律辅助工具',
+value:'iPhone 上的高精度电子调音器——历史律制、伸张、泛音测量,以及全部 88 个键的拍频表。',
+chipDev:'设备端分析',chipTemps:'18 种律制',chipTol:'±0.5 ¢ 容差',
+kbTitle:'键盘 · A0–C8',inTune:'已准',outTol:'超出容差',selected:'已选',kbAria:'88 键键盘',
+kbHint:'点按琴键即可选择 · 左右滑动查看全部音域。',
+devCents:'偏差 · 音分',prevKey:'上一个键',nextKey:'下一个键',
+mic:'麦克风',stop:'停止',testTone:'测试音',stopTone:'停止测试音',refTone:'参考音',refSound:'参考音色',
+sPiano:'钢琴',sSine:'纯正弦波',sFork:'音叉',sOrgan:'管风琴',sBright:'明亮 第2+第4泛音',sPulse:'柔和脉冲',
+strike:'敲击',sustain:'持续',volume:'音量',
+listening:'正在聆听……请用力弹奏所选琴键。',
+micDenied:'麦克风权限已关闭。请打开 设置 › Comma Pro › 麦克风,开启后再返回。',
+micFail:'无法启动麦克风。请关闭正在使用麦克风的其他应用后重试,或使用测试音。',
+testPlaying:'测试音播放中;拖动滑块并观察指针。如果 iPhone 上听不到声音,请拨动侧面的静音开关(不显示橙色)。',
+louder:'正在聆听……请弹得更响,或离麦克风更近。',
+noPitch:'检测到声音但音高不清晰;请再弹一次。',
+hearing:'{f} Hz · 听到的是 {h},不是 {k}',
+fund:'基音 {v}',
+target:'目标',measPartial:'测量第 {p} 泛音({f} Hz)',tempW:'律制',strW:'伸张',
+setup:'调律设置',settings:'设置',pianoJob:'钢琴 / 工单',newP:'新建',delPiano:'删除此钢琴',
+nameLbl:'名称(如客户、型号、地点)',create:'创建',sure:'确定?',myPiano:'我的钢琴',
+temperament:'律制',stretch:'伸张',strNone:'无',strGrand:'三角钢琴(轻)',strUpright:'立式钢琴(中)',
+strSpinet:'小型立式钢琴(重)',strCustom:'自定义…',strMeas:'Measured',amount:'比例 %',
+measPart:'测量泛音',ndL:'转环',ndFast:'快',ndNormal:'标准',ndCalm:'平稳',auto:'自动',p1:'第1',p2:'第2',p4:'第4',
+needle:'指针刻度',tolLbl:'“已准”容差',adv:'调准后自动跳到下一个键',
+prTitle:'提升音高(超调)',prFlat:'钢琴偏低(¢)',overpull:'超调',off:'关',
+prOn:'每个目标增加超调 +{v} ¢({pr} ¢ 的 {pct}%)。之后请在正常音高下再调一遍。',
+prOff:'适用于音高严重偏低的钢琴:输入偏低的量和超调比例。目标会相应提高,使钢琴最终稳定在标准音高附近。',
+aStays:'A 保持 {a} Hz。',
+tabBeats:'拍频',tabOffs:'偏差',tabChords:'和弦',tabSess:'记录与报告',
+beatsTitle:'F3–F4 律制八度中的拍频',
+beatsDesc1:'重合泛音每秒的拍数,按所选律制和伸张计算',
+wide:'+ 宽',narrow:'− 窄',pure:'≈ 纯',beatsDesc2:'适用于听觉检查。',
+thFrom:'起始音',
+offsTitle:'相对于十二平均律的偏差',offsDesc:'每个音的音分值,以 A 为 0。各八度相同(不含伸张)。',
+thNote:'音',thCents:'音分',thHz4:'第4八度 Hz',
+chordsTitle:'试听律制',chordsDesc:'以所选律制演奏相同的和弦。切换律制后再听一遍。',
+major:'{n} 大三和弦',wolf:'狼音',chromatic:'半音阶',
+sessTitle:'调律记录',sum:'已测 <b>{n}</b> / 88 个键 · 在 ±{tol}¢ 容差内:<b>{ok}</b>',
+copyRep:'复制报告',copyCsv:'复制为 CSV',newSess:'新记录',sureAgain:'确定?再点一次',copied:'已复制',notAllowed:'此处不允许',
+thKey:'键',thTarget:'目标 Hz',thMeas:'实测',thOffset:'偏差',dataLocal:'数据仅保存在本设备上。',
+rTemp:'律制',rStretch:'伸张',rMeasHz:'实测 Hz',rOffset:'偏差 ¢',
+help:'帮助',language:'语言',
+temps:[
+['十二平均律(现代钢琴)','所有半音相等,2^(1/12)。现代标准律制。'],
+['Werckmeister III(1691)','四个五度 C-G、G-D、D-A 和 B-F# 各缩窄 1/4 毕达哥拉斯音差(约 5.9 音分),其余八个为纯五度。靠近 C 的调柔和,远关系调更明亮、更接近毕达哥拉斯律。'],
+['Werckmeister IV(1691)','五个五度(C-G、D-A、E-B、F#-C#、Bb-F)各缩窄 1/3 毕达哥拉斯音差(约 7.8 音分),两个(G#-D#、Eb-Bb)各加宽 1/3 音差,其余为纯五度。各调色彩对比强烈。'],
+['Werckmeister V(1691)','五个五度(D-A、A-E、F#-C#、C#-G#、F-C)各缩窄 1/4 毕达哥拉斯音差,G#-D# 加宽 1/4 音差,其余为纯五度。C-G 和 G-D 为纯五度,因此 C 大调不如 Werckmeister III 甜美。'],
+['Kirnberger II(1771)','D-A 和 A-E 各缩窄 1/2 普通音差(约 10.8 音分),F#-C# 缩窄一个施基斯马(约 2 音分),其余五度均为纯五度。C-E、G-B、D-F# 为纯三度;D-A 和 A-E 两个五度听起来较粗糙。'],
+['Kirnberger III(1779)','C-G、G-D、D-A 和 A-E 各缩窄 1/4 普通音差(约 5.4 音分,与中全音律相同),F#-C# 缩窄一个施基斯马,其余为纯五度。C-E 为纯三度;离 C 越远,调性越接近毕达哥拉斯律。'],
+['Vallotti(约 1754,现代形式)','F-C-G-D-A-E-B 六个五度各缩窄 1/6 毕达哥拉斯音差(约 3.9 音分),从 B-F# 到 Bb-F 的六个为纯五度。温和、近乎对称的良律;Vallotti 本人的描述使用 1/6 普通音差加一个施基斯马,此处为标准的现代形式。'],
+['Young 第2号(1799)','C-G-D-A-E-B-F# 六个五度各缩窄 1/6 毕达哥拉斯音差(约 3.9 音分),从 F#-C# 到 F-C 的六个为纯五度。与 Vallotti 结构相同,但移动了一个五度,使 C 大调最甜美。'],
+['Young 第1号(1800)','C-G、G-D、D-A、A-E 各缩窄 3/16 普通音差(约 4.0 音分);F#-C#、C#-G#、G#-Eb、Eb-Bb 为纯五度;E-B、B-F#、Bb-F、F-C 分担其余部分(各窄约 1.8 音分)。各调色彩平滑渐变。'],
+['Kellner(1975)','五个五度 C-G、G-D、D-A、A-E 和 B-F# 各缩窄 1/5 毕达哥拉斯音差(约 4.7 音分),其余七个为纯五度。Herbert Anton Kellner 对巴赫律制的复原。'],
+['Bach-Lehman(2005)','F-C、C-G、G-D、D-A、A-E 各缩窄 1/6 毕达哥拉斯音差(约 3.9 音分);E-B、B-F#、F#-C# 为纯五度;C#-G#、G#-D#、D#-A# 各缩窄 1/12 音差(约 2 音分);Bb-F 加宽 1/12 音差。Bradley Lehman 对巴赫《平均律键盘曲集》扉页花环图案的解读。'],
+['Neidhardt “Grosse Stadt”(1724)','C-G、G-D、D-A 各缩窄 1/6 毕达哥拉斯音差(约 3.9 音分);A-E、B-F#、F#-C#、C#-G#、Eb-Bb、Bb-F 各缩窄 1/12 音差(约 2 音分,与平均律相同);E-B、Ab-Eb 和 F-C 为纯五度。温和、接近平均律的“大城市”良律。'],
+['Silbermann 1/6 音差中全音律(约 1740)','十一个五度各缩窄 1/6 普通音差(约 3.6 音分);狼五度 G#-Eb 宽约 16.0 音分。与管风琴制造家 Gottfried Silbermann 相关;三度比 1/4 音差更柔和,可用于更多调。'],
+['1/5 音差中全音律','十一个五度各缩窄 1/5 普通音差(约 4.3 音分);狼五度 G#-Eb 宽约 23.9 音分。特性介于 1/4 与 1/6 音差之间。'],
+['2/7 音差中全音律(Zarlino 1558)','十一个五度各缩窄 2/7 普通音差(约 6.1 音分),使大三度略窄、小三度略宽;狼五度 G#-Eb 宽约 44.1 音分。由 Zarlino 描述。'],
+['1/4 音差中全音律(Aaron 1523)','十一个五度各缩窄 1/4 普通音差(约 5.4 音分),得到八个纯大三度;狼五度 G#-Eb 宽约 35.7 音分。靠近 C 的调非常甜美,远关系调无法使用。'],
+['毕达哥拉斯律','十一个纯五度;整个毕达哥拉斯音差(23.5 音分)落在狼五度 G#-Eb 上。大三度非常宽(比纯三度高约 22 音分),五度完全平稳无拍。'],
+['C 调纯律','C 大调中三度和五度均为纯音程;远关系调听起来严重走音。']
+]};
+I18N.ko={
+eyebrow:'전문가를 위한 피아노 조율 보조 도구',
+value:'iPhone에서 쓰는 정밀 전자 조율기 — 역사적 음률, 스트레치, 배음 측정, 88건반 전체의 맥놀이 표.',
+chipDev:'기기 내 분석',chipTemps:'18가지 음률',chipTol:'허용 오차 ±0.5 ¢',
+kbTitle:'건반 · A0–C8',inTune:'맞음',outTol:'허용 범위 밖',selected:'선택됨',kbAria:'88건반',
+kbHint:'건반을 탭해 선택 · 옆으로 스크롤하면 전체 음역을 볼 수 있습니다.',
+devCents:'편차 · 센트',prevKey:'이전 건반',nextKey:'다음 건반',
+mic:'마이크',stop:'정지',testTone:'테스트 톤',stopTone:'톤 정지',refTone:'기준음',refSound:'기준음 음색',
+sPiano:'피아노',sSine:'순수 사인파',sFork:'소리굽쇠',sOrgan:'오르간',sBright:'밝은 2·4배음',sPulse:'부드러운 펄스',
+strike:'타건',sustain:'지속',volume:'음량',
+listening:'듣는 중… 선택한 건반을 힘 있게 치세요.',
+micDenied:'마이크 접근이 꺼져 있습니다. 설정 › Comma Pro › 마이크에서 켠 다음 돌아오세요.',
+micFail:'마이크를 시작할 수 없습니다. 마이크를 사용하는 다른 앱을 닫고 다시 시도하거나 테스트 톤을 사용하세요.',
+testPlaying:'테스트 톤 재생 중입니다. 슬라이더를 움직이며 바늘을 보세요. iPhone에서 소리가 들리지 않으면 측면의 무음 스위치를 전환하세요(주황색이 보이지 않게).',
+louder:'듣는 중… 더 세게 치거나 마이크에 더 가까이에서 연주하세요.',
+noPitch:'소리는 감지되었지만 음높이가 분명하지 않습니다. 건반을 다시 치세요.',
+hearing:'{f} Hz · 감지된 음 {h} (목표 {k} 아님)',
+fund:'기음 {v}',
+target:'목표',measPartial:'{p}차 배음에서 측정 ({f} Hz)',tempW:'음률',strW:'스트레치',
+setup:'조율 설정',settings:'설정',pianoJob:'피아노 / 작업',newP:'새로 만들기',delPiano:'이 피아노 삭제',
+nameLbl:'이름 (예: 고객, 모델, 장소)',create:'만들기',sure:'삭제?',myPiano:'내 피아노',
+temperament:'음률',stretch:'스트레치',strNone:'없음',strGrand:'그랜드 (약)',strUpright:'업라이트 (중)',
+strSpinet:'스피넷 / 소형 업라이트 (강)',strCustom:'사용자 지정…',strMeas:'Measured',amount:'양 %',
+measPart:'측정 배음',ndL:'회전 띠',ndFast:'빠름',ndNormal:'보통',ndCalm:'차분',auto:'자동',p1:'1차',p2:'2차',p4:'4차',
+needle:'바늘 눈금',tolLbl:'“맞음” 허용 오차',adv:'맞으면 다음 건반으로 자동 이동',
+prTitle:'피치 올리기 (오버풀)',prFlat:'피아노가 낮은 정도 (¢)',overpull:'오버풀',off:'끔',
+prOn:'모든 목표에 오버풀 +{v} ¢ 추가 ({pr} ¢의 {pct}%). 이후 정상 피치에서 다시 조율하세요.',
+prOff:'피치가 많이 낮은 피아노용: 얼마나 낮은지와 오버풀 비율을 입력하세요. 목표가 올라가 피아노가 정상 피치 근처에 자리 잡습니다.',
+aStays:'A는 {a} Hz로 유지됩니다.',
+tabBeats:'맥놀이',tabOffs:'편차',tabChords:'화음',tabSess:'세션 및 보고서',
+beatsTitle:'F3–F4 음률 옥타브의 맥놀이',
+beatsDesc1:'일치하는 배음의 초당 맥놀이 수, 선택한 음률과 스트레치 기준',
+wide:'+ 넓음',narrow:'− 좁음',pure:'≈ 순정',beatsDesc2:'귀로 확인할 때 유용합니다.',
+thFrom:'시작음',
+offsTitle:'평균율 대비 편차',offsDesc:'음별 센트 값, A = 0. 모든 옥타브에서 같습니다 (스트레치 제외).',
+thNote:'음',thCents:'센트',thHz4:'4옥타브 Hz',
+chordsTitle:'음률 들어 보기',chordsDesc:'선택한 음률로 같은 화음을 연주합니다. 음률을 바꿔 다시 들어 보세요.',
+major:'{n} 메이저',wolf:'울프',chromatic:'반음계',
+sessTitle:'조율 세션',sum:'측정 <b>{n}</b> / 88건반 · 허용 오차 ±{tol}¢ 이내: <b>{ok}</b>',
+copyRep:'보고서 복사',copyCsv:'CSV로 복사',newSess:'새 세션',sureAgain:'정말요? 한 번 더 탭',copied:'복사됨',notAllowed:'여기서는 허용되지 않음',
+thKey:'건반',thTarget:'목표 Hz',thMeas:'측정값',thOffset:'편차',dataLocal:'데이터는 이 기기에만 저장됩니다.',
+rTemp:'음률',rStretch:'스트레치',rMeasHz:'측정 Hz',rOffset:'편차 ¢',
+help:'도움말',language:'언어',
+temps:[
+['평균율 (현대 피아노)','모든 반음이 같은 2^(1/12). 현대의 표준 음률.'],
+['Werckmeister III (1691)','네 개의 5도 C-G, G-D, D-A, B-F#을 피타고라스 콤마의 1/4(약 5.9센트)만큼 좁히고 나머지 여덟 개는 순정. C에 가까운 조는 부드럽고, 먼 조는 더 밝고 피타고라스적.'],
+['Werckmeister IV (1691)','다섯 개의 5도(C-G, D-A, E-B, F#-C#, Bb-F)를 피타고라스 콤마의 1/3(약 7.8센트)만큼 좁히고, 두 개(G#-D#, Eb-Bb)는 1/3 콤마 넓히며 나머지는 순정. 조성별 색채 대비가 강함.'],
+['Werckmeister V (1691)','다섯 개의 5도(D-A, A-E, F#-C#, C#-G#, F-C)를 피타고라스 콤마의 1/4만큼 좁히고 G#-D#는 1/4 콤마 넓히며 나머지는 순정. C-G와 G-D가 순정이라 C 메이저가 Werckmeister III보다 덜 달콤함.'],
+['Kirnberger II (1771)','D-A와 A-E를 각각 신토닉 콤마의 1/2(약 10.8센트), F#-C#를 스키스마(약 2센트)만큼 좁히고 나머지 5도는 모두 순정. C-E, G-B, D-F#는 순정 3도이며 D-A와 A-E 5도는 거칠게 들림.'],
+['Kirnberger III (1779)','C-G, G-D, D-A, A-E를 신토닉 콤마의 1/4(약 5.4센트, 중전음률과 동일), F#-C#를 스키스마만큼 좁히고 나머지는 순정. C-E는 순정 3도이며, C에서 멀어질수록 조가 점점 피타고라스적으로 됨.'],
+['Vallotti (1754년경, 현대형)','F-C-G-D-A-E-B의 여섯 5도를 피타고라스 콤마의 1/6(약 3.9센트)만큼 좁히고, B-F#부터 Bb-F까지 여섯 개는 순정. 부드럽고 거의 대칭인 웰 템퍼러먼트. Vallotti 본인의 기술은 신토닉 콤마 1/6과 스키스마를 썼으나, 이것이 표준 현대형.'],
+['Young 2번 (1799)','C-G-D-A-E-B-F#의 여섯 5도를 피타고라스 콤마의 1/6(약 3.9센트)만큼 좁히고, F#-C#부터 F-C까지 여섯 개는 순정. Vallotti와 같은 형태를 5도 하나만큼 옮겨 C 메이저가 가장 달콤함.'],
+['Young 1번 (1800)','C-G, G-D, D-A, A-E를 신토닉 콤마의 3/16(약 4.0센트)만큼 좁히고, F#-C#, C#-G#, G#-Eb, Eb-Bb는 순정, E-B, B-F#, Bb-F, F-C가 나머지를 나눠 가짐(각각 약 1.8센트 좁음). 조성 색채가 매끄럽게 단계적으로 변함.'],
+['Kellner (1975)','다섯 개의 5도 C-G, G-D, D-A, A-E, B-F#을 피타고라스 콤마의 1/5(약 4.7센트)만큼 좁히고 나머지 일곱 개는 순정. Herbert Anton Kellner가 복원한 바흐의 음률.'],
+['Bach-Lehman (2005)','F-C, C-G, G-D, D-A, A-E를 피타고라스 콤마의 1/6(약 3.9센트)만큼 좁히고, E-B, B-F#, F#-C#는 순정, C#-G#, G#-D#, D#-A#는 1/12 콤마(약 2센트) 좁히며, Bb-F는 1/12 콤마 넓음. 바흐 《평균율 클라비어곡집》 표지의 고리 무늬를 Bradley Lehman이 해석한 것.'],
+['Neidhardt “Grosse Stadt” (1724)','C-G, G-D, D-A를 피타고라스 콤마의 1/6(약 3.9센트), A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F를 1/12 콤마(약 2센트, 평균율과 같음)만큼 좁히고 E-B, Ab-Eb, F-C는 순정. 부드럽고 평균율에 가까운 ‘대도시용’ 웰 템퍼러먼트.'],
+['Silbermann 1/6 콤마 중전음률 (1740년경)','열한 개의 5도를 신토닉 콤마의 1/6(약 3.6센트)만큼 좁히고, 울프 G#-Eb는 약 16.0센트 넓음. 오르간 제작자 Gottfried Silbermann과 연관되며, 1/4 콤마보다 3도가 부드러워 더 많은 조에서 쓸 수 있음.'],
+['1/5 콤마 중전음률','열한 개의 5도를 신토닉 콤마의 1/5(약 4.3센트)만큼 좁히고, 울프 G#-Eb는 약 23.9센트 넓음. 성격은 1/4과 1/6 콤마의 중간.'],
+['2/7 콤마 중전음률 (Zarlino 1558)','열한 개의 5도를 신토닉 콤마의 2/7(약 6.1센트)만큼 좁혀 장3도는 약간 좁고 단3도는 약간 넓음. 울프 G#-Eb는 약 44.1센트 넓음. Zarlino가 기술.'],
+['1/4 콤마 중전음률 (Aaron 1523)','열한 개의 5도를 신토닉 콤마의 1/4(약 5.4센트)만큼 좁혀 여덟 개의 순정 장3도를 얻음. 울프 G#-Eb는 약 35.7센트 넓음. C에 가까운 조에서는 매우 달콤하고 먼 조에서는 쓸 수 없음.'],
+['피타고라스 음률','열한 개의 순정 5도. 피타고라스 콤마 전체(23.5센트)가 울프 G#-Eb에 몰림. 장3도는 매우 넓고(순정보다 약 22센트 높음) 5도는 완벽히 고요함.'],
+['C 순정률','C 메이저에서 3도와 5도가 순정. 먼 조는 심하게 음이 어긋나게 들림.']
+]};
+const $=s=>document.querySelector(s);
+const NL=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],NG=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const oct=m=>Math.floor(m/12)-1,PN=m=>NL[((m%12)+12)%12]+oct(m),isB=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
+const JU=[1,16/15,9/8,6/5,5/4,4/3,45/32,3/2,8/5,5/3,9/5,15/8];
+const tT=i=>{const L=I18N[LANG]&&I18N[LANG].temps;return (L&&L[i])||[TEMPS[i].n,TEMPS[i].d]};
+const TN=new Proxy([],{get:(o,k)=>k==='length'?TEMPS.length:(k==='map'?((f)=>TEMPS.map((x,i)=>f(tT(i)[0],i))):(TEMPS[k]?tT(+k)[0]:undefined))});
+const TD=new Proxy([],{get:(o,k)=>TEMPS[k]?tT(+k)[1]:undefined});
+let S={key:69,temp:0,a4:440,str:'0',strC:100,part:0,scale:10,tol:1,adv:false,sess:{},pr:0,prPct:0,pianos:{},cur:'My piano',snd:'piano',rmode:'hold',rvol:0.6,auto:true,order:'pro',needle:'normal'};try{Object.assign(S,JSON.parse(localStorage.getItem('piano-tuner')||'{}'));if(!S.rv2){S.rmode='hold';S.rv2=1}if(!S.tv2){const M={0:0,1:16,2:15,3:1,4:5,5:6,6:17};S.temp=M[S.temp]??0;if(S.pianos)Object.values(S.pianos).forEach(P=>{P.temp=M[P.temp]??0});S.tv2=1}}catch(e){}
+
+/* Русский · Comma Pro 1.03 · 20261223.1240 */
+I18N.ru={"eyebrow": "Помощник настройщика фортепиано", "value": "Точный электронный тюнер на вашем iPhone — исторические темперации, растяжка строя, измерение по обертонам и таблицы биений для каждой из 88 клавиш.", "chipDev": "Анализ на устройстве", "chipTemps": "18 темпераций", "chipTol": "Допуск ±0,5 ¢", "kbTitle": "Клавиатура · A0–C8", "inTune": "Настроено", "outTol": "Вне допуска", "selected": "Выбрано", "kbAria": "Клавиатура из 88 клавиш", "kbHint": "Нажмите клавишу, чтобы выбрать её · прокрутите вбок для всего диапазона.", "devCents": "Отклонение · центы", "prevKey": "Предыдущая клавиша", "nextKey": "Следующая клавиша", "mic": "Микрофон", "stop": "Стоп", "testTone": "Тестовый тон", "stopTone": "Остановить тон", "refTone": "Эталонный тон", "refSound": "Эталонный звук", "sPiano": "Фортепиано", "sSine": "Чистый синус", "sFork": "Камертон", "sOrgan": "Орган", "sBright": "Яркий 2-й+4-й", "sPulse": "Мягкий пульс", "strike": "Удар", "sustain": "Тянуть", "volume": "Громкость", "listening": "Слушаю… сильно ударьте выбранную клавишу.", "micDenied": "Доступ к микрофону выключен. Откройте Настройки › Comma Pro › Микрофон, включите и вернитесь.", "micFail": "Не удалось включить микрофон. Закройте другие приложения, которые его используют, и попробуйте снова.", "testPlaying": "Звучит тестовый тон; двигайте ползунок и следите за стрелкой. Если на iPhone не слышно звука, переключите бесшумный режим сбоку (чтобы не было видно оранжевой метки).", "louder": "Слушаю… играйте громче или ближе к микрофону.", "noPitch": "Звук есть, но высота неясна; ударьте клавишу ещё раз.", "hearing": "{f} Гц · слышу {h}, а не {k}", "fund": "основной тон {v}", "target": "Цель", "measPartial": "измерение по {p}-му обертону ({f} Гц)", "tempW": "темперация", "strW": "растяжка", "setup": "Настройка строя", "settings": "Настройки", "pianoJob": "Инструмент / заказ", "newP": "Новый", "delPiano": "Удалить этот инструмент", "nameLbl": "Название (напр. клиент, модель, место)", "create": "Создать", "sure": "Уверены?", "myPiano": "Мой инструмент", "temperament": "Темперация", "stretch": "Растяжка", "strNone": "Нет", "strGrand": "Рояль (лёгкая)", "strUpright": "Пианино (средняя)", "strSpinet": "Малое пианино (сильная)", "strMeas": "Измеренная (этот инструмент)", "strCustom": "Своя…", "amount": "Величина %", "measPart": "Измерять по обертону", "ndL": "Дуга", "ndFast": "Быстро", "ndNormal": "Обычно", "ndCalm": "Спокойно", "auto": "Авто", "p1": "1-й", "p2": "2-й", "p4": "4-й", "needle": "Шкала стрелки", "tolLbl": "Допуск «настроено»", "adv": "Переходить к следующей клавише, когда текущая настроена", "prTitle": "Подтяжка строя (перетяг)", "prFlat": "Инструмент занижен на (¢)", "overpull": "Перетяг", "off": "Выкл.", "prOn": "Перетяг +{v} ¢ добавлен к каждой цели ({pct}% от {pr} ¢). Затем настройте ещё раз в обычном строе.", "prOff": "Для сильно заниженного инструмента: укажите, насколько он занижен, и перетяг. Цели повышаются, чтобы инструмент осел около нужного строя.", "aStays": "Ля остаётся {a} Гц.", "tabBeats": "Биения", "tabOffs": "Отклонения", "tabChords": "Аккорды", "tabSess": "Сеанс и отчёт", "beatsTitle": "Частота биений в октаве темперации F3–F4", "beatsDesc1": "Биения в секунду совпадающих обертонов, с выбранной темперацией и растяжкой", "wide": "+ широкий", "narrow": "− узкий", "pure": "≈ чистый", "beatsDesc2": "Полезно для проверки на слух.", "thFrom": "От", "offsTitle": "Отклонения от равномерной темперации", "offsDesc": "Центы для каждой ноты, Ля = 0. Одинаково во всех октавах (без растяжки).", "thNote": "Нота", "thCents": "Центы", "thHz4": "Гц в 4-й октаве", "chordsTitle": "Послушайте темперацию", "chordsDesc": "Одни и те же аккорды в выбранной темперации. Смените темперацию и послушайте снова.", "major": "{n} мажор", "wolf": "волчья", "chromatic": "Хроматическая гамма", "sessTitle": "Сеанс настройки", "sum": "Измерено <b>{n}</b> из 88 клавиш · в допуске ±{tol}¢: <b>{ok}</b>", "copyRep": "Копировать отчёт", "copyCsv": "Копировать как CSV", "newSess": "Новый сеанс", "sureAgain": "Уверены? Нажмите ещё раз", "copied": "Скопировано", "notAllowed": "Здесь недоступно", "thKey": "Клавиша", "thTarget": "Цель, Гц", "thMeas": "Измерено", "thOffset": "Отклонение", "dataLocal": "Данные остаются только на этом устройстве.", "rTemp": "Темперация", "rStretch": "растяжка", "rMeasHz": "Измерено, Гц", "rOffset": "Отклонение ¢", "help": "Справка", "language": "Язык", "orderTitle": "Порядок настройки"};
+const LANGS=[['en','English'],['el','Ελληνικά'],['de','Deutsch'],['fr','Français'],['it','Italiano'],['es','Español'],['pt','Português'],['ja','日本語'],['zh','中文'],['ko','한국어'],['ru','Русский']];
+const LOCALE={en:'en-GB',el:'el-GR',de:'de-DE',fr:'fr-FR',it:'it-IT',es:'es-ES',pt:'pt-BR',ja:'ja-JP',zh:'zh-CN',ko:'ko-KR',ru:'ru-RU'};
+const devLang=()=>{const L=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);for(const l of L){const c=String(l||'').slice(0,2).toLowerCase();if(I18N[c])return c}return 'en'};
+let LANG=I18N[S.lang]?S.lang:devLang();
+Object.assign(I18N.en,{orderTitle:'Tuning order'});
+Object.assign(I18N.el,{orderTitle:'Σειρά κουρδίσματος'});
+Object.assign(I18N.de,{orderTitle:'Stimmreihenfolge'});
+Object.assign(I18N.fr,{orderTitle:'Ordre d’accord'});
+Object.assign(I18N.it,{orderTitle:'Ordine di accordatura'});
+Object.assign(I18N.es,{orderTitle:'Orden de afinación'});
+Object.assign(I18N.pt,{orderTitle:'Ordem de afinação'});
+Object.assign(I18N.ja,{orderTitle:'調律の順序'});
+Object.assign(I18N.zh,{orderTitle:'调律顺序'});
+Object.assign(I18N.ko,{orderTitle:'조율 순서'});
+function t(k,v){const D=I18N[LANG]||I18N.en;let s=D[k]!=null?D[k]:(I18N.en[k]!=null?I18N.en[k]:k);if(v)s=String(s).replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
+function setTxt(el,s){const n=[...el.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(n){n.nodeValue=(n.previousSibling?' ':'')+s+(n.nextSibling?' ':'')}else if(el.children.length)el.appendChild(document.createTextNode(s));else el.textContent=s}
+let msgK=null,msgX='';function setMsg(k,x){msgK=k;msgX=x||'';$('#msg').textContent=k?t(k)+msgX:''}
+const pnoLabel=n=>n==='My piano'?t('myPiano'):n;
+const PK=['sess','temp','str','strC','a4','pr','prPct','key','part','tol','ih','stab','torque','ihBass','ihTreb'];
+window.__stretchS=()=>S;const save=()=>{try{S.pianos=S.pianos||{};S.pianos[S.cur||'My piano']=JSON.parse(JSON.stringify(Object.fromEntries(PK.map(k=>[k,S[k]]))));localStorage.setItem('piano-tuner',JSON.stringify(S))}catch(e){}};
+const mf=m=>S.a4*Math.pow(2,(m-69)/12);
+const PC=1200*Math.log2(Math.pow(1.5,12)/128),SC=1200*Math.log2(81/80),P5=1200*Math.log2(1.5);
+const FIFTHS=[0,7,2,9,4,11,6,1,8,3,10,5];/* C G D A E B F# C# G# D# A# F */
+function fromFifths(sz){const off=new Array(12).fill(0);let c=0;for(let i=1;i<12;i++){c+=sz[i-1];const pc=FIFTHS[i];off[pc]=c-700*i}return off.map(x=>((x%1200)+1200+600)%1200-600)}
+const TEMPS=[{"n": "Equal temperament (modern piano)", "d": "All semitones equal, 2^(1/12). The standard modern temperament.", "f": null}, {"n": "Werckmeister III (1691)", "d": "Four fifths C-G, G-D, D-A and B-F# are narrowed by 1/4 Pythagorean comma (about 5.9 cents); the other eight are pure. Keys near C are smooth, remote keys brighter and more Pythagorean.", "f": [-5.865, -5.865, -5.865, 0, 0, -5.865, 0, 0, 0, 0, 0, 0]}, {"n": "Werckmeister IV (1691)", "d": "Five fifths (C-G, D-A, E-B, F#-C#, Bb-F) are narrowed by 1/3 Pythagorean comma (about 7.8 cents) and two (G#-D#, Eb-Bb) are widened by 1/3 comma; the rest are pure. Strongly contrasting key colours.", "f": [-7.82, 0, -7.82, 0, -7.82, 0, -7.82, 0, 7.82, 7.82, -7.82, 0]}, {"n": "Werckmeister V (1691)", "d": "Five fifths (D-A, A-E, F#-C#, C#-G#, F-C) are narrowed by 1/4 Pythagorean comma and G#-D# is widened by 1/4 comma; the others are pure. C-G and G-D are pure, so C major is less sweet than in Werckmeister III.", "f": [0, 0, -5.865, -5.865, 0, 0, -5.865, -5.865, 5.865, 0, 0, -5.865]}, {"n": "Kirnberger II (1771)", "d": "D-A and A-E are each narrowed by 1/2 syntonic comma (about 10.8 cents) and F#-C# by a schisma (about 2 cents); all other fifths are pure. Pure thirds C-E, G-B, D-F#; the D-A and A-E fifths sound rough.", "f": [0, 0, -10.753, -10.753, 0, 0, -1.954, 0, 0, 0, 0, 0]}, {"n": "Kirnberger III (1779)", "d": "C-G, G-D, D-A and A-E are narrowed by 1/4 syntonic comma (about 5.4 cents, as in meantone) and F#-C# by a schisma; the rest are pure. Pure C-E third; keys far from C become increasingly Pythagorean.", "f": [-5.377, -5.377, -5.377, -5.377, 0, 0, -1.952, 0, 0, 0, 0, 0]}, {"n": "Vallotti (c.1754, modern form)", "d": "The six fifths F-C-G-D-A-E-B are narrowed by 1/6 Pythagorean comma (about 3.9 cents); the six from B-F# to Bb-F are pure. A gentle, nearly symmetrical well temperament; Vallotti's own description used 1/6 syntonic comma plus a schisma, this is the standard modern form.", "f": [-3.91, -3.91, -3.91, -3.91, -3.91, 0, 0, 0, 0, 0, 0, -3.91]}, {"n": "Young No. 2 (1799)", "d": "The six fifths C-G-D-A-E-B-F# are narrowed by 1/6 Pythagorean comma (about 3.9 cents); the six from F#-C# to F-C are pure. Same shape as Vallotti but shifted one fifth so C major is sweetest.", "f": [-3.91, -3.91, -3.91, -3.91, -3.91, -3.91, 0, 0, 0, 0, 0, 0]}, {"n": "Young No. 1 (1800)", "d": "C-G, G-D, D-A, A-E are narrowed by 3/16 syntonic comma (about 4.0 cents); F#-C#, C#-G#, G#-Eb, Eb-Bb are pure; E-B, B-F#, Bb-F, F-C share the rest (about 1.8 cents narrow each). Smooth graded key colours.", "f": [-4.032, -4.032, -4.032, -4.032, -1.833, -1.833, 0, 0, 0, 0, -1.833, -1.833]}, {"n": "Kellner (1975)", "d": "Five fifths C-G, G-D, D-A, A-E and B-F# are narrowed by 1/5 Pythagorean comma (about 4.7 cents); the other seven are pure. Herbert Anton Kellner's reconstruction of a Bach temperament.", "f": [-4.692, -4.692, -4.692, -4.692, 0, -4.692, 0, 0, 0, 0, 0, 0]}, {"n": "Bach-Lehman (2005)", "d": "F-C, C-G, G-D, D-A, A-E are narrowed by 1/6 Pythagorean comma (about 3.9 cents); E-B, B-F#, F#-C# are pure; C#-G#, G#-D#, D#-A# are narrowed by 1/12 comma (about 2 cents); Bb-F is 1/12 comma wide. Bradley Lehman's reading of the loops on Bach's WTC title page.", "f": [-3.91, -3.91, -3.91, -3.91, 0, 0, 0, -1.955, -1.955, -1.955, 1.955, -3.91]}, {"n": "Neidhardt 'Grosse Stadt' (1724)", "d": "C-G, G-D, D-A are narrowed by 1/6 Pythagorean comma (about 3.9 cents); A-E, B-F#, F#-C#, C#-G#, Eb-Bb, Bb-F by 1/12 comma (about 2 cents, equal-tempered); E-B, Ab-Eb and F-C are pure. A mild, nearly equal 'big city' well temperament.", "f": [-3.91, -3.91, -3.91, -1.955, 0, -1.955, -1.955, -1.955, 0, -1.955, -1.955, 0]}, {"n": "Silbermann 1/6-comma meantone (c.1740)", "d": "Eleven fifths narrowed by 1/6 syntonic comma (about 3.6 cents); the wolf G#-Eb is about 16.0 cents wide. Associated with the organ builder Gottfried Silbermann; milder thirds than 1/4-comma, usable in more keys.", "f": [-3.584, -3.584, -3.584, -3.584, -3.584, -3.584, -3.584, -3.584, 15.964, -3.584, -3.584, -3.584]}, {"n": "1/5-comma meantone", "d": "Eleven fifths narrowed by 1/5 syntonic comma (about 4.3 cents); the wolf G#-Eb is about 23.9 cents wide. Between 1/4- and 1/6-comma in character.", "f": [-4.301, -4.301, -4.301, -4.301, -4.301, -4.301, -4.301, -4.301, 23.851, -4.301, -4.301, -4.301]}, {"n": "2/7-comma meantone (Zarlino 1558)", "d": "Eleven fifths narrowed by 2/7 syntonic comma (about 6.1 cents), making thirds slightly narrow and minor thirds slightly wide; the wolf G#-Eb is about 44.1 cents wide. Described by Zarlino.", "f": [-6.145, -6.145, -6.145, -6.145, -6.145, -6.145, -6.145, -6.145, 44.135, -6.145, -6.145, -6.145]}, {"n": "1/4-comma meantone (Aaron 1523)", "d": "Eleven fifths narrowed by 1/4 syntonic comma (about 5.4 cents), giving eight pure major thirds; the wolf G#-Eb is about 35.7 cents wide. Very sweet in keys near C, unusable in remote keys.", "f": [-5.377, -5.377, -5.377, -5.377, -5.377, -5.377, -5.377, -5.377, 35.687, -5.377, -5.377, -5.377]}, {"n": "Pythagorean", "d": "Eleven pure fifths; the whole Pythagorean comma (23.5 cents) falls on the wolf G#-Eb. Major thirds are very wide (about 22 cents above pure), fifths perfectly still.", "f": [0, 0, 0, 0, 0, 0, 0, 0, -23.46, 0, 0, 0]}, {"n": "Just intonation in C", "d": "Pure thirds and fifths in C major; remote keys sound badly out of tune.", "f": "ju"}];
+function tempOff(t){const T=TEMPS[t]||TEMPS[0];if(!T.f)return new Array(12).fill(0);if(T.f==='ju')return JU.map((r,i)=>1200*Math.log2(r)-100*i);const off=new Array(12).fill(0);let c=0;for(let i=1;i<12;i++){c+=701.955+T.f[i-1];off[FIFTHS[i]]=c-700*i}return off.map(x=>((x%1200)+1200+600)%1200-600)}
+const sAmt=()=>S.str==='c'?S.strC/100:+S.str;
+const stretchC=m=>{if(S.str==='m'){const v=window.__measC&&window.__measC(m);if(v!=null)return v}const k=S.str==='m'?1:sAmt();if(!k)return 0;const d=m-69;return d>0?2.8*k*Math.pow(d/12,2):-1.9*k*Math.pow(d/12,2)};
+const pOff=m=>{const o=tempOff(S.temp);return o[((m%12)+12)%12]-o[9]};
+const prC=()=>S.prPct?(+S.pr||0)*S.prPct/100:0;
+const pT=m=>mf(m)*Math.pow(2,(pOff(m)+stretchC(m)+prC())/1200);
+const partOf=m=>S.part?S.part:(m<33?4:m<45?2:1);
+let MINF=40,MAXF=4600,bp=null;
+function setBP(){const m=S.key,p=partOf(m),f=pT(m)*p;MINF=Math.max(24,Math.min(60,f*.75));if(!bp)return;if(p>1){bp.type='bandpass';bp.frequency.value=f;bp.Q.value=p>=4?18:12}else{/* 1.03: the fundamental is read through a band-pass too, so the stretched upper partials cannot pull the reading sharp */bp.type='bandpass';bp.frequency.value=f;bp.Q.value=f<120?4:7}}
+let AC=null;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,gain=.15){const a=ac(),o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='sawtooth';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f;lp.type='lowpass';lp.frequency.value=Math.min(6000,f*8);g.gain.value=0;g.gain.linearRampToValueAtTime(gain,a.currentTime+.05);o.connect(lp);o2.connect(lp);lp.connect(g).connect(a.destination);o.start();o2.start();return ()=>{g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.1);o.stop(a.currentTime+.12);o2.stop(a.currentTime+.12)}}
+/* pitch detection (YIN) */
+let lastRms=0;
+function yin(buf,sr){const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);lastRms=rms;if(rms<.0015)return null;
+const half=Math.min(n>>1,Math.ceil(sr/MINF)+2),W=n-half,d=new Float32Array(half);
+for(let t=1;t<half;t++){let s=0;for(let i=0;i<W;i++){const x=buf[i]-buf[i+t];s+=x*x}d[t]=s}
+let run=0;d[0]=1;for(let t=1;t<half;t++){run+=d[t];d[t]=d[t]*t/(run||1)}
+const tmin=Math.floor(sr/MAXF);let tau=-1;for(let t=tmin;t<half-1;t++){if(d[t]<.25){while(t+1<half&&d[t+1]<d[t])t++;tau=t;break}}
+if(tau<0){let mi=1e9;for(let t=tmin;t<half-1;t++)if(d[t]<mi){mi=d[t];tau=t}if(mi>.45)return null}
+const x0=d[tau-1]||d[tau],x2=d[tau+1]||d[tau],b=(x2-x0)/2,a=(x0+x2-2*d[tau])/2;const t=a?tau-b/(2*a):tau;return sr/t}
+let anRaw=null;const BUFR=new Float32Array(4096);
+/* 1.06 · lowest octave (A0–G#1): the partial is read from the spectrum of a 0.34 s window (Hann, ±120 cents around the target, 3-cent steps,
+   log-parabolic peak). Accurate to about 1 cent in tests with inharmonic bass tones, where the old band-pass + YIN reading drifted 5–25 cents or froze */
+/* 1.06 · treble C#7–C8: read from the spectrum of the 85 ms raw window instead of YIN, which slips an octave down there */
+const HBN=4096,HWIN=new Float32Array(HBN),HW=new Float32Array(HBN);for(let i=0;i<HBN;i++)HWIN[i]=.5-.5*Math.cos(2*Math.PI*i/(HBN-1));let HFD=null;
+function hiSpec(target,sr){anRaw.getFloatTimeDomainData(BUFR);let e=0;for(let i=0;i<HBN;i++){const v=BUFR[i];e+=v*v;HW[i]=v*HWIN[i]}const rms=Math.sqrt(e/HBN);lastRms=rms;if(rms<.0004)return null;
+ const K=81,mag=new Float64Array(K);for(let k=0;k<K;k++){const w=2*Math.PI*target*Math.pow(2,(k*3-120)/1200)/sr,cw=Math.cos(w),sw=Math.sin(w);let c=1,s=0,re=0,im=0;for(let i=0;i<HBN;i++){const x=HW[i];re+=x*c;im+=x*s;const c2=c*cw-s*sw;s=s*cw+c*sw;c=c2}mag[k]=Math.hypot(re,im)}
+ let bi=0;for(let k=1;k<K;k++)if(mag[k]>mag[bi])bi=k;if(bi<2||bi>K-3)return null;const edge=(mag[0]+mag[1]+mag[K-2]+mag[K-1])/4;if(mag[bi]<4*edge)return null;
+ const l0=Math.log(mag[bi-1]),l1=Math.log(mag[bi]),l2=Math.log(mag[bi+1]),den=l0-2*l1+l2,d=den?(l0-l2)/(2*den):0;return target*Math.pow(2,(bi*3-120+d*3)/1200)}
+/* the strongest peak of the whole spectrum (200–4600 Hz); returned only when it lies in the top octave, so a lower note's upper partials do not count */
+function hiPeak(sr){if(!anRaw)return null;const n=anRaw.frequencyBinCount;if(!HFD||HFD.length!==n)HFD=new Float32Array(n);anRaw.getFloatFrequencyData(HFD);const hz=sr/anRaw.fftSize,a=Math.ceil(200/hz),b=Math.min(n-2,Math.floor(4600/hz));let bi=a;for(let k=a;k<=b;k++)if(HFD[k]>HFD[bi])bi=k;
+ const fpk=bi*hz;if(fpk<2150||HFD[bi]<-80)return null;const band=Array.from(HFD.subarray(a,b+1)).sort((x,y)=>x-y);if(HFD[bi]-band[band.length>>1]<25)return null;
+ const y0=HFD[bi-1],y1=HFD[bi],y2=HFD[bi+1],den=y0-2*y1+y2;return (bi+(den?(y0-y2)/(2*den):0))*hz}
+let anLow=null;const LBN=16384,LBUF=new Float32Array(LBN),LWIN=new Float32Array(LBN),LW=new Float32Array(LBN);for(let i=0;i<LBN;i++)LWIN[i]=.5-.5*Math.cos(2*Math.PI*i/(LBN-1));
+function lowSpec(target,sr){anLow.getFloatTimeDomainData(LBUF);let e=0;for(let i=0;i<LBN;i++){const v=LBUF[i];e+=v*v;LW[i]=v*LWIN[i]}const rms=Math.sqrt(e/LBN);lastRms=rms;if(rms<.0004)return null;
+ const K=81,mag=new Float64Array(K);for(let k=0;k<K;k++){const w=2*Math.PI*target*Math.pow(2,(k*3-120)/1200)/sr,cw=Math.cos(w),sw=Math.sin(w);let c=1,s=0,re=0,im=0;for(let i=0;i<LBN;i++){const x=LW[i];re+=x*c;im+=x*s;const c2=c*cw-s*sw;s=s*cw+c*sw;c=c2}mag[k]=Math.hypot(re,im)}
+ let bi=0;for(let k=1;k<K;k++)if(mag[k]>mag[bi])bi=k;if(bi===0||bi===K-1)return null;const edge=(mag[0]+mag[1]+mag[K-2]+mag[K-1])/4;if(mag[bi]<4*edge)return null;
+ const l0=Math.log(mag[bi-1]),l1=Math.log(mag[bi]),l2=Math.log(mag[bi+1]),den=l0-2*l1+l2,d=den?(l0-l2)/(2*den):0;return target*Math.pow(2,(bi*3-120+d*3)/1200)}let an=null,src=null,stream=null,raf=0,testOsc=null,smooth=[];
+/* Comma Pro 1.03 · native microphone in Apple's measurement mode: samples arrive from Swift, a ScriptProcessor feeds them into the same analysis graph */
+window.__nmAvail=!!(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.mic);
+function startNative(a){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};setTimeout(()=>fin(null),6000);
+ window.__nmStarted=(ok,rate)=>{if(!ok){window.__nmFail=true;fin(null);return}
+  const R=1<<17,M=R-1,ring=new Float32Array(R);let w=0,rp=0,ratio=rate/a.sampleRate;window.__nmRate=r=>{ratio=r/a.sampleRate};
+  window.__nm=b64=>{const bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=bin.charCodeAt(i);window.__nmLast=performance.now();const f=new Float32Array(u.buffer,0,n>>2);const G=window.__nmGain||4;for(let i=0;i<f.length;i++){ring[w&M]=f[i]*G;w++}if(w-rp>R*0.6)rp=w-8192};
+  const sp=a.createScriptProcessor(2048,1,1);
+  sp.onaudioprocess=e=>{const o=e.outputBuffer.getChannelData(0);if(w-rp>14000)rp=w-4096;for(let i=0;i<o.length;i++){if(rp+1>=w){o[i]=0;continue}const i0=Math.floor(rp),fr=rp-i0;o[i]=ring[i0&M]*(1-fr)+ring[(i0+1)&M]*fr;rp+=ratio}};
+  /* 1.04 watchdog: keeps the audio graph running and restarts the native microphone if no sound has arrived for 1.5 s */
+  window.__nmLast=performance.now();let kick=0;const wd=setInterval(()=>{if(!window.__nm)return;const t=performance.now();if(a.state!=='running'){a.resume().catch(()=>{})}if(t-window.__nmLast>1500&&t-kick>3000){kick=t;try{webkit.messageHandlers.mic.postMessage({action:'restart'})}catch(e){}}},500);
+  const st={getTracks:()=>[{stop(){clearInterval(wd);try{webkit.messageHandlers.mic.postMessage({action:'stop'})}catch(e){}window.__nm=null;try{sp.disconnect()}catch(e){}}}]};
+  window.__micPath='native '+rate;fin({node:sp,stream:st})};
+ try{webkit.messageHandlers.mic.postMessage({action:'start'})}catch(e){fin(null)}})}
+async function startMic(){try{const a=ac();let nat=null;if(window.__nmAvail&&!window.__nmFail)nat=await startNative(a);if(nat){stream=nat.stream;await a.resume();src=nat.node}else{window.__micPath='web';stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});await a.resume();src=a.createMediaStreamSource(stream)}an=a.createAnalyser();an.fftSize=4096;const sil=a.createGain();sil.gain.value=0;bp=a.createBiquadFilter();bp.type='allpass';src.connect(bp);bp.connect(an);anRaw=a.createAnalyser();anRaw.fftSize=4096;anRaw.smoothingTimeConstant=0;src.connect(anRaw);anLow=a.createAnalyser();anLow.fftSize=16384;src.connect(anLow);setBP();an.connect(sil).connect(a.destination);$('#micBtn').classList.add('on');$('#micBtn').textContent='⏹ '+t('stop');setMsg('listening');raf=requestAnimationFrame(loop)}catch(e){setMsg((e&&e.name==='NotAllowedError')?'micDenied':'micFail')}}
+function stopAll(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;if(testOsc){testOsc.stop();testOsc=null}an=null;anRaw=null;anLow=null;$('#micBtn').classList.remove('on');$('#micBtn').textContent='🎤 '+t('mic');$('#testBtn').textContent='🔊 '+t('testTone');$('#test').classList.remove('on')}
+$('#micBtn').onclick=()=>{if(stream){stopAll();return}stopAll();startMic()};
+$('#testBtn').onclick=()=>{if(testOsc){stopAll();return}stopAll();const a=ac();testOsc=a.createOscillator();testOsc.type='sawtooth';testOsc.frequency.value=+$('#testF').value;const g=a.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.12,a.currentTime+.05);an=a.createAnalyser();an.fftSize=4096;testOsc.connect(an);testOsc.connect(g).connect(a.destination);testOsc.start();$('#testBtn').textContent='⏹ '+t('stopTone');$('#test').classList.add('on');setMsg('testPlaying');raf=requestAnimationFrame(loop)};
+$('#testF').oninput=e=>{$('#testV').textContent=(+e.target.value).toFixed(1);if(testOsc)testOsc.frequency.value=+e.target.value};
+/* 1.09 · needle: one smoothing for every reading, a fresh start on every strike, the hammer ignored,
+   a window that grows while the note sounds and shrinks at once when the pin is turned */
+const NDM={normal:[250,800],calm:[400,1200]};
+let ndB=[],ndOn=-1e9,ndPrev=0,ndSlow=0,ndMove=0,ndKey=-1,ndLast=0;
+const ndMed=a=>{const v=a.map(x=>x[1]).sort((p,q)=>p-q);return v[v.length>>1]};
+function ndOnset(rms,now){/* a strike: the raw level jumps well above the last frames */
+ ndSlow=ndSlow?ndSlow*.8+rms*.2:rms;
+ if(rms>.003&&rms>ndPrev*1.8&&rms>ndSlow*1.5&&now-ndOn>200){ndOn=now;ndB=[];ndMove=0;if(typeof smooth!=='undefined')smooth=[]}
+ ndPrev=rms}
+function ndNeedle(f,now,key,mode){/* returns the reading to show, or null while the hammer is ignored */
+ if(key!==ndKey){ndKey=key;ndB=[];ndMove=0}
+ const bass=key<33,ign=bass?250:150;
+ if(now-ndOn<ign)return null;
+ const [w0,w1]=NDM[mode]||NDM.normal,age=now-ndOn-ign,win=Math.min(w1,w0+(w1-w0)*Math.min(1,age/1500));
+ if(ndB.length>=3){const c=1200*Math.log2(f/ndMed(ndB));
+  if(Math.abs(c)>2.5){ndMove=Math.sign(c)===Math.sign(ndMove)?ndMove+Math.sign(c):Math.sign(c)}else ndMove=0;
+  if(Math.abs(ndMove)>=3){ndB=ndB.slice(-2);ndOn=now-ign;ndMove=0}}/* the pin is turning: follow at once */
+ ndB.push([now,f]);ndB=ndB.filter(x=>now-x[0]<=Math.max(win,bass?160:100));
+ return ndMed(ndB)}
+const NDR=new Float32Array(4096);const ndMode=()=>S.needle||'normal';
+/* 1.10 · the needle shows what it hears now (as 1.08); the arc above the dial turns with the averaged reading and stops when it is in tune */
+let arcC=null,arcT=0,arcOff=0,arcLast=0;
+const ndCents=f=>1200*Math.log2(f/(pT(S.key)*partOf(S.key)));
+function ndShow(f){smooth.push(f);if(smooth.length>5)smooth.shift();const fv=smooth.slice().sort((a,b)=>a-b)[smooth.length>>1];
+ const v=ndMode()==='fast'?fv:ndNeedle(f,performance.now(),S.key,ndMode());
+ const lk=window.CommaPro&&CommaPro.keyLocked(S.key);if(v){show(v);if(!lk){arcC=ndCents(v);arcT=performance.now()}}
+ if(!lk)$('#needleG').style.transform=`rotate(${Math.max(-1,Math.min(1,ndCents(fv)/S.scale))*81}deg)`}
+function arcLoop(t){requestAnimationFrame(arcLoop);const el=document.getElementById('arcStrobe');if(!el)return;const dt=Math.min(.1,(t-(arcLast||t))/1000);arcLast=t;
+ const live=stream&&arcC!=null&&performance.now()-arcT<700;el.style.opacity=live?'.9':'.0';if(!live)return;
+ const c=arcC,ok=Math.abs(c)<0.5,sp=ok?0:Math.max(-240,Math.min(240,c*14));arcOff-=sp*dt;el.setAttribute('stroke-dashoffset',arcOff.toFixed(1));el.style.stroke=ok?'#4BE3A0':'#C9A55A'}
+requestAnimationFrame(arcLoop);
+let lastT=0;const BUF=new Float32Array(4096);
+function loop(ts){if(!an)return;raf=requestAnimationFrame(loop);if(ts-lastT<(MINF<45?80:50))return;lastT=ts;if(anRaw&&stream&&ndMode()!=='fast'){anRaw.getFloatTimeDomainData(NDR);let e=0;for(let i=2048;i<4096;i++)e+=NDR[i]*NDR[i];ndOnset(Math.sqrt(e/2048),performance.now())}if(anRaw&&stream&&S.key>=97){const f=hiSpec(pT(S.key),ac().sampleRate);$('#lvl i').style.width=Math.min(100,lastRms*600)+'%';if(f){ndShow(f)}else{smooth=[];const q=lastRms;$('#hz').textContent=t(q<.0004?'louder':'noPitch');if(S.auto&&q>=.0004){const h=hiPeak(ac().sampleRate);if(h)autoFollow(h);else{const r=rawPitch();if(r&&r>26)autoFollow(r)}}}return}if(anLow&&stream&&S.key<33){const f=lowSpec(pT(S.key)*partOf(S.key),ac().sampleRate);$('#lvl i').style.width=Math.min(100,lastRms*600)+'%';if(f){ndShow(f)}else{smooth=[];const q=lastRms;$('#hz').textContent=t(q<.0004?'louder':'noPitch');if(S.auto&&q>=.0004){const r=rawPitch();if(r&&r>26)autoFollow(r)}}return}an.getFloatTimeDomainData(BUF);const f=yin(BUF,ac().sampleRate);const lv=Math.min(100,lastRms*600);$('#lvl i').style.width=lv+'%';if(f&&f>MINF&&f<MAXF){ndShow(f)}else if(stream&&(()=>{const r=rawPitch();if(!(r&&r>26&&r<MAXF))return false;/* 1.03: nothing through the band-pass — the unfiltered pitch keeps the reading alive and lets AUTO follow */const p=partOf(S.key),c=1200*Math.log2(r/pT(S.key));if(Math.abs(c)<=60){if(ndMode()==='fast')show(r*p);else ndShow(r*p)}else{if(S.auto)autoFollow(r);if(!S.auto)$('#hz').textContent=t('noPitch')}return true})()){}else if(stream&&lastRms<.0015){$('#hz').textContent=t('louder')}else if(stream){$('#hz').textContent=t('noPitch')}}
+
+/* keyboard */
+function drawKb(){/* Realistic concert-grand proportions: white 23.5 x 150 mm, black 13.7 mm wide at 63% length, black keys offset as on a real keyboard */
+const kbEl=$('#kb');const H=Math.max(60,(kbEl.clientHeight||150)-4);const W=Math.max(12,Math.round(H*23.5/150*10)/10);const BW=W*13.7/23.5,BH=H*0.633;
+const OFF={1:0.609,3:1.800,6:3.566,8:4.753,10:5.940};const WIDX={0:0,2:1,4:2,5:3,7:4,9:5,11:6};
+let h='',nW=0;const oct0=m=>Math.floor(m/12);const firstC=Math.floor(21/12)*12;
+const wx=m=>{const o=oct0(m)*12;return ((o-firstC)/12*7+WIDX[m%12])*W-(WIDX[9])*W};
+for(let m=21;m<=108;m++){if(isB(m))continue;nW++;const st=S.sess[m];h+=`<button class="kw ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${wx(m).toFixed(1)}px;width:${W}px" aria-label="${PN(m)}">${m%12===0?`<small>C${oct(m)}</small>`:''}</button>`}
+for(let m=21;m<=108;m++){if(!isB(m))continue;const st=S.sess[m];const o=oct0(m)*12;const x=((o-firstC)/12*7+OFF[m%12])*W-WIDX[9]*W;h+=`<button class="kbk ${st?(Math.abs(st.c)<=S.tol?'t':'o'):''} ${m===S.key?'sel':''}" data-k="${m}" style="left:${x.toFixed(1)}px;width:${BW.toFixed(1)}px;height:${BH.toFixed(0)}px" aria-label="${PN(m)}"></button>`}
+$('#kbi').style.width=(nW*W)+'px';$('#kbi').innerHTML=h;$('#kbi').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>setKey(+b.dataset.k));
+const el=$('#kbi').querySelector('.sel');if(el){const L=el.offsetLeft-kbEl.clientWidth/2;kbEl.scrollLeft=Math.max(0,L)}}
+/* a new key clears the old reading, so note, target, heard, cents and needle always belong together (1.02) */
+function setKey(k){const pk=S.key;S.key=Math.max(21,Math.min(108,k));if(S.key!==pk){window.RD=null;smooth=[];$('#cents').textContent='—';$('#hz').textContent='';$('#needleG').style.transform='rotate(0deg)';$('#meter').classList.remove('good')}save();good=0;setBP();if(typeof refOn!=='undefined'&&refOn)startRef();drawTop();drawKb();window.StretchWin&&StretchWin()}
+let good=0,stopRef=null;
+function haptic(k){try{window.webkit.messageHandlers.haptic.postMessage(k)}catch(e){}}
+function nextKey(m){const o=S.order||'pro';if(o==='up')return m<108?m+1:null;if(o==='down')return m>21?m-1:null;
+ /* pro: F3(53)..F4(65), then F#4..C8 upward, then E3 downward to A0 */
+ if(m>=53&&m<65)return m+1;if(m===65)return 66;if(m>65)return m<108?m+1:52;if(m<53)return m>21?m-1:null;return null}
+document.querySelectorAll('#order button').forEach(b=>b.onclick=()=>{S.order=b.dataset.o;save();syncOrder()});
+function syncOrder(){document.querySelectorAll('#order button').forEach(b=>b.classList.toggle('on',b.dataset.o===(S.order||'pro')))}syncOrder();
+(function(){const el=document.querySelector('#meter svg');if(!el)return;let x0=null,y0=0;
+ el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){setKey(S.key+(dx<0?1:-1));haptic('tick')}},{passive:true})})();
+$('#kAuto').onclick=()=>{S.auto=!S.auto;save();syncAuto()};function syncAuto(){const b=$('#kAuto');b.classList.toggle('on',!!S.auto);b.setAttribute('aria-pressed',S.auto?'true':'false')}syncAuto();
+function syncTest(){const f=Math.max(25,Math.min(4200,pT(S.key)*partOf(S.key)));$('#testF').value=f.toFixed(1);$('#testV').textContent=f.toFixed(1);if(testOsc)testOsc.frequency.value=f}
+function drawTop(){const m=S.key,p=partOf(m);syncTest();{const L=[-1,-.5,.5,1];$('#labs').innerHTML=L.map(v=>{const a=v*81*Math.PI/180,r=93;return `<text x="${(150+Math.sin(a)*r).toFixed(1)}" y="${(140-Math.cos(a)*r+5).toFixed(1)}" text-anchor="middle">${v>0?'+':'−'}${Math.abs(v*S.scale)}</text>`}).join('');$('#sL').style.display=$('#sR').style.display='none';$('#prInfo').textContent=prC()?t('prOn',{v:prC().toFixed(1),pct:S.prPct,pr:S.pr}):t('prOff')}$('#kN').textContent=PN(m);$('#tg').innerHTML=`<span class=tgm>${t('target')} <b>${pT(m).toFixed(3)} Hz</b></span>${p>1?t('measPartial',{p:p,f:(pT(m)*p).toFixed(2)})+'<br>':''}${t('tempW')} ${fmt(pOff(m))} · ${t('strW')} ${fmt(stretchC(m))}`;
+$('#sL').textContent='−'+S.scale;$('#sR').textContent='+'+S.scale;const z=Math.min(1,S.tol/S.scale)*81;const a=z*Math.PI/180;$('#zone').setAttribute('d',`M${150-Math.sin(a)*120} ${140-Math.cos(a)*120} A120 120 0 0 1 ${150+Math.sin(a)*120} ${140-Math.cos(a)*120}`)}
+const fmt=c=>(c>=0?'+':'')+c.toFixed(1)+'¢';
+let stC=0,stT=0,stPos=0;(function sl(ts){requestAnimationFrame(sl);const e=document.querySelector('#strobe i');if(!e)return;const live=performance.now()-stT<400;document.getElementById('strobe').classList.toggle('on',live);if(live){stPos+=Math.max(-60,Math.min(60,stC))*0.25;e.style.backgroundPosition=stPos.toFixed(1)+'px 0'}})();
+let autoCand=0,autoN=0;
+/* measuring on a partial, a far-off sound is another string: read its pitch from the unfiltered signal (1.02) */
+function rawPitch(){if(!anRaw||!stream)return null;anRaw.getFloatTimeDomainData(BUFR);const keep=MINF,kr=lastRms;MINF=26;const f=yin(BUFR,ac().sampleRate);MINF=keep;lastRms=kr;return f}
+/* 1.06 · AUTO on all 88 keys. A bass key (A0–G#1) is taken only when its 3rd and 4th partials are both in the spectrum, so an octave error cannot jump to it; a treble key above C7 comes from the spectrum peak (hiPeak) and must be heard 4 times in a row instead of 3 */
+function lowConfirm(n){if(!anLow)return false;const f0=pT(n),sr=ac().sampleRate,k=lastRms,ok=h=>{const f=lowSpec(f0*h,sr),c=f?1200*Math.log2(f/(f0*h)):999;return c>-30&&c<55};const r=ok(3)&&ok(4)&&ok(5);lastRms=k;return r}
+function autoFollow(f){if(!S.auto)return;let p0=partOf(S.key);const hp=stream?hiPeak(ac().sampleRate):null;if(hp){f=hp;p0=1}else if(Math.abs(1200*Math.log2(f/(pT(S.key)*p0)))>60){const r=rawPitch();if(r){f=r;p0=1}}let n=Math.round(69+12*Math.log2((f/p0)/S.a4));if(n<21||n>108||n===S.key){autoN=0;return}if(n<33&&!lowConfirm(n)){autoN=0;return}if(n>=33&&n<45&&lowConfirm(n-12))n-=12;if(n===S.key){autoN=0;return}
+ if(n===autoCand)autoN++;else{autoCand=n;autoN=1}
+ if(autoN>=(n>96?4:3)){autoN=0;setKey(n);haptic('tick')}}
+function show(f){autoFollow(f);if(window.CommaPro&&CommaPro.keyLocked(S.key)){CommaPro.lockedReading();return}const m=S.key,p=partOf(m),tf=pT(m)*p,c=1200*Math.log2(f/tf);stC=c;stT=performance.now();window.RD={k:m,f:f/p};window.StretchWin&&StretchWin();
+$('#needleG').style.transform=`rotate(${Math.max(-1,Math.min(1,c/S.scale))*81}deg)`;$('#cents').textContent=Math.abs(c)>100?'—':fmt(c);
+$('#hz').textContent=Math.abs(c)>60?t('hearing',{f:f.toFixed(2),h:PN(Math.round(69+12*Math.log2(f/p/S.a4))),k:PN(m)}):`${f.toFixed(2)} Hz${p>1?' ('+t('fund',{v:(f/p).toFixed(3)})+')':''}`;
+if(Math.abs(c)<=60){S.sess[m]={c:+c.toFixed(2),f:+(f/p).toFixed(3),t:+pT(m).toFixed(3)};}
+if(Math.abs(c)<=S.tol){good++;$('#meter').classList.add('good');if(good===12){save();drawKb();haptic('ok');if(S.adv){const nk=nextKey(m);if(nk!=null)setTimeout(()=>setKey(nk),400)}}}else{good=0;$('#meter').classList.remove('good');if(Math.random()<.1){save();drawKb()}}}
+/* panels */
+function drawBeats(){const rows=[];const I=[[7,3,2],[5,4,3],[4,5,4],[3,6,5],[9,5,3],[16,5,2],[28,5,1]];for(let k=53;k<=65;k++){const f=pT(k);rows.push(`<tr><td>${PN(k)}</td>${I.map(([n,a,b])=>{const v=b*pT(k+n)-a*f;return `<td class="n" style="color:${Math.abs(v)<.3?'var(--ok)':v>0?'var(--ink)':'var(--blu)'}">${v.toFixed(2)}</td>`}).join('')}</tr>`)}$('#bt tbody').innerHTML=rows.join('')}
+function drawOffs(){const o=tempOff(S.temp),r=i=>o[i]-o[9];$('#offs').innerHTML=NL.map((n,i)=>{const v=r(i);return `<div><i style="height:${Math.min(30,Math.abs(v))*2}px;background:${v>=0?'var(--ok)':'var(--red)'}"></i><b>${n}</b><span>${v.toFixed(1)}</span></div>`}).join('');
+$('#ot tbody').innerHTML=NL.map((n,i)=>`<tr><td>${n}</td><td class="n">${fmt(r(i))}</td><td class="n">${(mf(60+i)*Math.pow(2,r(i)/1200)).toFixed(3)}</td></tr>`).join('');$('#tdesc').textContent=TD[S.temp]+' '+t('aStays',{a:S.a4})}
+const CH=[['C',[60,64,67,72]],['G',[55,59,62,67]],['E',[64,68,71,76]],['B',[59,63,66,71]],['A♭',[56,60,63,68],1],['D♭',[61,65,68,73]],['F♯',[54,58,61,66]],[null,null]];
+const chName=c=>c[0]?t('major',{n:c[0]})+(c[2]?' ('+t('wolf')+')':''):t('chromatic');
+function pianoNote(f,t0,dur,g){const a=ac(),B=f<200?.0004:f<600?.0002:.00012,out=a.createGain(),lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(12000,f*18),t0);lp.frequency.exponentialRampToValueAtTime(Math.min(6000,f*5),t0+dur*.6);out.gain.value=g;lp.connect(out).connect(a.destination);
+const H=f<150?14:f<500?10:f<1500?6:3;for(let h=1;h<=H;h++){const fh=f*h*Math.sqrt(1+B*h*h);if(fh>16000)break;const amp=(1/Math.pow(h,1.15))*(h===1?1:.9)*(f<120&&h===1?.55:1);const dk=dur*(1.6/(1+.35*(h-1)))*(f>1000?.5:1);
+[0,1.0006].forEach((dt,j)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=fh*(j?dt:1);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(amp*(j?.35:.65),t0+.004);gg.gain.setTargetAtTime(amp*(j?.35:.65)*.45,t0+.01,.08);gg.gain.setTargetAtTime(0,t0+.25,dk/4);o.connect(gg).connect(lp);o.start(t0);o.stop(t0+dur+.1)})}
+const nb=a.createBuffer(1,a.sampleRate*.03,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,3);const ns=a.createBufferSource(),nf=a.createBiquadFilter(),ng=a.createGain();ns.buffer=nb;nf.type='bandpass';nf.frequency.value=Math.min(4000,f*4);ng.gain.value=.25;ns.connect(nf).connect(ng).connect(lp);ns.start(t0);
+return ()=>{out.gain.setTargetAtTime(0,a.currentTime,.06)}}
+function pianoNoteOLD(f,t0,dur,g){const a=ac();[1,2,3,4,5,6].forEach((h,i)=>{const o=a.createOscillator(),gg=a.createGain();o.type='sine';o.frequency.value=f*h*(1+.0004*h*h);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(g/(h*1.4),t0+.01);gg.gain.exponentialRampToValueAtTime(.0001,t0+dur/(1+i*.4));o.connect(gg).connect(a.destination);o.start(t0);o.stop(t0+dur)})}
+function drawListen(){$('#chords').innerHTML=CH.map((c,i)=>`<button data-c="${i}">▶ ${chName(c)}</button>`).join('');$('#chords').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=CH[+b.dataset.c],a=ac(),t=a.currentTime+.05;if(c[1])c[1].forEach(m=>pianoNote(pT(m),t,3.5,.12));else for(let i=0;i<=12;i++)pianoNote(pT(60+i),t+i*.32,1,.18)})}
+function drawSess(){const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b),ok=K.filter(k=>Math.abs(S.sess[k].c)<=S.tol).length;$('#sum').innerHTML=t('sum',{n:K.length,tol:S.tol,ok:ok});
+$('#st tbody').innerHTML=K.map(k=>{const s=S.sess[k];return `<tr><td>${PN(k)}</td><td class="n">${s.t.toFixed(3)}</td><td class="n">${s.f.toFixed(3)}</td><td class="n" style="color:${Math.abs(s.c)<=S.tol?'var(--ok)':'var(--acc)'}">${fmt(s.c)}</td></tr>`}).join('')}
+$('#copy').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt=`Comma Pro 1.10 · ${new Date().toLocaleString(LOCALE[LANG]||'en-GB')}\n${t('rTemp')}: ${TN[S.temp]} · A4=${S.a4} Hz · ${t('rStretch')}: ${$('#str').selectedOptions[0].textContent}\n\n${t('thKey')}\t${t('thTarget')}\t${t('rMeasHz')}\t${t('rOffset')}\n`+K.map(k=>{const s=S.sess[k];return `${PN(k)}\t${s.t}\t${s.f}\t${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#copy').textContent='✔ '+t('copied'),()=>$('#copy').textContent=t('notAllowed'))}catch(e){$('#copy').textContent=t('notAllowed')}};
+$('#reset').onclick=()=>{if($('#reset').dataset.c){S.sess={};save();drawKb();drawSess();$('#reset').textContent='🗑️ '+t('newSess');delete $('#reset').dataset.c}else{$('#reset').dataset.c=1;$('#reset').textContent=t('sureAgain')}};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['beats','offs','listen','sess'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.v);if(b.dataset.v==='sess')drawSess()});
+/* settings */
+$('#temp').innerHTML=TN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+function syncSet(){$('#temp').value=S.temp;$('#a4').value=S.a4;$('#str').value=S.str;$('#strC').value=S.strC;$('#strCL').style.display=S.str==='c'?'':'none';$('#adv').checked=S.adv;
+[['#part','p',S.part],['#scale','s',S.scale],['#tol','t',S.tol]].forEach(([q,k,v])=>document.querySelectorAll(q+' button').forEach(b=>b.classList.toggle('on',+b.dataset[k]===v)));document.querySelectorAll('#ndl button').forEach(b=>b.classList.toggle('on',b.dataset.n===ndMode()))}
+const all=()=>{syncSet();setBP();drawTop();drawKb();drawBeats();drawOffs();save()};
+$('#temp').onchange=e=>{S.temp=+e.target.value;all()};$('#a4').onchange=e=>{const v=+e.target.value;if(v>=415&&v<=466){S.a4=v;all()}};
+$('#str').onchange=e=>{S.str=e.target.value;all()};$('#strC').onchange=e=>{S.strC=Math.max(0,Math.min(250,+e.target.value));all()};$('#adv').onchange=e=>{S.adv=e.target.checked;save()};
+$('#ndl').onclick=e=>{const b=e.target.closest('button');if(b){S.needle=b.dataset.n;ndB=[];all()}};$('#part').onclick=e=>{const b=e.target.closest('button');if(b){S.part=+b.dataset.p;all()}};$('#scale').onclick=e=>{const b=e.target.closest('button');if(b){S.scale=+b.dataset.s;all()}};$('#tol').onclick=e=>{const b=e.target.closest('button');if(b){S.tol=+b.dataset.t;all();drawSess()}};
+$('#kPrev').onclick=()=>setKey(S.key-1);$('#kNext').onclick=()=>setKey(S.key+1);
+function voice(kind,f,t0,v){const a=ac(),out=a.createGain(),nodes=[];out.gain.value=0;out.connect(a.destination);
+const P={sine:[[1,1]],organ:[[1,1],[2,.5],[3,.12],[4,.3]],bright:[[1,.6],[2,.9],[3,.2],[4,.8],[5,.1],[6,.15],[8,.25]],fork:[[1,1],[6.27,.06]],pulse:[[1,1],[2,.15]]}[kind];
+P.forEach(([h,amp])=>{if(f*h>16000)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*h;g.gain.value=amp;o.connect(g).connect(out);o.start(t0);nodes.push(o)});
+const norm=v*.22/Math.sqrt(P.reduce((x,[,m])=>x+m*m,0));
+if(kind==='fork'){out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(norm,t0+.03);out.gain.setTargetAtTime(0,t0+.3,2.2)}
+else if(kind==='pulse'){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=2;lg.gain.value=norm/2;out.gain.setValueAtTime(norm/2,t0);l.connect(lg).connect(out.gain);l.start(t0);nodes.push(l)}
+else{out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(norm,t0+.06)}
+return ()=>{const n=a.currentTime;out.gain.cancelScheduledValues(n);out.gain.setValueAtTime(out.gain.value,n);out.gain.linearRampToValueAtTime(0,n+.08);nodes.forEach(o=>{try{o.stop(n+.1)}catch(e){}})}}
+function playRef(){const a=ac(),t=a.currentTime+.02,f=pT(S.key),v=+S.rvol||.6;if(S.snd==='piano')return pianoNote(f,t,3.2,.8*v);return voice(S.snd,f,t,v)}
+function refOff(){if(refTm){clearInterval(refTm);refTm=null}if(stopRef){stopRef();stopRef=null}$('#refBtn').classList.remove('on')}
+let refTm=null,refOn=false;$('#refBtn').onclick=()=>{if(refOn){refOn=false;refOff();return}refOn=true;startRef()};
+function startRef(){refOff();const go=()=>{if(stopRef)stopRef();stopRef=playRef()};go();if(S.rmode==='strike'||S.snd==='piano'||S.snd==='fork')refTm=setInterval(go,3000);$('#refBtn').classList.add('on')}
+function syncSnd(){$('#snd').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.snd));$('#rmode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.rmode));$('#rvol').value=S.rvol}
+$('#snd').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.s;save();syncSnd();if(refOn)startRef();else{const st=playRef();setTimeout(st,1500)}};
+$('#rmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.rmode=b.dataset.m;save();syncSnd();if(refOn)startRef()};
+$('#rvol').oninput=e=>{S.rvol=+e.target.value;save()};syncSnd();
+$('#ticks').innerHTML=[...Array(11)].map((_,i)=>{const a=(-81+i*16.2)*Math.PI/180,r2=i%5?104:94;return `<line x1="${150+Math.sin(a)*112}" y1="${140-Math.cos(a)*112}" x2="${150+Math.sin(a)*r2}" y2="${140-Math.cos(a)*r2}" stroke="#5b606d" stroke-width="2"/>`}).join('');
+drawListen();
+/* ===== pianos / jobs, pitch raise, CSV (1.04) ===== */
+function pnoDraw(){S.pianos=S.pianos||{};if(!S.cur)S.cur='My piano';if(!S.pianos[S.cur])save();$('#pno').innerHTML=Object.keys(S.pianos).map(n=>`<option value="${n.replace(/[&<>"]/g,'')}" ${n===S.cur?'selected':''}>${pnoLabel(n).replace(/[&<>"]/g,'')}</option>`).join('');$('#prFlat').value=S.pr||0;$('#prPct').value=S.prPct||0}
+function pnoSwitch(n){save();const P=S.pianos[n];S.cur=n;if(P)PK.forEach(k=>{if(P[k]!==undefined)S[k]=JSON.parse(JSON.stringify(P[k]))});pnoDraw();all();drawSess()}
+$('#pno').onchange=e=>pnoSwitch(e.target.value);
+$('#pnoNew').onclick=()=>{const r=$('#pnoNewRow');r.style.display=r.style.display==='none'?'flex':'none';$('#pnoName').focus()};
+$('#pnoOk').onclick=()=>{const n=$('#pnoName').value.trim().slice(0,40);if(!n)return;save();S.pianos[n]={sess:{},temp:S.temp,str:S.str,strC:S.strC,a4:S.a4,pr:0,prPct:0,key:69,part:S.part,tol:S.tol};$('#pnoName').value='';$('#pnoNewRow').style.display='none';pnoSwitch(n)};
+$('#pnoDel').onclick=e=>{const b=e.currentTarget;if(Object.keys(S.pianos).length<2){b.textContent='—';setTimeout(()=>b.textContent='🗑',900);return}if(!b.dataset.c){b.dataset.c=1;b.textContent=t('sure');setTimeout(()=>{delete b.dataset.c;b.textContent='🗑'},2500);return}delete S.pianos[S.cur];delete b.dataset.c;b.textContent='🗑';pnoSwitch(Object.keys(S.pianos)[0])};
+$('#prFlat').onchange=e=>{S.pr=Math.max(0,Math.min(300,+e.target.value||0));all()};$('#prPct').onchange=e=>{S.prPct=+e.target.value;all()};
+$('#csv').onclick=()=>{const K=Object.keys(S.sess).map(Number).sort((a,b)=>a-b);const txt='key,target_hz,measured_hz,offset_cents\n'+K.map(k=>{const s=S.sess[k];return `${PN(k)},${s.t},${s.f},${s.c}`}).join('\n');try{navigator.clipboard.writeText(txt).then(()=>$('#csv').textContent='✔ '+t('copied'),()=>$('#csv').textContent=t('notAllowed'))}catch(e){$('#csv').textContent=t('notAllowed')}};
+/* ===== language: apply + picker ===== */
+function applyLang(){document.documentElement.lang=LANG;
+document.querySelectorAll('[data-i]').forEach(e=>setTxt(e,(e.dataset.pre||'')+t(e.dataset.i)));
+document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+delete $('#reset').dataset.c;
+$('#micBtn').textContent=stream?'⏹ '+t('stop'):'🎤 '+t('mic');$('#testBtn').textContent=testOsc?'⏹ '+t('stopTone'):'🔊 '+t('testTone');
+if(msgK)setMsg(msgK,msgX);
+$('#temp').innerHTML=TN.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('#langBtn').textContent=LANG.toUpperCase();
+$('#langMenu').innerHTML=LANGS.map(([c,n])=>`<button role="menuitemradio" aria-checked="${c===LANG}" data-l="${c}" lang="${c}" class="lang-item${c===LANG?' on':''}" style="display:flex;justify-content:space-between;gap:14px;width:100%;min-height:44px;padding:8px 14px;border:0;border-radius:12px;box-shadow:none;text-align:start;font-size:15px"><span>${n}</span><span style="opacity:.6;font-size:12px">${c.toUpperCase()}</span></button>`).join('');
+pnoDraw();drawListen();all();drawSess()}
+function langMenu(open){const m=$('#langMenu');m.hidden=!open;$('#langBtn').setAttribute('aria-expanded',String(open))}
+$('#langBtn').onclick=e=>{e.stopPropagation();langMenu($('#langMenu').hidden)};
+$('#langMenu').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=S.lang=b.dataset.l;save();langMenu(false);applyLang()};
+document.addEventListener('click',e=>{if(!$('#langMenu').hidden&&!e.target.closest('#langBox'))langMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')langMenu(false)});
+applyLang();
+window.__T={S,pT,mf,ac,PN,save,all,drawTop,setKey,startMic,haptic,get src(){return src},get stream(){return stream},get lastRms(){return lastRms}};
+}
+</script>
+<script src="pro.js"></script>
+<script src="pianodata.js"></script>
+<script src="paywall.js"></script>
+</body>
+</html>
