@@ -1,6 +1,7 @@
-/* Piano 0→100 · shared course engine · © Lambros Kazan · v1.06 build 20261221.0707 */
+/* Piano 0→100 · shared course engine · © Lambros Kazan · v1.07 build 20261225.2324 */
 "use strict";
 (function(){
+const SAMP_BASE=(()=>{try{return new URL('samples/',(document.currentScript&&document.currentScript.src)||location.href).href}catch(e){return 'samples/'}})();
 const LANG=window.LANG==='en'?'en':'el';
 const lang=LANG;
 const REL=window.REL||'';
@@ -122,11 +123,25 @@ const Audio={ctx:null,master:null,live:new Map(),sched:[],
     this.master=c.createGain();this.master.gain.value=.85;this.master.connect(comp);
     try{const conv=c.createConvolver();conv.buffer=this.impulse(2.4,2.8);const wet=c.createGain();wet.gain.value=.2;const pre=c.createBiquadFilter();pre.type='lowpass';pre.frequency.value=4200;this.master.connect(pre);pre.connect(conv);conv.connect(wet);wet.connect(comp)}catch(e){}
     if(c.state==='suspended'){try{c.resume()}catch(e){}}
+    this.loadSamples();
     return c},
+  /* v1.07: real piano — Salamander Grand Piano V3 (Yamaha C5, Alexander Holm, CC BY 3.0), every 3 semitones, two layers (n = normal, f = forte) */
+  S:{n:{},f:{}},sLoading:false,
+  loadSamples(){if(this.sLoading||!this.ctx)return;this.sLoading=true;const c=this.ctx;const ms=[];for(let m=21;m<=108;m+=3)ms.push(m);
+    ms.sort((a,b)=>Math.abs(a-62)-Math.abs(b-62));const jobs=[];ms.forEach(m=>jobs.push([m,'n']));ms.forEach(m=>jobs.push([m,'f']));
+    const dec=ab=>new Promise((ok,no)=>{try{const p=c.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no(e)}});
+    let i=0;const next=()=>{if(i>=jobs.length)return;const [m,L]=jobs[i++];fetch(SAMP_BASE+m+L+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(dec).then(b=>{this.S[L][m]=b}).catch(()=>{}).then(next)};
+    for(let k=0;k<4;k++)next()},
+  sample(m,vel){const L=vel>.86&&Object.keys(this.S.f).length?'f':'n';const T=this.S[L];let best=null,bd=99;for(const k in T){const d=Math.abs(k-m);if(d<bd){bd=d;best=+k}}
+    if(best===null||bd>2){if(L==='f')return this.sample(m,.5);return null}return {buf:T[best],rate:Math.pow(2,(m-best)/12),L}},
+  sVoice(m,vel,when,smp){const c=this.ctx;const src=c.createBufferSource();src.buffer=smp.buf;src.playbackRate.value=smp.rate;
+    const out=c.createGain();const peak=(smp.L==='f'?.62:.95)*Math.min(1.15,.35+vel*.85);out.gain.setValueAtTime(peak,when);
+    src.connect(out);out.connect(this.master);src.start(when);const v={out,oscs:[src],start:when,m,smp:true};try{src.stop(when+smp.buf.duration/smp.rate+.05)}catch(e){}return v},
   impulse(sec,decay){const c=this.ctx,n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);
     for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++){const x=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-x,decay)*(i<c.sampleRate*.012?i/(c.sampleRate*.012):1)}}return b},
   voice(m,vel,when){
     const c=this.ctx;when=Math.max(when||0,c.currentTime);
+    {const smp=this.sample(m,vel);if(smp)return this.sVoice(m,vel,when,smp)}
     const f=440*Math.pow(2,(m-69)/12);
     const out=c.createGain();out.gain.setValueAtTime(0,when);
     const peak=.16*vel*(m<52?1.2:1)*(m>76?.85:1);
@@ -149,6 +164,7 @@ const Audio={ctx:null,master:null,live:new Map(),sched:[],
     for(const o of oscs)o.stop(when+tau*5+1);
     return v},
   release(v,when){const c=this.ctx;when=Math.max(when,c.currentTime);
+    if(v.smp){v.out.gain.setTargetAtTime(0,when,v.m>88?.25:.12);for(const o of v.oscs){try{o.stop(when+1.4)}catch(e){}}return}
     v.out.gain.setTargetAtTime(0,when,.085);for(const o of v.oscs){try{o.stop(when+.9)}catch(e){}}},
   noteOn(m,vel=.8){if(!this.init())return;const c=this.ctx;const old=this.live.get(m);if(old)this.release(old,c.currentTime);this.live.set(m,this.voice(m,vel,c.currentTime))},
   noteOff(m){const v=this.live.get(m);if(!v||!this.ctx)return;this.live.delete(m);this.release(v,Math.max(this.ctx.currentTime,v.start+.28))},
