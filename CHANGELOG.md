@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.05
+- 2026-12-26 — Photos for guitar, violin (also used for the Arabic-tuning violin), Greek bowl-back mandolino and cello. Build 20261226.1237.
+
 ## Echos 1.04
 - 2026-12-26 — Cretan lyra photo (old-style lyra with inlaid studs and a bow with hawk bells, after a public-domain museum reference). Build 20261226.1228.
 

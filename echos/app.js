@@ -2,7 +2,7 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.04',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.05',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS='echos-v1';
