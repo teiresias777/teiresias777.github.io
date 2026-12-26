@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Παροιμίες · Ο Πόντος μου</title>
+<!-- Ο Πόντος μου · παροιμίες που απαντούν · v1.01 · build 20261226.1830 · by Lambros Kazan -->
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fdf6ec;--ink:#2b2118;--mute:#7a6a5a;--sea:#1f5f8b;--card:#fff;--acc:#c96a1b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;gap:12px}header img{width:44px;height:44px;border-radius:50%}
+h1{font-size:24px;margin:0}a.back{color:var(--sea);text-decoration:none;font-size:15px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-top:16px}
+label{font-weight:700;font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:80px;font-size:19px;border:2px solid #e8d9c4;border-radius:14px;padding:12px;font-family:inherit;margin-top:6px}
+button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:9px 16px;background:#efe3d2;color:var(--ink);cursor:pointer;margin:8px 6px 0 0}
+button.main{background:var(--sea);color:#fff}
+.pv{font-size:26px;line-height:1.4;font-style:italic;font-family:Georgia,serif;margin:6px 0 10px}
+.mean{font-size:16px;color:var(--mute)}.src{font-size:13px;color:var(--mute);margin-top:6px}
+.ask{margin-top:18px;font-size:20px;font-weight:700;color:var(--acc)}
+.reply{font-size:17px;margin-top:8px}
+.empty{color:var(--mute);font-size:16px}
+footer{font-size:12px;color:var(--mute);text-align:center;margin-top:28px}
+</style>
+</head>
+<body><div class="wrap">
+<header><img src="icon-192.png" alt=""><div><h1>Ο παππούς απαντά με παροιμίες</h1><a class="back" href="index.html">← Ο Πόντος μου</a></div></header>
+<div class="card">
+  <label for="t">Γράψε κάτι: τι κάνεις, τι σκέφτεσαι, τι σε απασχολεί</label>
+  <textarea id="t" placeholder="π.χ. Πεινάω πολύ! · Δεν θέλω να διαβάσω · Μου λείπει η μάνα μου"></textarea>
+  <button class="main" id="go">Τι λέει ο παππούς;</button><button id="rnd">Μια παροιμία στην τύχη</button>
+</div>
+<div class="card" id="ans" hidden></div>
+<footer>Ο Πόντος μου · Παροιμίες v1.01 · by Lambros Kazan</footer>
+</div>
+<script>
+/* Data: proverbs.json — rows from the folklorist's sheet: {p: Pontic, g: meaning in Greek, th: [themes], kw: [extra keywords], src: area/source} */
+const TH = {  /* theme → Greek words a child may write (no accents) */
+ 'φαγητό':'πειναω πεινα φαγητο τρωω φαω ψωμι φαγι τραπεζι μαγειρευω νοστιμο',
+ 'δουλειά':'δουλεια δουλευω κουραση κουραστηκα βαριεμαι τεμπελης διαβασμα διαβαζω σχολειο μαθημα εργασια',
+ 'φιλία':'φιλος φιλη φιλοι φιλια κολλητος παρεα μαλωσα',
+ 'οικογένεια':'μανα μαμα μητερα πατερας μπαμπας γιαγια παππους αδερφος αδερφη οικογενεια σπιτι',
+ 'αγάπη':'αγαπω αγαπη αγαπαω καρδια ερωτας λειπει νοσταλγια',
+ 'υπομονή':'περιμενω βιαζομαι γρηγορα αργει υπομονη βιαση',
+ 'θάρρος':'φοβαμαι φοβος θαρρος δυσκολο τολμω',
+ 'λόγια':'λεω λογια μιλαω ψεμα ψεματα αληθεια φλυαρια σιωπη',
+ 'χαρά':'χαρα χαρουμενος γελω χαιρομαι γιορτη χορος τραγουδι',
+ 'λύπη':'λυπη λυπημενος κλαιω στεναχωρια στενοχωριεμαι πονος',
+ 'χρήματα':'λεφτα χρηματα αγοραζω φτωχος πλουσιος κοστιζει',
+ 'φύση':'θαλασσα βουνο χιονι βροχη ηλιος δεντρο ζωο σκυλος γατα'
+};
+const N = s => String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+const TW = Object.fromEntries(Object.entries(TH).map(([k,v]) => [k, N(v).split(/\s+/)]));
+let PV = [];
+const $ = id => document.getElementById(id);
+function score(text, pv){
+  const w = N(text).match(/[\p{L}]+/gu) || []; let s = 0;
+  for (const t of (pv.th || [])) for (const x of (TW[t] || [])) if (w.some(y => y === x || (y.length >= 5 && x.length >= 5 && y.slice(0,5) === x.slice(0,5)))) s += 2;
+  for (const k of (pv.kw || [])) { const kk = N(k); if (w.some(y => y === kk || (y.length >= 5 && y.slice(0,5) === kk.slice(0,5)))) s += 3; }
+  return s;
+}
+function show(pv){
+  const a = $('ans'); a.hidden = false;
+  if (!pv) { a.innerHTML = '<p class="empty">Οι παροιμίες του παππού έρχονται σύντομα!</p>'; return; }
+  a.innerHTML = `<div class="pv">«${esc(pv.p)}»</div><div class="mean">${esc(pv.g)}</div>${pv.src ? `<div class="src">${esc(pv.src)}</div>` : ''}
+   <div class="ask">Πόντιος είσαι;</div><button id="yes">Ναι!</button><button id="no">Όι…</button><div class="reply" id="rep"></div>`;
+  $('yes').onclick = () => $('rep').textContent = 'Άμον αδελφός! Καλώς εέρθες! 🎻';
+  $('no').onclick = () => $('rep').textContent = 'Κι πειράζ\'! Όποιος αγαπά τον Πόντο, ένας από εμάς είναι. 😊';
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function answer(){
+  const t = $('t').value.trim(); if (!PV.length) return show(null); if (!t) return show(PV[Math.floor(Math.random()*PV.length)]);
+  const sc = PV.map(p => [score(t,p), p]); const best = Math.max(...sc.map(x => x[0]));
+  const pool = best > 0 ? sc.filter(x => x[0] === best).map(x => x[1]) : PV; show(pool[Math.floor(Math.random()*pool.length)]);
+}
+$('go').onclick = answer; $('rnd').onclick = () => show(PV.length ? PV[Math.floor(Math.random()*PV.length)] : null);
+fetch('proverbs.json?v=1.01').then(r => r.ok ? r.json() : []).then(d => { PV = (d || []).filter(x => x && x.p && x.ok !== false); }).catch(() => {});
+</script>
+</body>
+</html>
