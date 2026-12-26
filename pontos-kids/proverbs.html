@@ -64,19 +64,21 @@ function score(text, pv){
 function show(pv){
   const a = $('ans'); a.hidden = false;
   if (!pv) { a.innerHTML = '<p class="empty">Οι παροιμίες του παππού έρχονται σύντομα!</p>'; return; }
-  a.innerHTML = `<div class="pv">«${esc(pv.p)}»</div><div class="mean">${esc(pv.g)}</div>${pv.src ? `<div class="src">${esc(pv.src)}</div>` : ''}
+  const mean = pv.g ? esc(pv.g) : 'Τι λες να σημαίνει; Ρώτα τη γιαγιά ή τον παππού!';
+  const acad = pv.url ? `<div class="src"><a href="${esc(pv.url)}" target="_blank" rel="noopener">Αρχείο Παροιμιών, Ακαδημία Αθηνών · CC BY-NC-ND 4.0</a></div>` : '';
+  a.innerHTML = `<div class="pv">«${esc(pv.p)}»</div><div class="mean">${mean}</div>${pv.src ? `<div class="src">${esc(pv.src)}${pv.place ? ' · ' + esc(pv.place) : ''}</div>` : ''}${acad}
    <div class="ask">Πόντιος είσαι;</div><button id="yes">Ναι!</button><button id="no">Όι…</button><div class="reply" id="rep"></div>`;
   $('yes').onclick = () => $('rep').textContent = 'Άμον αδελφός! Καλώς εέρθες! 🎻';
   $('no').onclick = () => $('rep').textContent = 'Κι πειράζ\'! Όποιος αγαπά τον Πόντο, ένας από εμάς είναι. 😊';
 }
-const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function answer(){
   const t = $('t').value.trim(); if (!PV.length) return show(null); if (!t) return show(PV[Math.floor(Math.random()*PV.length)]);
   const sc = PV.map(p => [score(t,p), p]); const best = Math.max(...sc.map(x => x[0]));
   const pool = best > 0 ? sc.filter(x => x[0] === best).map(x => x[1]) : PV; show(pool[Math.floor(Math.random()*pool.length)]);
 }
 $('go').onclick = answer; $('rnd').onclick = () => show(PV.length ? PV[Math.floor(Math.random()*PV.length)] : null);
-fetch('proverbs.json?v=1.32b').then(r => r.ok ? r.json() : []).then(d => { PV = (d || []).filter(x => x && x.p && x.ok !== false); }).catch(() => {});
+fetch('proverbs.json?v=1.32c').then(r => r.ok ? r.json() : []).then(d => { PV = (d || []).filter(x => x && x.p && x.ok !== false); }).catch(() => {});
 </script>
 </body>
 </html>

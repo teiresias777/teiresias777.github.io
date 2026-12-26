@@ -1,81 +1,1858 @@
 [
- {
-  "p": "Άνθρωπος αγράμματος ξύλον απελέκετον.",
-  "g": "Ο αγράμματος άνθρωπος είναι σαν ξύλο που δεν το πελέκησε κανείς: τα γράμματα μάς δίνουν μορφή.",
-  "th": [
-   "δουλειά"
-  ],
-  "kw": [
-   "σχολείο",
-   "διάβασμα",
-   "διαβάζω",
-   "γράμματα",
-   "μαθαίνω",
-   "μάθημα",
-   "βαριέμαι"
-  ],
-  "src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
- },
- {
-  "p": "Άλλο εν τ' ηλ' κι άλλο τη φέγγονος.",
-  "g": "Άλλο ο ήλιος κι άλλο το φεγγάρι: δεν είναι όλα ίδια, ούτε όλοι ίδιοι.",
-  "th": [
-   "φύση"
-  ],
-  "kw": [
-   "ήλιος",
-   "φεγγάρι",
-   "ίδιο",
-   "ίδια",
-   "διαφορετικός",
-   "σύγκριση"
-  ],
-  "src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
- },
- {
-  "p": "Με το ζόρ, ποπάς κι γίνεται.",
-  "g": "Με το ζόρι δεν γίνεσαι ούτε παπάς: ό,τι γίνεται με το ζόρι δεν πετυχαίνει.",
-  "th": [
-   "υπομονή",
-   "δουλειά"
-  ],
-  "kw": [
-   "ζόρι",
-   "αναγκάζω",
-   "υποχρεωτικά",
-   "δεν θέλω",
-   "πρέπει"
-  ],
-  "src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
- },
- {
-  "p": "Άγγελον παίρει τα ψυχάς κι ποπάς τα παράδας.",
-  "g": "Ο άγγελος παίρνει τις ψυχές κι ο παπάς τα λεφτά: ο καθένας κοιτάζει το δικό του.",
-  "th": [
-   "χρήματα"
-  ],
-  "kw": [
-   "λεφτά",
-   "παράδες",
-   "πληρώνω",
-   "κέρδος"
-  ],
-  "src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
- },
- {
-  "p": "Για κατ' ευρήκω και τρώγω, για κατ' ευρήκ και τρώγι με.",
-  "g": "Ή θα βρω κάτι να φάω, ή κάτι θα βρει εμένα να με φάει: η ζωή θέλει θάρρος.",
-  "th": [
-   "θάρρος",
-   "φαγητό"
-  ],
-  "kw": [
-   "φοβάμαι",
-   "προσπαθώ",
-   "κινδυνεύω",
-   "πεινάω",
-   "τολμώ"
-  ],
-  "src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
- }
+{
+"p": "Άνθρωπος αγράμματος ξύλον απελέκετον.",
+"g": "Ο αγράμματος άνθρωπος είναι σαν ξύλο που δεν το πελέκησε κανείς: τα γράμματα μάς δίνουν μορφή.",
+"th": [
+"δουλειά"
+],
+"kw": [
+"σχολείο",
+"διάβασμα",
+"διαβάζω",
+"γράμματα",
+"μαθαίνω",
+"μάθημα",
+"βαριέμαι"
+],
+"src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
+},
+{
+"p": "Άλλο εν τ' ηλ' κι άλλο τη φέγγονος.",
+"g": "Άλλο ο ήλιος κι άλλο το φεγγάρι: δεν είναι όλα ίδια, ούτε όλοι ίδιοι.",
+"th": [
+"φύση"
+],
+"kw": [
+"ήλιος",
+"φεγγάρι",
+"ίδιο",
+"ίδια",
+"διαφορετικός",
+"σύγκριση"
+],
+"src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
+},
+{
+"p": "Με το ζόρ, ποπάς κι γίνεται.",
+"g": "Με το ζόρι δεν γίνεσαι ούτε παπάς: ό,τι γίνεται με το ζόρι δεν πετυχαίνει.",
+"th": [
+"υπομονή",
+"δουλειά"
+],
+"kw": [
+"ζόρι",
+"αναγκάζω",
+"υποχρεωτικά",
+"δεν θέλω",
+"πρέπει"
+],
+"src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
+},
+{
+"p": "Άγγελον παίρει τα ψυχάς κι ποπάς τα παράδας.",
+"g": "Ο άγγελος παίρνει τις ψυχές κι ο παπάς τα λεφτά: ο καθένας κοιτάζει το δικό του.",
+"th": [
+"χρήματα"
+],
+"kw": [
+"λεφτά",
+"παράδες",
+"πληρώνω",
+"κέρδος"
+],
+"src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
+},
+{
+"p": "Για κατ' ευρήκω και τρώγω, για κατ' ευρήκ και τρώγι με.",
+"g": "Ή θα βρω κάτι να φάω, ή κάτι θα βρει εμένα να με φάει: η ζωή θέλει θάρρος.",
+"th": [
+"θάρρος",
+"φαγητό"
+],
+"kw": [
+"φοβάμαι",
+"προσπαθώ",
+"κινδυνεύω",
+"πεινάω",
+"τολμώ"
+],
+"src": "Π. Μελανοφρύδης, «Η εν Πόντω ελληνική γλώσσα» (1987), μέσω Πύλης για την ελληνική γλώσσα"
+},
+{
+"p": "Άθρωπο θωρείς, καρδιάν 'κι γνωρίεις",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-481222",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Βλέπεις τον άνθρωπο, αλλά την καρδιά του δεν την ξέρεις."
+},
+{
+"p": "Το τραντάφυλλον πα έχ' αχάντια",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-413264",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και το τριαντάφυλλο έχει αγκάθια: κάθε ωραίο πράγμα έχει και κάτι δύσκολο."
+},
+{
+"p": "Η καλή καρδιά με θρεύει κι η κακή με ΄ξολοθρεύει",
+"th": [
+"αγάπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-481224",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η καλή καρδιά με τρέφει, η κακή με καταστρέφει."
+},
+{
+"p": "Η μάννα εν' γλυκύ βοτάνι κι όπου βάλλεις άτεν γιάνει",
+"th": [
+"οικογένεια",
+"αγάπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-456234",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η μάνα είναι γλυκό βοτάνι: όπου τη βάλεις, γιατρεύει."
+},
+{
+"p": "Κατά το χαλί σου άπλωνε το πόδι σου",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405933",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ξόδευε όσα σου φτάνουν, όχι παραπάνω."
+},
+{
+"p": "Σ' σο τεσέκι σ'κιορέν άπλωσον τα ποδάρα σ'",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440866",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όσο είναι το στρώμα σου, τόσο άπλωνε τα πόδια σου."
+},
+{
+"p": "Η φουρτούνα έσσει και γαλήνη.",
+"th": [
+"υπομονή",
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-320669",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Μετά τη φουρτούνα έρχεται και η γαλήνη."
+},
+{
+"p": "Ελάλησα το φίλο μου ήρτε; ονό χαρά, κι ήρτε; διπλό χαρά.",
+"th": [
+"φιλία",
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-292962",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ηύρες φαΐ, φα. Ηύρες δουλεία, φύου.",
+"th": [
+"φαγητό",
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-282694",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Βρήκες φαγητό; Φάε! Βρήκες δουλειά; Φύγε! (αστεία, για τον τεμπέλη)"
+},
+{
+"p": "Έφαες τα γλυκέα γλυκέα, πικρά πικρά ανεξέρα τα.",
+"th": [
+"υπομονή",
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-318155",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Έφαγες τα γλυκά, κάνε υπομονή και στα πικρά."
+},
+{
+"p": "Απόθεν 'κι τρως, άβροτον ένι.",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-318153",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ό,τι δεν μπορείς να φας, το λες άνοστο."
+},
+{
+"p": "Το νερόν τη μικρού κι ο λόγος τη τρανού",
+"th": [
+"λόγια",
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-530884",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το νερό πρώτα στον μικρό, τον λόγο τον έχει ο μεγάλος."
+},
+{
+"p": "Άθρωπος με τα έργατα του αγαπιέται κα μισίεται",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-495768",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ο άνθρωπος αγαπιέται ή αντιπαθιέται από τα έργα του."
+},
+{
+"p": "Ατώρα σα γεράματα, να μάθει ο γέρο γράμματα",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-436848",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τώρα στα γεράματα να μάθει γράμματα ο γέρος; (κάποια πράγματα θέλουν τον καιρό τους)"
+},
+{
+"p": "Κάλλιο κόκκινος α σο θυμό, παρά κίτερνος α ση ζελία",
+"th": [
+"λύπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-458813",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Καλύτερα κόκκινος από θυμό παρά κίτρινος από ζήλια."
+},
+{
+"p": "Γωνέαν λιθάρ' να γίνεσαι και γονέος να μη γίνεσαι",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-444744",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Άλλο τ' ομμάτ' τή κούκουδα και άλλο τή κορώνας",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-431449",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Άρκου μαλλίν, μετάξ' κι γίνεται",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-502751",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το μαλλί της αρκούδας δεν γίνεται μετάξι."
+},
+{
+"p": "Τερ την ούγιαν κ' έπαρ το πανίν",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-423881",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κοίτα την ούγια και πάρε το πανί."
+},
+{
+"p": "Τέρ' την μάναν κ' έπαρ' το παιδίν",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-492540",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κοίτα τη μάνα και πάρε το παιδί."
+},
+{
+"p": "Η κοιλία μ' λύραν παίζ'",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-402001",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η κοιλιά μου παίζει λύρα: πεινάω πολύ!"
+},
+{
+"p": "Έσκασε στα γέλια",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-476886",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Έσκασε στα γέλια."
+},
+{
+"p": "Ξεράθηκε στα γέλια",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520140",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ξεράθηκε στα γέλια."
+},
+{
+"p": "Άρρατα θέματα, κουκκιά μαγερεμένα",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-441422",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Άλλοι έγγεψανε κι άλλοι επομπέψανε",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-430651",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ο Αύγουστος γαστρώνει κι ο Σταυρίτα γεννά",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-430621",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ένα μωρόν και σίλια δουλείες",
+"th": [
+"οικογένεια",
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-450833",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ένα μωρό και χίλιες δουλειές."
+},
+{
+"p": "Αλεύρια ΄κι έχομε και φυλλωτά τρώμε",
+"th": [
+"χρήματα",
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-457269",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Αλεύρι δεν έχουμε και τρώμε πίτες! (για όποιον κάνει τον πλούσιο)"
+},
+{
+"p": "Είδες άσπρον άλογο; Ουδε άσπρον ουδε μαύρον",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-457874",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Είδες άσπρο άλογο; Ούτε άσπρο ούτε μαύρο! (δεν είδα τίποτα, δεν ανακατεύομαι)"
+},
+{
+"p": "Καλό φαΐν πάλι να ένι, μισίεται",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-472360",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και το πιο καλό φαγητό, αν το τρως συνέχεια, το βαριέσαι."
+},
+{
+"p": "Έχω για τη γούνα σου ράματα",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-472356",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Θάγμαν πράμα!",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-495799",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Θαύμα πράγμα!"
+},
+{
+"p": "Το γλυκόν η γλώσσα εβγάλ' το φείδ' ασ' σο τρυπίν",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-503486",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η γλυκιά κουβέντα βγάζει και το φίδι από την τρύπα του."
+},
+{
+"p": "Κάθε εμπόδιο σο καλό",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-522432",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κάθε εμπόδιο για καλό."
+},
+{
+"p": "Γιά έναν ψύλλο καίει έναν απάπλωμα",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-417500",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Για έναν ψύλλο καίει ολόκληρο πάπλωμα (θυμώνει για το τίποτα)."
+},
+{
+"p": "Έμαθεν η γριά τα σύκα",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-403446",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Συνήθισε η γιαγιά τα σύκα: όποιος γευτεί κάτι καλό, το ζητάει ξανά."
+},
+{
+"p": "Έσκισεν τ' ωβόν κι έξηβε",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405930",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Έσπασε το αβγό και βγήκε."
+},
+{
+"p": "Εκύλιεν το κουτί κι ηύρεν το κουτοπούλι",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405928",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κύλησε το κουτί και βρήκε το καπάκι του: ταίριαξαν."
+},
+{
+"p": "Εκυλίεν το πιθάρ' κ' εύρεν το πώμαν",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440810",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κύλησε το πιθάρι και βρήκε το καπάκι του: ταίριαξαν."
+},
+{
+"p": "Α σην κακωσύνην κακία έρχεται",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-531910",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Από την κακία έρχεται μόνο κακία."
+},
+{
+"p": "Έμορφον ορνίθι σην αυλιά μου κι αν κι ωβάζει κι ωβάζει",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-432310",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Α σο πολλά το κυριελέησον εχάσα τα 'ξιπέντε",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-452209",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Βούδι μου, πουλώ σε, ας κλαίει π' αγοράει σε",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-472355",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Κλείδα την πόρτα σου και το γειτονά σου κλέφτα μη πιάνεις",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-494462",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κλείδωσε την πόρτα σου και μη βγάζεις κλέφτη τον γείτονα."
+},
+{
+"p": "Α σον κακόν τον άνθρωπο καλό μη περιμένεις",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-507034",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Από κακό άνθρωπο μην περιμένεις καλό."
+},
+{
+"p": "Η κόρ' εγάπανεν τον χορόν και ηύρεν λυριτζήν άντραν",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-502466",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η κοπέλα αγαπούσε τον χορό και βρήκε λυράρη για άντρα!"
+},
+{
+"p": "Α σο πολλά το κάθισμα τα ρούχα του κουμούλι γίντανε",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-518400",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Αδά γκρεμός κι εκεί γκρεμός, ση μέσην καταρράχτες",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405892",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Εδώ γκρεμός, εκεί γκρεμός, στη μέση καταρράκτες: δύσκολη θέση!"
+},
+{
+"p": "Ακόμαν το ποτάμιν κι είδαμε και τα πατσάκια μουν' εσήκωσαμε",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405891",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ακόμα δεν είδαμε το ποτάμι και σηκώσαμε τα ποδαράκια μας: βιαζόμαστε."
+},
+{
+"p": "Επείνασαν οι ποντικοί κι ετάραξαν τ' αλευρερές",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-533066",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Η κάτα το φτάει, ποντικόν πιάνει",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-457885",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Με το συγενό σ' φά και πία, κι αλισ'βερίσ' μ' εφάς.",
+"th": [
+"χρήματα",
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-197572",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Με τον συγγενή σου φάε και πιες, αλλά δουλειές με λεφτά μην κάνεις."
+},
+{
+"p": "Α σ' ένα στόμαν εβγαίνε και σα σίλια 'τια έμπαίνει.",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-172009",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Βγαίνει από ένα στόμα και μπαίνει σε χίλια αυτιά."
+},
+{
+"p": "Τη φουμιστέα φα και τη κοιμιστέα φύλαξον.",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-290626",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Φτερά και φύλλα εγέντον.",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-325080",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Η φτυάρη και το μακέλιν ξιχωρίζει.",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-327621",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Αλάργ' αλάργου το φιλί να εσει νοστιμάδα.",
+"th": [
+"αγάπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-280827",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το φιλί που δίνεται πού και πού έχει νοστιμάδα."
+},
+{
+"p": "Όπου φτώσεια θέλει αποδεξία.",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-337901",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Η θάλασσα μελίγαλα κι ο φτωχό χουλιάριν ΄κι είδε.",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-337632",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η θάλασσα έγινε μέλι και γάλα, κι ο φτωχός δεν βρήκε κουτάλι."
+},
+{
+"p": "Φώτισέ με κι ας σε μοιάσω.",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-362615",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Α σην τεμπελίαν άτου, το σκυλίν: τάη λαλεί",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-178967",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Εσέν κορτσόπον λέγα-το και συ νυφόπον άξον",
+"th": [
+"λόγια",
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-488163",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Σε σένα, κόρη μου, το λέω· εσύ, νύφη μου, άκουσέ το."
+},
+{
+"p": "Κ' η γή έχ' ωτία",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440724",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και η γη έχει αυτιά: πρόσεχε τι λες."
+},
+{
+"p": "Η γλώσσα τ' ψαλίδ' στέκ'",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-460105",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η γλώσσα του κόβει σαν ψαλίδι."
+},
+{
+"p": "Η γλώσσα πατεί τα πράδια",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440704",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Η γλώσσα στούδια 'κ' έχει και στούδια τζακίει",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440705",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η γλώσσα κόκαλα δεν έχει και κόκαλα τσακίζει."
+},
+{
+"p": "Απέξ' το μήλον κόκκινον φαίνεται",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-429046",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Απ' έξω το μήλο φαίνεται κόκκινο: η εμφάνιση μπορεί να ξεγελά."
+},
+{
+"p": "Αφ' τα σύκα 'ς τα σταφύλια",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-429064",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Από τα σύκα στα σταφύλια: πηδάει από κουβέντα σε κουβέντα."
+},
+{
+"p": "Το νερό κοιμάται κι ο εχτρός κε κοιμάται",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-429177",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το νερό κοιμάται, ο εχθρός δεν κοιμάται: να είσαι πάντα προσεκτικός."
+},
+{
+"p": "Έλλαξεν το φύλλον",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-429103",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Άλλαξε το φύλλο: άλλαξαν τα πράγματα."
+},
+{
+"p": "Τα τουβάρα παλ' ωτία έχ' νε",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-429161",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και οι τοίχοι έχουν αυτιά."
+},
+{
+"p": "Τα κουφάλα πα έχ' νε ωτία",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-479951",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και οι κουφάλες των δέντρων έχουν αυτιά."
+},
+{
+"p": "Σιδερένα χέρα θα δουλεύ' νε και μαλαματένα θα κρατούνε",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-449948",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Σιδερένια χέρια θα δουλέψουν, για να κρατήσουν χρυσάφι."
+},
+{
+"p": "Ζήσον, μουλάρ', και φα κριθάρα",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-452617",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ζήσε, μουλάρι μου, να φας κριθάρι: για υποσχέσεις που αργούν πολύ."
+},
+{
+"p": "Όθεν 'κι σπέρ' θερίζ'",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-451908",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Θερίζει εκεί που δεν έσπειρε."
+},
+{
+"p": "Όπου 'κι σπέρ' θερίζ'",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-426218",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Θερίζει εκεί που δεν έσπειρε."
+},
+{
+"p": "Πη σπέρ' θερίζ'",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-521726",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όποιος σπέρνει, θερίζει."
+},
+{
+"p": "Ζήλεια 'κ' ένι, παραπονία ένι",
+"th": [
+"λύπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-451888",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Δεν είναι ζήλια, παράπονο είναι."
+},
+{
+"p": "Με το στόμα του πουλλία πιάνει",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-451890",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Με τα λόγια του πιάνει πουλιά."
+},
+{
+"p": "Άσπρο χαρτί, μαύρο μελάνι",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-461839",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Άλλες στράφτει κι άλλες βροντάει",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-459062",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Αλλού αστράφτει κι αλλού βροντάει."
+},
+{
+"p": "Που εκουβένκιαα το βουνό χιόνι εκατέβε",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-460269",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Το αίμαν νερόν 'κι γίνεται",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-460313",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το αίμα νερό δεν γίνεται."
+},
+{
+"p": "Τ' άγρα τ' άλογα τ' άγρα τα ραχία ημερών'ν άτα",
+"th": [
+"υπομονή",
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-460287",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τα άγρια άλογα τα ημερώνουν τα άγρια βουνά."
+},
+{
+"p": "Ας σον άρκον απάν' έναν μαλλίν πα ν' αχπάντς καλόν εν",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-460195",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κι από την αρκούδα μια τρίχα να πάρεις, καλό είναι."
+},
+{
+"p": "Από την αρκούδα και μια τρίχα να ξεριζώσης καλό είναι",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520373",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κι από την αρκούδα μια τρίχα να πάρεις, καλό είναι."
+},
+{
+"p": "Λόγια λιπαρά και φαγεία ανάρτυγα",
+"th": [
+"λόγια",
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-455690",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Λόγια παχιά και φαγητά ανάλατα."
+},
+{
+"p": "Ξένος εφώς 'κε φέγγει",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-475649",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το ξένο φως δεν φέγγει."
+},
+{
+"p": "Το καλόν καμμίαν 'κι χάται",
+"th": [
+"αγάπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-473913",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το καλό ποτέ δεν χάνεται."
+},
+{
+"p": "Άψον, σβήσον, κόψον, ράψον",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-479868",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ο Μάρτ' ς ουντάν μαρτεύκεται, μυρίζ' μανουσακέαν, κι ουντάς καταχολάσκεται, τον Καλαντάρ' δαβαίνει",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-492758",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ξένο ψωμί, καλόκοπο μαχαίρι",
+"th": [
+"φαγητό",
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-491465",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Το ξένο ψωμί κόβεται εύκολα: ξοδεύουμε εύκολα ό,τι δεν είναι δικό μας."
+},
+{
+"p": "Τα περασμένα συχωρεμένα",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-508105",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τα περασμένα, συγχωρεμένα."
+},
+{
+"p": "Αλλού βρέχει κι αλλού χαλαζώνει",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-499326",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Αλλού βρέχει κι αλλού ρίχνει χαλάζι."
+},
+{
+"p": "Τράντα χρόνα, τράντα καιρούς, ανάμ'νον, κόρ ανάμ'νον",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-499499",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τριάντα χρόνια, τριάντα καιρούς, περίμενε, κόρη μου, περίμενε."
+},
+{
+"p": "Εγγυητής, πληρωτής",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-499401",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όποιος βάζει εγγύηση για άλλον, στο τέλος πληρώνει."
+},
+{
+"p": "Σ σην αναβροχήν και το χαλάζ' πα καλόν εν'",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-512423",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Στην ανομβρία και το χαλάζι είναι καλό."
+},
+{
+"p": "Σ σην ξερασέαν το χαλάζ' πα καλόν εν'",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-439359",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Στην ξηρασία και το χαλάζι είναι καλό."
+},
+{
+"p": "Οκνία μαυροπροσωπία",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-514287",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η τεμπελιά φέρνει ντροπή."
+},
+{
+"p": "Καβούνι 'κ' ένι να το μυριστής",
+"th": [
+"φαγητό",
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-514109",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Δεν είναι πεπόνι να το μυρίσεις: τον άνθρωπο δεν τον καταλαβαίνεις απ' έξω."
+},
+{
+"p": "Ξένος πόνος όρωμα",
+"th": [
+"λύπη"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-525979",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ο πόνος του άλλου μοιάζει με όνειρο: δεν τον νιώθεις."
+},
+{
+"p": "Παντού μη απλώνης το πράδι σου",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520455",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Μην απλώνεις παντού το πόδι σου."
+},
+{
+"p": "Ντ' εράευεν εύρεν",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520503",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ό,τι γύρευε το βρήκε."
+},
+{
+"p": "Καλώς τονε τον Φίλιππα τα χιόνια φορτωμένος",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520311",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Καλώς τον τον Φίλιππα (τον Νοέμβρη), φορτωμένο χιόνια!"
+},
+{
+"p": "Και η αρκούδα 'ς τα σαράντα χρόνια μια φορά τρομάζει",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-520366",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κι η αρκούδα μια φορά στα σαράντα χρόνια τρομάζει."
+},
+{
+"p": "Λογαρασμός αγιασμός",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-398981",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ο καθαρός λογαριασμός είναι σαν αγιασμός."
+},
+{
+"p": "Εγώ λέγω κ' εγώ ακούω",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-404604",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Εγώ τα λέω κι εγώ τα ακούω: κανείς δεν με προσέχει."
+},
+{
+"p": "Ας σ' έναν ώτι εμπαίν' κι ας σ' άλλο εβγών",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-404701",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Από το ένα αυτί μπαίνει κι από το άλλο βγαίνει."
+},
+{
+"p": "Άνοιξε καρδιά να φάης λάχανα",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-402228",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Άκουσον και ύστερον κρίνον",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-409752",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Άκου πρώτα και μετά κρίνε."
+},
+{
+"p": "Αν 'κε πάθης, 'κε γνωστεύεις",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-409741",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Αν δεν πάθεις, δεν μαθαίνεις."
+},
+{
+"p": "Ως να 'κι παθάντς 'κι μαθάντς",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-495140",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Αν δεν πάθεις, δεν μαθαίνεις."
+},
+{
+"p": "Πολλά που παθάν' πολλά μαθάν",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-449940",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όσοι παθαίνουν πολλά, μαθαίνουν πολλά."
+},
+{
+"p": "Μέλ' και γάλαν",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-409774",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Μέλι και γάλα: όλα πάνε καλά."
+},
+{
+"p": "Πέσε πίττα να σε φάω",
+"th": [
+"δουλειά",
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-411070",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Πέσε, πίτα, να σε φάω: για όποιον περιμένει να του έρθουν όλα έτοιμα."
+},
+{
+"p": "Το νερό φυσά και πίνειν το",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-412672",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Φυσάει ακόμα και το νερό πριν το πιει: όποιος κάηκε, προσέχει."
+},
+{
+"p": "Κρανίτσια κοκκινίσετε, κορίτσια νυχτερέψετε",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-412569",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Το κρέας δίχως στούδι 'κ' ίνεται",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-424614",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κρέας χωρίς κόκαλο δεν γίνεται."
+},
+{
+"p": "Κελεπούρ' εύρε",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-419600",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Βρήκε κελεπούρι!"
+},
+{
+"p": "Άμον παστρικόν μαντήλ'",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-426181",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Σαν καθαρό μαντήλι."
+},
+{
+"p": "Πριν πεινας να μαερεύ'ς",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-532819",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Να μαγειρεύεις πριν πεινάσεις: να ετοιμάζεσαι από πριν."
+},
+{
+"p": "Εγέλασε κι ο Μάρτης",
+"th": [
+"χαρά",
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-531217",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Γέλασε κι ο Μάρτης: βγήκε ο ήλιος."
+},
+{
+"p": "Καλόν σκαμνίν που θέκ' για τ' εκείνον θέκ' άτο",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440685",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Πάντα κοιλίαν εύκαιρον και δόντα ακονεμένα",
+"th": [
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-439355",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Πάντα άδεια κοιλιά και ακονισμένα δόντια: πάντα πεινασμένος!"
+},
+{
+"p": "Ο ριζικάρης ς σο μαλλί κι αρρίζικος 'ς σα νύχια",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-439357",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Όλα τα δάχτυλα έναν 'κ' είν'",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440827",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όλα τα δάχτυλα δεν είναι ίδια."
+},
+{
+"p": "Τα πέντε δάχτυλα σ' έναν 'κ' είν'",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-499464",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τα πέντε δάχτυλα δεν είναι ίδια."
+},
+{
+"p": "Ό,τ' ορίσουν τα θεμέλια προσκυνούν τα κεραμίδια",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440839",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ό,τι ορίσουν τα θεμέλια, το ακολουθούν τα κεραμίδια."
+},
+{
+"p": "Μ' έναν πήχον μετρά όλα",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440734",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Με τον ίδιο πήχη τα μετράει όλα."
+},
+{
+"p": "Η Καλλιά είχε πουλλί κι όλη μέρα χόρευε",
+"th": [
+"χαρά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440709",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Ποιός εχάσεν τη γνώσ' και να ευρήκ' ς ατο;",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440853",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ποιος έχασε το μυαλό του για να το βρεις εσύ;"
+},
+{
+"p": "Έναν πε και δύο άκ' σον",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-479890",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ένα να λες και δύο να ακούς."
+},
+{
+"p": "Οι πολλές μαμμές το παιδί κουτσό το κάνουν",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-451886",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όταν ανακατεύονται πολλοί, η δουλειά χαλάει."
+},
+{
+"p": "Έσκιεν το μήλον κ' εγέντον δύο",
+"th": [
+"οικογένεια",
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-476045",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κόπηκε το μήλο στα δύο: μοιάζουν σαν δυο μισά του ίδιου μήλου."
+},
+{
+"p": "Θυμήσου τον κι ας έρθη",
+"th": [
+"λόγια",
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-428969",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Τον θυμήθηκες κι ήρθε!"
+},
+{
+"p": "Ο μαθεμένος αμάθετος κ' ίνεται",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-436570",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Όποιος έμαθε κάτι, δεν το ξεμαθαίνει."
+},
+{
+"p": "Τ' αρχόντου ο πετεινός γεννά",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440880",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Του πλούσιου ακόμα κι ο κόκορας κάνει αβγά."
+},
+{
+"p": "Ανέμου σωρέματα διαβόλου σκορπίσματα",
+"th": [
+"χρήματα"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-440921",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ό,τι μαζεύει ο άνεμος, σκορπίζεται εύκολα."
+},
+{
+"p": "Ο κόχλον πα 'ς σο τζέπλ'ν ατ' βασιλέας εν'",
+"th": [
+"οικογένεια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-449938",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Και το σαλιγκάρι στο καβούκι του είναι βασιλιάς."
+},
+{
+"p": "Η πίττα δανεική ένι",
+"th": [
+"φιλία",
+"φαγητό"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-453950",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Η πίτα είναι δανεική: ό,τι δίνεις, σου επιστρέφεται."
+},
+{
+"p": "Εύρεν τον κάμπον εύκαιρον",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-452062",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Βρήκε τον κάμπο ελεύθερο: κάνει ό,τι θέλει χωρίς εμπόδια."
+},
+{
+"p": "Εέντον ράμμαν και βελόν'",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-456624",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Έγιναν κλωστή και βελόνα: αχώριστοι."
+},
+{
+"p": "Αέραν κοπανίζω",
+"th": [
+"λόγια"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-416213",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Κοπανάω αέρα: μιλάω ή δουλεύω χωρίς αποτέλεσμα."
+},
+{
+"p": "Άλλα 'νούνιζεν ο γάϊδιαρον κι άλλα ήρτανε σο κιφάλιν άτου",
+"th": [
+"υπομονή"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-430622",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Άλλα σκεφτόταν ο γάιδαρος κι άλλα του ήρθαν στο κεφάλι."
+},
+{
+"p": "Α σο κιφάλιν άτου μεγάλα δουλείες φτάει",
+"th": [
+"δουλειά"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405889",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Με το μυαλό του κάνει μεγάλες δουλειές."
+},
+{
+"p": "Αϊ Γιώργην όσον και να ξεπέφτει, πέντ' έξι άγιους ακόμ' αξίζει",
+"th": [
+"θάρρος"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-425370",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Ο Αη-Γιώργης όσο κι αν ξεπέσει, αξίζει ακόμα πέντ'-έξι αγίους: ο άξιος μένει άξιος."
+},
+{
+"p": "Καινούργιον κόσκινον, που να κρεμάνω σε; Κι όντες παλιώνεις, που να τινάω σε;",
+"th": [
+"φιλία"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-417718",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Καινούριο κόσκινο, πού να σε κρεμάσω; Κι όταν παλιώσεις, πού να σε πετάξω; (στην αρχή όλα τα καινούρια αρέσουν)"
+},
+{
+"p": "Βρέχει, γούνα, και δε σ΄ έχω χιονίζει, γούνα, και δε σ΄ έχω, ας μη σ΄ έχω ποτέ",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-457268",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": ""
+},
+{
+"p": "Έλλαξεν η χήνα κι εφόρησεν πάλι εκείνα",
+"th": [
+"φύση"
+],
+"url": "https://www.searchculture.gr/aggregator/edm/AcademyParimies/000093-405927",
+"lic": "CC BY-NC-ND 4.0",
+"kw": [],
+"place": "",
+"src": "",
+"g": "Άλλαξε η χήνα και φόρεσε πάλι τα ίδια."
+}
 ]
