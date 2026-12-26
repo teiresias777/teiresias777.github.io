@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.03
+- 2026-12-26 — First instrument photo: the Pontic lyra, from Lambros Kazan’s own lyra photographed and restyled in low-key light. Build 20261226.1212.
+
 ## Echos 1.02
 - 2026-12-26 — New photorealistic app icon: brass tuning dial in carved walnut with golden echo arcs. Build 20261226.1152.
 
