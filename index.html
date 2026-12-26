@@ -16,367 +16,87 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#fbfaf7,#101114);--paper:light-dark(#ffffff,#16171b);--ink:light-dark(#16161a,#ecebe6);--mut:light-dark(#5f6068,#a3a3a9);
- --line:light-dark(#e4e1da,#2a2b31);--acc:light-dark(#e8590c,#ff8a3d);--soft:light-dark(#f3f1ec,#1c1d22)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101114);--paper:light-dark(#fff,#16171b);--ink:light-dark(#16161a,#ecebe6);--mut:light-dark(#5f6068,#a3a3a9);--line:light-dark(#e8e5de,#2a2b31);--acc:light-dark(#e8590c,#ff8a3d)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,20px)}
-.serif{font-family:"Noto Serif",Georgia,serif}
-.kicker{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
-header{padding:clamp(56px,10vw,112px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--line)}
-h1{font:400 clamp(40px,7.5vw,68px)/1.04 "Noto Serif",Georgia,serif;letter-spacing:-.015em;margin:0 0 22px}
-h1 em{display:block;font-style:italic;font-size:.36em;line-height:1.3;margin-top:10px;color:var(--acc);letter-spacing:0}
-.intro{font-size:clamp(17px,2vw,19px);color:var(--mut);max-width:36em;margin:0}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
-.facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
-main{padding:clamp(24px,4vw,40px) 0 0}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.cats a{border:1px solid var(--line,#ddd);border-radius:999px;padding:8px 14px;text-decoration:none;color:inherit;font-weight:600;font-size:14px;min-height:40px}.cats a span{color:var(--mut);font-weight:400;margin-left:4px}
-.cat{margin-bottom:44px;scroll-margin-top:16px}
-.sect{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px}
-.sect h2{font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0}
-.sect span{font-size:13px;color:var(--mut)}
-.apps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
-.app{display:flex;flex-direction:column;gap:0;padding:26px 24px 22px;background:var(--paper);border:1px solid var(--line);border-radius:16px;transition:border-color .15s,box-shadow .15s}
-.app:hover{border-color:var(--acc);box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
-.num{font:400 15px/1 "Noto Serif",serif;color:var(--mut);font-variant-numeric:oldstyle-nums}
-.logo{width:56px;height:56px;border-radius:13px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}
-.app h3{font:600 23px/1.2 "Noto Serif",Georgia,serif;margin:0 0 8px;letter-spacing:-.005em}
-.app h3 a{text-decoration:none}
-.app h3 a:hover{color:var(--acc)}
-.app p{margin:0;color:var(--mut);font-size:15px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:16px;font-size:13px;color:var(--mut)}
-.tag{font-weight:500}
-.tag:not(:first-child)::before{content:"·";margin-right:12px;color:var(--line)}
-.meta .tag:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
-.acts{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:22px}
-.body{display:flex;flex-direction:column;flex:1}
-.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;transition:background .15s}
-.open:hover,.open:focus-visible{background:var(--acc);outline:none}
-.help{font-size:14px;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
-.help:hover{color:var(--ink);border-color:var(--ink)}
-.pro{margin:clamp(48px,7vw,72px) 0 0}
-.pro .sect{margin-bottom:18px}
-.procard{display:grid;grid-template-columns:auto 1fr auto;gap:24px 28px;align-items:start;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.procard .logo{width:64px;height:64px;border-radius:15px}
-.procard h3{font:600 26px/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px}
-.procard .lead{margin:0 0 14px;color:var(--mut)}
-.procard ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 24px;font-size:15px}
-.procard li{padding-left:22px;position:relative}
-.procard li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
-.buy{text-align:right;min-width:190px}
-.price{font:400 34px/1 "Noto Serif",Georgia,serif;margin:2px 0 4px}
-.once{font-size:13px;color:var(--mut);margin:0 0 14px}
-.buybtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.buybtn:hover,.buybtn:focus-visible{background:var(--ink);color:var(--bg);outline:none}
-.fine{font-size:12.5px;color:var(--mut);margin:12px 0 0}
-@media (max-width:760px){.procard{grid-template-columns:1fr;padding:24px}.buy{text-align:left}}
-.support{margin:clamp(48px,7vw,72px) 0 0;display:grid;grid-template-columns:1fr auto;gap:16px 32px;align-items:center;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:16px}
-.support h2{font:400 26px/1.2 "Noto Serif",Georgia,serif;margin:0 0 6px}
-.support p{margin:0;color:var(--mut)}
-.coffee{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:#ffdd00;color:#000;border-radius:12px;text-decoration:none;font:600 16px "Cookie",Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.coffee:hover,.coffee:focus-visible{background:#ffe433;outline:2px solid #000;outline-offset:2px}
-footer{margin-top:clamp(48px,7vw,72px);border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color:var(--mut)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-footer a{text-decoration:none;border-bottom:1px solid var(--line)}
-@media (max-width:680px){
- .support{grid-template-columns:1fr;padding:24px}
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 14px}
+h1{font:400 32px/1.1 "Noto Serif",Georgia,serif;margin:0}
+h1 em{font-style:italic;color:var(--acc);font-size:.62em;margin-left:6px}
+.intro{color:var(--mut);margin:6px 0 0;font-size:14px}
+.cats{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.cats a{flex:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.cats a span{color:var(--mut);font-weight:400;margin-left:3px}
+.cats a:hover{border-color:var(--acc);color:var(--acc)}
+h2{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:22px 0 4px;display:flex;justify-content:space-between;scroll-margin-top:56px}
+h2 small{letter-spacing:0;text-transform:none;font-weight:400;font-size:12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.row:hover{background:var(--paper)}
+.row img{width:38px;height:38px;border-radius:50%;flex:none;box-shadow:0 0 0 1px var(--line);object-fit:cover}
+.tx{flex:1}
+.tx b{font-weight:600}
+.tx .v{color:var(--mut);font-size:12px;margin-left:6px;font-variant-numeric:tabular-nums}
+.tx p{margin:1px 0 0;color:var(--mut);font-size:13px;line-height:1.35}
+.go{flex:none;display:flex;gap:10px;align-items:center;font-size:13px}
+.go .o{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600}
+.row:hover .o{background:var(--acc);border-color:var(--acc);color:#fff}
+.go .h{color:var(--mut)}
+.go .h:hover{color:var(--ink)}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+.support{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:14px}
+.coffee{flex:none;background:#ffdd00;color:#000;border-radius:10px;padding:8px 14px;font-weight:600}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:14px 0 36px;font-size:12px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between}
+@media(max-width:560px){.go .h{display:none}.tx p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <p class="kicker">Free web apps</p>
-  <h1>Free Apps <em>by Lambros</em></h1>
-  <p class="intro">Practical tools that save you time and help you learn by doing. They open instantly in your browser and work right away, on a phone or a computer.</p>
-  <ul class="facts"><li>Nothing to install</li><li>No account needed</li><li>Free</li></ul>
-</div></header>
+<header><div class="wrap"><h1>Free Apps<em>by Lambros Kazan</em></h1><p class="intro">16 free tools that open in your browser · nothing to install · no account</p></div></header>
 <main><div class="wrap">
-  <nav class="cats" aria-label="Categories"><a href="#photo">Photography <span>4</span></a><a href="#music">Music <span>4</span></a><a href="#mind">Mind &amp; culture <span>2</span></a><a href="#learn">Kids &amp; families <span>2</span></a><a href="#work">Everyday &amp; work <span>2</span></a></nav>
-  <section class="cat" id="photo" aria-labelledby="photo-h">
-  <div class="sect"><h2 id="photo-h">Photography</h2><span>Learn, plan and shoot · 4 apps</span></div>
-  <ol class="apps">
-    <li class="app">
-      <div class="top"><img class="logo" src="img/photography-course.svg" alt="" width="64" height="64"><span class="num">01</span></div>
-      <div class="body">
-        <h3><a href="photography/">Photography 0→100</a></h3>
-        <p>A photography course in 100 lessons, from your first photo to professional work, with simulators you can try in the page. <strong>The first 20 lessons are free.</strong> In English and Greek. New lessons are added level by level.</p>
-      <div class="meta"><span class="tag">v1.38</span><span class="tag">Photography</span><span class="tag">Course</span><span class="tag">20 free lessons</span></div>
-      </div>
-      <div class="acts"><a class="open" href="photography/">Open course <span aria-hidden="true">→</span></a><a class="help" href="photography/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="dof-lab/logo.svg" alt="" width="64" height="64"><span class="num">02</span></div>
-      <div class="body">
-        <h3><a href="dof-lab/">DoF Lab</a></h3>
-        <p>A depth-of-field simulator for photographers and filmmakers. See what’s sharp and how soft the background gets, for any camera, lens and distance.</p>
-      <div class="meta"><span class="tag">v1.24</span><span class="tag">Photography</span><span class="tag">Film &amp; video</span></div>
-      </div>
-      <div class="acts"><a class="open" href="dof-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="dof-lab/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="studio-light-lab/logo.svg" alt="" width="64" height="64"><span class="num">03</span></div>
-      <div class="body">
-        <h3><a href="studio-light-lab/">Studio Light Lab</a></h3>
-        <p>A 3D photo studio in your browser. Place up to five flash heads around a full-body model, choose modifiers and power, and watch shadows, softness and exposure change as you move them. Twelve classic setups and 17 lessons included. In English and Greek.</p>
-      <div class="meta"><span class="tag">v1.11</span><span class="tag">Photography</span><span class="tag">Studio lighting</span></div>
-      </div>
-      <div class="acts"><a class="open" href="studio-light-lab/">Open app <span aria-hidden="true">→</span></a><a class="help" href="studio-light-lab/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="as-you-are/logo.svg" alt="" width="64" height="64"><span class="num">05</span></div>
-      <div class="body">
-        <h3><a href="https://www.lambroskazan.com/0filter/">#0Filter · Perfect Portrait</a></h3>
-        <p>Your perfect portrait, in seconds. Upload a selfie and let our <em>real</em> intelligence do the rest. Then send it to a friend. Your photo never leaves your phone.</p>
-      <div class="meta"><span class="tag">v1.13</span><span class="tag">Campaign</span><span class="tag">#0Filter</span></div>
-      </div>
-      <div class="acts"><a class="open" href="https://www.lambroskazan.com/0filter/">Open app <span aria-hidden="true">→</span></a><a class="help" href="https://www.lambroskazan.com/0filter/help.html">Help</a></div>
-    </li>
-  </ol>
-  </section>
-  <section class="cat" id="music" aria-labelledby="music-h">
-  <div class="sect"><h2 id="music-h">Music</h2><span>Tuning, rhythm and the science of sound · 6 apps</span></div>
-  <ol class="apps">
-    <li class="app">
-      <div class="top"><img class="logo" src="tuner/logo.svg" alt="" width="64" height="64"><span class="num">09</span></div>
-      <div class="body">
-        <h3><a href="tuner/">Pythagoras · Tuner</a></h3>
-        <p>A tuner that also explains the science: why a lyra and a piano never match exactly, pure Pythagorean and just intervals against equal temperament, in Hz, cents, sound and beats. Tunes lyra, bouzouki, laouto, oud, guitar, violin and more, and pianos in historical temperaments. English and Greek.</p>
-      <div class="meta"><span class="tag">v1.09</span><span class="tag">Music</span><span class="tag">Tuner</span></div>
-      </div>
-      <div class="acts"><a class="open" href="tuner/">Open app <span aria-hidden="true">→</span></a><a class="help" href="tuner/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="guitar/logo.svg" alt="" width="64" height="64"><span class="num">10</span></div>
-      <div class="body">
-        <h3><a href="guitar/">Guitar Tuner</a></h3>
-        <p>A quick tuner for guitar, bass and ukulele. It finds the string by itself, shows a big needle and a headstock that ticks off each string, and has ten guitar tunings from Standard to DADGAD and open tunings. English and Greek.</p>
-      <div class="meta"><span class="tag">v1.05</span><span class="tag">Music</span><span class="tag">Tuner</span></div>
-      </div>
-      <div class="acts"><a class="open" href="guitar/">Open app <span aria-hidden="true">→</span></a><a class="help" href="guitar/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="piano-tuner/logo.svg" alt="" width="64" height="64"><span class="num">11</span></div>
-      <div class="body">
-        <h3><a href="piano-tuner/">Piano Tuner</a></h3>
-        <p>A tuning aid for piano tuners: an 88-key map that fills in as you tune, 18 verified temperaments, a strobe display, pitch-raise overpull, separate sessions per piano, adjustable stretch, measurement on the 2nd or 4th partial in the bass, beat-rate tables for the temperament octave and chords to hear each temperament.</p>
-      <div class="meta"><span class="tag">v1.05</span><span class="tag">Music</span><span class="tag">For tuners</span></div>
-      </div>
-      <div class="acts"><a class="open" href="piano-tuner/">Open app <span aria-hidden="true">→</span></a><a class="help" href="piano-tuner/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="metronome/logo.svg" alt="" width="64" height="64"><span class="num">12</span></div>
-      <div class="body">
-        <h3><a href="metronome/">Metronome · Greek rhythms</a></h3>
-        <p>A metronome you can program: any meter and grouping such as 7/8 as 3+2+2, an accent on every pulse, and toubeleki, daouli, woodblock or click sounds. Ready Greek and Pontic rhythms from kalamatianos and karsilamas to zeibekiko and serra, a program mode that chains rhythms, and a tempo trainer. Greek and English.</p>
-      <div class="meta"><span class="tag">v1.06</span><span class="tag">Music</span><span class="tag">Rhythm</span></div>
-      </div>
-      <div class="acts"><a class="open" href="metronome/">Open app <span aria-hidden="true">→</span></a><a class="help" href="metronome/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="piano/logo.svg" alt="" width="64" height="64"><span class="num">14</span></div>
-      <div class="body">
-        <h3><a href="piano/">Piano 0→100 · Πιάνο 0→100</a></h3>
-        <p>A free piano course from the very first key to real repertoire: 100 lessons in 8 levels, set like a printed method book, with a realistic on-screen piano, notation you can hear, exercises that check what you play, quizzes and a library of classic books and scores. English and Greek; note names as C D E or Do Re Mi. All 100 lessons online, free.</p>
-      <div class="meta"><span class="tag">v1.06</span><span class="tag">Music</span><span class="tag">Course</span></div>
-      </div>
-      <div class="acts"><a class="open" href="piano/">Open course <span aria-hidden="true">→</span></a><a class="help" href="piano/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="echos/icon-192.png" alt="" width="64" height="64" style="border-radius:14px"><span class="num">17</span></div>
-      <div class="body">
-        <h3><a href="echos/">Echos · Traditional Instrument Tuner</a></h3>
-        <p>A tuner for traditional instruments: Pontic and Cretan lyra, bouzouki, laouto, saz, oud, kemençe, tar, setar, kamancheh, gadulka, tamburica and more, 51 instruments with their real tunings. Equal temperament, pure fourths and fifths, and makam, maqam, dastgah and Greek dromoi scales. English, Greek, Turkish, Arabic and Persian.</p>
-      <div class="meta"><span class="tag">v1.05</span><span class="tag">Music</span><span class="tag">Tuner</span></div>
-      </div>
-      <div class="acts"><a class="open" href="echos/">Open app <span aria-hidden="true">→</span></a><a class="help" href="echos/help.html">Help</a></div>
-    </li>
-  </ol>
-  </section>
-  <section class="cat" id="mind" aria-labelledby="mind-h">
-  <div class="sect"><h2 id="mind-h">Mind &amp; culture</h2><span>Philosophy, poetry and old wisdom · 2 apps</span></div>
-  <ol class="apps">
-    <li class="app">
-      <div class="top"><img class="logo" src="i-ching/logo.svg" alt="" width="64" height="64"><span class="num">13</span></div>
-      <div class="body">
-        <h3><a href="i-ching/">I Ching · Book of Changes</a></h3>
-        <p>Cast the I Ching with three ancient Chinese coins or the yarrow-stalk method and read your hexagram: judgment, image, moving lines and where the change leads. All 64 hexagrams with interpretations in Greek and English, the 8 trigrams explained, James Legge's 1882 translation for comparison, and a private journal of your readings. Ink-and-rice-paper design.</p>
-      <div class="meta"><span class="tag">v1.07</span><span class="tag">Culture</span><span class="tag">Philosophy</span></div>
-      </div>
-      <div class="acts"><a class="open" href="i-ching/">Open app <span aria-hidden="true">→</span></a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="haiku/logo.svg" alt="" width="64" height="64"><span class="num">15</span></div>
-      <div class="body">
-        <h3><a href="haiku/">Haiku · Χαϊκού</a></h3>
-        <p>Write haiku in Greek or English with a live 5-7-5 syllable counter, season words (kigo) for inspiration, and a card maker that sets your poem on your own photo for Instagram or Stories. Keeps a private notebook of your haiku and a short guide to the form. Calm paper-and-ink design.</p>
-      <div class="meta"><span class="tag">v1.02</span><span class="tag">Culture</span><span class="tag">Poetry</span></div>
-      </div>
-      <div class="acts"><a class="open" href="haiku/">Open app <span aria-hidden="true">→</span></a><a class="help" href="haiku/help.html">Help</a></div>
-    </li>
-  </ol>
-  </section>
-  <section class="cat" id="learn" aria-labelledby="learn-h">
-  <div class="sect"><h2 id="learn-h">Kids &amp; families</h2><span>Learning by playing · 2 apps</span></div>
-  <ol class="apps">
-    <li class="app">
-      <div class="top"><img class="logo" src="pontos-kids/logo.svg" alt="" width="64" height="64"><span class="num">06</span></div>
-      <div class="body">
-        <h3><a href="pontos-kids/">Ο Πόντος μου · My Pontus</a></h3>
-        <p>For children: learn words of the Pontic Greek dialect and the history of Pontus by playing. Picture cards with sound, three games, illustrated stories, an adventure with bosses, a Greek→Pontic translator, a grandpa who answers with Pontic proverbs, a two-player duel, a dancer that earns the Pontic costume, a history quiz of 680 questions in 8 categories with medals and a diploma, real Pontic drum rhythms, dances step by step, a voyage of the Argo, dress-up, a playable lyra, recipes and printable worksheets for teachers. Ages 6–12 — younger kids with a parent, grown-ups welcome. Two levels: 6–9 and 10–12. Installs on your phone. In Greek.</p>
-      <div class="meta"><span class="tag">v1.33</span><span class="tag">Ages 6–12</span><span class="tag">Greek</span></div>
-      </div>
-      <div class="acts"><a class="open" href="pontos-kids/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pontos-kids/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="kodikas/logo.svg" alt="" width="64" height="64"><span class="num">16</span></div>
-      <div class="body">
-        <h3><a href="kodikas/">Ο Κώδικας της Θεσσαλονίκης · The Thessaloniki Code</a></h3>
-        <p>A mystery and maths game for kids 10–14: become a secret agent and find the 8 pieces of a lost map on an old map of Thessaloniki with its walls, from the White Tower to the Heptapyrgion, the crypt of Agios Dimitrios, Hagia Sophia, the Holy Apostles and the port. Eight real ciphers (Caesar wheel, Morse with sound, Polybius square, symbols, alphabet mirror, numbers, keyword, all together). Picture logic puzzles in every level, an endless agent training tab (drawings, symbols, numbers, letters, logic), a share-a-secret-message link for friends, Morse by light and vibration, invisible ink to rub away, and a printable treasure hunt for parties. Three levels per monument with 24 stars, number locks matched to age (10–11 or 12–14: from subtraction and sequences to π, equations and breaking a code by letter frequency), a bonus double-cipher file, true facts about each monument and a workshop for secret messages to friends. No account, no ads, nothing leaves the tablet. In Greek.</p>
-      <div class="meta"><span class="tag">v1.10</span><span class="tag">Ages 10–14</span><span class="tag">Greek</span></div>
-      </div>
-      <div class="acts"><a class="open" href="kodikas/">Open app <span aria-hidden="true">→</span></a><a class="help" href="kodikas/help.html">Help</a></div>
-    </li>
-  </ol>
-  </section>
-  <section class="cat" id="work" aria-labelledby="work-h">
-  <div class="sect"><h2 id="work-h">Everyday &amp; work</h2><span>Fitness and office tools · 2 apps</span></div>
-  <ol class="apps">
-    <li class="app">
-      <div class="top"><img class="logo" src="pocket-coach/logo.svg" alt="" width="64" height="64"><span class="num">07</span></div>
-      <div class="body">
-        <h3><a href="pocket-coach/">Pocket Coach</a></h3>
-        <p>A voice coach for strength training. Pick your equipment and muscle groups, and it calls each exercise, counts your reps and times your rests.</p>
-      <div class="meta"><span class="tag">v1.02</span><span class="tag">Fitness</span><span class="tag">iPhone friendly</span></div>
-      </div>
-      <div class="acts"><a class="open" href="pocket-coach/">Open app <span aria-hidden="true">→</span></a><a class="help" href="pocket-coach/help.html">Help</a></div>
-    </li>
-    <li class="app">
-      <div class="top"><img class="logo" src="logistis/logo.svg" alt="" width="64" height="64"><span class="num">08</span></div>
-      <div class="body">
-        <h3><a href="logistis/">Λογιστικός Βοηθός</a></h3>
-        <p>A reference tool for accountants in Greece, in Greek. An AI answers questions on labour law, pensions, income tax, bookkeeping, VAT and myDATA from official sources. It includes payroll, severance and tax calculators, a detailed pension calculator and a deadline calendar.</p>
-      <div class="meta"><span class="tag">v1.11</span><span class="tag">Accounting</span><span class="tag">Greek</span></div>
-      </div>
-      <div class="acts"><a class="open" href="logistis/">Open app <span aria-hidden="true">→</span></a><a class="help" href="logistis/help.html">Help</a></div>
-    </li>
-  </ol>
-  </section>
-  <section class="pro" aria-labelledby="pro-h">
-    <div class="sect"><h2 id="pro-h">Pro tools</h2><span>For working photographers, restaurants and online shops</span></div>
-    <div class="procard">
-      <img class="logo" src="img/title-photo.svg" alt="" width="64" height="64">
-      <div>
-        <h3>Title Photo for Lightroom Classic</h3>
-        <p class="lead">Spend your time on photos, not on typing keywords. AI writes the title, description and keywords for every selected photo, straight into your Lightroom catalog, ready for stock agencies and online shops.</p>
-        <ul>
-          <li>No copying and pasting: metadata goes straight into Lightroom</li>
-          <li>Presets for Adobe Stock, Shutterstock, Etsy and Instagram</li>
-          <li>8 languages</li>
-          <li>Local AI (Ollama, free and private) or Google Gemini with your own key</li>
-          <li>Pause, edit single results, or undo a whole batch</li>
-          <li>Free updates for all 1.x versions</li>
-        </ul>
-      </div>
-      <div class="buy">
-        <div class="price">€19.99</div>
-        <p class="once">One-time payment, no subscription</p>
-        <a class="buybtn" href="https://lamproukos.gumroad.com/l/titlephoto">Get it on Gumroad <span aria-hidden="true">→</span></a>
-        <p class="fine">Secure checkout by Gumroad</p>
-      </div>
-    </div>
-    <div class="procard" style="margin-top:22px">
-      <img class="logo" src="img/title-photo.svg" alt="" width="64" height="64">
-      <div>
-        <h3>Title Photo for Mac</h3>
-        <p class="lead">The same AI keywording as a standalone Mac app: batch-tag whole folders of RAW, JPG and PNG files outside Lightroom, with the exact number of keywords you choose, written straight into the files.</p>
-        <ul>
-          <li>Modes: Pro/Events, Social, E-commerce and Stock (Adobe Stock, Shutterstock, Alamy)</li>
-          <li>Exact keyword count for every photo</li>
-          <li>RAW via XMP sidecar, JPG and PNG with transparency</li>
-          <li>Free and private with Ollama, or Gemini / Claude Haiku with your own key</li>
-          <li>Pause, resume, undo and CSV export</li>
-          <li>8 languages · Apple Silicon (M1 or newer)</li>
-        </ul>
-      </div>
-      <div class="buy">
-        <div class="price">€24.99</div>
-        <p class="once">One-time payment, up to 3 Macs</p>
-        <a class="buybtn" href="https://lamproukos.gumroad.com/l/titlephotomac">Get it on Gumroad <span aria-hidden="true">→</span></a>
-        <p class="fine">Secure checkout by Gumroad</p>
-      </div>
-    </div>
-    <div class="procard" style="margin-top:22px">
-      <img class="logo" src="img/title-photo.svg" alt="" width="64" height="64">
-      <div>
-        <h3>Title Photo Bundle: Mac app + Lightroom plugin<span style="display:inline-block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;background:var(--acc);color:#fff;border-radius:99px;padding:5px 10px;margin-left:10px;vertical-align:middle">Best value</span></h3>
-        <p class="lead">Both versions for the price of the Mac app: tag folders with the Mac app and your catalog with the Lightroom plugin. The plugin (normally €19.99) comes free.</p>
-        <ul>
-          <li>Title Photo for Mac</li>
-          <li>Title Photo for Lightroom Classic</li>
-          <li>Ollama, Gemini or Claude Haiku</li>
-          <li>Modes: Pro/Events, Social, E-commerce and Stock</li>
-          <li>A licence key for each product</li>
-          <li>Free updates for all 1.x versions</li>
-        </ul>
-      </div>
-      <div class="buy">
-        <div class="price">€24.99</div>
-        <p class="once">One-time payment · save €19.99</p>
-        <a class="buybtn" href="https://lamproukos.gumroad.com/l/titlephotobundle">Get the bundle <span aria-hidden="true">→</span></a>
-        <p class="fine">Secure checkout by Gumroad</p>
-      </div>
-    </div>
-      <div class="procard" style="margin-top:22px">
-      <img class="logo" src="img/foodfoto-product.svg" alt="" width="64" height="64">
-      <div>
-        <h3>Foodfoto Product</h3>
-        <p class="lead">Product photos on a clean white background, straight from the phone. The free mode cuts the product out on the device; the Premium AI studio adds light, shadow and a perfect background while keeping the label sharp.</p>
-        <ul>
-          <li>Free cut-out to transparent PNG, on the phone</li>
-          <li>Premium AI studio photos with label lock</li>
-          <li>Presets for Etsy, Amazon, e-shops and Instagram</li>
-          <li>4 frames for shoes, plus bottles, crafts and boxes</li>
-          <li>Greek and English</li>
-          <li>Nothing to install</li>
-        </ul>
-      </div>
-      <div class="buy">
-        <div class="price">Free</div>
-        <p class="once">Premium AI studio with a code</p>
-        <a class="buybtn" href="https://www.foodfoto.gr/product/">Open the app <span aria-hidden="true">→</span></a>
-        <p class="fine">Runs in your browser</p>
-      </div>
-    </div>
-    <div class="procard" style="margin-top:22px">
-      <img class="logo" src="img/foodfoto-cam.svg" alt="" width="64" height="64">
-      <div>
-        <h3>Foodfoto Cam</h3>
-        <p class="lead">Menu-ready food photos with a phone: live guidance for angle, light and colour, a faithful one-tap fix, background change and crops for delivery apps, menus and Instagram.</p>
-        <ul>
-          <li>Live angle, light and colour guidance</li>
-          <li>Faithful auto fix, no fake look</li>
-          <li>Background change</li>
-          <li>Crops for delivery apps, menus and Instagram</li>
-          <li>Greek and English</li>
-        </ul>
-      </div>
-      <div class="buy">
-        <div class="price">Free</div>
-        <p class="once">For restaurants and food photographers</p>
-        <a class="buybtn" href="https://www.foodfoto.gr/cam/">Open the app <span aria-hidden="true">→</span></a>
-        <p class="fine"><a href="https://www.foodfoto.gr/cam/help-en.html">Help</a></p>
-      </div>
-    </div>
-  </section>
-  <section class="support">
-    <div><h2>Like these apps?</h2><p>They are free. If one saves you time, you can buy me a coffee.</p></div>
-    <a class="coffee" href="https://buymeacoffee.com/lambroskazan"><span aria-hidden="true">☕</span> Buy me a coffee</a>
-  </section>
+<nav class="cats" aria-label="Categories"><a href="#photo">Photography <span>4</span></a><a href="#music">Music <span>6</span></a><a href="#mind">Mind &amp; culture <span>2</span></a><a href="#learn">Kids &amp; families <span>2</span></a><a href="#work">Everyday &amp; work <span>2</span></a><a href="#pro">Pro tools <span>5</span></a></nav>
+<h2 id="photo">Photography<small>Learn, plan and shoot</small></h2>
+<ul class="list">
+<li class="row"><a href="photography/"><img src="img/photography-course.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="photography/"><b>Photography 0→100</b><span class="v">v1.38</span><p>A 100-lesson photography course with simulators · first 20 lessons free · EN/EL</p></a><span class="go"><a class="h" href="photography/help.html">Help</a><a class="o" href="photography/">Open</a></span></li>
+<li class="row"><a href="dof-lab/"><img src="dof-lab/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="dof-lab/"><b>DoF Lab</b><span class="v">v1.24</span><p>Depth-of-field simulator for any camera, lens and distance</p></a><span class="go"><a class="h" href="dof-lab/help.html">Help</a><a class="o" href="dof-lab/">Open</a></span></li>
+<li class="row"><a href="studio-light-lab/"><img src="studio-light-lab/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="studio-light-lab/"><b>Studio Light Lab</b><span class="v">v1.11</span><p>3D photo studio: up to five flashes, 12 classic setups, 17 lessons · EN/EL</p></a><span class="go"><a class="h" href="studio-light-lab/help.html">Help</a><a class="o" href="studio-light-lab/">Open</a></span></li>
+<li class="row"><a href="https://www.lambroskazan.com/0filter/"><img src="as-you-are/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://www.lambroskazan.com/0filter/"><b>#0Filter · Perfect Portrait</b><span class="v">v1.13</span><p>Your perfect portrait in seconds, made by real intelligence · campaign</p></a><span class="go"><a class="h" href="https://www.lambroskazan.com/0filter/help.html">Help</a><a class="o" href="https://www.lambroskazan.com/0filter/">Open</a></span></li>
+</ul>
+<h2 id="music">Music<small>Tuning, rhythm and the science of sound</small></h2>
+<ul class="list">
+<li class="row"><a href="tuner/"><img src="tuner/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="tuner/"><b>Pythagoras · Tuner</b><span class="v">v1.09</span><p>Tuner that explains pure vs tempered intervals · lyra, bouzouki, oud, piano · EN/EL</p></a><span class="go"><a class="h" href="tuner/help.html">Help</a><a class="o" href="tuner/">Open</a></span></li>
+<li class="row"><a href="guitar/"><img src="guitar/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="guitar/"><b>Guitar Tuner</b><span class="v">v1.05</span><p>Guitar, bass and ukulele · auto string detection · 10 tunings</p></a><span class="go"><a class="h" href="guitar/help.html">Help</a><a class="o" href="guitar/">Open</a></span></li>
+<li class="row"><a href="piano-tuner/"><img src="piano-tuner/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="piano-tuner/"><b>Piano Tuner</b><span class="v">v1.05</span><p>For piano tuners: 88-key map, 18 temperaments, strobe, stretch</p></a><span class="go"><a class="h" href="piano-tuner/help.html">Help</a><a class="o" href="piano-tuner/">Open</a></span></li>
+<li class="row"><a href="metronome/"><img src="metronome/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="metronome/"><b>Metronome · Greek rhythms</b><span class="v">v1.06</span><p>Programmable metronome with Greek and Pontic rhythms and a tempo trainer</p></a><span class="go"><a class="h" href="metronome/help.html">Help</a><a class="o" href="metronome/">Open</a></span></li>
+<li class="row"><a href="piano/"><img src="piano/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="piano/"><b>Piano 0→100 · Πιάνο 0→100</b><span class="v">v1.06</span><p>Free piano course: 100 lessons, on-screen piano, exercises · EN/EL</p></a><span class="go"><a class="h" href="piano/help.html">Help</a><a class="o" href="piano/">Open</a></span></li>
+<li class="row"><a href="echos/"><img src="echos/icon-192.png" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="echos/"><b>Echos · Traditional Instrument Tuner</b><span class="v">v1.05</span><p>51 traditional instruments, makam, maqam and dromoi · 5 languages</p></a><span class="go"><a class="h" href="echos/help.html">Help</a><a class="o" href="echos/">Open</a></span></li>
+</ul>
+<h2 id="mind">Mind &amp; culture<small>Philosophy, poetry and old wisdom</small></h2>
+<ul class="list">
+<li class="row"><a href="i-ching/"><img src="i-ching/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="i-ching/"><b>I Ching · Book of Changes</b><span class="v">v1.07</span><p>Cast coins or yarrow stalks · 64 hexagrams in Greek and English</p></a><span class="go"><a class="o" href="i-ching/">Open</a></span></li>
+<li class="row"><a href="haiku/"><img src="haiku/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="haiku/"><b>Haiku · Χαϊκού</b><span class="v">v1.02</span><p>Write haiku with a 5-7-5 counter and turn them into photo cards</p></a><span class="go"><a class="h" href="haiku/help.html">Help</a><a class="o" href="haiku/">Open</a></span></li>
+</ul>
+<h2 id="learn">Kids &amp; families<small>Learning by playing</small></h2>
+<ul class="list">
+<li class="row"><a href="pontos-kids/"><img src="pontos-kids/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="pontos-kids/"><b>Ο Πόντος μου · My Pontus</b><span class="v">v1.33</span><p>Pontic words, history, games, proverbs and a translator · ages 6–12 · Greek</p></a><span class="go"><a class="h" href="pontos-kids/help.html">Help</a><a class="o" href="pontos-kids/">Open</a></span></li>
+<li class="row"><a href="kodikas/"><img src="kodikas/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="kodikas/"><b>Ο Κώδικας της Θεσσαλονίκης · The Thessaloniki Code</b><span class="v">v1.10</span><p>Cipher mystery and maths game on old Thessaloniki · ages 10–14 · Greek</p></a><span class="go"><a class="h" href="kodikas/help.html">Help</a><a class="o" href="kodikas/">Open</a></span></li>
+</ul>
+<h2 id="work">Everyday &amp; work<small>Fitness and office tools</small></h2>
+<ul class="list">
+<li class="row"><a href="pocket-coach/"><img src="pocket-coach/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="pocket-coach/"><b>Pocket Coach</b><span class="v">v1.02</span><p>Voice coach for strength training: calls exercises, counts reps and rests</p></a><span class="go"><a class="h" href="pocket-coach/help.html">Help</a><a class="o" href="pocket-coach/">Open</a></span></li>
+<li class="row"><a href="logistis/"><img src="logistis/logo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="logistis/"><b>Λογιστικός Βοηθός</b><span class="v">v1.11</span><p>Reference tool for accountants in Greece: labour, pensions, tax, calculators</p></a><span class="go"><a class="h" href="logistis/help.html">Help</a><a class="o" href="logistis/">Open</a></span></li>
+</ul>
+<h2 id="pro">Pro tools<small>For photographers, restaurants and shops</small></h2>
+<ul class="list">
+<li class="row"><a href="https://lamproukos.gumroad.com/l/titlephoto"><img src="img/title-photo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://lamproukos.gumroad.com/l/titlephoto"><b>Title Photo for Lightroom Classic</b><p>AI titles, descriptions and keywords straight into Lightroom</p></a><span class="go"><span class="price">€19.99</span><a class="o" href="https://lamproukos.gumroad.com/l/titlephoto">Get</a></span></li>
+<li class="row"><a href="https://lamproukos.gumroad.com/l/titlephotomac"><img src="img/title-photo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://lamproukos.gumroad.com/l/titlephotomac"><b>Title Photo for Mac</b><p>Batch keywording of RAW, JPG and PNG folders · up to 3 Macs</p></a><span class="go"><span class="price">€24.99</span><a class="o" href="https://lamproukos.gumroad.com/l/titlephotomac">Get</a></span></li>
+<li class="row"><a href="https://lamproukos.gumroad.com/l/titlephotobundle"><img src="img/title-photo.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://lamproukos.gumroad.com/l/titlephotobundle"><b>Title Photo Bundle · Mac + Lightroom</b><p>Both versions for the price of the Mac app · best value</p></a><span class="go"><span class="price">€24.99</span><a class="o" href="https://lamproukos.gumroad.com/l/titlephotobundle">Get</a></span></li>
+<li class="row"><a href="https://www.foodfoto.gr/product/"><img src="img/foodfoto-product.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://www.foodfoto.gr/product/"><b>Foodfoto Product</b><p>Product photos on white from your phone · Premium AI studio</p></a><span class="go"><span class="price">Free</span><a class="o" href="https://www.foodfoto.gr/product/">Open</a></span></li>
+<li class="row"><a href="https://www.foodfoto.gr/cam/"><img src="img/foodfoto-cam.svg" alt="" width="38" height="38" loading="lazy"></a><a class="tx" href="https://www.foodfoto.gr/cam/"><b>Foodfoto Cam</b><p>Menu-ready food photos with live guidance for angle and light</p></a><span class="go"><span class="price">Free</span><a class="o" href="https://www.foodfoto.gr/cam/">Open</a></span></li>
+</ul>
+<section class="support"><span>Like these apps? They are free. If one saves you time, buy me a coffee.</span><a class="coffee" href="https://buymeacoffee.com/lambroskazan">☕ Buy me a coffee</a></section>
 </div></main>
-<footer><div class="wrap"><span>© 2026 Lambros</span><a href="https://github.com/teiresias777">GitHub</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Lambros Kazan · v2.01 · build 20261226.2225</span><a href="https://github.com/teiresias777">GitHub</a></div></footer>
 </body>
 </html>
