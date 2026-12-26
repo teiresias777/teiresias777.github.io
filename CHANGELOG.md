@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Πόντος μου 1.31
+- 2026-12-26 — Translator: type a sentence in Greek and see it in Pontic (trial version, word by word plus basic Pontic rules; colours show dictionary words, rule-based guesses and unknown words). Button in «Γλώσσα». Build 20261226.1820.
+
 ## Echos 1.05
 - 2026-12-26 — Photos for guitar, violin (also used for the Arabic-tuning violin), Greek bowl-back mandolino and cello. Build 20261226.1237.
 
