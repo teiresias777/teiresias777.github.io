@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.04
+- 2026-12-26 — Cretan lyra photo (old-style lyra with inlaid studs and a bow with hawk bells, after a public-domain museum reference). Build 20261226.1228.
+
 ## Echos 1.03
 - 2026-12-26 — First instrument photo: the Pontic lyra, from Lambros Kazan’s own lyra photographed and restyled in low-key light. Build 20261226.1212.
 
