@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.01
+- 2026-12-26 — First release. Tuner for 51 traditional instruments in 8 regions (Pontus & Black Sea, Greece, Turkey & Anatolia, Arab world, Iran & Central Asia, Caucasus & Armenia, Balkans, guitar & violin family), with researched tunings and sources. Modes: equal, pure 4ths/5ths to a reference string, and scales from 4 systems (Turkish makam AEU, Arabic maqam, Persian dastgah, Greek dromoi and Byzantine modes). AUTO string detection, A4 400–480 Hz, transpose ±7 semitones, plucked and bowed reference tones, green dot per tuned string. Octave ignored where sources disagree. English, Greek, Turkish, Arabic, Persian. Build 20261226.0318.
+
 ## Ο Κώδικας της Θεσσαλονίκης 1.13
 - 2026-12-23 — Answer letters in carved-stone medallions (Α Β Γ Δ in Greek, A B C D in English), with a classic serif and an engraved shadow. Build 20261223.1010.
 

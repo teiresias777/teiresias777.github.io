@@ -23,6 +23,7 @@ Free web apps that run in the browser, on phone or computer. No install, no acco
 | Piano Tuner | 1.06 (build 20261223.0925) | Piano tuning aid (English): 6 reference sounds (piano, pure sine, tuning fork, organ, bright 2nd+4th partials, soft pulse) with strike/sustain and volume, 88-key map, 18 temperaments, strobe display, pitch-raise overpull, sessions per piano, CSV export, adjustable stretch presets, measurement on the 1st/2nd/4th partial, ±10/±50 cent needle, tolerance and auto-advance, beat tables for F3–F4, chord playback, session report | [Open](https://teiresias777.github.io/piano-tuner/) · [Help](https://teiresias777.github.io/piano-tuner/help.html) |
 | Metronome · Greek rhythms | 1.06 (build 20261221.0355) | Programmable metronome (Greek and English): any meter and grouping (e.g. 7/8 = 3+2+2), accent per pulse, toubeleki/daouli/woodblock/click sounds, Greek and Pontic rhythm presets, program mode, tempo trainer, saved rhythms | [Open](https://teiresias777.github.io/metronome/) · [Help](https://teiresias777.github.io/metronome/help.html) |
 | Piano 0→100 | 1.03 (build 20261221.0449) | Free piano course (Greek and English): 100 lessons in 8 levels (lessons 1–3 online), book-style pages, realistic on-screen piano, notation with playback, checked exercises, quizzes, library of public-domain classics; note names C D E or Ντο Ρε Μι | [Open](https://teiresias777.github.io/piano/) · [Help](https://teiresias777.github.io/piano/help.html) |
+| Echos · Traditional Instrument Tuner | 1.01 (build 20261226.0318) | Tuner for 51 traditional and folk instruments (English, Greek, Turkish, Arabic, Persian): Pontic, Cretan and other lyras, bouzouki, laouto, saz family, Turkish and Arabic oud, Politiki lyra, kanun/qanun, buzuq, tar, setar, kamancheh, santur, Balkan instruments, guitar and violin family; equal temperament, pure Pythagorean fourths and fifths to a reference string, makam (AEU 53 commas), maqam (quarter tones), dastgah and Greek dromoi / Byzantine modes; auto string detection, A4 400–480, transpose ±7, plucked/bowed reference tones; octave ignored where sources disagree; sources listed per instrument | [Open](https://teiresias777.github.io/echos/) · [Help](https://teiresias777.github.io/echos/help.html) |
 
 ## Structure
 
@@ -78,6 +79,10 @@ guitar/
 piano-tuner/
   index.html          piano tuner (English)
   help.html, logo.svg
+echos/
+  index.html, app.js, data.js, i18n.js, style.css   traditional instrument tuner (5 languages)
+  help.html           user guide, all tunings and sources
+  img/inst/           instrument photos (one <id>.jpg each)
 CHANGELOG.md          release notes for every app
 ```
 

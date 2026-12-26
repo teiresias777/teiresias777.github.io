@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0a08">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Echos">
+<title>Echos · Traditional Instrument Tuner</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button class="ib" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="brand"><img src="icon-192.png" alt=""><div><b>Echos</b><small id="byline">by Lambros Kazan</small></div></div>
+    <button class="ib" id="langBtn" aria-label="Language"><span id="langCode">EN</span></button>
+  </header>
+
+  <!-- HOME: instrument picker -->
+  <section id="home" class="view">
+    <h1 id="hTitle">Tune any traditional instrument</h1>
+    <p class="sub" id="hSub">From the Pontic lyra to the oud and the bağlama. Pure intervals, makam and maqam scales.</p>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <div class="row2">
+      <button class="pill" id="chromBtn"><span class="dot"></span><span id="chromL">Chromatic tuner</span></button>
+      <button class="pill" id="helpBtn"><span id="helpL">Help &amp; sources</span></button>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+
+  <!-- TUNER -->
+  <section id="tuner" class="view" hidden>
+    <div class="ihead">
+      <div class="iphoto" id="iPhoto"></div>
+      <div class="iname"><h2 id="iName"></h2><div class="ilocal" id="iLocal"></div>
+        <select id="tuningSel" aria-label="Tuning"></select></div>
+    </div>
+
+    <div class="meter" id="meter">
+      <svg viewBox="0 0 320 182" class="dial">
+        <defs>
+          <radialGradient id="face" cx="50%" cy="85%" r="85%"><stop offset="0" stop-color="#2b2219"/><stop offset="1" stop-color="#120e0a"/></radialGradient>
+          <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9c7637"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#9c7637"/></linearGradient>
+        </defs>
+        <path d="M20 170 A140 140 0 0 1 300 170" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".55"/>
+        <g id="ticks"></g>
+        <path id="zone" d="" fill="none" stroke="#5fd08a" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <g id="needle" transform="rotate(0 160 170)"><path d="M160 40 L163 170 L157 170 Z" fill="url(#gold)"/><circle cx="160" cy="170" r="9" fill="#1a140e" stroke="url(#gold)" stroke-width="2"/></g>
+      </svg>
+      <div class="read">
+        <div class="note" id="noteL">–</div>
+        <div class="cents" id="centsL">&nbsp;</div>
+        <div class="hz" id="hzL">&nbsp;</div>
+      </div>
+      <div class="status" id="statusL"></div>
+    </div>
+
+    <div class="strings" id="strings"></div>
+
+    <div class="modes seg" id="modeSeg">
+      <button data-m="et" id="mEt">Equal</button>
+      <button data-m="pure" id="mPure">Pure 4ths/5ths</button>
+      <button data-m="makam" id="mMk">Makam</button>
+    </div>
+
+    <div class="mkpanel" id="mkPanel" hidden>
+      <div class="frow"><label id="sysL">System</label><select id="sysSel"></select></div>
+      <div class="frow"><label id="mkL">Scale</label><select id="mkSel"></select></div>
+      <div class="frow"><label id="tonL">Tonic</label><select id="tonSel"></select></div>
+      <div class="ladder" id="ladder"></div>
+      <p class="hint" id="mkNote"></p>
+    </div>
+
+    <div class="ctrl">
+      <button class="big" id="micBtn"><span class="mic"></span><span id="micL">Start</span></button>
+      <button class="round" id="refBtn" aria-label="Reference tone"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></button>
+      <button class="round" id="autoBtn" aria-label="Auto string"><b>AUTO</b></button>
+    </div>
+
+    <div class="frow small"><label id="a4L">A4 =</label><input id="a4" type="number" min="400" max="480" step="0.1" value="440"> <span>Hz</span></div>
+    <div class="frow small"><label id="ahL" class="ah">Transpose</label><select id="ahSel"></select></div>
+    <p class="hint" id="method"></p>
+    <p class="foot" id="foot2"></p>
+  </section>
+
+  <!-- HELP -->
+  <section id="help" class="view" hidden></section>
+
+  <div class="sheet" id="langSheet" hidden><div class="sheetIn" id="langList"></div></div>
+</div>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
