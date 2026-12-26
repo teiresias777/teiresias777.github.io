@@ -76,7 +76,7 @@ function answer(){
   const pool = best > 0 ? sc.filter(x => x[0] === best).map(x => x[1]) : PV; show(pool[Math.floor(Math.random()*pool.length)]);
 }
 $('go').onclick = answer; $('rnd').onclick = () => show(PV.length ? PV[Math.floor(Math.random()*PV.length)] : null);
-fetch('proverbs.json?v=1.01').then(r => r.ok ? r.json() : []).then(d => { PV = (d || []).filter(x => x && x.p && x.ok !== false); }).catch(() => {});
+fetch('proverbs.json?v=1.32b').then(r => r.ok ? r.json() : []).then(d => { PV = (d || []).filter(x => x && x.p && x.ok !== false); }).catch(() => {});
 </script>
 </body>
 </html>
