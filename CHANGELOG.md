@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Πόντος μου 1.32
+- 2026-12-26 — «Ο παππούς απαντά με παροιμίες»: write something and get a matching Pontic proverb with its meaning, then «Πόντιος είσαι;». First 5 proverbs from P. Melanofrydis (1987); the collection grows with checked entries. Build 20261226.1835.
+
 ## Ο Πόντος μου 1.31
 - 2026-12-26 — Translator: type a sentence in Greek and see it in Pontic (trial version, word by word plus basic Pontic rules; colours show dictionary words, rule-based guesses and unknown words). Button in «Γλώσσα». Build 20261226.1820.
 
