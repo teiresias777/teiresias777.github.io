@@ -1,5 +1,8 @@
 # Changelog
 
+## Ο Πόντος μου 1.33
+- 2026-12-26 — Proverbs: 151 real Pontic proverbs from the Proverb Archive of the Academy of Athens (CC BY-NC-ND 4.0), each checked word for word against the archive item, with place, source and archive keyword; every answer links to its source. Three bare expressions were left out. Build 20261226.1840.
+
 ## Ο Πόντος μου 1.32
 - 2026-12-26 — «Ο παππούς απαντά με παροιμίες»: write something and get a matching Pontic proverb with its meaning, then «Πόντιος είσαι;». First 5 proverbs from P. Melanofrydis (1987); the collection grows with checked entries. Build 20261226.1835.
 
