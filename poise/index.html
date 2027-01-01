@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b0b04">
+<title>Poise · Watch timing</title>
+<meta name="description" content="Free timing tool for mechanical watches. Listens with your phone's microphone and shows rate, beat error and amplitude on a chronograph dial. By Lambros Kazan.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Poise">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4ecdd;--mut:#d3c3a8;--gold:#e0bd73;--acc:#D97757;--dark:#1d1812;--fh:"EB Garamond",Georgia,serif;--fb:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:#2a1208}
+body{margin:0;color:var(--ink);font:400 16px/1.5 var(--fb);background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.5)),#2a1208 url(wood.webp) center top/min(100%,900px) auto;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.w{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px}
+h1{font:500 30px/1 var(--fh);margin:0;flex:1;text-shadow:0 2px 3px #000a}h1 small{display:block;font:400 13px/1.3 var(--fb);color:var(--mut);margin-top:4px}
+.r{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;color:var(--dark);font:600 14px var(--fb);background:radial-gradient(circle at 40% 28%,#fffaf0,#e9dfc8 60%,#c9ba98);box-shadow:0 0 0 2px #b18c43,0 0 0 3px #5b431a,0 5px 9px -2px #000c,inset 0 1px 1px #fff}
+#watch{display:block;width:calc(100% + 20px);margin:6px -10px 0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65))}
+#watch text{font-family:var(--fh);fill:#221b12;text-anchor:middle}
+.status{text-align:center;min-height:50px;font-size:16px;text-wrap:balance;text-shadow:0 1px 2px #000;margin:2px 0 8px}
+.lvl{height:10px;border-radius:9px;background:#0b0604;box-shadow:0 0 0 1.5px #a9853f,inset 0 1px 3px #000;overflow:hidden;margin:0 auto 14px;max-width:300px}.lvl i{display:block;height:100%;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#4f8f5f,#8fce8f 60%,#D97757)}
+.win{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.win div{background:linear-gradient(#d9cfb8,#f6f0e1 22%,#f3ecdb);color:var(--dark);border-radius:16px;text-align:center;padding:8px 4px 9px;box-shadow:0 0 0 2px #b18c43,0 0 0 3.5px #5b431a,0 6px 10px -3px #000c,inset 0 3px 5px #0004}
+.win b{display:block;font:500 clamp(27px,8.6vw,36px)/1.1 var(--fh);font-variant-numeric:lining-nums tabular-nums}.win span{display:block;font-size:13px;line-height:1.25;color:#5a4b35}.win em{font-style:normal;font-size:13px;color:#5a4b35;display:block;min-height:18px;line-height:18px}
+.go{display:flex;align-items:center;justify-content:center;gap:26px;margin:20px 0 18px}
+.go>button{font:500 16px var(--fh);display:grid;justify-items:center;gap:6px;text-shadow:0 1px 2px #000}
+#mic i{width:112px;height:112px;border-radius:50%;background:url(button.webp) center/cover;display:grid;place-items:center;filter:drop-shadow(0 9px 9px #000a)}#mic svg{width:42px;fill:none;stroke:#fff3e0;stroke-width:1.8;stroke-linecap:round}
+#mic.on i{box-shadow:0 0 0 4px #D97757,0 0 24px #D97757aa}
+.pn{background:rgba(16,9,6,.8);border-radius:20px;padding:16px;margin-top:14px;box-shadow:0 0 0 1px #c9a55a44,0 10px 20px -8px #000}
+h2{font:500 21px/1.2 var(--fh);margin:0 0 8px}
+.pick{width:100%;text-align:start;display:flex;align-items:center;gap:12px;background:linear-gradient(#fffaf0,#e6dbc3);color:var(--dark);border-radius:999px;padding:10px 20px;min-height:58px;box-shadow:0 0 0 2px #b18c43,0 4px 8px -2px #000}.pick b{display:block;font:600 18px/1.2 var(--fh)}.pick span{font-size:13.5px;line-height:1.3;display:block;color:#5a4b35}.pick>i{margin-inline-start:auto;font:400 24px var(--fh)}
+.row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.row label,.row>span{flex:1 1 150px;font-size:15px}.row small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.st{display:flex;align-items:center;gap:8px}.st b{min-width:62px;text-align:center;font:500 22px var(--fh);font-variant-numeric:lining-nums}.st .r{font-size:21px}
+select{background:#0d0806;border:1.5px solid #a9853f;border-radius:999px;min-height:46px;padding:0 14px;font-size:16px}
+#tape{display:block;width:100%;height:190px;border-radius:10px;background:#efe6d0 url(paper.jpg) center/cover}.cap{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.txt{text-decoration:underline;text-underline-offset:4px;min-height:44px;color:var(--gold)}
+footer{text-align:center;font-size:13px;color:var(--mut);margin-top:22px}footer a{color:var(--gold)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;height:88vh;height:88dvh;max-height:none;background:#170c07;color:var(--ink);border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 0 0 1.5px #a9853f}dialog::backdrop{background:#000a}
+dialog[open]{display:flex;flex-direction:column}
+.hero{flex:none;height:170px;background:linear-gradient(90deg,#170c07 2%,#170c0700 55%),#2a1208 url(movement.webp) 100% 50%/cover;display:flex;align-items:end;justify-content:space-between;padding:14px 16px}.hero h2{font-size:28px;margin:0;text-shadow:0 1px 5px #000}
+.find{padding:12px 16px;flex:none}.find input{width:100%;min-height:50px;border-radius:999px;border:1.5px solid #a9853f;background:#0b0604;padding:0 20px;font-size:17px}
+#list{overflow-y:auto;flex:1;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#list button{display:flex;width:100%;text-align:start;gap:12px;align-items:center;padding:11px 0;min-height:56px;border-bottom:1px solid #c9a55a33}#list b{font:500 18px/1.25 var(--fh);display:block}#list span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35}#list em{margin-inline-start:auto;flex:none;font-style:normal;font-size:13.5px;color:var(--gold);text-align:end;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body><div class="w">
+<header><h1>Poise<small>by Lambros Kazan</small></h1><button class="r" id="lang" aria-label="Language">ΕΛ</button><a class="r" href="help.html" aria-label="Help">?</a></header>
+<svg id="watch" viewBox="-130 -130 260 260" role="img" aria-label="Chronograph dial"></svg>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="lvl" aria-hidden="true"><i id="lvl"></i></div>
+<div class="win"><div><span data-t="rate"></span><b id="vR">—</b><em id="uR"></em></div><div><span data-t="beat"></span><b id="vB">—</b><em id="uB"></em></div><div><span data-t="amp"></span><b id="vA">—</b><em id="uA"></em></div></div>
+<div class="go"><button id="mic"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></i><span id="micT"></span></button></div>
+<section class="pn"><h2 data-t="yours"></h2><button class="pick" id="pick"><span style="flex:1"><b id="pN"></b><span id="pD"></span></span><i>›</i></button>
+<div class="row"><span><span data-t="lift"></span><small data-t="liftS"></small></span><div class="st"><button class="r" data-l="-1" aria-label="−1°">−</button><b id="liftV">52°</b><button class="r" data-l="1" aria-label="+1°">+</button></div></div></section>
+<section class="pn"><h2 data-t="tape"></h2><canvas id="tape"></canvas><p class="cap" data-t="tapeS"></p></section>
+<section class="pn"><h2 data-t="set"></h2>
+<div class="row" style="margin-top:0"><label for="bph" data-t="bph"></label><select id="bph"></select></div>
+<div class="row"><span><span data-t="cal"></span><small data-t="calS"></small></span><div class="st"><button class="r" data-c="-.5" aria-label="−0.5">−</button><b id="calV">0.0</b><button class="r" data-c=".5" aria-label="+0.5">+</button></div></div>
+<button class="txt" id="demo" style="margin-top:10px"></button></section>
+<footer>Poise v1.01 · build 20270101.1332 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
+</div>
+<dialog id="dlg"><div class="hero"><h2 data-t="choose"></h2><button class="r" id="x" aria-label="Close">✕</button></div><div class="find"><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><div id="list"></div></dialog>
+<script src="dsp.js"></script><script src="db.js"></script><script src="app.js"></script>
+</body></html>

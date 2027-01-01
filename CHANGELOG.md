@@ -1,5 +1,8 @@
 # Changelog
 
+## Poise 1.01
+- 2027-01-01 — New app: timegrapher for mechanical watches. Rate, beat error and amplitude on a 3D-rendered chronograph dial, automatic beat-rate detection, timing trace, calibre list with lift angles and sources, sample sound, EN/EL. Build 20270101.1332.
+
 ## Echos 1.13
 - 2027-01-01 — New pages: santouri and kanonaki / kanun / qanun (makam with mandal levers). Build 20270101.0538.
 
