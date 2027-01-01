@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.09
+- 2027-01-01 — Oud (Arabic and Turkish) added with its own page. Build 20270101.0456.
+
 ## Echos 1.08
 - 2027-01-01 — New instruments shown with their own pages: bouzouki (3- and 4-course), baglamas, tzouras, laouto (mainland and Cretan). Build 20270101.0455.
 
