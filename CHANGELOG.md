@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.11
+- 2027-01-01 — Cretan lyra added with its own page (modern G–D–A, old lyraki with drone, 4-string). Build 20270101.0457.
+
 ## Echos 1.10
 - 2027-01-01 — Saz / bağlama (cura, bağlama, divan) added with its own page, 6 düzen. Build 20270101.0457.
 
