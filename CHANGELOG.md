@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.10
+- 2027-01-01 — Saz / bağlama (cura, bağlama, divan) added with its own page, 6 düzen. Build 20270101.0457.
+
 ## Echos 1.09
 - 2027-01-01 — Oud (Arabic and Turkish) added with its own page. Build 20270101.0456.
 
