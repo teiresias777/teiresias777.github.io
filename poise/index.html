@@ -23,7 +23,7 @@ h1{font:500 30px/1 var(--fh);margin:0;flex:1;text-shadow:0 2px 3px #000a}h1 smal
 #watch{display:block;width:calc(100% + 20px);margin:6px -10px 0;filter:drop-shadow(0 14px 14px rgba(0,0,0,.65))}
 #watch text{font-family:var(--fh);fill:#221b12;text-anchor:middle}
 .status{text-align:center;min-height:50px;font-size:16px;text-wrap:balance;text-shadow:0 1px 2px #000;margin:2px 0 8px}
-.lvl{height:10px;border-radius:9px;background:#0b0604;box-shadow:0 0 0 1.5px #a9853f,inset 0 1px 3px #000;overflow:hidden;margin:0 auto 14px;max-width:300px}.lvl i{display:block;height:100%;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#4f8f5f,#8fce8f 60%,#D97757)}
+.lvl{height:10px;border-radius:9px;background:#0b0604;box-shadow:0 0 0 1.5px #a9853f,inset 0 1px 3px #000;overflow:hidden;margin:0 auto 4px;max-width:300px}#clar{text-align:center;font:500 20px/1.3 var(--fh);color:var(--gold);margin:0 0 10px;min-height:26px;font-variant-numeric:lining-nums tabular-nums}.lvl i{display:block;height:100%;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#4f8f5f,#8fce8f 60%,#D97757)}
 .win{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .win div{background:linear-gradient(#d9cfb8,#f6f0e1 22%,#f3ecdb);color:var(--dark);border-radius:16px;text-align:center;padding:8px 4px 9px;box-shadow:0 0 0 2px #b18c43,0 0 0 3.5px #5b431a,0 6px 10px -3px #000c,inset 0 3px 5px #0004}
 .win b{display:block;font:500 clamp(27px,8.6vw,36px)/1.1 var(--fh);font-variant-numeric:lining-nums tabular-nums}.win span{display:block;font-size:13px;line-height:1.25;color:#5a4b35}.win em{font-style:normal;font-size:13px;color:#5a4b35;display:block;min-height:18px;line-height:18px}
@@ -53,7 +53,7 @@ dialog[open]{display:flex;flex-direction:column}
 <header><h1>Poise<small>by Lambros Kazan</small></h1><button class="r" id="lang" aria-label="Language">ΕΛ</button><a class="r" href="help.html" aria-label="Help">?</a></header>
 <svg id="watch" viewBox="-130 -130 260 260" role="img" aria-label="Chronograph dial"></svg>
 <p class="status" id="status" aria-live="polite"></p>
-<div class="lvl" aria-hidden="true"><i id="lvl"></i></div>
+<div class="lvl" aria-hidden="true"><i id="lvl"></i></div><p id="clar"></p>
 <div class="win"><div><span data-t="rate"></span><b id="vR">—</b><em id="uR"></em></div><div><span data-t="beat"></span><b id="vB">—</b><em id="uB"></em></div><div><span data-t="amp"></span><b id="vA">—</b><em id="uA"></em></div></div>
 <div class="go"><button id="mic"><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg></i><span id="micT"></span></button></div>
 <section class="pn"><h2 data-t="yours"></h2><button class="pick" id="pick"><span style="flex:1"><b id="pN"></b><span id="pD"></span></span><i>›</i></button>
@@ -63,8 +63,8 @@ dialog[open]{display:flex;flex-direction:column}
 <div class="row" style="margin-top:0"><label for="bph" data-t="bph"></label><select id="bph"></select></div>
 <div class="row"><span><span data-t="cal"></span><small data-t="calS"></small></span><div class="st"><button class="r" data-c="-.5" aria-label="−0.5">−</button><b id="calV">0.0</b><button class="r" data-c=".5" aria-label="+0.5">+</button></div></div>
 <button class="txt" id="demo" style="margin-top:10px"></button></section>
-<footer>Poise v1.01 · build 20270101.1332 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
+<footer>Poise v1.02 · build 20270101.1355 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
 </div>
 <dialog id="dlg"><div class="hero"><h2 data-t="choose"></h2><button class="r" id="x" aria-label="Close">✕</button></div><div class="find"><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><div id="list"></div></dialog>
-<script src="dsp.js"></script><script src="db.js"></script><script src="app.js"></script>
+<script src="dsp.js?v=102"></script><script src="db.js?v=102"></script><script src="app.js?v=102"></script>
 </body></html>

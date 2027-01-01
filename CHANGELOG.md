@@ -1,5 +1,8 @@
 # Changelog
 
+## Poise 1.02
+- 2027-01-01 — Hears much fainter watches: four frequency bands with automatic choice of the clearest, longer comparison, recovers after the watch is moved. Live “Tick clarity” percentage for finding the best spot; message when no sound arrives. Keeps the last good reading, rides over jumps in the sound, and recognises quartz watches. Build 20270101.1355.
+
 ## Poise 1.01
 - 2027-01-01 — New app: timegrapher for mechanical watches. Rate, beat error and amplitude on a 3D-rendered chronograph dial, automatic beat-rate detection, timing trace, calibre list with lift angles and sources, sample sound, EN/EL. Build 20270101.1332.
 

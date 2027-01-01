@@ -6,11 +6,13 @@
 
   /* Band-limited envelope: two high-pass stages (ticks live above ~3 kHz, room noise mostly below), rectify, average */
   class Envelope {
-    constructor(fs, seconds) {
+    constructor(fs, seconds, lo, hi) {
+      lo = lo || 3000;
       this.fs = fs; this.dec = Math.max(1, Math.round(fs / 8000)); this.rate = fs / this.dec;
       this.cap = Math.ceil(this.rate * seconds); this.buf = new Float32Array(this.cap); this.total = 0;
       this.s = [[0, 0, 0, 0], [0, 0, 0, 0]]; this.acc = 0; this.k = 0; this.level = 0;
-      const w = 2 * Math.PI * 3000 / fs, al = Math.sin(w) / (2 * 0.707), c = Math.cos(w), a0 = 1 + al;
+      const w = 2 * Math.PI * lo / fs, al = Math.sin(w) / (2 * 0.707), c = Math.cos(w), a0 = 1 + al;
+      this.lp = hi && hi < fs * .45 ? 1 - Math.exp(-2 * Math.PI * hi / fs) : 0; this.z = [0, 0];
       this.co = [(1 + c) / 2 / a0, -(1 + c) / a0, (1 + c) / 2 / a0, -2 * c / a0, (1 - al) / a0];
     }
     push(x) {
@@ -18,6 +20,7 @@
       for (let i = 0; i < x.length; i++) {
         let v = x[i];
         for (const s of this.s) { const y = b0 * v + b1 * s[0] + b2 * s[1] - a1 * s[2] - a2 * s[3]; s[1] = s[0]; s[0] = v; s[3] = s[2]; s[2] = y; v = y; }
+        if (this.lp) { this.z[0] += this.lp * (v - this.z[0]); this.z[1] += this.lp * (this.z[0] - this.z[1]); v = this.z[1]; }
         const a = Math.abs(v); if (a > pk) pk = a; this.acc += a;
         if (++this.k === this.dec) { this.buf[this.total % this.cap] = this.acc / this.dec; this.total++; this.acc = 0; this.k = 0; }
       }
@@ -28,6 +31,18 @@
       for (let i = 0; i < n; i++) out[i] = this.buf[(st + i) % this.cap];
       return { env: out, start: st };
     }
+  }
+
+  /* Four ears: each watch and phone is clearest in a different band, so listen in all and use the best */
+  const BANDS = [[1500, 4500], [3000, 0], [5500, 11000], [9000, 0]];
+  class Ears {
+    constructor(fs, sec) { this.e = BANDS.filter(b => b[0] < fs * .4).map(b => new Envelope(fs, sec, b[0], b[1])); this.rate = this.e[0].rate; this.best = Math.min(1, this.e.length - 1); this.q = this.e.map(() => 0); }
+    push(x) { let p = 0; this.e.forEach((v, i) => { const y = v.push(x); if (i === 1 || this.e.length === 1) p = y; }); return p; }
+    /* clarity of the last seconds, 0..1, and the best band */
+    clarity(sec, bph) { this.e.forEach((v, i) => { const r = analyze(v.last(sec).env, v.rate, { scoreOnly: true, bph }); this.q[i] = .5 * this.q[i] + .5 * (r.q || 0); }); let b = this.best; this.q.forEach((q, i) => { if (q > this.q[b] * 1.15 + .01) b = i; }); this.best = b; return this.q[b]; }
+    analyze(opt) { const v = this.e[this.best]; let r = null; /* longest stretch without a jump (moved watch, dropped samples) */
+      for (const s of [30, 20, 13, 8]) { const L = v.last(s), x = analyze(L.env, v.rate, opt); if (!r || (x.ok && (!r.ok || r.bent))) r = x; if (x.why === 'wait' || x.why === 'quartz' || (x.ok && !x.bent)) break; }
+      r.band = this.best; return r; }
   }
 
   const quant = (a, q) => { const b = Float32Array.from(a).sort(); return b[Math.min(b.length - 1, Math.floor(q * b.length))]; };
@@ -44,14 +59,21 @@
     for (let i = 0; i < n; i++) { e[i] = Math.sqrt(Math.min(envRaw[i], lim) / lim); mean += e[i]; } mean /= n; for (let i = 0; i < n; i++) e[i] -= mean;
     /* 1 · which beat rate: autocorrelation at one and two beats, on a coarse envelope */
     const q = Math.max(1, Math.round(rate / 1000)), cr = rate / q, sm = smooth(e, Math.round(rate * .002));
-    const m = Math.min(Math.floor(n / q), Math.floor(cr * 15)), off = Math.floor(n / q) - m, c = new Float32Array(m); for (let i = 0; i < m; i++) c[i] = sm[(off + i) * q];
+    const m = Math.min(Math.floor(n / q), Math.floor(cr * 30)), off = Math.floor(n / q) - m, c = new Float32Array(m); for (let i = 0; i < m; i++) c[i] = sm[(off + i) * q];
     const ac = (x, lag) => { let s = 0, a = 0, b = 0; for (let i = 0; i + lag < x.length; i++) { s += x[i] * x[i + lag]; a += x[i] * x[i]; b += x[i + lag] * x[i + lag]; } return s / Math.sqrt(a * b + 1e-20); };
     const best = (x, L, w) => { let bv = -2, bl = L; const lo = Math.max(1, Math.round(L - w)), v = []; for (let l = lo; l <= Math.round(L + w); l++) { const y = ac(x, l); v.push(y); if (y > bv) { bv = y; bl = l; } } return { v: bv, l: lo + para(v, bl - lo) }; };
     const sc = (opt.bph ? [opt.bph] : BPH).map(b => { const P = 3600 / b * cr; const two = best(c, 2 * P, Math.max(3, P * .02)), one = best(c, P, Math.min(14, P * .1)); return { b, s: opt.bph ? two.v : Math.min(one.v * 1.15, two.v), two }; });
-    const mx = Math.max(...sc.map(x => x.s)); if (mx < .12) return { ok: false, why: 'signal', q: Math.max(0, mx), dur };
+    const mx = Math.max(...sc.map(x => x.s)); if (opt.scoreOnly) return { q: Math.max(0, mx) }; 
+    /* one tick a second and nothing between: a quartz watch or clock. Limit set by the loudest fifth, since most of the time is silent */
+    if (dur > 4 && mx < .3) {
+      const qm = Math.max(1e-9, quant(peaks, .88)) * 1.2, sq = smooth(envRaw, Math.round(rate * .002)), cq = new Float32Array(m); let qa = 0;
+      for (let i = 0; i < m; i++) { cq[i] = Math.min(sq[(off + i) * q], qm) / qm; qa += cq[i] / m; } for (let i = 0; i < m; i++) cq[i] -= qa;
+      const one = best(cq, cr, 8).v, parts = Math.max(...[.2, .25, .3333, .5].map(f => best(cq, cr * f, 8).v)); if (one > .12 && parts < one * .45) return { ok: false, why: 'quartz', q: one, dur };
+    }
+    if (mx < .058 * Math.sqrt(Math.max(1, 30 / dur))) return { ok: false, why: 'signal', q: Math.max(0, mx), dur };
     const pick = sc.filter(x => x.s > mx * .72).sort((a, b) => b.b - a.b)[0], bph = pick.b, P0 = 3600 / bph;
     /* 2 · refine the period over longer and longer lags */
-    let P2 = pick.two.l / cr; for (let k = 2; k <= 64 && P2 * k < Math.min(dur * .5, m / cr * .6); k *= 2) { const r = best(c, P2 * k * cr, k === 2 ? 4 : 3); if (r.v < mx * .45) break; P2 = r.l / cr / k; }
+    let P2 = pick.two.l / cr; for (let k = 2; k <= 64 && P2 * k < Math.min(dur * .5, m / cr * .6); k *= 2) { const r = best(c, P2 * k * cr, k === 2 ? 4 : 3); if (r.v < mx * .4) break; P2 = r.l / cr / k; }
     /* 3 · fold on tick+tock, get the average shape of each, align them */
     const fold = (per, t0) => { const N = Math.round(per * rate), f = new Float32Array(N), w = new Float32Array(N); for (let i = 0; i < n; i++) { let ph = ((i / rate - t0) % per) / per; if (ph < 0) ph += 1; const j = Math.floor(ph * N) % N; f[j] += e[i]; w[j]++; } for (let i = 0; i < N; i++) f[i] /= w[i] || 1; return f; };
     const use = fold(P2, 0), N = use.length, su = smooth(use, Math.round(rate * .0015)); let hi = 0; for (let i = 1; i < N; i++) if (su[i] > su[hi]) hi = i;
@@ -61,8 +83,8 @@
     for (let pass = 0; pass < 3; pass++) {
       let nrm = 0; for (const y of T) nrm += y * y; nrm = Math.sqrt(nrm); const TT = T.map(y => y / nrm); hits = [];
       const R = Math.round(rate * (pass === 0 ? .016 : .006)); let drift = 0;
-      for (let k = 0; k <= maxN; k++) { const pred = t0 + k * per + (k & 1 ? be : 0) + (pass === 0 ? drift : 0); const r = corr(TT, Math.round(pred * rate), R); if (r.v < -1e8) continue; const t = r.x / rate; hits.push({ k, t, v: r.v, edge: r.edge }); if (pass === 0 && r.v > .55 && !(k & 1)) drift += .15 * (t - pred); }
-      const good = hits.filter(h => h.v > .35 && !h.edge); if (good.length < 8) return { ok: false, why: 'signal', q: mx, dur, bph };
+      for (let k = 0; k <= maxN; k++) { const pred = t0 + k * per + (k & 1 ? be : 0) + (pass === 0 ? drift : 0); const r = corr(TT, Math.round(pred * rate), R); if (r.v < -1e8) continue; const t = r.x / rate; hits.push({ k, t, v: r.v, edge: r.edge }); if (pass === 0 && r.v > .3 && !(k & 1)) drift += .15 * (t - pred); }
+      const good = hits.filter(h => h.v > .1 && !h.edge); if (good.length < 8) return { ok: false, why: 'signal', q: mx, dur, bph };
       /* robust fit: t = t0 + k·per + (odd)·be */
       let set = good, fit = null;
       for (let it = 0; it < 6; it++) { fit = lsq(set); const rs = good.map(h => h.t - fit.t0 - h.k * fit.per - (h.k & 1 ? fit.be : 0)), sd = Math.max(5e-5, 1.4826 * median(rs.map(Math.abs))); const nx = good.filter((h, i) => Math.abs(rs[i]) < 3.5 * sd); if (nx.length < 8) break; fit.sd = sd; if (nx.length === set.length && it) break; set = nx; }
@@ -70,11 +92,13 @@
       /* new template from tick and tock together (time-aligned) */
       const A = new Float32Array(2 * H + 1); for (const h of set) { const o = Math.round((t0 + h.k * per + (h.k & 1 ? be : 0)) * rate) - H; if (o < 0 || o + 2 * H >= n) continue; for (let i = 0; i <= 2 * H; i++) A[i] += e[o + i]; } T = A.map(y => y / set.length);
     }
-    const fit = hits.fit, set = hits.set, raw = (P0 / per - 1) * 86400, se = fit.se / per * 86400, valid = set.length / Math.max(1, hits.length);
+    const fit = hits.fit, set = hits.set, raw = (P0 / per - 1) * 86400, se = fit.se / per * 86400, valid = set.length / Math.max(1, hits.length), ok = valid > .5 && fit.sd < .0019 && Math.abs(raw) < 900;
+    /* a jump or a slip shows as a bent trace: compare the mean offset of eight parts */
+    let bend = 0; { const m8 = Array.from({ length: 8 }, () => []); set.forEach(h => m8[Math.min(7, Math.floor((h.t - set[0].t) / (set[set.length - 1].t - set[0].t + 1e-9) * 8))].push(h.t - t0 - h.k * per - (h.k & 1 ? be : 0))); for (const a of m8) if (a.length > 5) bend = Math.max(bend, Math.abs(a.reduce((x, y) => x + y, 0) / a.length) - 4 * fit.sd / Math.sqrt(a.length)); }
     const beat = Math.abs(be) * 1000; /* (T1-T2)/2 with T1=per+be, T2=per-be */
     const shape = profile(envRaw, rate, set, t0, per, be, med), amp = amplitude(shape, rate, P0, opt.lift || 52);
     const pts = set.map(h => ({ t: h.t, y: (h.k * P0 - (h.t - t0)) * 1000, odd: h.k & 1 }));
-    return { ok: valid > .45, why: valid > .45 ? '' : 'signal', bph, per, rate: raw, err: 2 * se, beat, amp, q: Math.max(0, Math.min(1, mx)), valid, dur, pts, shape, n: set.length, t0 };
+    return { ok, why: ok ? '' : 'signal', sd: fit.sd, bent: bend > .00012 || valid < .7, bph, per, rate: raw, err: 2 * se, beat, amp, q: Math.max(0, Math.min(1, mx)), valid, dur, pts, shape, n: set.length, t0 };
   }
 
   function lsq(h) { /* three unknowns, normal equations */
@@ -110,5 +134,5 @@
     for (let k = 0; ; k++) { const at = .05 + k * P + (k & 1 ? o.beat / 1000 : 0) + o.jitter * gs(); if (at > sec) break; const v = .9 + .2 * rnd(); hit(at, .09 * v, 6200, .0006); hit(at + t * .42, .12 * v, 5200, .0005); hit(at + t, .3 * v, k & 1 ? 7000 : 7600, .0012); }
     for (let i = 0; i < o.claps; i++) hit(rnd() * sec, 1.5, 3500, .02); return x;
   }
-  root.Chrono = { Envelope, analyze, synth, BPH };
+  root.Chrono = { Envelope, Ears, analyze, synth, BPH };
 })(typeof window === 'undefined' ? globalThis : window);
