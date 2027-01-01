@@ -2,10 +2,10 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.07',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.08',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
 /* Έτοιμα όργανα: τα υπόλοιπα κρυμμένα μέχρι να ολοκληρωθούν (?all=1 για δοκιμή) */
-const READY=['pontic-lyra'];
+const READY=['pontic-lyra','bouzouki-3','bouzouki-4','baglamas','tzouras','laouto','cretan-laouto'];
 if(!/[?&]all=1/.test(location.search)){D.instruments=D.instruments.filter(x=>READY.includes(x.id));D.groups=D.groups.filter(g=>D.instruments.some(x=>x.group===g.id))}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS='echos-v1';
@@ -34,7 +34,7 @@ function noteTxt(m){const r=Math.round(m),pc=((r%12)+12)%12,oct=Math.floor(r/12)
 
 /* ---------- views ---------- */
 /* 1.07: the app opens on the chromatic tuner; "Choose an instrument" sits under it. An instrument's tuner uses the same panel. */
-const PAGES={'pontic-lyra':'lyra/'};
+const PAGES={'pontic-lyra':'lyra/','bouzouki-3':'bouzouki/','bouzouki-4':'bouzouki/?i=bouzouki-4','baglamas':'baglamas/','tzouras':'tzouras/','laouto':'laouto/','cretan-laouto':'laouto/'};
 function show(v){if(v==='home'){openInst('chromatic');return}const t=v==='tuner',ch=S.inst==='chromatic';
  $('#tuner').hidden=!t;$('#help').hidden=v!=='help';$('#home').hidden=!(t&&ch);$('#backBtn').hidden=t&&ch;$('#chromBtn').hidden=!(t&&!ch);
  window.scrollTo(0,0);if(v!=='tuner')micStop()}

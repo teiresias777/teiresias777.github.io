@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.08
+- 2027-01-01 — New instruments shown with their own pages: bouzouki (3- and 4-course), baglamas, tzouras, laouto (mainland and Cretan). Build 20270101.0455.
+
 ## Echos · Ποντιακή λύρα 1.03
 - 2027-01-01 — In-tune zone ±3 cents (same as the Echos app). Build 20270101.0450.
 
