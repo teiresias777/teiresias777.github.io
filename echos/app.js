@@ -2,10 +2,10 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.12',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.13',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
 /* Έτοιμα όργανα: τα υπόλοιπα κρυμμένα μέχρι να ολοκληρωθούν (?all=1 για δοκιμή) */
-const READY=['pontic-lyra','bouzouki-3','bouzouki-4','baglamas','tzouras','laouto','cretan-laouto','oud','ud-turkish','baglama','cura','divan-sazi','cretan-lyra','guitar','ukulele','violin','arabic-violin','viola','cello','bass','greek-mandolin','greek-mandola','mandolin'];
+const READY=['pontic-lyra','bouzouki-3','bouzouki-4','baglamas','tzouras','laouto','cretan-laouto','oud','ud-turkish','baglama','cura','divan-sazi','cretan-lyra','guitar','ukulele','violin','arabic-violin','viola','cello','bass','greek-mandolin','greek-mandola','mandolin','santouri','kanonaki','kanun','qanun'];
 if(!/[?&]all=1/.test(location.search)){D.instruments=D.instruments.filter(x=>READY.includes(x.id));D.groups=D.groups.filter(g=>D.instruments.some(x=>x.group===g.id))}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS='echos-v1';
@@ -34,7 +34,7 @@ function noteTxt(m){const r=Math.round(m),pc=((r%12)+12)%12,oct=Math.floor(r/12)
 
 /* ---------- views ---------- */
 /* 1.07: the app opens on the chromatic tuner; "Choose an instrument" sits under it. An instrument's tuner uses the same panel. */
-const PAGES={'pontic-lyra':'lyra/','bouzouki-3':'bouzouki/','bouzouki-4':'bouzouki/?i=bouzouki-4','baglamas':'baglamas/','tzouras':'tzouras/','laouto':'laouto/','cretan-laouto':'laouto/','oud':'oud/','ud-turkish':'oud/','baglama':'saz/','cura':'saz/','divan-sazi':'saz/','cretan-lyra':'cretan-lyra/','guitar':'guitar/','ukulele':'ukulele/','violin':'violin/','arabic-violin':'violin/?i=arabic-violin','viola':'viola/','cello':'cello/','bass':'bass/','greek-mandolin':'mandolino/','greek-mandola':'mandolino/?i=greek-mandola','mandolin':'mandolino/?i=mandolin'};
+const PAGES={'pontic-lyra':'lyra/','bouzouki-3':'bouzouki/','bouzouki-4':'bouzouki/?i=bouzouki-4','baglamas':'baglamas/','tzouras':'tzouras/','laouto':'laouto/','cretan-laouto':'laouto/','oud':'oud/','ud-turkish':'oud/','baglama':'saz/','cura':'saz/','divan-sazi':'saz/','cretan-lyra':'cretan-lyra/','guitar':'guitar/','ukulele':'ukulele/','violin':'violin/','arabic-violin':'violin/?i=arabic-violin','viola':'viola/','cello':'cello/','bass':'bass/','greek-mandolin':'mandolino/','greek-mandola':'mandolino/?i=greek-mandola','mandolin':'mandolino/?i=mandolin','santouri':'santouri/','kanonaki':'kanonaki/','kanun':'kanonaki/?i=kanun','qanun':'kanonaki/?i=qanun'};
 function show(v){if(v==='home'){openInst('chromatic');return}const t=v==='tuner',ch=S.inst==='chromatic';
  $('#tuner').hidden=!t;$('#help').hidden=v!=='help';$('#home').hidden=!(t&&ch);$('#backBtn').hidden=t&&ch;$('#chromBtn').hidden=!(t&&!ch);
  window.scrollTo(0,0);if(v!=='tuner')micStop()}

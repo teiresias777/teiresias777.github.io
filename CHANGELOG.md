@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.13
+- 2027-01-01 — New pages: santouri and kanonaki / kanun / qanun (makam with mandal levers). Build 20270101.0538.
+
 ## Echos 1.12
 - 2027-01-01 — New pages: guitar, ukulele, violin (incl. Arabic), viola, cello, bass, mandolin & mandola. Build 20270101.0533.
 
