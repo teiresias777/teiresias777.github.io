@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Κούρδισμα ποντιακής λύρας – κουρδιστήρι online | Echos</title>
 <meta name="description" content="Δωρεάν online κουρδιστήρι για ποντιακή λύρα (κεμεντζέ): κούρδισμα Σι–Μι–Λα ή Λα–Ρε–Σολ με το μικρόφωνο, καθαρές τετάρτες, ρύθμιση Λα 415–466 Hz. Ιστορία, μέρη του οργάνου, δρόμοι.">
-<meta name="theme-color" content="#16110d">
+<meta name="theme-color" content="#1a0c06">
 <!-- CANONICAL: αντικατάστησε με την τελική διεύθυνση πριν τη δημοσίευση -->
 <link rel="canonical" href="https://teiresias777.github.io/echos/lyra/">
 <link rel="alternate" hreflang="el" href="https://teiresias777.github.io/echos/lyra/">
@@ -17,119 +17,205 @@
 <meta property="og:locale" content="el_GR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/wood.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=GFS+Didot&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι ποντιακής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.01","url":"https://teiresias777.github.io/echos/lyra/"},
+  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι ποντιακής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.02","url":"https://teiresias777.github.io/echos/lyra/"},
   {"@type":"Article","headline":"Ποντιακή λύρα: κούρδισμα, ιστορία, μέρη του οργάνου","inLanguage":"el","author":{"@type":"Person","name":"Lambros Kazan"},"image":"https://teiresias777.github.io/echos/lyra/img/lyra_hero.jpg","datePublished":"2027-01-01","mainEntityOfPage":"https://teiresias777.github.io/echos/lyra/"}
  ]
 }
 </script>
 <style>
-:root{--bg:#16110d;--bg2:#1f1812;--card:#261d16;--line:#3a2d22;--txt:#efe6dc;--mut:#b3a595;--acc:#D97757;--ok:#5fbf7a;--warn:#e0a34a;--r:22px}
+/* Echos · Pontic lyra 1.02 — wood case (after Comma), black instrument panels, brass, ivory; orange only for active states */
+:root{--ink0:#0e0c0b;--panel:rgba(14,12,11,.86);--panel2:rgba(24,21,19,.92);--metal:rgba(210,205,195,.16);--txt:#f1ebe0;--mut:#c2b8a8;--mut2:#8f8576;
+ --acc:#D97757;--ok:#5fbf7a;--brass:#c9a55a;--paper:#f4ecdc;--pink:#2a2520;--r:22px;interpolate-size:allow-keywords}
 *{box-sizing:border-box}
-html{background:#16110d}
+html{background:#1c0c05;scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font:16px/1.6 Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
+ background:#2a1208 url("img/wood.jpg") center top/100% auto repeat-y;
+ background-image:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.38)),image-set(url("img/wood.webp") type("image/webp"),url("img/wood.jpg") type("image/jpeg"))}
+@media(min-width:900px){body{background-size:auto,800px auto;background-repeat:no-repeat,repeat}}
 button,select,input{font-family:Manrope,system-ui,sans-serif}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#2b1f16 0,var(--bg) 60%) fixed;color:var(--txt);font:16px/1.65 Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;letter-spacing:.2px;margin:0 0 .4em}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.05}
-h2{font-size:clamp(28px,4vw,40px)}
-h3{font-size:22px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;margin:0}
 a{color:var(--acc)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1080px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;font-size:14px;text-transform:uppercase}
-.brand i{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);display:inline-grid;place-items:center;font-style:normal;color:var(--acc);font-family:"GFS Didot",Georgia,serif;font-size:18px}
-nav.top a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:16px}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:16px}
-.lang button{background:none;border:0;color:var(--mut);padding:6px 12px;font:600 12px Manrope,system-ui,sans-serif;cursor:pointer}
-.lang button.on{background:var(--acc);color:#1a120c}
 [data-ui="el"] .l-en,[data-ui="en"] .l-el{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
-/* HERO */
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:20px 0 40px}
-.hero p.lead{color:var(--mut);font-size:18px;max-width:34em}
-.photo{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#3a2a1e,#1c140f);aspect-ratio:4/5;box-shadow:0 30px 80px -30px #000}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:76% 50%;display:block}
-.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8d7a68;text-align:center;font-size:13px;letter-spacing:1px}
-.photo .ph svg{width:46%;opacity:.55}
-.hot{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;font-size:11px!important;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(217,119,87,.28);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:#fff;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:.2s;box-shadow:0 0 0 0 rgba(217,119,87,.6)}
-.hot:hover,.hot.play{background:var(--acc);transform:translate(-50%,-50%) scale(1.08)}
-.hot.play{animation:pulse 1.2s ease-out infinite}
-@keyframes pulse{to{box-shadow:0 0 0 22px rgba(217,119,87,0)}}
-.hotlabel{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(20,14,10,.78);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:14px;white-space:nowrap;opacity:0;transition:.3s}
-.hotlabel.on{opacity:1}
-.hint{font-size:13px;color:var(--mut)}
+/* header: black glass strip with a metal hairline */
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;
+ background:rgba(10,9,8,.78);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 1px 0 var(--metal),0 10px 24px -16px #000}
+header.top>div{display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2.5px;font-size:13px;text-transform:uppercase;color:var(--txt)}
+.brand i{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;color:#2a2018;font-family:"GFS Didot",Georgia,serif;font-size:17px;
+ background:radial-gradient(circle at 38% 30%,#fff3cf,#d9bb74 55%,#8d6c2e);box-shadow:0 0 0 1px #5f4519,0 2px 4px rgba(0,0,0,.6),inset 0 1px 1px #fff}
+nav.top a{color:var(--mut);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav.top a:hover{color:var(--txt)}
+.lang{display:inline-flex;gap:3px;margin-left:16px;padding:3px;border-radius:999px;background:linear-gradient(180deg,#070606,#1d1a18);box-shadow:inset 0 2px 5px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--metal)}
+.lang button{background:none;border:0;border-radius:999px;color:var(--mut);padding:6px 12px;font:700 12px Manrope,system-ui,sans-serif;cursor:pointer;min-width:40px}
+.lang button.on{color:#fff7ef;background:linear-gradient(180deg,#f0a184,#D97757 50%,#b65a3d);box-shadow:0 2px 4px -1px rgba(0,0,0,.8),inset 0 1px 1px rgba(255,230,210,.75)}
 
-/* TUNER */
-section{padding:56px 0;border-top:1px solid var(--line)}
-.tuner{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.gaugebox{position:relative;max-width:420px;width:100%;margin:0 auto;aspect-ratio:1}
-.gaugebox svg{width:100%;height:100%;display:block}
-.readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-top:18%}
-.note{font-family:"GFS Didot",Georgia,serif;font-size:clamp(52px,11vw,84px);line-height:1;font-weight:600}
-.sci{color:var(--mut);font-size:15px;margin-top:4px}
-.hz{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
-.cents{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;margin-top:6px}
-.cents.ok{color:var(--ok)}.cents.lo,.cents.hi{color:var(--warn)}
-.micbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px auto 0;width:max-content;background:var(--acc);color:#1a120c;border:0;border-radius:999px;padding:14px 26px;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer}
-.micbtn.on{background:#3a2d22;color:var(--txt)}
-.micbtn .dot{width:12px;height:12px;border-radius:50%;background:#1a120c}
-.micbtn.on .dot{background:#e5534b;animation:blink 1s infinite}
+/* ===== TUNER (first) ===== */
+#tuner{padding:14px 0 26px}
+#tuner,details.book{scroll-margin-top:66px}
+.thead{display:flex;align-items:baseline;gap:12px;margin:2px 4px 12px}
+.thead h1{font-size:clamp(28px,5vw,44px);line-height:1.05;color:#fbf5ea;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.tsub{font:600 11.5px Manrope,system-ui,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#e9d197;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.tuner{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+.panel,.case,.controls{background:linear-gradient(180deg,rgba(22,20,18,.9),rgba(10,9,8,.9));border-radius:26px;
+ box-shadow:0 0 0 1px var(--metal),inset 0 1px 0 rgba(255,255,255,.07),0 24px 50px -24px #000}
+.case{padding:16px 16px 14px}
+.meterbox{width:100%;max-width:480px;margin:0 auto}
+.meterbox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 16px rgba(0,0,0,.7))}
+.dlab{font-family:"GFS Didot",Georgia,"Times New Roman",serif;fill:#1d1812}
+.dread{font:600 34px/1 "GFS Didot",Georgia,serif;fill:#15110c;font-variant-numeric:tabular-nums lining-nums}
+.dread.ok{fill:#2f7a4f}
+.dsub{font:italic 11px Georgia,serif;fill:#7a6f5e;letter-spacing:1.5px}
+.dval{font:500 19px Georgia,serif;fill:#1d1812;font-variant-numeric:tabular-nums lining-nums}
+.dbrand{font:600 8.5px Georgia,serif;fill:#5a5246;letter-spacing:5px}
+.dlamp{font:700 8px Manrope,system-ui,sans-serif;fill:#3e372d;letter-spacing:1.4px}
+.noteplate{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px auto 0;max-width:480px}
+.note{font-family:"GFS Didot",Georgia,serif;font-size:clamp(46px,10vw,70px);line-height:1;font-weight:600;min-width:1.5em;text-align:center;
+ background:linear-gradient(180deg,#fff3cf 0%,#e3c27c 45%,#a9843d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.7))}
+.dwin{border-radius:14px;padding:7px 16px;min-width:150px;background:linear-gradient(180deg,#e9e0c8,#f8f2e2 40%,#efe6cf);
+ box-shadow:inset 0 2px 5px rgba(60,40,15,.45),inset 0 -1px 0 rgba(255,255,255,.7),0 0 0 2px #8c6c33,0 0 0 3px #e4c987,0 1px 0 3px rgba(0,0,0,.4)}
+.sci{color:#2a2018;font:600 16px Georgia,serif}
+.cents{font:700 22px/1.15 Georgia,serif;color:#3b3126;font-variant-numeric:tabular-nums}
+.cents.ok{color:#2f7a4f}.cents.lo,.cents.hi{color:#a0521f}
+.hz{font:13.5px Georgia,serif;color:#6b5d4b;font-variant-numeric:tabular-nums}
+
+.controls{padding:20px 20px 18px}
+.controls label.t{display:block;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);font-weight:600;margin:16px 0 9px}
+.controls>label.t:first-child{margin-top:0}
+/* raised ivory + brass buttons (like Comma's round controls) */
+.raised{border:0;cursor:pointer;color:#2a2018;background:linear-gradient(180deg,#fbf5e6 0%,#eadfc6 55%,#d8c9a8 100%);
+ box-shadow:0 0 0 1.5px #9b7a3c,0 0 0 3px #e7cf90,0 0 0 4px #5f4519,0 6px 10px -3px rgba(0,0,0,.7),inset 0 2px 1px rgba(255,255,255,.9),inset 0 -3px 5px rgba(120,90,50,.35);transition:transform .08s,box-shadow .12s}
+.raised:active{transform:translateY(1px);box-shadow:0 0 0 1.5px #9b7a3c,0 0 0 3px #e7cf90,0 0 0 4px #5f4519,0 2px 4px -2px rgba(0,0,0,.7),inset 0 3px 7px rgba(90,60,25,.5)}
+.strings{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:6px 0 4px}
+.str{flex:none;width:88px;height:88px;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ font:600 21px/1.05 "GFS Didot",Georgia,serif;color:#2a2018;border:0;cursor:pointer;background:radial-gradient(circle at 38% 28%,#fffdf6 0%,#f3ead6 45%,#d6c6a2 100%);
+ box-shadow:0 0 0 2px #8c6c33,0 0 0 5px #dcc07e,0 0 0 6px #5f4519,0 10px 14px -6px rgba(0,0,0,.85),inset 0 2px 2px #fff,inset 0 -4px 7px rgba(120,90,50,.35);transition:transform .08s,box-shadow .15s,background .2s}
+.str small{display:block;color:#6b5d4b;font:500 9.5px/1.25 Manrope,system-ui,sans-serif;margin-top:4px;text-align:center;max-width:72px}
+.str:active{transform:translateY(2px);box-shadow:0 0 0 2px #8c6c33,0 0 0 5px #dcc07e,0 0 0 6px #5f4519,0 3px 6px -3px rgba(0,0,0,.8),inset 0 4px 9px rgba(90,60,25,.5)}
+.str.auto{box-shadow:0 0 0 2px #8c6c33,0 0 0 5px #dcc07e,0 0 0 6px #5f4519,0 0 0 9px rgba(217,119,87,.9),0 10px 14px -6px rgba(0,0,0,.85),inset 0 2px 2px #fff,inset 0 -4px 7px rgba(120,90,50,.35)}
+.str.lock{background:radial-gradient(circle at 38% 28%,#f4ab8f 0%,#D97757 50%,#a24f31 100%);color:#fff7ef;transform:translateY(1px);
+ box-shadow:0 0 0 2px #8c6c33,0 0 0 5px #dcc07e,0 0 0 6px #5f4519,0 3px 6px -3px rgba(0,0,0,.8),inset 0 4px 9px rgba(90,30,15,.5)}
+.str.lock small{color:#ffe7dc}
+.str.intune{box-shadow:0 0 0 2px #8c6c33,0 0 0 5px #dcc07e,0 0 0 6px #5f4519,0 0 0 9px #5fbf7a,0 0 18px 6px rgba(95,191,122,.5),inset 0 2px 2px #fff,inset 0 -4px 7px rgba(120,90,50,.35)}
+.microw{display:flex;align-items:center;gap:14px;margin-top:18px}
+.tunsel{flex:1;min-width:0}
+.tunsel label.t{margin-top:0!important}
+.micbtn{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--txt);font:700 12.5px/1.2 Manrope,system-ui,sans-serif;max-width:104px;text-align:center}
+.micbtn .cap{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 36% 30%,#f2a587 0%,#D97757 42%,#9c4a2f 100%);
+ box-shadow:0 0 0 3px #7d5f2a,0 0 0 7px #d9bb74,0 0 0 8px #5f4519,0 14px 22px -8px rgba(0,0,0,.9),inset 0 3px 3px rgba(255,235,220,.55),inset 0 -6px 10px rgba(90,30,15,.5);transition:transform .08s,box-shadow .12s,background .25s}
+.micbtn .cap svg{width:34px;height:34px;filter:drop-shadow(0 -1px 0 rgba(90,30,15,.6))}
+.micbtn:active .cap{transform:translateY(2px) scale(.985);box-shadow:0 0 0 3px #7d5f2a,0 0 0 7px #d9bb74,0 0 0 8px #5f4519,0 4px 8px -4px rgba(0,0,0,.9),inset 0 6px 12px rgba(80,25,10,.6)}
+.micbtn.on .cap{background:radial-gradient(circle at 36% 30%,#4a4642 0%,#22201e 60%,#0e0d0c 100%);box-shadow:0 0 0 3px #7d5f2a,0 0 0 7px #d9bb74,0 0 0 8px #5f4519,0 0 24px 8px rgba(217,119,87,.45),inset 0 5px 12px rgba(0,0,0,.8)}
+.micbtn .dot{position:absolute;top:11px;right:19px;width:9px;height:9px;border-radius:50%;background:#5b2414;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.3)}
+.micbtn.on .dot{background:#ff5a44;box-shadow:0 0 8px 2px rgba(255,90,68,.8);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.3}}
-.controls{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.controls label.t{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:14px 0 8px}
-.controls label.t:first-child{margin-top:0}
-select,input[type=number]{width:100%;background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:15px Manrope,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
-.strings{display:flex;gap:12px;flex-wrap:wrap}
-.str{flex:1;min-width:86px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:10px 8px;text-align:center;cursor:pointer;color:var(--txt);font:600 14px Manrope,system-ui,sans-serif;transition:.2s}
-.str small{display:block;color:var(--mut);font-weight:500;font-size:11px}
-.str.auto{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.str.lock{background:var(--acc);color:#1a120c}.str.lock small{color:#3a2216}
-.str.intune{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
-.row{display:flex;gap:10px;align-items:center}
-.stepper{display:flex;align-items:center;gap:8px}
-.stepper button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--txt);font-size:20px;cursor:pointer;flex:none}
-.stepper input{text-align:center}
-.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 8px;border-radius:999px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
-.seg button.on{background:var(--acc);color:#1a120c}
+select,input[type=number]{width:100%;color:#2a2018;border:0;border-radius:999px;padding:12px 42px 12px 15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 14px Manrope,system-ui,sans-serif;-webkit-appearance:none;appearance:none;
+ background:linear-gradient(180deg,#f8f2e2,#e7dcc3);box-shadow:0 0 0 1.5px #9b7a3c,0 0 0 3px #e7cf90,0 0 0 4px #5f4519,0 6px 10px -4px rgba(0,0,0,.7),inset 0 2px 1px #fff,inset 0 -3px 5px rgba(120,90,50,.3)}
+select{cursor:pointer;background:radial-gradient(circle,#D97757 0 12px,transparent 12.5px) right 8px center/26px 26px no-repeat,linear-gradient(180deg,#f8f2e2,#e7dcc3)}
+select option{background:#f8f2e2;color:#2a2018}
+.selwrap{position:relative}
+.selwrap::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid #fff5ec;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:46px;height:46px;border-radius:50%;flex:none;font:600 22px/1 Georgia,serif;padding:0}
+.stepper input{text-align:center;padding:10px 14px;font:600 18px Georgia,serif;background:linear-gradient(180deg,#e9e0c8,#f8f2e2 40%,#efe6cf);
+ box-shadow:inset 0 2px 5px rgba(60,40,15,.45),inset 0 -1px 0 rgba(255,255,255,.7),0 0 0 2px #8c6c33,0 0 0 3px #e4c987,0 1px 0 3px rgba(0,0,0,.4)}
+.seg{display:flex;gap:4px;border-radius:999px;padding:5px;background:linear-gradient(180deg,#070606,#1d1a18);box-shadow:inset 0 3px 7px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--metal)}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:10px 8px;border-radius:999px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{color:#fff7ef;text-shadow:0 -1px 0 rgba(80,25,10,.5);background:linear-gradient(180deg,#f0a184,#D97757 50%,#b65a3d);box-shadow:0 0 0 1px #8a4127,0 3px 6px -2px rgba(0,0,0,.9),inset 0 1px 1px rgba(255,230,210,.75),inset 0 -2px 4px rgba(110,40,20,.4)}
 .privacy{font-size:12.5px;color:var(--mut);margin-top:16px;display:flex;gap:8px;align-items:flex-start}
-.privacy::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-top:6px}
-.err{color:#ff9a8a;font-size:14px;text-align:center;margin-top:10px;min-height:1em}
+.privacy::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-top:6px;box-shadow:0 0 6px var(--ok)}
+.err{color:#ff9a8a;font-size:14px;text-align:center;margin-top:8px;min-height:1em}
 
-/* TEXT */
-.prose{max-width:760px}
-.prose p{color:#dcd0c3}
-.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px;padding:0;list-style:none}
-.parts li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px}
-.parts li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#1a120c;display:grid;place-items:center;font-size:14px}
-.parts li span{font-size:14px;color:var(--mut)}.parts li strong{display:block;color:var(--txt);font-size:15px}
-.diagram{margin:22px auto 0;max-width:560px;border-radius:50%;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:1;display:grid;place-items:center;color:#8d7a68;font-size:13px}
+/* ===== photo strip (tap a string) ===== */
+.hero{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:center;padding:18px;margin:4px 0 26px}
+.hero p.lead{color:var(--txt);font-size:16.5px;margin:0 0 8px}
+.hint{font-size:13px;color:var(--mut);margin:0}
+.photo{position:relative;border-radius:18px;overflow:hidden;background:#111;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--metal),0 16px 30px -18px #000}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:76% 50%;display:block}
+.photo .ph{position:absolute;inset:0;display:grid;place-items:center;color:#8d7a68;text-align:center;font-size:13px}
+.photo .ph svg{width:20%;opacity:.55}
+.hot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:0;color:#2a2018;font:700 11.5px Manrope,system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;transition:transform .12s,background .2s;
+ background:radial-gradient(circle at 38% 28%,rgba(255,253,246,.97),rgba(243,234,214,.94) 50%,rgba(214,198,162,.94));
+ box-shadow:0 0 0 1.5px #8c6c33,0 0 0 4px #dcc07e,0 0 0 5px #5f4519,0 8px 14px -4px rgba(0,0,0,.85),inset 0 2px 2px #fff,inset 0 -3px 5px rgba(120,90,50,.35)}
+.hot:hover{transform:translate(-50%,-50%) scale(1.06)}
+.hot:active{transform:translate(-50%,-50%) translateY(1px);box-shadow:0 0 0 1.5px #8c6c33,0 0 0 4px #dcc07e,0 0 0 5px #5f4519,0 3px 6px -3px rgba(0,0,0,.85),inset 0 3px 7px rgba(90,60,25,.5)}
+.hot.play{color:#fff7ef;background:radial-gradient(circle at 38% 28%,#f4ab8f,#D97757 50%,#a24f31);transform:translate(-50%,-50%) scale(1.08);animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 1.5px #8c6c33,0 0 0 4px #dcc07e,0 0 0 5px #5f4519,0 0 0 5px rgba(217,119,87,.7)}100%{box-shadow:0 0 0 1.5px #8c6c33,0 0 0 4px #dcc07e,0 0 0 5px #5f4519,0 0 0 26px rgba(217,119,87,0)}}
+.hotlabel{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(10,9,8,.85);box-shadow:0 0 0 1px var(--metal);padding:7px 15px;border-radius:999px;font-size:13.5px;white-space:nowrap;opacity:0;transition:.3s}
+.hotlabel.on{opacity:1}
+
+/* ===== book sections (closed by default) ===== */
+.books{display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
+details.book>summary{list-style:none;display:flex;align-items:center;gap:14px;cursor:pointer;padding:12px 16px 12px 12px;border-radius:999px;
+ background:linear-gradient(180deg,rgba(34,31,28,.95),rgba(12,11,10,.95));box-shadow:0 0 0 1px var(--metal),inset 0 1px 0 rgba(255,255,255,.1),inset 0 -2px 4px rgba(0,0,0,.6),0 12px 22px -12px #000;transition:transform .08s,box-shadow .15s}
+details.book>summary::-webkit-details-marker{display:none}
+details.book>summary:active{transform:translateY(1px);box-shadow:0 0 0 1px var(--metal),inset 0 3px 8px rgba(0,0,0,.8)}
+details.book>summary h2{flex:1;font-size:clamp(20px,3.4vw,26px);color:#fbf5ea}
+.sico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px "EB Garamond",Georgia,serif;color:#2a2018;letter-spacing:.5px;
+ background:radial-gradient(circle at 38% 30%,#fff3cf,#d9bb74 55%,#8d6c2e);box-shadow:0 0 0 1px #5f4519,0 3px 6px rgba(0,0,0,.7),inset 0 1px 1px #fff}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;position:relative;background:linear-gradient(180deg,#2d2a27,#121110);box-shadow:0 0 0 1px var(--metal),inset 0 1px 0 rgba(255,255,255,.1)}
+.chev::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-6px 0 0 -4px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s}
+details.book[open]>summary .chev{box-shadow:0 0 0 2px var(--acc),inset 0 1px 0 rgba(255,255,255,.1)}
+details.book[open]>summary .chev::after{transform:translateY(3px) rotate(-135deg);border-color:var(--acc)}
+.pagewrap{overflow:hidden}
+.page{margin:12px 4px 6px;padding:30px 30px 26px;border-radius:6px;color:var(--pink);
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,252,242,.9),rgba(255,252,242,0) 60%),radial-gradient(ellipse at 50% 120%,rgba(140,105,60,.16),rgba(140,105,60,0) 55%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper);
+ box-shadow:0 0 0 1px rgba(70,50,25,.3),0 0 0 5px var(--paper),0 0 0 6px rgba(70,50,25,.22),0 24px 40px -20px rgba(0,0,0,.85)}
+.page .prose{max-width:36em;margin:0 auto}
+.page p{font:400 19px/1.6 "EB Garamond",Garamond,Georgia,serif;text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-indent:1.5em;margin:0;font-variant-numeric:oldstyle-nums;hanging-punctuation:first}
+.page .prose>div>p:first-child{text-indent:0}
+.page .prose>div>p:first-child::first-letter{float:left;font:500 3.55em/.82 "EB Garamond",Georgia,serif;padding:.07em .09em 0 0;color:#7a2a1a}
+sup.ref{font:500 .62em/0 "EB Garamond",Georgia,serif;color:#8a4a2e;vertical-align:super;margin-left:1px;letter-spacing:.2px}
+.page .hint{font:italic 17px/1.5 "EB Garamond",Georgia,serif;color:#5e5446;text-align:center;font-variant:small-caps}
+.page h3,.page h4{font:italic 500 20px "EB Garamond",Georgia,serif;color:#3b3126}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px;margin:26px auto 0;padding:18px 0 0;list-style:none;max-width:44em;border-top:1px solid rgba(70,50,25,.25)}
+.parts li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dotted rgba(70,50,25,.25)}
+.parts li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px "EB Garamond",Georgia,serif;color:#2a2018;
+ background:radial-gradient(circle at 38% 30%,#fff3cf,#d9bb74 55%,#8d6c2e);box-shadow:0 0 0 1px #5f4519,inset 0 1px 1px #fff}
+.parts li strong{display:block;font:600 17px/1.25 "EB Garamond",Georgia,serif;font-variant:small-caps;letter-spacing:.3px;color:#2a2520}
+.parts li span{font:italic 16px/1.35 "EB Garamond",Georgia,serif;color:#5e5446}
+.diagram{margin:26px auto 0;max-width:520px;border-radius:50%;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;color:#8d7a68;font-size:13px;box-shadow:0 0 0 1px rgba(70,50,25,.35),0 0 0 6px var(--paper),0 0 0 7px rgba(70,50,25,.25)}
 .diagram img{width:100%;height:100%;object-fit:cover;display:block}
-.pending{border:1px dashed var(--line);border-radius:var(--r);padding:20px;color:var(--mut);font-size:14px}
-table.dromoi{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-table.dromoi td,table.dromoi th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-table.dromoi th{color:var(--mut);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase}
-.adslot{margin:0 auto;max-width:728px;min-height:100px;border-radius:18px;border:1px dashed #3a2d22;display:grid;place-items:center;color:#5c4c3e;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.makers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
-.maker{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center}
-.maker .av{width:56px;height:56px;border-radius:50%;background:#3a2d22;flex:none}
-.sources{font-size:13px;color:var(--mut)}
-.sources li{margin-bottom:6px}
-footer{padding:30px 20px 40px;text-align:center;color:#7d6e60;font-size:11.5px;letter-spacing:.3px;border-top:1px solid var(--line)}
+table.dromoi{width:100%;border-collapse:collapse;margin:22px 0 0;font:17px/1.4 "EB Garamond",Georgia,serif;color:#2a2520}
+table.dromoi td,table.dromoi th{border-bottom:1px solid rgba(70,50,25,.22);padding:8px 8px;text-align:left;vertical-align:top}
+table.dromoi th{font-variant:small-caps;font-weight:600;letter-spacing:.8px;color:#5e5446;border-bottom:1.5px solid rgba(70,50,25,.45)}
+.makers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+.maker{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dotted rgba(70,50,25,.3);font-family:"EB Garamond",Georgia,serif}
+.maker .av{width:52px;height:52px;border-radius:50%;flex:none;background:#e6dcc6;box-shadow:inset 0 2px 5px rgba(60,40,15,.35),0 0 0 1px rgba(70,50,25,.3)}
+.maker .hint{text-align:left;font-variant:normal}
+.sources{font:16px/1.45 "EB Garamond",Georgia,serif;color:#3b3126;margin:0;padding-left:1.6em;columns:2 340px;column-gap:32px}
+.sources li{margin-bottom:6px;break-inside:avoid}
+.sources a{color:#7a2a1a;text-decoration-color:rgba(122,42,26,.35)}
+.pending{border:1px dashed rgba(70,50,25,.35);border-radius:8px;padding:16px;color:#5e5446}
+.adslot{margin:0 auto;width:100%;max-width:728px;min-height:90px;border-radius:16px;background:rgba(10,9,8,.55);box-shadow:0 0 0 1px var(--metal);display:grid;place-items:center;color:#6f665a;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5px;letter-spacing:.3px;background:rgba(10,9,8,.8);box-shadow:0 -1px 0 var(--metal)}
 @media(max-width:820px){
- .hero,.tuner{grid-template-columns:1fr}
- .hero{padding-top:4px}
+ .tuner,.hero{grid-template-columns:1fr}
+ .tuner{gap:14px}
  nav.top a{display:none}
- section{padding:40px 0}
- .hot{width:38px;height:38px}
+ header.top{padding:8px 14px}
+ .wrap{padding:0 12px}
+ #tuner{padding-top:10px}
+ .thead{margin-bottom:10px}
+ .case{padding:12px 12px 12px;border-radius:22px}
+ .controls{padding:16px 14px 16px;border-radius:22px}
+ .photo{aspect-ratio:1/1}
+ .hero{padding:14px;gap:12px}.hero>div:first-child{order:2}
+ .page{padding:24px 18px 20px}
+ .page p{font-size:18px}
 }
+@media(prefers-reduced-motion:reduce){.hot.play,.micbtn.on .dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -142,18 +228,95 @@ footer{padding:30px 20px 40px;text-align:center;color:#7d6e60;font-size:11.5px;l
    <a href="#tech"><span class="l-el">Τεχνικά</span><span class="l-en">Anatomy</span></a>
    <a href="#modes"><span class="l-el">Δρόμοι</span><span class="l-en">Modes</span></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language"><button data-setlang="el" class="on">ΕΛ</button><button data-setlang="en">EN</button></div>
+  <div class="lang" role="group" aria-label="Language"><button data-setlang="el" class="on" aria-pressed="true">ΕΛ</button><button data-setlang="en" aria-pressed="false">EN</button></div>
  </div>
 </header>
 
 <main class="wrap">
-<!-- 1) HERO -->
-<div class="hero">
+<!-- 1) ΚΟΥΡΔΙΣΤΗΡΙ: πρώτο, πάνω από τη γραμμή του κινητού (καμία διαφήμιση κοντά εδώ) -->
+<section id="tuner">
+ <div class="thead"><h1><span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span></h1><span class="tsub"><span class="l-el">Κουρδιστήρι</span><span class="l-en">Tuner</span></span></div>
+ <div class="tuner">
+  <div class="case">
+   <div class="meterbox" role="img" aria-label="Cents meter −50 … +50">
+    <svg viewBox="0 0 400 300" aria-hidden="true">
+     <defs>
+      <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeebe"/><stop offset=".18" stop-color="#d7b66b"/><stop offset=".45" stop-color="#9a7533"/><stop offset=".62" stop-color="#e6cb86"/><stop offset=".82" stop-color="#a47f3a"/><stop offset="1" stop-color="#5f4519"/></linearGradient>
+      <linearGradient id="brassIn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fbeebe"/><stop offset=".35" stop-color="#c9a55a"/><stop offset=".7" stop-color="#7d5f2a"/><stop offset="1" stop-color="#e9d197"/></linearGradient>
+      <radialGradient id="faceG" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#fbf8ef"/><stop offset=".6" stop-color="#f0eadb"/><stop offset="1" stop-color="#d8cdb4"/></radialGradient>
+      <linearGradient id="glassG" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="capG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d8d8d6"/><stop offset="1" stop-color="#6d6d6a"/></radialGradient>
+      <radialGradient id="screwG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e3b0"/><stop offset=".6" stop-color="#9c7a3c"/><stop offset="1" stop-color="#4a3513"/></radialGradient>
+      <radialGradient id="lampOff" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6f8a78"/><stop offset="1" stop-color="#1f2d24"/></radialGradient>
+      <radialGradient id="lampOn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9ffef"/><stop offset=".4" stop-color="#6fe39a"/><stop offset="1" stop-color="#1f8a4a"/></radialGradient>
+      <filter id="nShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="inner" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+      <clipPath id="faceClip"><rect x="26" y="26" width="348" height="248" rx="9"/></clipPath>
+     </defs>
+     <rect x="1" y="1" width="398" height="298" rx="20" fill="url(#brassG)"/>
+     <rect x="1.5" y="1.5" width="397" height="297" rx="19.5" fill="none" stroke="#fff3cf" stroke-opacity=".55"/>
+     <rect x="17" y="17" width="366" height="266" rx="13" fill="url(#brassIn)"/>
+     <rect x="22" y="22" width="356" height="256" rx="11" fill="#3a2a12"/>
+     <rect x="26" y="26" width="348" height="248" rx="9" fill="url(#faceG)"/>
+     <g clip-path="url(#faceClip)"><rect x="26" y="26" width="348" height="248" rx="9" fill="none" stroke="#5a4324" stroke-opacity=".55" stroke-width="12" filter="url(#inner)"/></g>
+     <g id="screws"></g>
+     <path id="okzone" fill="none" stroke="#4fb46d" stroke-width="7" opacity=".9"/>
+     <g id="ticks"></g>
+     <text x="200" y="150" text-anchor="middle" class="dbrand">ECHOS</text>
+     <text x="82" y="204" text-anchor="middle" class="dsub"><tspan class="l-el">ΣΤΟΧΟΣ</tspan><tspan class="l-en">TARGET</tspan></text>
+     <text x="318" y="204" text-anchor="middle" class="dsub"><tspan class="l-el">ΑΚΟΥΣΤΗΚΕ</tspan><tspan class="l-en">HEARD</tspan></text>
+     <text x="82" y="227" text-anchor="middle" class="dval" id="dTarget">—</text>
+     <text x="318" y="227" text-anchor="middle" class="dval" id="dHeard">—</text>
+     <circle cx="268" cy="257" r="6.5" fill="url(#lampOff)" stroke="#3b3225" stroke-width="1.2"/>
+     <circle id="ring" cx="268" cy="257" r="6.5" fill="url(#lampOn)" opacity="0" style="transition:opacity .2s;filter:drop-shadow(0 0 4px #5fbf7a)"/>
+     <text x="279" y="260" class="dlamp"><tspan class="l-el">ΚΟΥΡΔΙΣΜΕΝΟ</tspan><tspan class="l-en">IN TUNE</tspan></text>
+     <g id="needleSh" transform="translate(3 4) rotate(0 200 262)" filter="url(#nShadow)" opacity=".38"><path d="M198.9 262 L199.5 76 L200.5 76 L201.1 262 Z" fill="#000"/></g>
+     <g id="needle" transform="rotate(0 200 262)">
+      <path d="M198.6 272 L198.9 262 L199.55 76 L200.45 76 L201.1 262 L201.4 272 Z" fill="#141210"/>
+      <path d="M199.55 76 L200.45 76 L200.6 96 L199.4 96 Z" fill="#c2362b"/>
+     </g>
+     <circle cx="201.5" cy="264" r="13.5" fill="#2a241c" opacity=".35"/>
+     <circle cx="200" cy="262" r="12.5" fill="url(#capG)" stroke="#5e5b55" stroke-width=".8"/>
+     <circle cx="200" cy="262" r="4.6" fill="#f4f3ef" stroke="#4a4842" stroke-width="1.2"/>
+     <circle cx="200" cy="262" r="1.6" fill="#1a1916"/>
+     <path d="M26 35 Q26 26 35 26 L374 26 L374 60 Q250 118 26 150 Z" fill="url(#glassG)" opacity=".55"/>
+     <rect x="26.5" y="26.5" width="347" height="247" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".35"/>
+    </svg>
+   </div>
+   <div class="noteplate" aria-live="polite">
+    <div class="note" id="noteName">–</div>
+    <div class="dwin"><div class="sci" id="noteSci">&nbsp;</div><div class="cents" id="cents">&nbsp;</div><div class="hz" id="hz">&nbsp;</div></div>
+   </div>
+  </div>
+  <div class="controls">
+   <label class="t"><span class="l-el">Χορδές · αυτόματη επιλογή ή κλείδωμα με άγγιγμα</span><span class="l-en">Strings · auto-detect, or tap to lock</span></label>
+   <div class="strings" id="strings"></div>
+   <div class="microw">
+    <button class="micbtn" id="micBtn" aria-pressed="false"><span class="cap"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff7ef" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span id="micTxt"></span></button>
+    <div class="tunsel">
+   <label class="t"><span class="l-el">Κούρδισμα</span><span class="l-en">Tuning</span></label>
+   <div class="selwrap"><select id="tuningSel"></select></div>
+    </div>
+   </div>
+   <div class="err" id="err"></div>
+   <label class="t"><span class="l-el">Λα αναφοράς (A4)</span><span class="l-en">Reference A4</span></label>
+   <div class="stepper"><button id="aDown" class="raised" aria-label="-1 Hz">−</button><input type="number" id="a4" min="415" max="466" step="1" value="440" aria-label="A4 Hz"><button id="aUp" class="raised" aria-label="+1 Hz">+</button></div>
+   <label class="t"><span class="l-el">Διαστήματα</span><span class="l-en">Intervals</span></label>
+   <div class="seg" id="temperSeg" role="group" aria-label="Intervals"><button data-t="et" aria-pressed="false"><span class="l-el">Συγκερασμένο</span><span class="l-en">Equal tempered</span></button><button data-t="pure" class="on" aria-pressed="true"><span class="l-el">Καθαρές τετάρτες</span><span class="l-en">Pure fourths</span></button></div>
+   <div id="refWrap">
+    <label class="t"><span class="l-el">Χορδή αναφοράς · συνήθως η ψηλή</span><span class="l-en">Reference string · usually the highest</span></label>
+    <div class="selwrap"><select id="refSel"></select></div>
+   </div>
+   <div class="privacy"><span class="l-el">Ο ήχος αναλύεται μόνο στη συσκευή σας. Τίποτα δεν ηχογραφείται ούτε αποστέλλεται.</span><span class="l-en">Sound is analysed only on your device. Nothing is recorded or sent.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2) ΦΩΤΟΓΡΑΦΙΑ με χορδές που παίζουν (κάτω από το κουρδιστήρι) -->
+<div class="hero panel">
  <div>
-  <h1><span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span></h1>
   <p class="lead"><span class="l-el">Κουρδιστήρι με το μικρόφωνο, ήχοι αναφοράς για κάθε χορδή, ιστορία και μέρη του οργάνου.</span><span class="l-en">Microphone tuner, reference tones for every string, history and anatomy of the instrument.</span></p>
   <p class="hint"><span class="l-el">Αγγίξτε μια χορδή στη φωτογραφία για να ακούσετε τη νότα της.</span><span class="l-en">Tap a string on the photo to hear its note.</span></p>
-  <a class="micbtn" href="#tuner" style="text-decoration:none;margin:18px 0 0"><span class="l-el">Κούρδισμα</span><span class="l-en">Tune now</span></a>
  </div>
  <div class="photo" id="photo">
   <div class="ph" id="ph"><div><svg viewBox="0 0 100 200" fill="none" stroke="#8d7a68" stroke-width="2"><path d="M50 8c-8 0-12 6-12 14v12h24V22c0-8-4-14-12-14z"/><path d="M38 34c-10 20-16 52-16 86 0 40 12 66 28 66s28-26 28-66c0-34-6-66-16-86z"/><path d="M44 40v130M50 40v130M56 40v130" stroke-width="1"/></svg><div>img/lyra_hero.jpg</div></div></div>
@@ -163,133 +326,97 @@ footer{padding:30px 20px 40px;text-align:center;color:#7d6e60;font-size:11.5px;l
  </div>
 </div>
 
-<!-- 2) TUNER (καμία διαφήμιση κοντά εδώ) -->
-<section id="tuner">
- <div class="tuner">
-  <div>
-   <div class="gaugebox">
-    <svg viewBox="0 0 400 400" aria-hidden="true">
-     <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e0a34a"/><stop offset=".5" stop-color="#5fbf7a"/><stop offset="1" stop-color="#e0a34a"/></linearGradient></defs>
-     <circle cx="200" cy="200" r="186" fill="#1f1812" stroke="#3a2d22" stroke-width="2"/>
-     <circle cx="200" cy="200" r="150" fill="none" stroke="#2c2219" stroke-width="1"/>
-     <g id="ticks"></g>
-     <path id="okzone" fill="none" stroke="#5fbf7a" stroke-width="10" stroke-linecap="round"/>
-     <g id="needle" style="transition:transform .12s linear;transform-origin:200px 200px">
-      <line x1="200" y1="200" x2="200" y2="44" stroke="#D97757" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="200" cy="200" r="12" fill="#D97757"/>
-     </g>
-     <circle id="ring" cx="200" cy="200" r="186" fill="none" stroke="#5fbf7a" stroke-width="3" opacity="0"/>
-    </svg>
-    <div class="readout">
-     <div class="note" id="noteName">–</div>
-     <div class="sci" id="noteSci">&nbsp;</div>
-     <div class="cents" id="cents">&nbsp;</div>
-     <div class="hz" id="hz">&nbsp;</div>
-    </div>
-   </div>
-   <button class="micbtn" id="micBtn"><span class="dot"></span><span id="micTxt"></span></button>
-   <div class="err" id="err"></div>
-  </div>
-  <div class="controls">
-   <label class="t"><span class="l-el">Κούρδισμα</span><span class="l-en">Tuning</span></label>
-   <select id="tuningSel"></select>
-   <label class="t"><span class="l-el">Χορδές · αυτόματη επιλογή ή κλείδωμα με άγγιγμα</span><span class="l-en">Strings · auto-detect, or tap to lock</span></label>
-   <div class="strings" id="strings"></div>
-   <label class="t"><span class="l-el">Λα αναφοράς (A4)</span><span class="l-en">Reference A4</span></label>
-   <div class="stepper"><button id="aDown" aria-label="-1 Hz">−</button><input type="number" id="a4" min="415" max="466" step="1" value="440"><button id="aUp" aria-label="+1 Hz">+</button></div>
-   <label class="t"><span class="l-el">Διαστήματα</span><span class="l-en">Intervals</span></label>
-   <div class="seg" id="temperSeg"><button data-t="et"><span class="l-el">Συγκερασμένο</span><span class="l-en">Equal tempered</span></button><button data-t="pure" class="on"><span class="l-el">Καθαρές τετάρτες</span><span class="l-en">Pure fourths</span></button></div>
-   <div id="refWrap">
-    <label class="t"><span class="l-el">Χορδή αναφοράς · συνήθως η ψηλή</span><span class="l-en">Reference string · usually the highest</span></label>
-    <select id="refSel"></select>
-   </div>
-   <div class="privacy"><span class="l-el">Ο ήχος αναλύεται μόνο στη συσκευή σας. Τίποτα δεν ηχογραφείται ούτε αποστέλλεται.</span><span class="l-en">Sound is analysed only on your device. Nothing is recorded or sent.</span></div>
-  </div>
- </div>
-</section>
 
-<!-- 3) ΙΣΤΟΡΙΑ -->
-<section id="history" data-fill="history">
+<!-- 3) ΚΕΙΜΕΝΑ: κλειστές ενότητες (details/summary· το κείμενο μένει στο HTML για το Google) -->
+<div class="books">
+<details class="book" id="history" data-fill="history">
+ <summary><span class="sico" aria-hidden="true">Ι</span><h2><span class="l-el">Ιστορία</span><span class="l-en">History</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <div class="pagewrap"><div class="page">
  <div class="prose">
-  <h2><span class="l-el">Ιστορία</span><span class="l-en">History</span></h2>
- <div class="l-el">
-  <p>Η ποντιακή λύρα ή κεμεντζές είναι στενό, «μπουκαλόσχημο» τρίχορδο δοξαρωτό όργανο. Στα τουρκικά λέγεται Karadeniz kemençesi. Η λέξη κεμεντζέ συνδέεται συνήθως με περσικές ρίζες που σημαίνουν «τόξο» και «μικρό» [1][2].</p>
-  <p>Η καταγωγή της αναζητείται στη βυζαντινή λύρα. Ο Πέρσης γεωγράφος Ibn Khurradadhbih (9ος αι.) καταγράφει τη λύρα ως τυπικό όργανο των Βυζαντινών [10]. Στον Πόντο το όργανο τοποθετείται περίπου από τον 10ο–12ο αιώνα [5][4]. Άλλες θεωρίες, για κεντροασιατική ή λαζική προέλευση, παραμένουν αμφισβητούμενες· η ακριβής καταγωγή δεν τεκμηριώνεται με βεβαιότητα [1][2][4][12]. Από την ίδια οικογένεια κατάγονται η πολίτικη και η κρητική λύρα, η λίρα της Καλαβρίας και οι λύρες της Θράκης, της Καρπάθου και του Ολύμπου [10].</p>
-  <p>Στον Πόντο η λύρα ήταν παρούσα σε κάθε πανηγύρι, γιορτή και γάμο, από τη Σαμψούντα ως την Τραπεζούντα και την ενδοχώρα [2][5]. Συνοδεύει τους χορούς —τικ, σέρρα, κότσαρι, ομάλ— και τα καθιστά παρακάθια με τα τραγούδια της τάβλας· στους γρήγορους χορούς ο λυράρης κινείται ανάμεσα στους χορευτές [11][16][3].</p>
-  <p>Με τη Γενοκτονία και την ανταλλαγή πληθυσμών (1922–23) οι Πόντιοι εγκαταστάθηκαν στην Ελλάδα, κυρίως στη Μακεδονία και γύρω από τη Θεσσαλονίκη [9][3]. Η λύρα προσαρμόστηκε στη ζωή της πόλης και στη δισκογραφία [4][9]. Ο Σταύρος Πετρίδης ηχογράφησε δίσκους 78 στροφών το 1936 [17]· ο γιος του, Γώγος Πετρίδης (1917–1984), έφερε νέες τεχνικές και μετά από αυτόν διαδόθηκε το συγκερασμένο κούρδισμα [13][4]. Ο Γιώργος Αμαραντίδης (1944–2013) κράτησε ένα ιδιαίτερα παραδοσιακό ύφος [14][15]. Ανάμεσα στους σημερινούς εκπροσώπους του «ρωμαίικου ύφους» αναφέρονται ο Κώστας Σιαμίδης, ο Μιχάλης Καλιοντζίδης και ο Ματθαίος Τσαχουρίδης [12].</p>
-  <p>Σήμερα λειτουργούν δεκάδες σχολές λύρας στην Ελλάδα, και τα τμήματα ποντιακής λύρας είναι από τα πιο γεμάτα στα μουσικά σχολεία της Βόρειας Ελλάδας [5][3].</p>
+  
+ <div class="l-el" lang="el">
+  <p>Η ποντιακή λύρα ή κεμεντζές είναι στενό, «μπουκαλόσχημο» τρίχορδο δοξαρωτό όργανο. Στα τουρκικά λέγεται Karadeniz kemençesi. Η λέξη κεμεντζέ συνδέεται συνήθως με περσικές ρίζες που σημαίνουν «τόξο» και «μικρό»<sup class="ref">1,2</sup>.</p>
+  <p>Η καταγωγή της αναζητείται στη βυζαντινή λύρα. Ο Πέρσης γεωγράφος Ibn Khurradadhbih (9ος αι.) καταγράφει τη λύρα ως τυπικό όργανο των Βυζαντινών<sup class="ref">10</sup>. Στον Πόντο το όργανο τοποθετείται περίπου από τον 10ο–12ο αιώνα<sup class="ref">5,4</sup>. Άλλες θεωρίες, για κεντροασιατική ή λαζική προέλευση, παραμένουν αμφισβητούμενες· η ακριβής καταγωγή δεν τεκμηριώνεται με βεβαιότητα<sup class="ref">1,2,4,12</sup>. Από την ίδια οικογένεια κατάγονται η πολίτικη και η κρητική λύρα, η λίρα της Καλαβρίας και οι λύρες της Θράκης, της Καρπάθου και του Ολύμπου<sup class="ref">10</sup>.</p>
+  <p>Στον Πόντο η λύρα ήταν παρούσα σε κάθε πανηγύρι, γιορτή και γάμο, από τη Σαμψούντα ως την Τραπεζούντα και την ενδοχώρα<sup class="ref">2,5</sup>. Συνοδεύει τους χορούς —τικ, σέρρα, κότσαρι, ομάλ— και τα καθιστά παρακάθια με τα τραγούδια της τάβλας· στους γρήγορους χορούς ο λυράρης κινείται ανάμεσα στους χορευτές<sup class="ref">11,16,3</sup>.</p>
+  <p>Με τη Γενοκτονία και την ανταλλαγή πληθυσμών (1922–23) οι Πόντιοι εγκαταστάθηκαν στην Ελλάδα, κυρίως στη Μακεδονία και γύρω από τη Θεσσαλονίκη<sup class="ref">9,3</sup>. Η λύρα προσαρμόστηκε στη ζωή της πόλης και στη δισκογραφία<sup class="ref">4,9</sup>. Ο Σταύρος Πετρίδης ηχογράφησε δίσκους 78 στροφών το 1936<sup class="ref">17</sup>· ο γιος του, Γώγος Πετρίδης (1917–1984), έφερε νέες τεχνικές και μετά από αυτόν διαδόθηκε το συγκερασμένο κούρδισμα<sup class="ref">13,4</sup>. Ο Γιώργος Αμαραντίδης (1944–2013) κράτησε ένα ιδιαίτερα παραδοσιακό ύφος<sup class="ref">14,15</sup>. Ανάμεσα στους σημερινούς εκπροσώπους του «ρωμαίικου ύφους» αναφέρονται ο Κώστας Σιαμίδης, ο Μιχάλης Καλιοντζίδης και ο Ματθαίος Τσαχουρίδης<sup class="ref">12</sup>.</p>
+  <p>Σήμερα λειτουργούν δεκάδες σχολές λύρας στην Ελλάδα, και τα τμήματα ποντιακής λύρας είναι από τα πιο γεμάτα στα μουσικά σχολεία της Βόρειας Ελλάδας<sup class="ref">5,3</sup>.</p>
  </div>
- <div class="l-en">
-  <p>The Pontic lyra, or kemenche, is a narrow, bottle-shaped, three-string bowed instrument (Turkish: Karadeniz kemençesi). The name is usually traced to Persian words for “bow” and “small” [1][2].</p>
-  <p>Its roots are sought in the Byzantine lyra, which the 9th-century Persian geographer Ibn Khurradadhbih lists as a typical Byzantine instrument [10]. It is placed in Pontus around the 10th–12th centuries [5][4]; other theories (Central Asian or Laz origin) remain disputed [1][4][12]. The Constantinopolitan and Cretan lyras and the Calabrian lira belong to the same family [10].</p>
-  <p>In Pontus the lyra was present at every fair, feast and wedding, leading dances such as tik, serra, kotsari and omal, and the seated “parakathi” song gatherings [2][5][11][16].</p>
-  <p>After the genocide and population exchange of 1922–23, the Pontic Greeks settled mostly in Macedonia and around Thessaloniki [9][3]. Stavros Petridis recorded 78s in 1936 [17]; his son Gogos Petridis (1917–1984) introduced new techniques, after which tempered tuning spread [13][4]. Giorgos Amarantidis (1944–2013) kept a markedly traditional style [14][15]. Kostas Siamidis, Michalis Kaliontzidis and Matthaios Tsahouridis are cited among today’s representatives [12]. Dozens of lyra schools now operate in Greece [5][3].</p>
+ <div class="l-en" lang="en">
+  <p>The Pontic lyra, or kemenche, is a narrow, bottle-shaped, three-string bowed instrument (Turkish: Karadeniz kemençesi). The name is usually traced to Persian words for “bow” and “small”<sup class="ref">1,2</sup>.</p>
+  <p>Its roots are sought in the Byzantine lyra, which the 9th-century Persian geographer Ibn Khurradadhbih lists as a typical Byzantine instrument<sup class="ref">10</sup>. It is placed in Pontus around the 10th–12th centuries<sup class="ref">5,4</sup>; other theories (Central Asian or Laz origin) remain disputed<sup class="ref">1,4,12</sup>. The Constantinopolitan and Cretan lyras and the Calabrian lira belong to the same family<sup class="ref">10</sup>.</p>
+  <p>In Pontus the lyra was present at every fair, feast and wedding, leading dances such as tik, serra, kotsari and omal, and the seated “parakathi” song gatherings<sup class="ref">2,5,11,16</sup>.</p>
+  <p>After the genocide and population exchange of 1922–23, the Pontic Greeks settled mostly in Macedonia and around Thessaloniki<sup class="ref">9,3</sup>. Stavros Petridis recorded 78s in 1936<sup class="ref">17</sup>; his son Gogos Petridis (1917–1984) introduced new techniques, after which tempered tuning spread<sup class="ref">13,4</sup>. Giorgos Amarantidis (1944–2013) kept a markedly traditional style<sup class="ref">14,15</sup>. Kostas Siamidis, Michalis Kaliontzidis and Matthaios Tsahouridis are cited among today’s representatives<sup class="ref">12</sup>. Dozens of lyra schools now operate in Greece<sup class="ref">5,3</sup>.</p>
  </div>
  </div>
-</section>
-
+</div></div>
+</details>
 <!-- ========== AD SLOT #1 ==========
      Διακριτική θέση διαφήμισης. ΜΟΝΟ ανάμεσα σε κειμενικές ενότητες.
      ΠΟΤΕ κοντά στο κουρδιστήρι (#tuner). Βάλε εδώ τον κώδικα AdSense όταν εγκριθεί. -->
 <div class="adslot" aria-hidden="true" data-ad-slot="between-history-tech">ad</div>
 <!-- ========== /AD SLOT #1 ========== -->
 
-<!-- 4) ΤΕΧΝΙΚΑ -->
-<section id="tech" data-fill="tech">
+<details class="book" id="tech" data-fill="tech">
+ <summary><span class="sico" aria-hidden="true">ΙΙ</span><h2><span class="l-el">Μέρη του οργάνου</span><span class="l-en">Parts of the instrument</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <div class="pagewrap"><div class="page">
  <div class="prose">
-  <h2><span class="l-el">Μέρη του οργάνου</span><span class="l-en">Parts of the instrument</span></h2>
- <div class="l-el">
-  <p>Σκάφος, κεφάλι και λαιμός σκαλίζονται παραδοσιακά από ένα κομμάτι ξύλο· πιο εκτιμημένη η δαμασκηνιά (κοκκύμελον), αλλά και μουριά, καρυδιά, κέδρος, ακακία. Το καπάκι, συνήθως κυρτό και πάχους 2–3 mm, είναι από πεύκο, έλατο ή ερυθρελάτη. Το συνολικό μήκος κυμαίνεται περίπου στα 50–60 cm, χωρίς ενιαίο πρότυπο [1][4][7][8].</p>
-  <p>Οι χορδές ήταν αρχικά μεταξωτές, έπειτα από έντερο· σήμερα είναι μεταλλικές. Συνηθισμένο σετ: για την ψηλή μια χορδή Σι κιθάρας και για τις άλλες δύο χορδές Λα βιολιού [1][2][3]. Το δοξάρι, 50–60 cm, κυρτό, με τρίχα αλόγου ή συνθετική, έχει χαλαρή τρίχα που ο λυράρης τεντώνει με τα δάχτυλα την ώρα που παίζει [1][3][5].</p>
-  <p>Οι χορδές πατιούνται με την ψίχα του δαχτύλου πάνω στην ταστιέρα («γλώσσα»), όπως στο βιολί — όχι με τα νύχια όπως στην κρητική λύρα [3][4].</p>
+  
+ <div class="l-el" lang="el">
+  <p>Σκάφος, κεφάλι και λαιμός σκαλίζονται παραδοσιακά από ένα κομμάτι ξύλο· πιο εκτιμημένη η δαμασκηνιά (κοκκύμελον), αλλά και μουριά, καρυδιά, κέδρος, ακακία. Το καπάκι, συνήθως κυρτό και πάχους 2–3 mm, είναι από πεύκο, έλατο ή ερυθρελάτη. Το συνολικό μήκος κυμαίνεται περίπου στα 50–60 cm, χωρίς ενιαίο πρότυπο<sup class="ref">1,4,7,8</sup>.</p>
+  <p>Οι χορδές ήταν αρχικά μεταξωτές, έπειτα από έντερο· σήμερα είναι μεταλλικές. Συνηθισμένο σετ: για την ψηλή μια χορδή Σι κιθάρας και για τις άλλες δύο χορδές Λα βιολιού<sup class="ref">1,2,3</sup>. Το δοξάρι, 50–60 cm, κυρτό, με τρίχα αλόγου ή συνθετική, έχει χαλαρή τρίχα που ο λυράρης τεντώνει με τα δάχτυλα την ώρα που παίζει<sup class="ref">1,3,5</sup>.</p>
+  <p>Οι χορδές πατιούνται με την ψίχα του δαχτύλου πάνω στην ταστιέρα («γλώσσα»), όπως στο βιολί — όχι με τα νύχια όπως στην κρητική λύρα<sup class="ref">3,4</sup>.</p>
  </div>
- <div class="l-en">
-  <p>Body, head and neck are traditionally carved from one piece of wood, ideally plum, also mulberry, walnut, cedar or acacia. The slightly arched top (2–3 mm) is pine, fir or spruce. Overall length is about 50–60 cm, with no single standard [1][4][7][8].</p>
-  <p>Strings were once silk, then gut, now metal: typically a guitar B string on top and violin A strings for the other two [1][2][3]. The curved 50–60 cm bow has slack hair that the player tensions with the fingers while playing [1][3][5].</p>
-  <p>Strings are stopped with the fingertip pads on a fingerboard (the “tongue”), as on a violin — not with the nails as on the Cretan lyra [3][4].</p>
+ <div class="l-en" lang="en">
+  <p>Body, head and neck are traditionally carved from one piece of wood, ideally plum, also mulberry, walnut, cedar or acacia. The slightly arched top (2–3 mm) is pine, fir or spruce. Overall length is about 50–60 cm, with no single standard<sup class="ref">1,4,7,8</sup>.</p>
+  <p>Strings were once silk, then gut, now metal: typically a guitar B string on top and violin A strings for the other two<sup class="ref">1,2,3</sup>. The curved 50–60 cm bow has slack hair that the player tensions with the fingers while playing<sup class="ref">1,3,5</sup>.</p>
+  <p>Strings are stopped with the fingertip pads on a fingerboard (the “tongue”), as on a violin — not with the nails as on the Cretan lyra<sup class="ref">3,4</sup>.</p>
  </div>
  </div>
  <ul class="parts" id="parts"></ul>
  <!-- Διάγραμμα: img/lyra_parts.jpg (placeholder αν λείπει) -->
  <div class="diagram"><img src="img/lyra_parts.jpg" alt="Μέρη της ποντιακής λύρας" onerror="this.replaceWith(document.createTextNode('img/lyra_parts.jpg'))"></div>
-</section>
-
-<!-- 5) ΔΡΟΜΟΙ / ΗΧΟΙ -->
-<section id="modes" data-fill="modes">
+</div></div>
+</details>
+<details class="book" id="modes" data-fill="modes">
+ <summary><span class="sico" aria-hidden="true">ΙΙΙ</span><h2><span class="l-el">Κούρδισμα, δρόμοι, παίξιμο</span><span class="l-en">Tuning, modes, playing</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <div class="pagewrap"><div class="page">
  <div class="prose">
-  <h2><span class="l-el">Κούρδισμα, δρόμοι, παίξιμο</span><span class="l-en">Tuning, modes, playing</span></h2>
- <div class="l-el">
-  <p>Οι τρεις χορδές κουρδίζονται σε καθαρές τέταρτες, συνήθως Λα–Μι–Σι από την ψηλή προς τη χαμηλή. Απόλυτο ύψος δεν υπάρχει: στα γλέντια η ψηλή χορδή πέφτει συχνά λίγο κάτω από τα 440 Hz, και ο Γώγος Πετρίδης κούρδιζε Λα♭–Μι♭–Σι♭ [3][4]. Γι’ αυτό το κουρδιστήρι έχει ελεύθερο Λα αναφοράς και, ως προεπιλογή, καθαρές τέταρτες (4:3) από την ψηλή χορδή. Η καθαρή τέταρτη είναι περίπου 2 cents στενότερη από τη συγκερασμένη· στη χαμηλή χορδή η διαφορά φτάνει τα 4 cents.</p>
-  <p>Η χαρακτηριστική διφωνία της λύρας στηρίζεται στο ισοκράτημα και στις παράλληλες τέταρτες: το ίδιο δάχτυλο πατά συχνά δύο γειτονικές χορδές και το δοξάρι τις ακούγει μαζί [2][3][4]. Υπάρχουν και κουρδίσματα με διπλό ισοκράτημα, που μιμούνται το τουλούμ (π.χ. Λα–Λα–Μι) [3].</p>
-  <p>Οι μελωδίες κινούνται σε τετράχορδα που οι μελετητές συσχετίζουν με ζεύγη όπως Φρυγικό–Ουσάκ, Δωρικό–Μινόρε, Ιωνικό–Ραστ, Χρωματικό–Χιτζάζ και Δημοτικό–Νικρίζ [4]. Το παλιό φυσικό σύστημα με τα μικροδιαστήματά του υποχώρησε στον 20ό αιώνα, όταν επικράτησε ο συγκερασμός [4]. Η ένδειξη σε cents του κουρδιστηριού δείχνει και αυτές τις λεπτές αποκλίσεις.</p>
+  
+ <div class="l-el" lang="el">
+  <p>Οι τρεις χορδές κουρδίζονται σε καθαρές τέταρτες, συνήθως Λα–Μι–Σι από την ψηλή προς τη χαμηλή. Απόλυτο ύψος δεν υπάρχει: στα γλέντια η ψηλή χορδή πέφτει συχνά λίγο κάτω από τα 440 Hz, και ο Γώγος Πετρίδης κούρδιζε Λα♭–Μι♭–Σι♭<sup class="ref">3,4</sup>. Γι’ αυτό το κουρδιστήρι έχει ελεύθερο Λα αναφοράς και, ως προεπιλογή, καθαρές τέταρτες (4:3) από την ψηλή χορδή. Η καθαρή τέταρτη είναι περίπου 2 cents στενότερη από τη συγκερασμένη· στη χαμηλή χορδή η διαφορά φτάνει τα 4 cents.</p>
+  <p>Η χαρακτηριστική διφωνία της λύρας στηρίζεται στο ισοκράτημα και στις παράλληλες τέταρτες: το ίδιο δάχτυλο πατά συχνά δύο γειτονικές χορδές και το δοξάρι τις ακούγει μαζί<sup class="ref">2,3,4</sup>. Υπάρχουν και κουρδίσματα με διπλό ισοκράτημα, που μιμούνται το τουλούμ (π.χ. Λα–Λα–Μι)<sup class="ref">3</sup>.</p>
+  <p>Οι μελωδίες κινούνται σε τετράχορδα που οι μελετητές συσχετίζουν με ζεύγη όπως Φρυγικό–Ουσάκ, Δωρικό–Μινόρε, Ιωνικό–Ραστ, Χρωματικό–Χιτζάζ και Δημοτικό–Νικρίζ<sup class="ref">4</sup>. Το παλιό φυσικό σύστημα με τα μικροδιαστήματά του υποχώρησε στον 20ό αιώνα, όταν επικράτησε ο συγκερασμός<sup class="ref">4</sup>. Η ένδειξη σε cents του κουρδιστηριού δείχνει και αυτές τις λεπτές αποκλίσεις.</p>
  </div>
- <div class="l-en">
-  <p>The three strings are tuned in perfect fourths, usually A–E–B from the highest down. There is no fixed pitch: at festivities the top string is often a little below 440 Hz, and Gogos Petridis tuned A♭–E♭–B♭ [3][4]. Hence the free reference A and the default of pure 4:3 fourths from the top string. A pure fourth is about 2 cents narrower than a tempered one; on the lowest string the difference reaches 4 cents.</p>
-  <p>The lyra’s typical two-part sound rests on drones and parallel fourths: one finger often stops two neighbouring strings, which the bow sounds together [2][3][4]. Double-drone tunings imitate the tulum bagpipe (e.g. A–A–E) [3].</p>
-  <p>Melodies move in tetrachords that scholars pair with Phrygian–Ussak, Dorian–Minore, Ionian–Rast, Chromatic–Hijaz and Dimotiko–Nikriz [4]. The older untempered system with its microtones gave way to equal temperament in the 20th century [4].</p>
+ <div class="l-en" lang="en">
+  <p>The three strings are tuned in perfect fourths, usually A–E–B from the highest down. There is no fixed pitch: at festivities the top string is often a little below 440 Hz, and Gogos Petridis tuned A♭–E♭–B♭<sup class="ref">3,4</sup>. Hence the free reference A and the default of pure 4:3 fourths from the top string. A pure fourth is about 2 cents narrower than a tempered one; on the lowest string the difference reaches 4 cents.</p>
+  <p>The lyra’s typical two-part sound rests on drones and parallel fourths: one finger often stops two neighbouring strings, which the bow sounds together<sup class="ref">2,3,4</sup>. Double-drone tunings imitate the tulum bagpipe (e.g. A–A–E)<sup class="ref">3</sup>.</p>
+  <p>Melodies move in tetrachords that scholars pair with Phrygian–Ussak, Dorian–Minore, Ionian–Rast, Chromatic–Hijaz and Dimotiko–Nikriz<sup class="ref">4</sup>. The older untempered system with its microtones gave way to equal temperament in the 20th century<sup class="ref">4</sup>.</p>
  </div>
   <table class="dromoi"><tr><th><span class="l-el">Κούρδισμα</span><span class="l-en">Tuning</span></th><th><span class="l-el">Χρήση</span><span class="l-en">Use</span></th></tr>
-  <tr><td>Σι–Μι–Λα</td><td><span class="l-el">Το σύνηθες, σε καθαρές τέταρτες [1][4]</span><span class="l-en">Standard, pure fourths [1][4]</span></td></tr>
-  <tr><td>Σι♭–Μι♭–Λα♭</td><td><span class="l-el">Γώγος Πετρίδης [3]</span><span class="l-en">Gogos Petridis [3]</span></td></tr>
-  <tr><td>Μι–Λα–Λα, Μι–Μι–Λα</td><td><span class="l-el">Διπλό ισοκράτημα, «ζουρνά/τουλουμιού» [3]</span><span class="l-en">Double drone, “zurna/tulum” style [3]</span></td></tr>
-  <tr><td>Ρε–Σολ–Ντο, Μι–Λα–Ρε, Ντο–Φα–Σι♭</td><td><span class="l-el">Karadeniz kemençe (Τουρκία): τυπικό, πρίμο, μπάσο [6]</span><span class="l-en">Karadeniz kemençe (Turkey): standard, primo, bass [6]</span></td></tr>
+  <tr><td>Σι–Μι–Λα</td><td><span class="l-el">Το σύνηθες, σε καθαρές τέταρτες<sup class="ref">1,4</sup></span><span class="l-en">Standard, pure fourths<sup class="ref">1,4</sup></span></td></tr>
+  <tr><td>Σι♭–Μι♭–Λα♭</td><td><span class="l-el">Γώγος Πετρίδης<sup class="ref">3</sup></span><span class="l-en">Gogos Petridis<sup class="ref">3</sup></span></td></tr>
+  <tr><td>Μι–Λα–Λα, Μι–Μι–Λα</td><td><span class="l-el">Διπλό ισοκράτημα, «ζουρνά/τουλουμιού»<sup class="ref">3</sup></span><span class="l-en">Double drone, “zurna/tulum” style<sup class="ref">3</sup></span></td></tr>
+  <tr><td>Ρε–Σολ–Ντο, Μι–Λα–Ρε, Ντο–Φα–Σι♭</td><td><span class="l-el">Karadeniz kemençe (Τουρκία): τυπικό, πρίμο, μπάσο<sup class="ref">6</sup></span><span class="l-en">Karadeniz kemençe (Turkey): standard, primo, bass<sup class="ref">6</sup></span></td></tr>
   </table>
  </div>
-</section>
-
-<!-- 6) ΛΥΡΟΠΟΙΟΙ & ΣΧΟΛΕΣ (placeholder) -->
-<section id="makers" data-fill="makers">
- <h2><span class="l-el">Λυροποιοί &amp; σχολές</span><span class="l-en">Makers &amp; schools</span></h2>
+</div></div>
+</details>
+<details class="book" id="makers" data-fill="makers">
+ <summary><span class="sico" aria-hidden="true">IV</span><h2><span class="l-el">Λυροποιοί &amp; σχολές</span><span class="l-en">Makers &amp; schools</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <div class="pagewrap"><div class="page">
+ 
  <p class="hint"><span class="l-el">Κατάλογος υπό κατασκευή. Λυροποιοί και σχολές μπορούν να ζητήσουν καταχώριση.</span><span class="l-en">Directory in preparation. Makers and schools may request a listing.</span></p>
  <div class="makers">
   <div class="maker"><div class="av"></div><div><strong>—</strong><div class="hint">Λυροποιός · πόλη</div></div></div>
   <div class="maker"><div class="av"></div><div><strong>—</strong><div class="hint">Σχολή / σύλλογος · πόλη</div></div></div>
   <div class="maker"><div class="av"></div><div><strong>—</strong><div class="hint">Δάσκαλος · πόλη</div></div></div>
  </div>
-</section>
-
-<section id="sources" data-fill="sources">
- <h3><span class="l-el">Πηγές</span><span class="l-en">Sources</span></h3>
+</div></div>
+</details>
+<details class="book" id="sources" data-fill="sources">
+ <summary><span class="sico" aria-hidden="true">V</span><h2><span class="l-el">Πηγές</span><span class="l-en">Sources</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <div class="pagewrap"><div class="page">
+ 
  <ol class="sources" id="sourcesList">
  <li><a href="https://en.wikipedia.org/wiki/Kemen%C3%A7e_of_the_Black_Sea" rel="noopener">Wikipedia, «Kemençe of the Black Sea»</a></li>
  <li><a href="https://pontosworld.com/index.php/music/iistruments/331-the-pontic-lyra" rel="noopener">PontosWorld, «The Pontic Lyra (Kemenche)»</a></li>
@@ -309,14 +436,16 @@ footer{padding:30px 20px 40px;text-align:center;color:#7d6e60;font-size:11.5px;l
  <li><a href="https://stephenjones.blog/2022/08/15/pontic-lyra/" rel="noopener">Stephen Jones, «Pontic lyra» (blog, 2022)</a></li>
  <li><a href="https://trapezounta.com/?p=296" rel="noopener">Trapezounta.com, Σταύρος Πετρίδης</a></li>
  </ol>
-</section>
+</div></div>
+</details>
+</div>
 </main>
 
-<footer>Echos · <span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span> 1.01 · build <span id="build">20270101.0425</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
+<footer>Echos · <span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span> 1.02 · build <span id="build">20270101.0443</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = "1.01", BUILD = "20270101.0425";
+const VERSION = "1.02", BUILD = "20270101.0443";
 // Θέσεις των 3 χορδών πάνω στη φωτογραφία (% πλάτους / % ύψους). Άλλαξέ τες όταν μπει η τελική φωτογραφία.
 // Σειρά: όπως φαίνονται από αριστερά προς τα δεξιά στη φωτογραφία -> index της χορδής στο κούρδισμα (0 = χαμηλότερη).
 // Συντεταγμένες σε pixels της ΑΡΧΙΚΗΣ φωτογραφίας (img/lyra_hero.jpg, 1344×756). Κλιμακώνονται αυτόματα με το κάδρο.
@@ -351,7 +480,7 @@ const T = {
 let LANG = "el";
 function setLang(l){
   LANG=l; document.documentElement.dataset.ui=l; document.documentElement.lang=l;
-  document.querySelectorAll("[data-setlang]").forEach(b=>b.classList.toggle("on",b.dataset.setlang===l));
+  document.querySelectorAll("[data-setlang]").forEach(b=>{b.classList.toggle("on",b.dataset.setlang===l);b.setAttribute("aria-pressed",b.dataset.setlang===l);});
   buildTuningSelect(); renderStrings(); updateMicBtn();
 }
 
@@ -435,6 +564,7 @@ function renderStrings(){
     const n=noteLabel(m), b=document.createElement("button");
     b.className="str"+(i===lockIdx?" lock":"")+(i===autoIdx&&lockIdx<0?" auto":"");
     b.innerHTML=`${n.gr} <small>${n.sci} · ${tg[i].toFixed(2)} Hz</small>`;
+    b.setAttribute("aria-pressed",i===lockIdx); b.setAttribute("aria-label",`${i+1} · ${n.gr} ${n.sci} ${tg[i].toFixed(2)} Hz`);
     b.onclick=()=>{ lockIdx = lockIdx===i?-1:i; playString(i); renderStrings(); };
     box.appendChild(b);
   });
@@ -493,26 +623,43 @@ function bowed(f, dur){
   [...oscs,vib,ns].forEach(o=>{o.start(t);o.stop(t+dur+0.05);});
 }
 
-/* ================= GAUGE ================= */
+/* ================= GAUGE (1.02 · brass meter, after Comma) ================= */
+const PX=200, PY=262, MAXA=55; // ±50 cents -> ±55°
 (function drawTicks(){
-  const g=$("ticks"), NS="http://www.w3.org/2000/svg", R=168, MAXA=135; // ±50 cents -> ±135°
-  for(let cts=-50;cts<=50;cts+=5){
-    const a=(cts/50*MAXA-90)*Math.PI/180, big=cts%25===0, r1=big?R-18:R-9;
-    const l=document.createElementNS(NS,"line");
-    l.setAttribute("x1",200+r1*Math.cos(a)); l.setAttribute("y1",200+r1*Math.sin(a));
-    l.setAttribute("x2",200+R*Math.cos(a)); l.setAttribute("y2",200+R*Math.sin(a));
-    l.setAttribute("stroke",cts===0?"#5fbf7a":"#6b5846"); l.setAttribute("stroke-width",big?3:1.5); l.setAttribute("stroke-linecap","round");
-    g.appendChild(l);
-    if(big){const tx=document.createElementNS(NS,"text"),rr=R-34;tx.setAttribute("x",200+rr*Math.cos(a));tx.setAttribute("y",200+rr*Math.sin(a)+4);tx.setAttribute("fill","#8d7a68");tx.setAttribute("font-size","12");tx.setAttribute("text-anchor","middle");tx.setAttribute("font-family","Manrope");tx.textContent=(cts>0?"+":"")+cts;g.appendChild(tx);}
+  const g=$("ticks"), NS="http://www.w3.org/2000/svg", R=184;
+  const mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;};
+  const ang=c=>(c/50*MAXA-90)*Math.PI/180, pt=(c,r)=>[PX+r*Math.cos(ang(c)),PY+r*Math.sin(ang(c))];
+  const arc=(r,c1,c2)=>{const [x1,y1]=pt(c1,r),[x2,y2]=pt(c2,r);return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`;};
+  g.appendChild(mk("path",{d:arc(R,-50,50),fill:"none",stroke:"#1d1812","stroke-width":1.2}));
+  g.appendChild(mk("path",{d:arc(R-14,-50,-15),fill:"none",stroke:"#bdb4a2","stroke-width":5,opacity:.7}));
+  g.appendChild(mk("path",{d:arc(R-14,15,50),fill:"none",stroke:"#bdb4a2","stroke-width":5,opacity:.7}));
+  for(let c=-50;c<=50;c++){
+    const big=c%25===0, mid=c%5===0, len=big?20:mid?13:6, [x1,y1]=pt(c,R), [x2,y2]=pt(c,R-len);
+    g.appendChild(mk("line",{x1,y1,x2,y2,stroke:c===0?"#c2362b":"#1d1812","stroke-width":big?2.4:mid?1.4:.6}));
+    if(big){const [tx,ty]=pt(c,R-38); const t=mk("text",{x:tx,y:ty+6,"text-anchor":"middle",class:"dlab","font-size":c===0?18:16});t.textContent=c===0?"0":(c>0?"+":"−")+Math.abs(c);g.appendChild(t);}
   }
-  const a1=(-5/50*MAXA-90)*Math.PI/180, a2=(5/50*MAXA-90)*Math.PI/180, r=178;
-  $("okzone").setAttribute("d",`M${200+r*Math.cos(a1)} ${200+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${200+r*Math.cos(a2)} ${200+r*Math.sin(a2)}`);
+  $("okzone").setAttribute("d",arc(R+7,-5,5));
+  const sc=$("screws");
+  [[9,9],[391,9],[9,291],[391,291]].forEach(([x,y],i)=>{sc.appendChild(mk("circle",{cx:x,cy:y,r:5.2,fill:"url(#screwG)",stroke:"#3e2c10","stroke-width":.8}));
+    const a=(i*37+20)*Math.PI/180;sc.appendChild(mk("line",{x1:x-4*Math.cos(a),y1:y-4*Math.sin(a),x2:x+4*Math.cos(a),y2:y+4*Math.sin(a),stroke:"#3e2c10","stroke-width":1.3}));});
 })();
-function setNeedle(cents){ const c=Math.max(-50,Math.min(50,cents)); $("needle").style.transform=`rotate(${c/50*135}deg)`; }
+/* NEEDLE: a physical needle with inertia — a damped spring follows the reading */
+const NEEDLE={target:0,a:0,v:0,t:0,raf:0};
+function needlePaint(){const tr=`rotate(${NEEDLE.a.toFixed(3)} ${PX} ${PY})`;$("needle").setAttribute("transform",tr);$("needleSh").setAttribute("transform","translate(3 4) "+tr);}
+function needleFrame(ts){
+  const dt=Math.min(.05,NEEDLE.t?(ts-NEEDLE.t)/1000:.016); NEEDLE.t=ts;
+  const k=140, c=2*Math.sqrt(k)*.62; // a little under-damped: small, real overshoot
+  NEEDLE.v+=(k*(NEEDLE.target-NEEDLE.a)-c*NEEDLE.v)*dt; NEEDLE.a+=NEEDLE.v*dt;
+  if(Math.abs(NEEDLE.target-NEEDLE.a)<.01&&Math.abs(NEEDLE.v)<.01){NEEDLE.a=NEEDLE.target;NEEDLE.v=0;NEEDLE.raf=0;NEEDLE.t=0;needlePaint();return;}
+  needlePaint(); NEEDLE.raf=requestAnimationFrame(needleFrame);
+}
+function setNeedle(cents){ const c=Math.max(-50,Math.min(50,cents)); NEEDLE.target=c/50*MAXA;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){NEEDLE.a=NEEDLE.target;NEEDLE.v=0;needlePaint();return;}
+  if(!NEEDLE.raf) NEEDLE.raf=requestAnimationFrame(needleFrame); }
 
 /* ================= MIC / LOOP ================= */
 let stream=null, analyser=null, running=false, raf=0, hist=[], lastGood=0;
-function updateMicBtn(){ $("micTxt").textContent = running?T[LANG].micOff:T[LANG].micOn; $("micBtn").classList.toggle("on",running); }
+function updateMicBtn(){ $("micTxt").textContent = running?T[LANG].micOff:T[LANG].micOn; $("micBtn").classList.toggle("on",running); $("micBtn").setAttribute("aria-pressed",running); }
 async function startMic(){
   $("err").textContent="";
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("err").textContent=T[LANG].nomic; return; }
@@ -558,6 +705,8 @@ function show(f){
   const ce=$("cents"); ce.textContent=(cents>0?"+":"")+cents.toFixed(1)+" cents";
   ce.className="cents "+(Math.abs(cents)<=5?"ok":cents<0?"lo":"hi");
   $("ring").setAttribute("opacity",Math.abs(cents)<=5?1:0);
+  $("dHeard").textContent=f.toFixed(2);
+  $("dTarget").textContent=(bd<=350||lockIdx>=0)?tg[idx].toFixed(2):midiToHz(noteInfo(f).midi).toFixed(2);
   setNeedle(cents);
   document.querySelectorAll(".str").forEach((b,i)=>b.classList.toggle("intune",i===idx&&Math.abs(cents)<=5));
 }
@@ -569,7 +718,7 @@ $("refSel").onchange=e=>{refIdx=+e.target.value; renderStrings();};
 function setA4(v){A4=Math.max(415,Math.min(466,Math.round(+v||440))); $("a4").value=A4; renderStrings();}
 $("a4").onchange=e=>setA4(e.target.value);
 $("aDown").onclick=()=>setA4(A4-1); $("aUp").onclick=()=>setA4(A4+1);
-$("temperSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{temper=b.dataset.t;$("temperSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("refWrap").style.display=temper==="pure"?"block":"none";renderStrings();});
+$("temperSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{temper=b.dataset.t;$("temperSeg").querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});$("refWrap").style.display=temper==="pure"?"block":"none";renderStrings();});
 document.querySelectorAll("[data-setlang]").forEach(b=>b.onclick=()=>setLang(b.dataset.setlang));
 const PARTS=[
  {el:"Κιφάλ", en:"Kifal · head", del:"κεφάλι, σε σχήμα σταγόνας", den:"drop-shaped head"},
@@ -589,6 +738,22 @@ renderParts();
 $("build").textContent=BUILD;
 setLang((navigator.language||"el").toLowerCase().startsWith("el")?"el":"el");
 setNeedle(0);
+/* ===== 1.02 · book sections: smooth open/close, open from links ===== */
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll("details.book").forEach(d=>{
+  const sm=d.querySelector("summary"), w=d.querySelector(".pagewrap");
+  sm.addEventListener("click",e=>{
+    if(RM.matches||!w.animate) return; e.preventDefault();
+    if(d.open){const h=w.offsetHeight; w.animate([{height:h+"px",opacity:1},{height:"0px",opacity:0}],{duration:300,easing:"ease-in"}).onfinish=()=>{d.open=false;};}
+    else{d.open=true; const h=w.offsetHeight; w.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});}
+  });
+});
+function openFromHash(){const id=decodeURIComponent(location.hash.slice(1)), d=id&&document.getElementById(id); if(d&&d.tagName==="DETAILS"){d.open=true; d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>setTimeout(openFromHash,0)));
+window.addEventListener("hashchange",openFromHash); openFromHash();
+/* debug: ?cents=+12 shows a fake reading on the top string (screenshots / tests) */
+window.echosDebug={show,setNeedle,fake(c,i){const tg=stringTargets();show(tg[i==null?tuning.midi.length-1:i]*Math.pow(2,c/1200));}};
+(function(){const q=new URLSearchParams(location.search).get("cents");if(q!==null&&q!==""&&!isNaN(+q))setTimeout(()=>echosDebug.fake(+q),60);})();
 </script>
 </body>
 </html>

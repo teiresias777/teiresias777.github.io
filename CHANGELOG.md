@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos · Ποντιακή λύρα 1.02
+- 2027-01-01 — Tuner first; realistic analog meter dial (−50…+50 cents) and tactile buttons in the Comma style; Comma wood background; texts in collapsible book-style sections (EB Garamond on cream paper). Build 20270101.0443.
+
 ## Echos 1.06
 - 2027-01-01 — Only finished instruments are shown (for now the Pontic lyra); the others stay hidden until their pages are ready (?all=1 shows all for testing). Build 20270101.0437.
 
