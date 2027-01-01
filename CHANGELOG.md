@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos · 7 instrument pages 1.02
+- 2027-01-01 — Cretan lyra, bouzouki, baglamas, tzouras, laouto, oud, saz: book-style table of contents and numbered parts on the photo (photo above the list). Build 20270101.0519.
+
 ## Echos · Ποντιακή λύρα 1.04
 - 2027-01-01 — Ευρετήριο σαν βιβλίο, αριθμημένα μέρη στη φωτογραφία. Table of contents like an old printed book (one chapter at a time, #istoria/#meri/#kourdisma/#lyropoioi/#piges deep links, next chapter link); numbered markers on the parts photo, photo above the list (side by side and sticky on desktop), tap to highlight. Build 20270101.0514.
 

@@ -25,7 +25,7 @@
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι κρητικής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.01","url":"https://teiresias777.github.io/echos/cretan-lyra/"},
+  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι κρητικής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.02","url":"https://teiresias777.github.io/echos/cretan-lyra/"},
   {"@type":"Article","headline":"Κρητική λύρα: κούρδισμα, ιστορία, μέρη του οργάνου","inLanguage":"el","author":{"@type":"Person","name":"Lambros Kazan"},"image":"https://teiresias777.github.io/echos/cretan-lyra/img/cretan-lyra_hero.jpg","datePublished":"2027-01-01","mainEntityOfPage":"https://teiresias777.github.io/echos/cretan-lyra/"}
  ]
 }
@@ -168,7 +168,7 @@ details.book>summary h2{flex:1;font-size:clamp(20px,3.4vw,26px);color:#fbf5ea}
 details.book[open]>summary .chev{box-shadow:0 0 0 2px var(--acc),inset 0 1px 0 rgba(255,255,255,.1)}
 details.book[open]>summary .chev::after{transform:translateY(3px) rotate(-135deg);border-color:var(--acc)}
 .pagewrap{overflow:hidden}
-.page{margin:12px 4px 6px;padding:30px 30px 26px;border-radius:6px;color:var(--pink);
+.page,.books details.book[open]{margin:12px 4px 6px;padding:30px 30px 26px;border-radius:6px;color:var(--pink);
  background:radial-gradient(ellipse at 50% 0%,rgba(255,252,242,.9),rgba(255,252,242,0) 60%),radial-gradient(ellipse at 50% 120%,rgba(140,105,60,.16),rgba(140,105,60,0) 55%),
  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--paper);
  box-shadow:0 0 0 1px rgba(70,50,25,.3),0 0 0 5px var(--paper),0 0 0 6px rgba(70,50,25,.22),0 24px 40px -20px rgba(0,0,0,.85)}
@@ -216,6 +216,72 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
  .page p{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){.hot.play,.micbtn.on .dot{animation:none}html{scroll-behavior:auto}}
+/* ===== 1.04 · book: table of contents, one chapter at a time ===== */
+.books>.toc{order:0}.books>details.book{order:1}.books>.adslot{order:2}
+.books details.book:not([open]){display:none}
+.books details.book[open],.toc{margin:6px 4px 0;padding:34px 34px 28px}
+.books details.book .page{margin:0;padding:0;background:none;box-shadow:none;border-radius:0}
+.toc{scroll-margin-top:66px}
+.toc-head{text-align:center;margin-bottom:18px;color:#8a6a3a}
+.toc-head h2{font:500 17px/1 "EB Garamond",Georgia,serif;letter-spacing:.32em;text-transform:uppercase;color:#3b3126;margin:0 0 12px;padding-left:.32em}
+.orn{display:block;width:190px;height:12px;margin:0 auto}
+.toc-list{list-style:none;margin:0 auto;padding:0;max-width:34em}
+.toc-list a{display:grid;grid-template-columns:2.6em 1fr;column-gap:.5em;padding:13px 12px 13px 4px;margin:0 -12px 0 -4px;border-radius:4px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s}
+.toc-list a:hover,.toc-list a:focus-visible{background:rgba(122,42,26,.055);outline:none}
+.toc-list a.cur{background:rgba(122,42,26,.08)}
+.toc-n{grid-row:1/3;text-align:right;font:400 19px/1.3 "EB Garamond",Georgia,serif;color:#8a4a2e;letter-spacing:.04em}
+.toc-line{display:flex;align-items:baseline;gap:.35em;min-width:0}
+.toc-t{font:500 21px/1.25 "EB Garamond",Georgia,serif;color:#2a2018;transition:color .2s}
+.toc-list a:hover .toc-t,.toc-list a.cur .toc-t{color:#7a2a1a}
+.toc-dots{flex:1 1 1.5em;min-width:1.5em;height:.9em;background:radial-gradient(circle,rgba(70,50,25,.55) .9px,transparent 1.2px) 0 100%/7px 4px repeat-x}
+.toc-pg{flex:none;font:400 18px/1 "EB Garamond",Georgia,serif;color:#5e5446;font-variant-numeric:oldstyle-nums}
+.toc-sub{grid-column:2;font:italic 400 16px/1.35 "EB Garamond",Georgia,serif;color:#6b5d4b;margin-top:2px}
+.toc .toc-legend{text-indent:0;text-align:center;margin:16px 0 0;font:italic 400 14px "EB Garamond",Georgia,serif;color:#7d705f}
+.books details.book>summary{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 20px;margin:0 0 24px;background:none;box-shadow:none;border-radius:0;cursor:default;text-align:center}
+.books details.book>summary:active{transform:none;box-shadow:none}
+.books details.book>summary::after{content:"";display:block;width:190px;height:12px;margin-top:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14'%3E%3Cg fill='none' stroke='%238a6a3a'%3E%3Cpath d='M8 7H104M136 7H232' stroke-width='.8'/%3E%3Cpath d='M120 1.5l5.5 5.5-5.5 5.5-5.5-5.5z' stroke-width='.9'/%3E%3C/g%3E%3Cg fill='%238a6a3a'%3E%3Ccircle cx='110' cy='7' r='1.5'/%3E%3Ccircle cx='130' cy='7' r='1.5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.books details.book .chev{display:none}
+.books details.book .sico{display:block;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;font:500 13.5px/1 "EB Garamond",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8a4a2e;padding-left:.24em;white-space:nowrap}
+[data-ui="el"] .books details.book .sico::before{content:"Κεφάλαιο\00a0"}
+[data-ui="en"] .books details.book .sico::before{content:"Chapter\00a0"}
+.books details.book>summary h2{flex:none;font:italic 400 clamp(27px,5.4vw,36px)/1.15 "EB Garamond",Georgia,serif;color:#2a2018}
+.tocback{align-self:flex-start;font:italic 400 16px "EB Garamond",Georgia,serif;color:#7a2a1a;text-decoration:none;padding:4px 0;margin:-14px 0 14px}
+.tocback:hover,.chapnav a:hover{text-decoration:underline;text-decoration-color:rgba(122,42,26,.35)}
+.chapnav{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;max-width:40em;margin:36px auto 0;padding-top:16px;border-top:1px solid rgba(70,50,25,.25);font-family:"EB Garamond",Georgia,serif}
+.chapnav a{color:#7a2a1a;text-decoration:none}
+.cn-toc{font:italic 400 16px "EB Garamond",Georgia,serif;white-space:nowrap}
+.cn-next{text-align:right}
+.cn-next small{display:block;font:500 12px/1.4 "EB Garamond",Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#8a6a3a}
+.cn-next .cn-t{font:italic 400 20px/1.25 "EB Garamond",Georgia,serif}
+details.book.turn{animation:turnpg .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes turnpg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* parts diagram: numbered markers */
+.books details.book .pagewrap{overflow:visible}
+.partsgrid{margin:26px auto 0;max-width:46em}
+.partsgrid .diagram{margin:0 auto}
+.partsgrid .parts{margin-top:20px}
+@media(min-width:821px){.partsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start;border-top:1px solid rgba(70,50,25,.25);padding-top:24px}
+ .diagcol{position:sticky;top:84px}.partsgrid .parts{margin:0;padding:0;border-top:0;grid-template-columns:1fr}}
+.diagram{position:relative}
+.pmap{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pmap line{stroke:#fff3cf;stroke-opacity:.8;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:stroke .2s}
+.pmap .tip{fill:#fff3cf}
+.pm{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.pm circle.b{fill:url(#pmBrass);stroke:#5f4519;stroke-width:2.5}
+.pm text{font:600 38px "EB Garamond",Georgia,serif;fill:#2a2018;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pm circle.ring{fill:none;stroke:#D97757;stroke-width:5;opacity:0}
+.pm.hl circle.b{fill:url(#pmAcc)}.pm.hl text{fill:#fff7ef}
+.pm.hl circle.ring{animation:pmpulse 1.3s ease-out infinite}
+.pmap g.hlgrp line{stroke:#D97757;stroke-opacity:1}.pmap g.hlgrp .tip{fill:#D97757}
+@keyframes pmpulse{0%{opacity:.9;r:38px}100%{opacity:0;r:78px}}
+.diagcap{max-width:520px;margin:14px auto 0;min-height:1.5em;text-align:center;font:italic 400 17px/1.4 "EB Garamond",Georgia,serif;color:#5e5446}
+.diagcap b{font-style:normal;color:#7a2a1a;margin-right:.3em}
+.parts li{cursor:pointer;border-radius:4px;transition:background .25s}
+.parts li.hl{background:rgba(217,119,87,.16)}
+.parts li.hl b{background:radial-gradient(circle at 38% 28%,#f4ab8f,#D97757 50%,#a24f31);color:#fff7ef}
+.pnote{font:italic 400 14px "EB Garamond",Georgia,serif;font-variant:normal;letter-spacing:0;color:#8a4a2e}
+@media(max-width:820px){.cn-next .cn-t{font-size:18px}.books details.book[open],.toc{padding:26px 18px 22px;margin:4px 0 0}.toc-t{font-size:20px}.toc-list a{grid-template-columns:2.2em 1fr}.tocback{margin:-8px 0 10px}}
+@media(prefers-reduced-motion:reduce){details.book.turn,.pm.hl circle.ring{animation:none}.pm.hl circle.ring{opacity:.8}}
 </style>
 </head>
 <body>
@@ -329,8 +395,20 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
 
 <!-- 3) ΚΕΙΜΕΝΑ: κλειστές ενότητες (details/summary· το κείμενο μένει στο HTML για το Google) -->
 <div class="books">
+<!-- 1.04 · Περιεχόμενα (book table of contents) -->
+<nav class="toc page" id="periexomena" aria-labelledby="tocTitle">
+ <div class="toc-head"><h2 id="tocTitle"><span class="l-el">Περιεχόμενα</span><span class="l-en">Contents</span></h2><svg class="orn" viewBox="0 0 240 14" aria-hidden="true"><path d="M8 7H104M136 7H232" stroke="currentColor" stroke-width=".8"/><path d="M120 1.5l5.5 5.5-5.5 5.5-5.5-5.5z" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="110" cy="7" r="1.5" fill="currentColor"/><circle cx="130" cy="7" r="1.5" fill="currentColor"/></svg></div>
+ <ol class="toc-list">
+ <li><a href="#istoria" data-ch="history"><span class="toc-n">I.</span><span class="toc-line"><span class="toc-t"><span class="l-el">Ιστορία</span><span class="l-en">History</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-pg"><span class="l-el">2′</span><span class="l-en">1′</span></span></span><span class="toc-sub"><span class="l-el">Από το βυζαντινό λυράκι στην Κρήτη</span><span class="l-en">From the Byzantine lyraki to Crete</span></span></a></li>
+ <li><a href="#meri" data-ch="tech"><span class="toc-n">II.</span><span class="toc-line"><span class="toc-t"><span class="l-el">Μέρη του οργάνου</span><span class="l-en">Parts of the instrument</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-pg"><span class="l-el">1′</span><span class="l-en">1′</span></span></span><span class="toc-sub"><span class="l-el">Σκάφος, καπάκι, δοξάρι</span><span class="l-en">Body, top, bow</span></span></a></li>
+ <li><a href="#kourdisma" data-ch="modes"><span class="toc-n">III.</span><span class="toc-line"><span class="toc-t"><span class="l-el">Κούρδισμα, δρόμοι, παίξιμο</span><span class="l-en">Tuning, modes, playing</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-pg"><span class="l-el">1′</span><span class="l-en">1′</span></span></span><span class="toc-sub"><span class="l-el">Πέμπτες Σολ–Ρε–Λα, το παλιό «5-1-4»</span><span class="l-en">Fifths G–D–A, the old “5-1-4”</span></span></a></li>
+ <li><a href="#lyropoioi" data-ch="makers"><span class="toc-n">IV.</span><span class="toc-line"><span class="toc-t"><span class="l-el">Λυροποιοί &amp; σχολές</span><span class="l-en">Makers &amp; schools</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-pg"><span aria-hidden="true">❧</span></span></span><span class="toc-sub"><span class="l-el">Εργαστήρια Ρεθύμνου και Χανίων</span><span class="l-en">Workshops of Rethymno and Chania</span></span></a></li>
+ <li><a href="#piges" data-ch="sources"><span class="toc-n">V.</span><span class="toc-line"><span class="toc-t"><span class="l-el">Πηγές</span><span class="l-en">Sources</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-pg"><span aria-hidden="true">❧</span></span></span><span class="toc-sub"><span class="l-el">Βιβλιογραφία · 11 παραπομπές</span><span class="l-en">Bibliography · 11 references</span></span></a></li>
+ </ol>
+ <p class="toc-legend"><span class="l-el">′ λεπτά ανάγνωσης</span><span class="l-en">′ minutes of reading</span></p>
+</nav>
 <details class="book" id="history" data-fill="history">
- <summary><span class="sico" aria-hidden="true">Ι</span><h2><span class="l-el">Ιστορία</span><span class="l-en">History</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <summary><span class="sico" aria-hidden="true">I</span><h2><span class="l-el">Ιστορία</span><span class="l-en">History</span></h2><span class="chev" aria-hidden="true"></span></summary>
  <div class="pagewrap"><div class="page">
  <div class="prose">
   
@@ -358,7 +436,7 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
 <!-- ========== /AD SLOT #1 ========== -->
 
 <details class="book" id="tech" data-fill="tech">
- <summary><span class="sico" aria-hidden="true">ΙΙ</span><h2><span class="l-el">Μέρη του οργάνου</span><span class="l-en">Parts of the instrument</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <summary><span class="sico" aria-hidden="true">II</span><h2><span class="l-el">Μέρη του οργάνου</span><span class="l-en">Parts of the instrument</span></h2><span class="chev" aria-hidden="true"></span></summary>
  <div class="pagewrap"><div class="page">
  <div class="prose">
   
@@ -373,13 +451,17 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
   <p>The strings are not pressed onto a fingerboard: the left-hand nails touch them from the side, giving a tone unlike the violin’s<sup class="ref">1,2</sup>.</p>
  </div>
  </div>
- <ul class="parts" id="parts"></ul>
+ <div class="partsgrid">
   <!-- Διάγραμμα: img/cretan-lyra_parts.jpg -->
- <div class="diagram"><img src="img/cretan-lyra_parts.jpg" alt="Μέρη της κρητικής λύρας" loading="lazy" onerror="this.parentNode.remove()"></div>
+ <div class="diagcol"><div class="diagram"><img src="img/cretan-lyra_parts.jpg" alt="Μέρη της κρητικής λύρας" loading="lazy" onerror="this.parentNode.remove()"></div>
+ <!-- 1.04 · αριθμοί πάνω στο διάγραμμα: x,y = κύκλος, tx,ty = σημείο του μέρους (pixels της αρχικής εικόνας) -->
+ <script type="application/json" id="partsMap">{"size": [1024, 1024], "markers": [{"n": 1, "x": 660, "y": 130, "tx": 548, "ty": 150}, {"n": 2, "x": 318, "y": 178, "tx": 402, "ty": 178}, {"n": 3, "x": 660, "y": 282, "tx": 550, "ty": 277}, {"n": 4, "x": 372, "y": 390, "tx": 474, "ty": 390}, {"n": 5, "x": 700, "y": 560, "tx": 534, "ty": 600}, {"n": 6, "x": 300, "y": 880, "tx": 354, "ty": 842}, {"n": 7, "x": 262, "y": 620, "tx": 402, "ty": 640}, {"n": 8, "x": 292, "y": 755, "tx": 430, "ty": 755}, {"n": 9, "x": 742, "y": 760, "tx": 553, "ty": 757}, {"n": 11, "x": 722, "y": 892, "tx": 540, "ty": 880}], "notes": {"10": {"el": "μέσα στο σώμα", "en": "inside the body"}, "12": {"el": "δεν φαίνεται", "en": "not shown"}}}</script></div>
+ <ul class="parts" id="parts"></ul>
+ </div>
 </div></div>
 </details>
 <details class="book" id="modes" data-fill="modes">
- <summary><span class="sico" aria-hidden="true">ΙΙΙ</span><h2><span class="l-el">Κούρδισμα, δρόμοι, παίξιμο</span><span class="l-en">Tuning, modes, playing</span></h2><span class="chev" aria-hidden="true"></span></summary>
+ <summary><span class="sico" aria-hidden="true">III</span><h2><span class="l-el">Κούρδισμα, δρόμοι, παίξιμο</span><span class="l-en">Tuning, modes, playing</span></h2><span class="chev" aria-hidden="true"></span></summary>
  <div class="pagewrap"><div class="page">
  <div class="prose">
   
@@ -436,11 +518,11 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
 </div>
 </main>
 
-<footer>Echos · <span class="l-el">Κρητική λύρα</span><span class="l-en">Cretan lyra</span> 1.01 · build <span id="build">20270101.0457</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
+<footer>Echos · <span class="l-el">Κρητική λύρα</span><span class="l-en">Cretan lyra</span> 1.02 · build <span id="build">20270101.0518</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = "1.01", BUILD = "20270101.0457";
+const VERSION = "1.02", BUILD = "20270101.0518";
 // Θέσεις των 3 χορδών πάνω στη φωτογραφία (% πλάτους / % ύψους). Άλλαξέ τες όταν μπει η τελική φωτογραφία.
 // Σειρά: όπως φαίνονται από αριστερά προς τα δεξιά στη φωτογραφία -> index της χορδής στο κούρδισμα (0 = χαμηλότερη).
 // Συντεταγμένες σε pixels της ΑΡΧΙΚΗΣ φωτογραφίας (img/cretan-lyra_hero.jpg, 1344×756). Κλιμακώνονται αυτόματα με το κάδρο.
@@ -729,19 +811,80 @@ renderParts();
 $("build").textContent=BUILD;
 setLang((navigator.language||"el").toLowerCase().startsWith("el")?"el":"el");
 setNeedle(0);
-/* ===== 1.02 · book sections: smooth open/close, open from links ===== */
+/* ===== 1.04 · book: table of contents, one chapter at a time, #hash deep links ===== */
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
-document.querySelectorAll("details.book").forEach(d=>{
-  const sm=d.querySelector("summary"), w=d.querySelector(".pagewrap");
-  sm.addEventListener("click",e=>{
-    if(RM.matches||!w.animate) return; e.preventDefault();
-    if(d.open){const h=w.offsetHeight; w.animate([{height:h+"px",opacity:1},{height:"0px",opacity:0}],{duration:300,easing:"ease-in"}).onfinish=()=>{d.open=false;};}
-    else{d.open=true; const h=w.offsetHeight; w.animate([{height:"0px",opacity:0},{height:h+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.7,.2,1)"});}
-  });
+(function(){
+const books=document.querySelector(".books"), toc=document.getElementById("periexomena");
+if(!books||!toc) return;
+const chs=[...books.querySelectorAll("details.book")], slug={}, bySlug={};
+const T=(el,en)=>`<span class="l-el">${el}</span><span class="l-en">${en}</span>`;
+toc.querySelectorAll("a[data-ch]").forEach(a=>{const s=a.getAttribute("href").slice(1); slug[a.dataset.ch]=s; bySlug[s]=a.dataset.ch;});
+let cur=null;
+function show(id,scroll){
+  cur=id||null;
+  chs.forEach(d=>{const on=d.id===cur;
+    if(on&&!d.open){d.open=true; if(!RM.matches){d.classList.remove("turn"); void d.offsetWidth; d.classList.add("turn");}}
+    else if(!on&&d.open) d.open=false;});
+  books.classList.toggle("reading",!!cur);
+  toc.querySelectorAll("a[data-ch]").forEach(a=>{const on=a.dataset.ch===cur; a.classList.toggle("cur",on); on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current");});
+  if(scroll){const t=cur?document.getElementById(cur):toc; requestAnimationFrame(()=>t.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"}));}
+}
+function go(id){const h="#"+(id?slug[id]:"periexomena"); if(location.hash!==h) history.pushState(null,"",h); show(id,true);}
+function fromHash(scroll){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const id=bySlug[h]||(chs.some(d=>d.id===h)?h:null);
+  if(id){ if(id!==cur||scroll) show(id,scroll); }
+  else if(h==="periexomena"||!h) show(null,scroll&&!!h);
+}
+chs.forEach((d,i)=>{
+  const sm=d.querySelector("summary"), pg=d.querySelector(".page");
+  const back=document.createElement("a"); back.className="tocback"; back.href="#periexomena"; back.innerHTML="← "+T("Περιεχόμενα","Contents");
+  sm.prepend(back);
+  sm.addEventListener("click",e=>{e.preventDefault(); if(e.target.closest(".tocback")) go(null);});
+  const nx=chs[i+1], nav=document.createElement("nav"); nav.className="chapnav";
+  nav.innerHTML=`<a href="#periexomena" class="cn-toc">← ${T("Περιεχόμενα","Contents")}</a>`+
+    (nx?`<a href="#${slug[nx.id]||nx.id}" class="cn-next" data-go="${nx.id}"><small>${T("Επόμενο κεφάλαιο","Next chapter")} →</small><span class="cn-t">${nx.querySelector("summary h2").innerHTML}</span></a>`:"");
+  nav.addEventListener("click",e=>{const a=e.target.closest("a"); if(!a) return; e.preventDefault(); go(a.dataset.go||null);});
+  pg&&pg.append(nav);
+  d.addEventListener("toggle",()=>{ if(d.open&&cur!==d.id) show(d.id,false); }); // e.g. find-in-page opens a chapter
 });
-function openFromHash(){const id=decodeURIComponent(location.hash.slice(1)), d=id&&document.getElementById(id); if(d&&d.tagName==="DETAILS"){d.open=true; d.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});}}
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>setTimeout(openFromHash,0)));
-window.addEventListener("hashchange",openFromHash); openFromHash();
+toc.addEventListener("click",e=>{const a=e.target.closest("a[data-ch]"); if(!a) return; e.preventDefault(); go(a.dataset.ch);});
+addEventListener("hashchange",()=>fromHash(true)); addEventListener("popstate",()=>fromHash(true));
+fromHash(!!location.hash);
+})();
+/* ===== 1.04 · parts diagram: numbered markers from <script id="partsMap"> ===== */
+(function(){
+const m=document.getElementById("partsMap"); let cfg; try{cfg=JSON.parse(m.textContent);}catch(e){return;}
+const ul=document.getElementById("parts"), lis=ul?[...ul.children]:[];
+lis.forEach((li,i)=>li.dataset.n=i+1);
+Object.entries(cfg.notes||{}).forEach(([n,t])=>{const li=lis[n-1], s=li&&li.querySelector("strong"); if(s) s.insertAdjacentHTML("beforeend",` <em class="pnote"><span class="l-el">(${t.el})</span><span class="l-en">(${t.en})</span></em>`);});
+const dg=document.querySelector("#tech .diagram"), img=dg&&dg.querySelector("img");
+if(!dg||!img||!(cfg.markers||[]).length||!cfg.size) return;
+const [W,H]=cfg.size, NS="http://www.w3.org/2000/svg", R=30;
+let s=`<defs><radialGradient id="pmBrass" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#d9bb74"/><stop offset="1" stop-color="#8d6c2e"/></radialGradient>`+
+      `<radialGradient id="pmAcc" cx=".38" cy=".28" r=".8"><stop offset="0" stop-color="#f4ab8f"/><stop offset=".5" stop-color="#D97757"/><stop offset="1" stop-color="#a24f31"/></radialGradient></defs>`;
+cfg.markers.forEach(k=>{s+=`<g data-n="${k.n}"><line x1="${k.x}" y1="${k.y}" x2="${k.tx}" y2="${k.ty}"/><circle class="tip" cx="${k.tx}" cy="${k.ty}" r="5"/>`+
+  `<g class="pm" data-n="${k.n}" tabindex="0" role="button" aria-label="${k.n}"><circle class="ring" cx="${k.x}" cy="${k.y}" r="${R}"/><circle class="b" cx="${k.x}" cy="${k.y}" r="${R}"/><text x="${k.x}" y="${k.y+1}">${k.n}</text></g></g>`;});
+const svg=document.createElementNS(NS,"svg"); svg.setAttribute("class","pmap"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","xMidYMid slice"); svg.innerHTML=s;
+dg.append(svg);
+const cap=document.createElement("div"); cap.className="diagcap"; cap.setAttribute("aria-live","polite");
+cap.innerHTML=`<span class="l-el">Αγγίξτε έναν αριθμό ή ένα μέρος της λίστας.</span><span class="l-en">Tap a number or an item in the list.</span>`;
+dg.after(cap);
+img.addEventListener("error",()=>{svg.remove();cap.remove();});
+function pick(n,fromList){
+  svg.querySelectorAll(".pm").forEach(g=>g.classList.toggle("hl",g.dataset.n==n));
+  svg.querySelectorAll(":scope>g").forEach(g=>g.classList.toggle("hlgrp",g.dataset.n==n));
+  lis.forEach(li=>li.classList.toggle("hl",li.dataset.n==n));
+  const li=lis[n-1], st=li&&li.querySelector("strong"), d=li&&li.querySelector("div");
+  if(li){const desc=[...d.children].filter(x=>x!==st).map(x=>x.outerHTML).join("");
+    cap.innerHTML=`<b>${n}</b>${st.innerHTML}${desc?" — "+desc:""}`;}
+  const has=!!svg.querySelector(`.pm[data-n="${n}"]`);
+  if(fromList&&has){const r=dg.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) dg.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"center"});}
+}
+svg.addEventListener("click",e=>{const g=e.target.closest(".pm"); if(g) pick(+g.dataset.n,false);});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".pm"); if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+g.dataset.n,false);}});
+ul&&ul.addEventListener("click",e=>{const li=e.target.closest("li"); if(li) pick(+li.dataset.n,true);});
+})();
 /* debug: ?cents=+12 shows a fake reading on the top string (screenshots / tests) */
 window.echosDebug={show,setNeedle,fake(c,i){const tg=stringTargets();show(tg[i==null?tuning.midi.length-1:i]*Math.pow(2,c/1200));}};
 (function(){const q=new URLSearchParams(location.search).get("cents");if(q!==null&&q!==""&&!isNaN(+q))setTimeout(()=>echosDebug.fake(+q),60);})();
