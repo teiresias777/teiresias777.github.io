@@ -2,7 +2,7 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.13',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.14',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
 /* Έτοιμα όργανα: τα υπόλοιπα κρυμμένα μέχρι να ολοκληρωθούν (?all=1 για δοκιμή) */
 const READY=['pontic-lyra','bouzouki-3','bouzouki-4','baglamas','tzouras','laouto','cretan-laouto','oud','ud-turkish','baglama','cura','divan-sazi','cretan-lyra','guitar','ukulele','violin','arabic-violin','viola','cello','bass','greek-mandolin','greek-mandola','mandolin','santouri','kanonaki','kanun','qanun'];
