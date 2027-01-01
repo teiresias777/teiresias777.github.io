@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos · Ποντιακή λύρα 1.01
+- 2027-01-01 — New detailed page echos/lyra/: tappable strings, circular microphone tuner (YIN) with 9 tunings, adjustable A4 415–466 Hz, pure fourths, history, parts with Pontic names, dromoi, 17 sources. Build 20270101.0425.
+
 ## Ο Πόντος μου 1.34
 - 2026-12-26 — Daily word chapters: 40 themes, one chapter a day with cards, sound and a 10-question quiz, ticks and progress saved on the device; 157 words (was 27) in 13 themes, Α–Β words checked against Papadopoulos' Historical Dictionary of the Pontic Dialect; Google Noto Emoji pictures (Apache 2.0) in round frames, cached offline; games pick wrong answers from the same theme and no longer break on grown-up words. Build 20261226.2246.
 
