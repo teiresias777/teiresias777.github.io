@@ -51,3 +51,11 @@ fa:{name:'فارسی',dir:'rtl',hTitle:'هر ساز سنتی را کوک کن',h
  conf:{high:'مستند',medium:'منابع متفاوت‌اند',low:'منابع کم — با گوش بررسی کن'},regions:'مناطق',
  notesStyle:'solfege',privacy:'هیچ داده‌ای از گوشی شما خارج نمی‌شود. میکروفون فقط هنگام کار کوک‌یاب استفاده می‌شود.'}
 };
+/* 1.07 · home = chromatic tuner + "choose an instrument" */
+(function(){const A={
+ en:{micStart:'Start microphone',pick:'Choose an instrument',backChrom:'Chromatic tuner · all instruments',strings:'Strings',tuning:'Tuning',intervals:'Intervals',target:'TARGET',heard:'HEARD',more:'History, parts, tunings →',refTone:'Reference tone',tunerWord:'Tuner'},
+ el:{micStart:'Έναρξη μικροφώνου',pick:'Διάλεξε όργανο',backChrom:'Χρωματικό κουρδιστήρι · όλα τα όργανα',strings:'Χορδές',tuning:'Κούρδισμα',intervals:'Διαστήματα',target:'ΣΤΟΧΟΣ',heard:'ΑΚΟΥΣΤΗΚΕ',more:'Ιστορία, μέρη, κουρδίσματα →',refTone:'Ήχος αναφοράς',tunerWord:'Κουρδιστήρι'},
+ tr:{micStart:'Mikrofonu başlat',pick:'Bir çalgı seçin',backChrom:'Kromatik akort · tüm çalgılar',strings:'Teller',tuning:'Akort',intervals:'Aralıklar',target:'HEDEF',heard:'DUYULAN',more:'Tarihçe, parçalar, akortlar →',refTone:'Referans ses',tunerWord:'Akort aleti'},
+ ar:{micStart:'تشغيل الميكروفون',pick:'اختر آلة',backChrom:'المدوزن اللوني · كل الآلات',strings:'الأوتار',tuning:'الدوزان',intervals:'المسافات',target:'الهدف',heard:'المسموع',more:'التاريخ والأجزاء والدوزان ←',refTone:'نغمة مرجعية',tunerWord:'مدوزن'},
+ fa:{micStart:'روشن کردن میکروفون',pick:'یک ساز انتخاب کنید',backChrom:'کوک کروماتیک · همه سازها',strings:'سیم‌ها',tuning:'کوک',intervals:'فاصله‌ها',target:'هدف',heard:'شنیده‌شده',more:'تاریخچه، اجزا، کوک‌ها ←',refTone:'صدای مرجع',tunerWord:'کوک‌یاب'}};
+ Object.keys(A).forEach(k=>{if(window.ECHOS_I18N[k])Object.assign(window.ECHOS_I18N[k],A[k])})})();

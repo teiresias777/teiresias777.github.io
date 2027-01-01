@@ -2,7 +2,7 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.06',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.07',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
 /* Έτοιμα όργανα: τα υπόλοιπα κρυμμένα μέχρι να ολοκληρωθούν (?all=1 για δοκιμή) */
 const READY=['pontic-lyra'];
@@ -33,15 +33,22 @@ function noteName(m,withOct=true){const r=Math.round(m),pc=((r%12)+12)%12,oct=Ma
 function noteTxt(m){const r=Math.round(m),pc=((r%12)+12)%12,oct=Math.floor(r/12)-1;return (SOL[S.lang]||SOL.en)[pc]+oct}
 
 /* ---------- views ---------- */
-function show(v){['home','tuner','help'].forEach(id=>$('#'+id).hidden=id!==v);$('#backBtn').hidden=v==='home';window.scrollTo(0,0);if(v!=='tuner')micStop()}
-$('#backBtn').onclick=()=>{if(!$('#help').hidden&&S.inst!=null&&helpFrom==='tuner')openInst(S.inst,true);else show('home')};
+/* 1.07: the app opens on the chromatic tuner; "Choose an instrument" sits under it. An instrument's tuner uses the same panel. */
+const PAGES={'pontic-lyra':'lyra/'};
+function show(v){if(v==='home'){openInst('chromatic');return}const t=v==='tuner',ch=S.inst==='chromatic';
+ $('#tuner').hidden=!t;$('#help').hidden=v!=='help';$('#home').hidden=!(t&&ch);$('#backBtn').hidden=t&&ch;$('#chromBtn').hidden=!(t&&!ch);
+ window.scrollTo(0,0);if(v!=='tuner')micStop()}
+$('#backBtn').onclick=()=>{if(!$('#help').hidden)openInst(S.inst||'chromatic',true);else openInst('chromatic',true)};
+$('#brandLink').onclick=e=>{e.preventDefault();openInst('chromatic',true)};
 let helpFrom='home';
 
 function applyLang(){T=I18[S.lang];document.documentElement.lang=S.lang;document.documentElement.dir=T.dir;$('#langCode').textContent=S.lang.toUpperCase();
- $('#hTitle').textContent=T.hTitle;$('#hSub').textContent=T.hSub;$('#q').placeholder=T.search;$('#chromL').textContent=T.chrom;$('#helpL').textContent=T.help;
+ $('#q').placeholder=T.search;$('#chromL').textContent=T.backChrom;$('#helpL').textContent=T.help;$('#pickL').textContent=T.pick;
+ $('#strL').textContent=T.strings;$('#tunL').textContent=T.tuning;$('#intL').textContent=T.intervals;$('#dTargetL').textContent=T.target;$('#dHeardL').textContent=T.heard;$('#dLamp').textContent=T.inTune;
+ $('#privL').textContent=T.privacy;$('#moreLink').textContent=T.more;$('#refBtn').setAttribute('aria-label',T.refTone);$('#backBtn').setAttribute('aria-label',T.back);
  $('#mEt').textContent=T.et;$('#mPure').textContent=T.pure;$('#mMk').textContent=T.makam;$('#sysL').textContent=T.sys;$('#mkL').textContent=T.scale;$('#tonL').textContent=T.tonic;
- $('#a4L').textContent=T.a4;$('#ahL').textContent=T.transpose;$('#micL').textContent=running?T.stop:T.start;
- const f='Echos '+VERSION+' · build '+BUILD+' · by Lambros Kazan';$('#foot').textContent=f;$('#foot2').textContent=T.privacy+' · '+f;
+ $('#a4L').textContent=T.a4;$('#ahL').textContent=T.transpose;$('#micL').textContent=running?T.stop:T.micStart;
+ $('#foot').textContent='Echos '+VERSION+' · build '+BUILD+' · by Lambros Kazan';
  drawHome();if(!$('#tuner').hidden)drawTuner();if(!$('#help').hidden)drawHelp()}
 
 /* ---------- home ---------- */
@@ -54,14 +61,15 @@ function drawHome(){
  const q=($('#q').value||'').trim().toLowerCase();
  $('#chips').innerHTML=[{id:'all',names:{en:T.all,el:T.all,tr:T.all,ar:T.all,fa:T.all}}].concat(D.groups).map(g=>`<button class="chip ${S.grp===g.id?'on':''}" data-g="${g.id}">${tr(g.names)}</button>`).join('');
  const list=D.instruments.filter(x=>(S.grp==='all'||x.group===S.grp)&&(!q||JSON.stringify(x.names).toLowerCase().includes(q)||(x.alias||'').toLowerCase().includes(q)));
- $('#grid').innerHTML=list.map(x=>`<button class="tile" data-i="${x.id}">${discHTML(x)}<b>${tr(x.names)}</b><small>${x.names.local&&x.names.local!==tr(x.names)?x.names.local:tr((D.groups.find(g=>g.id===x.group)||{}).names)}</small></button>`).join('');
+ $('#finder').hidden=D.instruments.length<=6;
+ $('#grid').innerHTML=list.map(x=>`<div class="tile"><button class="tbtn" data-i="${x.id}">${discHTML(x)}<b>${tr(x.names)}</b><small>${x.names.local&&x.names.local!==tr(x.names)?x.names.local:tr((D.groups.find(g=>g.id===x.group)||{}).names)}</small></button>${PAGES[x.id]?`<a class="go" href="${PAGES[x.id]}">${T.more}</a>`:''}</div>`).join('');
 }
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.grp=b.dataset.g;save();drawHome()};
 $('#q').oninput=drawHome;
-$('#grid').onclick=e=>{const b=e.target.closest('.tile');if(b)openInst(b.dataset.i)};
+$('#grid').onclick=e=>{const b=e.target.closest('.tbtn');if(b)openInst(b.dataset.i)};
 $('#chromBtn').onclick=()=>openInst('chromatic');
 $('#helpBtn').onclick=()=>{helpFrom='home';drawHelp();show('help')};
-$('#langBtn').onclick=()=>{$('#langList').innerHTML=Object.keys(I18).map(k=>`<button data-l="${k}">${I18[k].name}</button>`).join('');$('#langSheet').hidden=false};
+$('#langBtn').onclick=()=>{$('#langList').innerHTML=Object.keys(I18).map(k=>`<button data-l="${k}" class="${k===S.lang?'on':''}">${I18[k].name}</button>`).join('');$('#langSheet').hidden=false};
 $('#langSheet').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.l;save();applyLang()}$('#langSheet').hidden=true};
 
 /* ---------- instrument / tuning ---------- */
@@ -80,12 +88,15 @@ function targets(){ // [{course, k, midi}]
 const PY={0:1,1:256/243,2:9/8,3:32/27,4:81/64,5:4/3,6:729/512,7:3/2,8:128/81,9:27/16,10:16/9,11:243/128};
 function pureOf(m,ref){const d=Math.round(m-ref),oct=Math.floor(d/12),r=((d%12)+12)%12;return ref+12*oct+12*Math.log2(PY[r])+(m-Math.round(m))}
 function drawTuner(){const x=inst(),t=tun();
- $('#iPhoto').innerHTML=discHTML(x,'disc').replace('class="disc"','class="disc" style="width:100%;height:100%"');
- $('#iName').textContent=tr(x.names);$('#iLocal').textContent=x.names.local||'';
+ const isC=x.id==='chromatic';$('#iPhoto').hidden=isC;
+ $('#iPhoto').innerHTML=isC?'':discHTML(x,'disc').replace('class="disc"','class="disc" style="width:100%;height:100%;max-width:none;margin:0;box-shadow:none"');
+ $('#iName').textContent=isC?T.chrom:tr(x.names);$('#iLocal').textContent=isC?T.chromSub:(x.names.local&&x.names.local!==tr(x.names)?x.names.local:T.tunerWord);
+ $('#moreLink').hidden=!PAGES[x.id];if(PAGES[x.id])$('#moreLink').href=PAGES[x.id];
  $('#tuningSel').innerHTML=x.tunings.map((u,i)=>`<option value="${i}">${tr(u.names)}</option>`).join('');
  $('#tuningSel').value=S.tun;$('#tuningSel').hidden=x.id==='chromatic';
  const chrom=x.id==='chromatic'||!!x.free;
- $('#strings').innerHTML=chrom?'':t.courses.map((c,i)=>`<button class="str ${i===sel&&!S.auto?'on':''} ${done[i]?'done':''}" data-c="${i}"><b>${noteName(parseNote(c[0])+(S.trans||0),false)}</b><small>${t.labels&&t.labels[i]?t.labels[i]:x.octFree?'':noteTxt(parseNote(c[0])+(S.trans||0)).replace(/^\D+/,'')}${c.length>1?(Math.abs(parseNote(c[1])-parseNote(c[0]))>=11?' 8ve':' ×'+c.length):''}${i===(t.ref||0)&&S.mode==='pure'?' ★':''}</small></button>`).join('');
+ $('#strWrap').hidden=chrom;$('#tunWrap').hidden=x.id==='chromatic';
+ $('#strings').innerHTML=chrom?'':t.courses.map((c,i)=>`<button class="str ${i===sel?(S.auto?'auto':'on'):''} ${done[i]?'done':''}" data-c="${i}"><b>${noteName(parseNote(c[0])+(S.trans||0),false)}</b><small>${t.labels&&t.labels[i]?t.labels[i]:x.octFree?'':noteTxt(parseNote(c[0])+(S.trans||0)).replace(/^\D+/,'')}${c.length>1?(Math.abs(parseNote(c[1])-parseNote(c[0]))>=11?' 8ve':' ×'+c.length):''}${i===(t.ref||0)&&S.mode==='pure'?' ★':''}</small></button>`).join('');
  $('#autoBtn').classList.toggle('on',S.auto);$('#autoBtn').hidden=chrom;
  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
  $('#mPure').hidden=chrom;if(chrom&&S.mode==='pure')S.mode='et';
@@ -98,7 +109,8 @@ $('#tuningSel').onchange=e=>{S.tun=+e.target.value;done={};save();drawTuner()};
 $('#strings').onclick=e=>{const b=e.target.closest('.str');if(!b)return;sel=+b.dataset.c;S.auto=false;save();drawTuner();playRef()};
 $('#autoBtn').onclick=()=>{S.auto=!S.auto;save();drawTuner()};
 $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;save();drawTuner()};
-$('#a4').onchange=e=>{S.a4=Math.max(400,Math.min(480,+e.target.value||440));save();drawTuner()};
+function setA4(v){S.a4=Math.round(Math.max(400,Math.min(480,+v||440))*10)/10;save();drawTuner()}
+$('#a4').onchange=e=>setA4(e.target.value);$('#aDown').onclick=()=>setA4(S.a4-1);$('#aUp').onclick=()=>setA4(S.a4+1);
 $('#ahSel').onchange=e=>{S.trans=+e.target.value;save();drawTuner()};
 
 /* ---------- makam ---------- */
@@ -157,12 +169,12 @@ function nativeStart(){return new Promise(res=>{let ok=false;const t=setTimeout(
  window.__nm=b64=>{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const f=new Float32Array(u.buffer);for(let i=0;i<f.length;i++){nRing[nW]=f[i];nW=(nW+1)&8191}nLast=performance.now()};
  try{webkit.messageHandlers.mic.postMessage({action:'start'})}catch(e){clearTimeout(t);res(false)}})}
 function nativeRead(out){const n=out.length;let r=(nW-n+8192)&8191;for(let i=0;i<n;i++){out[i]=nRing[r];r=(r+1)&8191}}
-async function micStart(){if(NATIVE){ac();const ok=await nativeStart();if(ok){buf=new Float32Array(4096);an=null;running=true;$('#micBtn').classList.add('on');$('#micL').textContent=T.stop;$('#statusL').textContent=T.listen;$('#statusL').className='status';loop();return}}
+async function micStart(){if(NATIVE){ac();const ok=await nativeStart();if(ok){buf=new Float32Array(4096);an=null;running=true;$('#micBtn').classList.add('on');$('#micBtn').setAttribute('aria-pressed','true');$('#micL').textContent=T.stop;$('#statusL').textContent=T.listen;$('#statusL').className='status';loop();return}}
  try{const a=ac();stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
  const src=a.createMediaStreamSource(stream);const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=38;an=a.createAnalyser();an.fftSize=4096;src.connect(hp).connect(an);buf=new Float32Array(an.fftSize);
- running=true;$('#micBtn').classList.add('on');$('#micL').textContent=T.stop;$('#statusL').textContent=T.listen;$('#statusL').className='status';loop()}
+ running=true;$('#micBtn').classList.add('on');$('#micBtn').setAttribute('aria-pressed','true');$('#micL').textContent=T.stop;$('#statusL').textContent=T.listen;$('#statusL').className='status';loop()}
  catch(e){$('#statusL').textContent=T.noMic;$('#statusL').className='status'}}
-function micStop(){running=false;cancelAnimationFrame(raf);if(NATIVE&&nRing){try{webkit.messageHandlers.mic.postMessage({action:'stop'})}catch(e){}nRing=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('#micBtn').classList.remove('on');$('#micL').textContent=T.start;setNeedle(null)}
+function micStop(){running=false;cancelAnimationFrame(raf);if(NATIVE&&nRing){try{webkit.messageHandlers.mic.postMessage({action:'stop'})}catch(e){}nRing=null}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('#micBtn').classList.remove('on');$('#micBtn').setAttribute('aria-pressed','false');$('#micL').textContent=T.micStart;setNeedle(null)}
 $('#micBtn').onclick=()=>running?micStop():micStart();
 function loop(){raf=requestAnimationFrame(loop);let sr;if(an){an.getFloatTimeDomainData(buf);sr=ac().sampleRate}else{if(!nRing)return;nativeRead(buf);sr=nRate;if(performance.now()-nLast>1500&&performance.now()-(loop.k||0)>3000){loop.k=performance.now();try{webkit.messageHandlers.mic.postMessage({action:'restart'})}catch(e){}}}const f=yin(buf,sr);
  if(!f||f<MINF||f>MAXF){if(hist.length)hist.shift();if(!hist.length){ema=null;setNeedle(null)}return}
@@ -174,17 +186,42 @@ function evaluate(m,f){const x=inst();let target,label;
   $$('.deg').forEach(e=>e.classList.toggle('on',+e.dataset.d===bi))}
  else if(x.id==='chromatic'||x.free){target=Math.round(m);label=noteName(target)}
  else{const tg=targets().map(z=>x.octFree?Object.assign({},z,{midi:z.midi+12*Math.round((m-z.midi)/12)}):z);let pool=S.auto?tg:tg.filter(z=>z.ci===sel);if(!pool.length)pool=tg;let b=pool[0],bd=1e9;pool.forEach(z=>{const dd=Math.abs(m-z.midi);if(dd<bd){bd=dd;b=z}});
-  if(Math.abs(m-b.midi)>3.5&&S.auto){target=Math.round(m);label=noteName(target,!x.octFree)}else{target=b.midi;label=noteName(target,!x.octFree);if(S.auto&&b.ci!==sel){sel=b.ci;$$('.str').forEach(e=>e.classList.toggle('on',+e.dataset.c===sel))}}}
+  if(Math.abs(m-b.midi)>3.5&&S.auto){target=Math.round(m);label=noteName(target,!x.octFree)}else{target=b.midi;label=noteName(target,!x.octFree);if(S.auto&&b.ci!==sel){sel=b.ci;$$('.str').forEach(e=>e.classList.toggle('auto',+e.dataset.c===sel))}}}
  let c=(m-target)*100;ema=ema==null?c:ema*.7+c*.3;c=ema;
- $('#noteL').innerHTML=label;$('#centsL').textContent=(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(1)+'¢';$('#hzL').textContent=f.toFixed(2)+' Hz · '+T.theory+' '+mf(target).toFixed(2)+' Hz';
- const tol=x.tol||3;const ok=Math.abs(c)<=tol;const now=performance.now();
+ const tol=x.tol||3;const ok=Math.abs(c)<=tol;const now=performance.now();const sg=(c>0?'+':c<0?'−':'')+Math.abs(c).toFixed(1);
+ $('#noteL').innerHTML=label;const dOff=Math.round((target-Math.round(target))*100);$('#sciL').textContent=noteTxtEn(target)+(Math.abs(dOff)>=4?(dOff>0?' +':' −')+Math.abs(dOff)+'¢':'');
+ $('#centsL').textContent=sg+' cents';$('#centsL').className='cents '+(ok?'ok':c<0?'lo':'hi');$('#hzL').textContent=f.toFixed(2)+' Hz';
+ $('#dRead').textContent=sg+'¢';$('#dRead').setAttribute('class','dread'+(ok?' ok':''));$('#dTarget').textContent=mf(target).toFixed(2);$('#dHeard').textContent=f.toFixed(2);$('#ring').setAttribute('opacity',ok?1:0);
  if(ok){if(!inTuneSince)inTuneSince=now;if(now-inTuneSince>650&&x.id!=='chromatic'&&!x.free&&S.mode!=='makam'&&!done[sel]){done[sel]=1;const e=document.querySelector(`.str[data-c="${sel}"]`);if(e)e.classList.add('done');try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic)webkit.messageHandlers.haptic.postMessage('ok');else if(navigator.vibrate)navigator.vibrate(30)}catch(_){}}}
  else inTuneSince=0;
  $('#statusL').textContent=ok?T.inTune:(c<0?T.flat:T.sharp);$('#statusL').className='status'+(ok?' ok':'');setNeedle(c,tol)}
-function setNeedle(c,tol=3){const ang=c==null?0:Math.max(-60,Math.min(60,c*1.2));$('#needle').setAttribute('transform',`rotate(${ang} 160 170)`);$('#needle').style.opacity=c==null?.35:1;
- if(c==null){$('#noteL').textContent='–';$('#centsL').innerHTML='&nbsp;';$('#hzL').innerHTML='&nbsp;'}
- const a=tol*1.2*Math.PI/180,r=130;$('#zone').setAttribute('d',`M${160+r*Math.sin(-a)} ${170-r*Math.cos(a)} A${r} ${r} 0 0 1 ${160+r*Math.sin(a)} ${170-r*Math.cos(a)}`)}
-(function ticks(){let h='';for(let c=-50;c<=50;c+=5){const a=c*1.2*Math.PI/180,R=140,r=c%25===0?122:c%10===0?128:132;h+=`<line x1="${160+R*Math.sin(a)}" y1="${170-R*Math.cos(a)}" x2="${160+r*Math.sin(a)}" y2="${170-r*Math.cos(a)}" stroke="#e9c98a" stroke-opacity="${c%25===0?.9:.45}" stroke-width="${c%25===0?2:1.2}"/>`;if(c%25===0)h+=`<text x="${160+112*Math.sin(a)}" y="${174-112*Math.cos(a)}" fill="#a89a85" font-size="11" text-anchor="middle">${c>0?'+'+c:c}</text>`}$('#ticks').innerHTML=h})();
+/* ---------- meter (1.07 · brass meter after Comma, same as the Pontic lyra page 1.02) ---------- */
+const PVX=200,PVY=262,MAXA=55,RR=184; // ±50 cents -> ±55°
+const NS='http://www.w3.org/2000/svg',mkE=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e};
+const angR=c=>(c/50*MAXA-90)*Math.PI/180,ptR=(c,r)=>[PVX+r*Math.cos(angR(c)),PVY+r*Math.sin(angR(c))];
+const arcR=(r,c1,c2)=>{const [x1,y1]=ptR(c1,r),[x2,y2]=ptR(c2,r);return `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`};
+(function drawTicks(){const g=$('#ticks');
+ g.appendChild(mkE('path',{d:arcR(RR,-50,50),fill:'none',stroke:'#1d1812','stroke-width':1.2}));
+ g.appendChild(mkE('path',{d:arcR(RR-14,-50,-15),fill:'none',stroke:'#bdb4a2','stroke-width':5,opacity:.7}));
+ g.appendChild(mkE('path',{d:arcR(RR-14,15,50),fill:'none',stroke:'#bdb4a2','stroke-width':5,opacity:.7}));
+ for(let c=-50;c<=50;c++){const big=c%25===0,mid=c%5===0,len=big?20:mid?13:6,[x1,y1]=ptR(c,RR),[x2,y2]=ptR(c,RR-len);
+  g.appendChild(mkE('line',{x1,y1,x2,y2,stroke:c===0?'#c2362b':'#1d1812','stroke-width':big?2.4:mid?1.4:.6}));
+  if(big){const [tx,ty]=ptR(c,RR-38);const t=mkE('text',{x:tx,y:ty+6,'text-anchor':'middle',class:'dlab','font-size':c===0?18:16});t.textContent=c===0?'0':(c>0?'+':'−')+Math.abs(c);g.appendChild(t)}}
+ const sc=$('#screws');[[9,9],[391,9],[9,291],[391,291]].forEach(([x,y],i)=>{sc.appendChild(mkE('circle',{cx:x,cy:y,r:5.2,fill:'url(#screwG)',stroke:'#3e2c10','stroke-width':.8}));
+  const a=(i*37+20)*Math.PI/180;sc.appendChild(mkE('line',{x1:x-4*Math.cos(a),y1:y-4*Math.sin(a),x2:x+4*Math.cos(a),y2:y+4*Math.sin(a),stroke:'#3e2c10','stroke-width':1.3}))})})();
+/* the needle has inertia: a damped spring follows the reading */
+const NEEDLE={target:0,a:0,v:0,t:0,raf:0};let zoneTol=null;
+function needlePaint(){const t=`rotate(${NEEDLE.a.toFixed(3)} ${PVX} ${PVY})`;$('#needle').setAttribute('transform',t);$('#needleSh').setAttribute('transform','translate(3 4) '+t)}
+function needleFrame(ts){const dt=Math.min(.05,NEEDLE.t?(ts-NEEDLE.t)/1000:.016);NEEDLE.t=ts;const k=140,c=2*Math.sqrt(k)*.62;
+ NEEDLE.v+=(k*(NEEDLE.target-NEEDLE.a)-c*NEEDLE.v)*dt;NEEDLE.a+=NEEDLE.v*dt;
+ if(Math.abs(NEEDLE.target-NEEDLE.a)<.01&&Math.abs(NEEDLE.v)<.01){NEEDLE.a=NEEDLE.target;NEEDLE.v=0;NEEDLE.raf=0;NEEDLE.t=0;needlePaint();return}
+ needlePaint();NEEDLE.raf=requestAnimationFrame(needleFrame)}
+function setNeedle(c,tol){tol=tol||inst().tol||3;if(tol!==zoneTol){zoneTol=tol;$('#zone').setAttribute('d',arcR(RR+7,-tol,tol))}
+ if(c==null){$('#noteL').textContent='–';['#sciL','#centsL','#hzL'].forEach(k=>$(k).innerHTML='&nbsp;');$('#centsL').className='cents';
+  ['#dRead','#dTarget','#dHeard'].forEach(k=>$(k).textContent='—');$('#dRead').setAttribute('class','dread');$('#ring').setAttribute('opacity',0);c=0}
+ NEEDLE.target=Math.max(-50,Math.min(50,c))/50*MAXA;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){NEEDLE.a=NEEDLE.target;NEEDLE.v=0;needlePaint();return}
+ if(!NEEDLE.raf)NEEDLE.raf=requestAnimationFrame(needleFrame)}
 
 /* ---------- help ---------- */
 function drawHelp(){const groups=D.groups;let h=`<h2>${T.helpTitle}</h2><p>${T.helpIntro}</p><p>${T.helpUse}</p><p>${T.privacy}</p>`;
@@ -195,7 +232,9 @@ function drawHelp(){const groups=D.groups;let h=`<h2>${T.helpTitle}</h2><p>${T.h
 
 window.addEventListener('pagehide',micStop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)micStop()});
-applyLang();
-if(S.inst&&location.hash==='#t')openInst(S.inst,true);
+/* open the last instrument used, else the chromatic tuner */
+S.inst=S.inst&&S.inst!=='chromatic'&&D.instruments.some(x=>x.id===S.inst)?S.inst:'chromatic';
+applyLang();openInst(S.inst,true);setNeedle(null);
 window.__echos={S,targets,evaluate,parseNote};
+window.echosDebug={setNeedle,fake(c,m){m=(m==null?69:m)+c/100;lastMidi=m;evaluate(m,mf(m))}};
 })();

@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.07
+- 2027-01-01 — New home: the app opens straight on the chromatic tuner, with a realistic brass cents meter (−50…+50, damped needle, glass) and tactile raised buttons, on the Comma wood background, same style as the Pontic lyra page 1.02. «Choose an instrument» with round photo tiles sits under it; the last instrument used opens directly next time, with a clear way back to the chromatic tuner. Pontic lyra links to its page (history, parts, tunings). 5 languages, RTL for Arabic and Persian. Build 20270101.0445.
+
 ## Echos · Ποντιακή λύρα 1.02
 - 2027-01-01 — Tuner first; realistic analog meter dial (−50…+50 cents) and tactile buttons in the Comma style; Comma wood background; texts in collapsible book-style sections (EB Garamond on cream paper). Build 20270101.0443.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0c0a08">
+<meta name="theme-color" content="#1a0c06">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Echos">
@@ -11,90 +11,141 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="img/wood.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <header class="top">
-    <button class="ib" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="brand"><img src="icon-192.png" alt=""><div><b>Echos</b><small id="byline">by Lambros Kazan</small></div></div>
-    <button class="ib" id="langBtn" aria-label="Language"><span id="langCode">EN</span></button>
-  </header>
+<header class="top">
+  <button class="ib raised" id="backBtn" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <a class="brand" href="./" id="brandLink"><i>E</i><span><b>Echos</b><small id="byline">by Lambros Kazan</small></span></a>
+  <button class="langbtn" id="langBtn" aria-label="Language"><span id="langCode">EN</span></button>
+</header>
 
-  <!-- HOME: instrument picker -->
-  <section id="home" class="view">
-    <h1 id="hTitle">Tune any traditional instrument</h1>
-    <p class="sub" id="hSub">From the Pontic lyra to the oud and the bağlama. Pure intervals, makam and maqam scales.</p>
-    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search"></div>
-    <div class="chips" id="chips"></div>
-    <div class="grid" id="grid"></div>
-    <div class="row2">
-      <button class="pill" id="chromBtn"><span class="dot"></span><span id="chromL">Chromatic tuner</span></button>
-      <button class="pill" id="helpBtn"><span id="helpL">Help &amp; sources</span></button>
+<main id="app">
+  <!-- TUNER: opens on the chromatic tuner; an instrument's tuner uses the same panel -->
+  <section id="tuner" class="view">
+    <div class="thead">
+      <div class="iphoto" id="iPhoto" hidden></div>
+      <div class="tt"><h1 id="iName"></h1><span class="tsub" id="iLocal"></span></div>
     </div>
-    <p class="foot" id="foot"></p>
+
+    <div class="tuner">
+      <div class="case">
+        <div class="meterbox" id="meter" role="img" aria-label="Cents meter −50 … +50">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeebe"/><stop offset=".18" stop-color="#d7b66b"/><stop offset=".45" stop-color="#9a7533"/><stop offset=".62" stop-color="#e6cb86"/><stop offset=".82" stop-color="#a47f3a"/><stop offset="1" stop-color="#5f4519"/></linearGradient>
+              <linearGradient id="brassIn" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fbeebe"/><stop offset=".35" stop-color="#c9a55a"/><stop offset=".7" stop-color="#7d5f2a"/><stop offset="1" stop-color="#e9d197"/></linearGradient>
+              <radialGradient id="faceG" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#fbf8ef"/><stop offset=".6" stop-color="#f0eadb"/><stop offset="1" stop-color="#d8cdb4"/></radialGradient>
+              <linearGradient id="glassG" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <radialGradient id="capG" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d8d8d6"/><stop offset="1" stop-color="#6d6d6a"/></radialGradient>
+              <radialGradient id="screwG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4e3b0"/><stop offset=".6" stop-color="#9c7a3c"/><stop offset="1" stop-color="#4a3513"/></radialGradient>
+              <radialGradient id="lampOff" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6f8a78"/><stop offset="1" stop-color="#1f2d24"/></radialGradient>
+              <radialGradient id="lampOn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9ffef"/><stop offset=".4" stop-color="#6fe39a"/><stop offset="1" stop-color="#1f8a4a"/></radialGradient>
+              <filter id="nShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+              <filter id="inner" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+              <clipPath id="faceClip"><rect x="26" y="26" width="348" height="248" rx="9"/></clipPath>
+            </defs>
+            <rect x="1" y="1" width="398" height="298" rx="20" fill="url(#brassG)"/>
+            <rect x="1.5" y="1.5" width="397" height="297" rx="19.5" fill="none" stroke="#fff3cf" stroke-opacity=".55"/>
+            <rect x="17" y="17" width="366" height="266" rx="13" fill="url(#brassIn)"/>
+            <rect x="22" y="22" width="356" height="256" rx="11" fill="#3a2a12"/>
+            <rect x="26" y="26" width="348" height="248" rx="9" fill="url(#faceG)"/>
+            <g clip-path="url(#faceClip)"><rect x="26" y="26" width="348" height="248" rx="9" fill="none" stroke="#5a4324" stroke-opacity=".55" stroke-width="12" filter="url(#inner)"/></g>
+            <g id="screws"></g>
+            <path id="zone" fill="none" stroke="#4fb46d" stroke-width="7" opacity=".9"/>
+            <g id="ticks"></g>
+            <text x="200" y="146" text-anchor="middle" class="dbrand">ECHOS · CENTS</text>
+            <text x="200" y="186" text-anchor="middle" class="dread" id="dRead">—</text>
+            <text x="112" y="212" text-anchor="middle" class="dsub" id="dTargetL">TARGET</text>
+            <text x="288" y="212" text-anchor="middle" class="dsub" id="dHeardL">HEARD</text>
+            <text x="112" y="235" text-anchor="middle" class="dval" id="dTarget">—</text>
+            <text x="288" y="235" text-anchor="middle" class="dval" id="dHeard">—</text>
+            <circle cx="250" cy="257" r="6.5" fill="url(#lampOff)" stroke="#3b3225" stroke-width="1.2"/>
+            <circle id="ring" cx="250" cy="257" r="6.5" fill="url(#lampOn)" opacity="0" style="transition:opacity .2s;filter:drop-shadow(0 0 4px #5fbf7a)"/>
+            <text x="261" y="260" class="dlamp" id="dLamp">IN TUNE</text>
+            <g id="needleSh" transform="translate(3 4) rotate(0 200 262)" filter="url(#nShadow)" opacity=".38"><path d="M198.9 262 L199.5 66 L200.5 66 L201.1 262 Z" fill="#000"/></g>
+            <g id="needle" transform="rotate(0 200 262)">
+              <path d="M198.6 272 L198.9 262 L199.55 64 L200.45 64 L201.1 262 L201.4 272 Z" fill="#141210"/>
+              <path d="M199.55 64 L200.45 64 L200.6 86 L199.4 86 Z" fill="#c2362b"/>
+            </g>
+            <circle cx="201.5" cy="264" r="13.5" fill="#2a241c" opacity=".35"/>
+            <circle cx="200" cy="262" r="12.5" fill="url(#capG)" stroke="#5e5b55" stroke-width=".8"/>
+            <circle cx="200" cy="262" r="4.6" fill="#f4f3ef" stroke="#4a4842" stroke-width="1.2"/>
+            <circle cx="200" cy="262" r="1.6" fill="#1a1916"/>
+            <path d="M26 35 Q26 26 35 26 L374 26 L374 60 Q250 118 26 150 Z" fill="url(#glassG)" opacity=".55"/>
+            <rect x="26.5" y="26.5" width="347" height="247" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".35"/>
+          </svg>
+        </div>
+        <div class="noteplate" aria-live="polite">
+          <div class="note" id="noteL">–</div>
+          <div class="dwin"><div class="sci" id="sciL">&nbsp;</div><div class="cents" id="centsL">&nbsp;</div><div class="hz" id="hzL">&nbsp;</div></div>
+        </div>
+        <div class="status" id="statusL"></div>
+      </div>
+
+      <div class="controls">
+        <div id="strWrap">
+          <label class="t" id="strL">Strings</label>
+          <div class="strings" id="strings"></div>
+        </div>
+        <div class="microw">
+          <button class="micbtn" id="micBtn" aria-pressed="false"><span class="cap"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="#fff7ef" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span id="micL">Start</span></button>
+          <div class="side">
+            <button class="rbtn raised" id="refBtn" aria-label="Reference tone"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></button>
+            <button class="rbtn raised" id="autoBtn" aria-label="Auto string"><b>AUTO</b></button>
+          </div>
+        </div>
+        <div id="tunWrap">
+          <label class="t" id="tunL">Tuning</label>
+          <div class="selwrap"><select id="tuningSel" aria-label="Tuning"></select></div>
+        </div>
+        <label class="t" id="intL">Intervals</label>
+        <div class="seg" id="modeSeg">
+          <button data-m="et" id="mEt">Equal</button>
+          <button data-m="pure" id="mPure">Pure 4ths/5ths</button>
+          <button data-m="makam" id="mMk">Makam</button>
+        </div>
+        <div class="mkpanel" id="mkPanel" hidden>
+          <div class="frow"><label id="sysL">System</label><div class="selwrap"><select id="sysSel"></select></div></div>
+          <div class="frow"><label id="mkL">Scale</label><div class="selwrap"><select id="mkSel"></select></div></div>
+          <div class="frow"><label id="tonL">Tonic</label><div class="selwrap"><select id="tonSel"></select></div></div>
+          <div class="ladder" id="ladder"></div>
+          <p class="hint" id="mkNote"></p>
+        </div>
+        <label class="t" id="a4L">A4 =</label>
+        <div class="stepper"><button id="aDown" class="raised" aria-label="-1 Hz">−</button><input id="a4" type="number" min="400" max="480" step="0.1" value="440" aria-label="A4 Hz"><button id="aUp" class="raised" aria-label="+1 Hz">+</button></div>
+        <label class="t" id="ahL">Transpose</label>
+        <div class="selwrap"><select id="ahSel"></select></div>
+        <p class="hint" id="method"></p>
+        <a class="more raised" id="moreLink" href="lyra/" hidden></a>
+        <div class="privacy" id="privL"></div>
+      </div>
+    </div>
+
+    <button class="backchrom" id="chromBtn" hidden><span class="tf"></span><span id="chromL">Chromatic tuner</span></button>
   </section>
 
-  <!-- TUNER -->
-  <section id="tuner" class="view" hidden>
-    <div class="ihead">
-      <div class="iphoto" id="iPhoto"></div>
-      <div class="iname"><h2 id="iName"></h2><div class="ilocal" id="iLocal"></div>
-        <select id="tuningSel" aria-label="Tuning"></select></div>
+  <!-- Choose an instrument: under the chromatic tuner -->
+  <section id="home" class="view picker">
+    <h2 id="pickL">Choose an instrument</h2>
+    <div id="finder" hidden>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search"></div>
+      <div class="chips" id="chips"></div>
     </div>
-
-    <div class="meter" id="meter">
-      <svg viewBox="0 0 320 182" class="dial">
-        <defs>
-          <radialGradient id="face" cx="50%" cy="85%" r="85%"><stop offset="0" stop-color="#2b2219"/><stop offset="1" stop-color="#120e0a"/></radialGradient>
-          <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9c7637"/><stop offset=".5" stop-color="#f3d58e"/><stop offset="1" stop-color="#9c7637"/></linearGradient>
-        </defs>
-        <path d="M20 170 A140 140 0 0 1 300 170" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".55"/>
-        <g id="ticks"></g>
-        <path id="zone" d="" fill="none" stroke="#5fd08a" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-        <g id="needle" transform="rotate(0 160 170)"><path d="M160 40 L163 170 L157 170 Z" fill="url(#gold)"/><circle cx="160" cy="170" r="9" fill="#1a140e" stroke="url(#gold)" stroke-width="2"/></g>
-      </svg>
-      <div class="read">
-        <div class="note" id="noteL">–</div>
-        <div class="cents" id="centsL">&nbsp;</div>
-        <div class="hz" id="hzL">&nbsp;</div>
-      </div>
-      <div class="status" id="statusL"></div>
-    </div>
-
-    <div class="strings" id="strings"></div>
-
-    <div class="modes seg" id="modeSeg">
-      <button data-m="et" id="mEt">Equal</button>
-      <button data-m="pure" id="mPure">Pure 4ths/5ths</button>
-      <button data-m="makam" id="mMk">Makam</button>
-    </div>
-
-    <div class="mkpanel" id="mkPanel" hidden>
-      <div class="frow"><label id="sysL">System</label><select id="sysSel"></select></div>
-      <div class="frow"><label id="mkL">Scale</label><select id="mkSel"></select></div>
-      <div class="frow"><label id="tonL">Tonic</label><select id="tonSel"></select></div>
-      <div class="ladder" id="ladder"></div>
-      <p class="hint" id="mkNote"></p>
-    </div>
-
-    <div class="ctrl">
-      <button class="big" id="micBtn"><span class="mic"></span><span id="micL">Start</span></button>
-      <button class="round" id="refBtn" aria-label="Reference tone"><svg viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg></button>
-      <button class="round" id="autoBtn" aria-label="Auto string"><b>AUTO</b></button>
-    </div>
-
-    <div class="frow small"><label id="a4L">A4 =</label><input id="a4" type="number" min="400" max="480" step="0.1" value="440"> <span>Hz</span></div>
-    <div class="frow small"><label id="ahL" class="ah">Transpose</label><select id="ahSel"></select></div>
-    <p class="hint" id="method"></p>
-    <p class="foot" id="foot2"></p>
+    <div class="grid" id="grid"></div>
+    <div class="row2"><button class="pill" id="helpBtn"><span id="helpL">Help &amp; sources</span></button></div>
   </section>
 
   <!-- HELP -->
-  <section id="help" class="view" hidden></section>
+  <section id="help" class="view helpv" hidden></section>
 
   <div class="sheet" id="langSheet" hidden><div class="sheetIn" id="langList"></div></div>
-</div>
+</main>
+<footer id="foot"></footer>
 <script src="data.js"></script>
 <script src="i18n.js"></script>
 <script src="app.js"></script>
