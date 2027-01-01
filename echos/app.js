@@ -2,8 +2,11 @@
    Version and build are set in VERSION below. */
 (function(){
 'use strict';
-const VERSION='1.05',BUILD=window.ECHOS_BUILD||'dev';
+const VERSION='1.06',BUILD=window.ECHOS_BUILD||'dev';
 const D=window.ECHOS_DATA,I18=window.ECHOS_I18N;
+/* Έτοιμα όργανα: τα υπόλοιπα κρυμμένα μέχρι να ολοκληρωθούν (?all=1 για δοκιμή) */
+const READY=['pontic-lyra'];
+if(!/[?&]all=1/.test(location.search)){D.instruments=D.instruments.filter(x=>READY.includes(x.id));D.groups=D.groups.filter(g=>D.instruments.some(x=>x.group===g.id))}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const LS='echos-v1';
 let S={lang:null,a4:440,mode:'et',inst:null,tun:0,auto:true,sys:null,mk:null,ton:null,trans:0,grp:'all'};

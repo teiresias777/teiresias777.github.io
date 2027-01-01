@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.06
+- 2027-01-01 — Only finished instruments are shown (for now the Pontic lyra); the others stay hidden until their pages are ready (?all=1 shows all for testing). Build 20270101.0437.
+
 ## Echos · Ποντιακή λύρα 1.01
 - 2027-01-01 — New detailed page echos/lyra/: tappable strings, circular microphone tuner (YIN) with 9 tunings, adjustable A4 415–466 Hz, pure fourths, history, parts with Pontic names, dromoi, 17 sources. Build 20270101.0425.
 
