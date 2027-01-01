@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos 1.12
+- 2027-01-01 — New pages: guitar, ukulele, violin (incl. Arabic), viola, cello, bass, mandolin & mandola. Build 20270101.0533.
+
 ## Echos · 7 instrument pages 1.02
 - 2027-01-01 — Cretan lyra, bouzouki, baglamas, tzouras, laouto, oud, saz: book-style table of contents and numbered parts on the photo (photo above the list). Build 20270101.0519.
 
