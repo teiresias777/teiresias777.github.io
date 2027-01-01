@@ -1,5 +1,8 @@
 # Changelog
 
+## Echos · Ποντιακή λύρα 1.04
+- 2027-01-01 — Ευρετήριο σαν βιβλίο, αριθμημένα μέρη στη φωτογραφία. Table of contents like an old printed book (one chapter at a time, #istoria/#meri/#kourdisma/#lyropoioi/#piges deep links, next chapter link); numbered markers on the parts photo, photo above the list (side by side and sticky on desktop), tap to highlight. Build 20270101.0514.
+
 ## Echos 1.11
 - 2027-01-01 — Cretan lyra added with its own page (modern G–D–A, old lyraki with drone, 4-string). Build 20270101.0457.
 
