@@ -25,7 +25,7 @@
 {
  "@context":"https://schema.org",
  "@graph":[
-  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι ποντιακής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.02","url":"https://teiresias777.github.io/echos/lyra/"},
+  {"@type":"WebApplication","name":"Echos · Κουρδιστήρι ποντιακής λύρας","applicationCategory":"MusicApplication","operatingSystem":"Any (web browser)","inLanguage":["el","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Lambros Kazan"},"softwareVersion":"1.03","url":"https://teiresias777.github.io/echos/lyra/"},
   {"@type":"Article","headline":"Ποντιακή λύρα: κούρδισμα, ιστορία, μέρη του οργάνου","inLanguage":"el","author":{"@type":"Person","name":"Lambros Kazan"},"image":"https://teiresias777.github.io/echos/lyra/img/lyra_hero.jpg","datePublished":"2027-01-01","mainEntityOfPage":"https://teiresias777.github.io/echos/lyra/"}
  ]
 }
@@ -441,11 +441,11 @@ footer{padding:22px 20px 34px;text-align:center;color:var(--mut);font-size:11.5p
 </div>
 </main>
 
-<footer>Echos · <span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span> 1.02 · build <span id="build">20270101.0443</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
+<footer>Echos · <span class="l-el">Ποντιακή λύρα</span><span class="l-en">Pontic lyra</span> 1.03 · build <span id="build">20270101.0450</span> · by Lambros Kazan<br><a href="../" style="color:#D97757">Όλα τα όργανα · All instruments →</a></footer>
 
 <script>
 /* ================= CONFIG ================= */
-const VERSION = "1.02", BUILD = "20270101.0443";
+const VERSION = "1.03", BUILD = "20270101.0443";
 // Θέσεις των 3 χορδών πάνω στη φωτογραφία (% πλάτους / % ύψους). Άλλαξέ τες όταν μπει η τελική φωτογραφία.
 // Σειρά: όπως φαίνονται από αριστερά προς τα δεξιά στη φωτογραφία -> index της χορδής στο κούρδισμα (0 = χαμηλότερη).
 // Συντεταγμένες σε pixels της ΑΡΧΙΚΗΣ φωτογραφίας (img/lyra_hero.jpg, 1344×756). Κλιμακώνονται αυτόματα με το κάδρο.
@@ -638,7 +638,7 @@ const PX=200, PY=262, MAXA=55; // ±50 cents -> ±55°
     g.appendChild(mk("line",{x1,y1,x2,y2,stroke:c===0?"#c2362b":"#1d1812","stroke-width":big?2.4:mid?1.4:.6}));
     if(big){const [tx,ty]=pt(c,R-38); const t=mk("text",{x:tx,y:ty+6,"text-anchor":"middle",class:"dlab","font-size":c===0?18:16});t.textContent=c===0?"0":(c>0?"+":"−")+Math.abs(c);g.appendChild(t);}
   }
-  $("okzone").setAttribute("d",arc(R+7,-5,5));
+  $("okzone").setAttribute("d",arc(R+7,-3,3));
   const sc=$("screws");
   [[9,9],[391,9],[9,291],[391,291]].forEach(([x,y],i)=>{sc.appendChild(mk("circle",{cx:x,cy:y,r:5.2,fill:"url(#screwG)",stroke:"#3e2c10","stroke-width":.8}));
     const a=(i*37+20)*Math.PI/180;sc.appendChild(mk("line",{x1:x-4*Math.cos(a),y1:y-4*Math.sin(a),x2:x+4*Math.cos(a),y2:y+4*Math.sin(a),stroke:"#3e2c10","stroke-width":1.3}));});
@@ -703,12 +703,12 @@ function show(f){
   $("noteName").textContent=label.gr; $("noteSci").textContent=label.sci;
   $("hz").textContent=f.toFixed(2)+" Hz";
   const ce=$("cents"); ce.textContent=(cents>0?"+":"")+cents.toFixed(1)+" cents";
-  ce.className="cents "+(Math.abs(cents)<=5?"ok":cents<0?"lo":"hi");
-  $("ring").setAttribute("opacity",Math.abs(cents)<=5?1:0);
+  ce.className="cents "+(Math.abs(cents)<=3?"ok":cents<0?"lo":"hi");
+  $("ring").setAttribute("opacity",Math.abs(cents)<=3?1:0);
   $("dHeard").textContent=f.toFixed(2);
   $("dTarget").textContent=(bd<=350||lockIdx>=0)?tg[idx].toFixed(2):midiToHz(noteInfo(f).midi).toFixed(2);
   setNeedle(cents);
-  document.querySelectorAll(".str").forEach((b,i)=>b.classList.toggle("intune",i===idx&&Math.abs(cents)<=5));
+  document.querySelectorAll(".str").forEach((b,i)=>b.classList.toggle("intune",i===idx&&Math.abs(cents)<=3));
 }
 
 /* ================= EVENTS ================= */
