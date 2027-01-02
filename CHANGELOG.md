@@ -1,5 +1,8 @@
 # Changelog
 
+## Absinthe Typewriter 1.13
+- 2027-01-02 — The music panel says how many stations there are: over 60,000. Build 20270102.1647.
+
 ## Absinthe Typewriter 1.12
 - 2027-01-02 — New name, Absinthe Typewriter. A drawer keeps many papers with titles, with backup and restore. Send a PDF, Word file or picture to other apps. Files take the title of the paper. Favourite radio stations and eight moods. French, German, Spanish and Italian menus with their own key layouts (1.11). Build 20270102.1644.
 
