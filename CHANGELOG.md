@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.07
+- 2027-01-02 — New view: the whole machine on a library desk, seen at 45 degrees from the typist's seat, with a full-size carriage that moves behind the ribbon spools. Close-up button, larger round buttons, slimmer woman's hand. The other machines and backgrounds return in this view in a later version. Build 20270102.1545.
+
 ## Typewriter 1.06
 - 2027-01-02 — A hand (man's or woman's) lifts the page so all of it can be read. Reads the page aloud with the device's Greek and English voices. Four typefaces, sizes from 10 to 24 points, five backgrounds, new Art Deco 1935 machine, photographic roller, lever and paper bail. Build 20270102.1528.
 
