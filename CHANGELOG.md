@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.05
+- 2027-01-02 — Three letter sizes (normal, large, extra large) that can be mixed on one page and are kept in the PDF and PNG. Much larger lettering on the keys. Keys stay inside the frame on small phones. Build 20270102.0931.
+
 ## Typewriter 1.04
 - 2027-01-02 — New machine: bordeaux 1930s with gold lines and ivory keys. Build 20270102.0609.
 

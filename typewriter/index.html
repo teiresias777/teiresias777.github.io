@@ -2,7 +2,7 @@
 <html lang="el"><head><meta charset="utf-8">
 <title>Typewriter · Γραφομηχανή</title>
 <meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Four photorealistic machines: black, bordeaux, green and orange. Also called: typewriter simulator, δακτυλογράφος.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <meta name="description" content="Free typewriter in your browser, Greek and English: real ink, moving carriage, bell, and PDF export. By Lambros Kazan.">
 <meta name="theme-color" content="#0e3b41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&display=swap">
@@ -80,14 +80,14 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 .m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}.m3 #well::before{border-image-source:url(keys-3.webp)}
 #keys{position:relative;display:grid;gap:clamp(6px,1.1vh,9px);padding-top:4px}
 .r{display:flex;justify-content:center;gap:var(--g)}
-.k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:600;font-size:clamp(14px,calc(var(--k)*.4),18px);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
+.k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:700;font-size:calc(var(--k)*.64);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
 :is(.m0,.m3) .k:not(.bar){color:#2a1d10;text-shadow:none;background:url(key-old.webp) 0 0/100% 100%}
 :is(.m0,.m3) .k.w{background:radial-gradient(90% 160% at 40% 20%,#f3ead2,#d6bf8d)}
 .k::before{content:"";position:absolute;inset:-5px -2px}
 .k.on,.k:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 2px #000}
 .k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
 .k.w,.k.bar{border-radius:99px;border:clamp(2px,.4vw,4px) solid;border-color:#eceeec #8b8f8c #77797a #d3d6d3;background:linear-gradient(170deg,#4b4c4d,#0c0c0c 38%,#050505)}
-.k.w{width:calc(var(--k)*1.75);font-size:14px}
+.k.w{width:calc(var(--k)*1.75);font-size:calc(var(--k)*.52)}
 .k.bar{width:calc(var(--k)*6.2)}
 #mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.25;color:#e9dcc0;background:linear-gradient(#0a0a0a,#050505)}
 #mach.m3 p{background:linear-gradient(#290709,#1c0309)}#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
@@ -125,6 +125,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <dialog id="dSet"><div class="in"><div class="top"><h2 data-t>Ρυθμίσεις</h2><button class="b x" data-t>Κλείσιμο</button></div>
 <fieldset><legend data-t>Μηχανή</legend><div class="o" data-s="model"></div></fieldset>
+<fieldset><legend data-t>Μέγεθος γραμμάτων</legend><div class="o" data-s="size"></div><small data-t style="margin-top:6px;white-space:normal">Ισχύει για ό,τι γράψεις από εδώ και πέρα.</small></fieldset>
 <fieldset><legend data-t>Ήχος</legend><div class="o" data-s="snd"></div></fieldset>
 <fieldset><legend data-t>Κορδέλα</legend><div class="o" data-s="ink"></div></fieldset>
 <fieldset><legend data-t>Κατάσταση κορδέλας</legend><div class="o" data-s="wear"></div></fieldset>
@@ -142,37 +143,38 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <script>
 {
-const VERSION='1.04',BUILD='20270102.0609';
-const EN={"Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+const VERSION='1.05',BUILD='20270102.0931';
+const EN={"Μέγεθος γραμμάτων":"Letter size","Μεγάλα":"Large","Πολύ μεγάλα":"Extra large","Ισχύει για ό,τι γράψεις από εδώ και πέρα.":"Applies to what you type from now on.","Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
 /* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
 const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
 const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
-const OPT={model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
-let st={pages:[[]],p:0,c:L,y:TOP,set:{model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
+const OPT={size:['Κανονικά','Μεγάλα','Πολύ μεγάλα'],model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
+let st={pages:[[]],p:0,c:L,y:TOP,set:{size:0,model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
 const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length)st={...st,...o,set:{...st.set,...o.set}}};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
 
 /* ---------- μελάνι ---------- */
 const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const g=document.createElement('canvas');g.width=56;g.height=72;const G=g.getContext('2d',{willReadFrequently:true});
-function strike(x,s){ // s=[στήλη,ύψος,χαρακτήρας,σπόρος,χρώμα,φθορά]
-  const r=rnd(s[3]),q=rnd(s[2].codePointAt(0)*977),rgb=INK[s[4]],wear=s[5];
-  G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='source-over';G.globalAlpha=1;G.clearRect(0,0,56,72);
+const g=document.createElement('canvas');g.width=112;g.height=144;const G=g.getContext('2d',{willReadFrequently:true});
+const wd=s=>s[6]||1; // πλάτος γράμματος σε στήλες: 1, 1,5 ή 2
+function strike(x,s){ // s=[στήλη,ύψος,χαρακτήρας,σπόρος,χρώμα,φθορά,μέγεθος]
+  const r=rnd(s[3]),q=rnd(s[2].codePointAt(0)*977),rgb=INK[s[4]],wear=s[5],f=wd(s);
+  G.setTransform(f,0,0,f,0,0);G.globalCompositeOperation='source-over';G.globalAlpha=1;G.clearRect(0,0,56,72);
   // κάθε γράμμα έχει τη δική του μόνιμη μικρή στραβομάρα, όπως σε αληθινή μηχανή
   G.translate(28+(q()-.5)*1.6+(r()-.5)*.9,46+(q()-.5)*2+(r()-.5)*1.1);G.rotate((q()-.5)*.035+(r()-.5)*.015);
   G.font=FS*S+'px TypeMono,"Courier New",monospace';G.textAlign='center';G.fillStyle=G.strokeStyle='rgb('+rgb+')';
   G.lineWidth=1.7+r()*.9-wear*wear*.15;G.lineJoin='round';const gl=s[2]==='φ'?'ϕ':s[2];G.fillText(gl,0,0);G.strokeText(gl,0,0);
-  G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='destination-out';
+  G.setTransform(f,0,0,f,0,0);G.globalCompositeOperation='destination-out';
   const a=r()*6.28,dx=Math.cos(a)*16,dy=Math.sin(a)*20,l=G.createLinearGradient(28-dx,38-dy,28+dx,38+dy);
   l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,'+(.06+r()*.16+wear*wear*.09)+')');G.fillStyle=l;G.fillRect(0,0,56,72);
   G.fillStyle='#000';for(let i=0,n=8+wear*wear*16;i<n;i++){G.globalAlpha=.25+r()*.5;G.fillRect(12+r()*32,14+r()*44,.6+r()*1.5,.6+r()*1.5)}
-  x.globalAlpha=Math.min(1,1-wear*wear*.08-r()*.1);x.drawImage(g,Math.round((s[0]+.5)*CW*S-28),Math.round(s[1]*UH*S-46));x.globalAlpha=1}
+  x.globalAlpha=Math.min(1,1-wear*wear*.08-r()*.1);x.drawImage(g,0,0,56*f,72*f,Math.round((s[0]+f/2)*CW*S-28*f),Math.round(s[1]*UH*S-46*f),56*f,72*f);x.globalAlpha=1}
 const cv=$('cv'),X=cv.getContext('2d');cv.width=W*S;cv.height=H*S;
 const page=()=>st.pages[st.p];
 function redraw(){X.clearRect(0,0,W*S,H*S);for(const s of page())strike(X,s)}
-function patch(y){const t=(y*UH-FS*1.1)*S,h=FS*1.6*S;X.save();X.beginPath();X.rect(0,t,W*S,h);X.clip();X.clearRect(0,t,W*S,h);for(const s of page())if(Math.abs(s[1]-y)<5)strike(X,s);X.restore()}
+function patch(y){const t=(y*UH-FS*2.2)*S,h=FS*3*S;X.save();X.beginPath();X.rect(0,t,W*S,h);X.clip();X.clearRect(0,t,W*S,h);for(const s of page())if(Math.abs(s[1]-y)<11)strike(X,s);X.restore()}
 function paperFill(x){const i=st.set.paper;if(PAPER[i])x.fillStyle=PAPER[i];else{const q=x.createRadialGradient(W,H*.9,100,W,H*.9,H*1.35);q.addColorStop(0,'#ead9b2');q.addColorStop(1,'#cfae74');x.fillStyle=q}x.fillRect(0,0,W*S,H*S)}
 function render(i,c){c.width=W*S;c.height=H*S;const x=c.getContext('2d');paperFill(x);for(const s of st.pages[i])strike(x,s);return c}
 
@@ -200,10 +202,10 @@ const snd={
 const play=n=>{if(A&&st.vol>0)snd[n]()};
 
 /* ---------- κίνηση ---------- */
-let Z=1;
-function size(){const w=innerWidth;Z=w>900?1.2:1;const root=document.documentElement.style;const mw=Math.min(w,780,Math.max(360,innerHeight*.76)),gp=Math.max(2,Math.min(8,w*.008));root.setProperty('--g',gp+'px');root.setProperty('--k',Math.max(22,Math.min(48,(mw*.885-gp*10)/11,innerHeight*.05))+'px');
+let Z=1;const cz=()=>[1,1.5,2][st.set.size];
+function size(){const w=Math.min(innerWidth,document.documentElement.clientWidth,screen.width||9999);Z=w>900?1.2:1;const root=document.documentElement.style;const mw=Math.min(w,780,Math.max(360,innerHeight*.76)),gp=Math.max(2,Math.min(8,w*.008));root.setProperty('--g',gp+'px');root.setProperty('--k',Math.max(22,Math.min(48,(mw*.885-gp*10)/11,innerHeight*.05))+'px');
   const p=$('platen').style,c=$('clip').style,s=$('sheet').style;p.width=W*Z+50+'px';p.left=-25+'px';c.width=W*Z+'px';c.left=0;c.height=$('desk').clientHeight+14+'px';s.height=H*Z+'px';move()}
-function move(ret){const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+-(st.c+.5)*CW*Z+'px)';
+function move(ret){const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+-(st.c+cz()/2)*CW*Z+'px)';
   // η γραμμή γραφής κάθεται 22px πάνω από το χείλος της μηχανής
   $('sheet').style.top=$('desk').clientHeight-22-st.y*UH*Z+'px'}
 let sayT;const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),2200)};
@@ -212,35 +214,42 @@ function swing(ch){if(calm||!arm.animate||!arm.offsetHeight)return;const a=(ch.c
   arm.animate([{opacity:1,transform:`rotate(${a}deg) scaleY(1)`},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.22},{opacity:1,transform:`rotate(0deg) scaleY(${up})`,offset:.42},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.72},{opacity:1,transform:`rotate(${a}deg) scaleY(1)`,offset:.97},{opacity:0,transform:`rotate(${a}deg) scaleY(1)`}],{duration:150})}
 
 /* ---------- μηχανισμός ---------- */
-const step=()=>st.set.sp+2;let quiet=false;
+const step=()=>(st.set.sp+2)*cz();let quiet=false;
+const rowEnd=y=>{const q=page().filter(s=>s[1]===y).map(s=>s[0]+wd(s));return q.length?Math.max(...q):L};
 const fx=(n,f)=>{if(!quiet){play(n);f&&f()}};
 function newPage(at){stillFresh();if(at===undefined){st.pages.splice(st.p+1,0,[]);st.p++}st.c=L;st.y=TOP;redraw();
   if(!quiet){play('feed');const s=$('sheet');s.classList.remove('new');void s.offsetWidth;s.classList.add('new');move(true)}save()}
 const ends={};
-function enter(){if(st.c<R)ends[st.p+':'+st.y]=st.c;st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
+function enter(){if(st.c+cz()<=R)ends[st.p+':'+st.y]=st.c;st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
   fx('ret',()=>{const l=$('lever');l.classList.add('on');setTimeout(()=>l.classList.remove('on'),200);move(true)});save()}
-function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear];page().push(s);strike(X,s);st.c++}
+function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear,cz()];page().push(s);strike(X,s);st.c+=cz()}
 function stillFresh(){st.fresh=false}
 function type(ch){
   if(ch==='\n')return enter();
-  if(ch==='\t'){for(let i=0;i<5&&st.c<R;i++)st.c++;fx('space',move);return save()}
+  if(ch==='\t'){for(let i=0;i<5&&st.c+cz()<=R;i++)st.c+=cz();fx('space',move);return save()}
   if(ch<' ')return;
   if(ch==='\u00a0')ch=' ';
-  if(st.c>=R){
+  const f=cz(),was=st.c;
+  if(st.c+f>R){
     if(st.set.wrap===1&&!byself){fx('lock');if(!quiet)say(t('Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.'));return}
     if(ch===' ')return enter();
-    const pg=page(),y=st.y,at=c=>pg.some(s=>s[1]===y&&s[0]===c);let c=R-1;while(c>=L&&at(c))c--;
-    const word=[];if(c>=L&&R-1-c<24&&c<R-1){for(let i=c+1;i<R;i++)for(const s of pg)if(s[1]===y&&s[0]===i)word.push([i-c-1,s]);
-      st.pages[st.p]=pg.filter(s=>!(s[1]===y&&s[0]>c));patch(y)}
-    enter();let m=0;for(const[i,s]of word){s[0]=L+i;s[1]=st.y;page().push(s);strike(X,s);m=Math.max(m,i+1)}st.c=L+m}
-  if(ch===' '){st.c++;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
-  if(st.c===R-7)fx('bell');save()}
+    // η μισή λέξη κατεβαίνει ολόκληρη στην επόμενη γραμμή
+    const row=page().filter(s=>s[1]===st.y),word=new Set();let c=st.c,hit;
+    while(c>L&&(hit=row.filter(s=>s[0]+wd(s)===c)).length){hit.forEach(s=>word.add(s));c=Math.min(...hit.map(s=>s[0]))}
+    const y=st.y,move1=c>L&&st.c-c<24&&word.size,len=st.c-c;
+    if(move1){st.pages[st.p]=page().filter(s=>!word.has(s));patch(y)}
+    enter();if(move1){for(const s of word){s[0]=L+s[0]-c;s[1]=st.y;page().push(s);strike(X,s)}st.c=L+len}}
+  // μεγάλα γράμματα κάτω από μικρή γραμμή: κατεβαίνει λίγο το χαρτί για να μην ακουμπούν
+  if(f>1&&st.c===L&&!page().some(s=>s[1]===st.y)){const up=page().map(s=>s[1]).filter(y=>y<st.y);if(up.length)st.y=Math.min(BOT,Math.max(st.y,Math.max(...up)+step()))}
+  if(ch===' '){st.c+=f;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
+  if(was<R-7&&st.c>=R-7)fx('bell');save()}
 function back(){
-  if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();const q=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=ends[st.p+':'+st.y]??(q.length?Math.max(...q):L);fx('ret',()=>move(true));save()}else fx('lock');return}
-  st.c--;if(st.set.fix===0){const n=page().filter(s=>!(s[1]===st.y&&s[0]===st.c));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
+  if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();st.c=ends[st.p+':'+st.y]??rowEnd(st.y);fx('ret',()=>move(true));save()}else fx('lock');return}
+  const last=page().filter(s=>s[1]===st.y&&s[0]+wd(s)===st.c);st.c=last.length?Math.min(...last.map(s=>s[0])):Math.max(L,st.c-cz());if(st.set.fix===0){const n=page().filter(s=>!last.includes(s));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
   fx('back',move);save()}
-function text(i){const rows=new Map(),m=Math.min(L,...st.pages[i].map(s=>s[0]));for(const s of st.pages[i]){if(!rows.has(s[1]))rows.set(s[1],[]);rows.get(s[1])[s[0]-m]=s[2]}
-  let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/step())));o+=Array.from(rows.get(y),c=>c||' ').join('').trimEnd();last=y}return o}
+function text(i){const rows=new Map(),pg=st.pages[i],m=Math.min(L,...pg.map(s=>s[0]));for(const s of pg){if(!rows.has(s[1]))rows.set(s[1],new Map());rows.get(s[1]).set(s[0],s)}
+  let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){const r=[...rows.get(y).values()].sort((a,b)=>a[0]-b[0]),h=(st.set.sp+2)*wd(r[0]);
+    if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/h)));let e=m;for(const s of r){o+=' '.repeat(Math.max(0,Math.round((s[0]-e)/wd(s))))+s[2];e=s[0]+wd(s)}last=y}return o}
 
 /* ---------- αυτόματη γραφή ---------- */
 let q=[],qt,byself=false;
@@ -285,7 +294,7 @@ inp.addEventListener('paste',e=>{e.preventDefault();audio();auto(e.clipboardData
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.isComposing||e.ctrlKey||e.metaKey)return;
   if(e.target!==inp&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '||e.key==='Tab'))return;
   const k=e.key;if(k==='Escape')return stop();
-  const mv={ArrowLeft:()=>st.c=Math.max(0,st.c-1),ArrowRight:()=>st.c=Math.min(R,st.c+1),ArrowUp:()=>st.y=Math.max(4,st.y-1),ArrowDown:()=>st.y=Math.min(BOT+6,st.y+1)}[k];
+  const mv={ArrowLeft:()=>st.c=Math.max(0,st.c-cz()),ArrowRight:()=>st.c=Math.min(R,st.c+cz()),ArrowUp:()=>st.y=Math.max(4,st.y-1),ArrowDown:()=>st.y=Math.min(BOT+6,st.y+1)}[k];
   if(mv){e.preventDefault();audio();stop();mv();play('back');move();return save()}
   if(k==='Backspace'||k==='Enter'){e.preventDefault();audio();stop();press(k==='Enter'?'\n':'\b');k==='Enter'?enter():back()}
   else if(e.target!==inp)focus()});
@@ -294,7 +303,7 @@ $('desk').addEventListener('click',e=>{if(!e.target.closest('button'))focus()});
 /* ---------- παράθυρα ---------- */
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>{d.onclose=focus;d.onclick=e=>{if(e.target===d)d.close()}});
-function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();save();opts();if(s==='snd'){audio();[0,130,250,400].forEach(d=>setTimeout(()=>play('key'),d));setTimeout(()=>play('bell'),560);setTimeout(()=>play('ret'),900)}d.children[i].focus()})})}
+function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();move();save();opts();if(s==='snd'){audio();[0,130,250,400].forEach(d=>setTimeout(()=>play('key'),d));setTimeout(()=>play('bell'),560);setTimeout(()=>play('ret'),900)}d.children[i].focus()})})}
 function words(){ui=st.ui;document.documentElement.lang=ui;document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.t=e.dataset.t||e.textContent;e.textContent=t(e.dataset.t)});
   document.querySelector('h1').textContent=ui==='en'?'Typewriter':'Γραφομηχανή';$('bLang').textContent=ui==='en'?'ΕΛ':'EN';$('bSet').setAttribute('aria-label',t('Ρυθμίσεις'));
   const B='https://teiresias777.github.io/';$('ver').innerHTML=`${t('έκδοση')} ${VERSION} · build ${BUILD}<br><a href="${B}typewriter/help.html#${ui}">${t('βοήθεια')}</a> · <a href="${B}">${t('κι άλλες δωρεάν εφαρμογές')}</a>`}
@@ -307,7 +316,7 @@ $('txt').oninput=e=>{st.draft=e.target.value;save()};
 $('aGo').onclick=()=>{audio();$('dAuto').close();auto($('txt').value)};$('aNew').onclick=()=>{audio();$('dAuto').close();auto($('txt').value,true)};
 let v=0,sure=false;
 function view(){sure=false;$('pDel').textContent=t('Σβήσιμο σελίδας');render(v,$('full'));$('pT').textContent=t('Σελίδα {} από {}',v+1,st.pages.length);$('pPrev').disabled=!v;$('pNext').disabled=v>=st.pages.length-1;for(const i of['pPrev','pNext'])$(i).style.opacity=$(i).disabled?.4:1;$('pMsg').textContent=''}
-function goto(i){st.p=i;const ys=page().map(s=>s[1]);st.y=ys.length?Math.max(...ys):TOP;const cs=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=cs.length?Math.max(...cs):L;redraw();move(true);save()}
+function goto(i){st.p=i;const ys=page().map(s=>s[1]);st.y=ys.length?Math.max(...ys):TOP;st.c=rowEnd(st.y);redraw();move(true);save()}
 $('bPage').onclick=()=>{audio();stop();v=st.p;$('dPage').showModal();view()};
 $('pPrev').onclick=()=>{v--;view()};$('pNext').onclick=()=>{v++;view()};
 $('pEdit').onclick=()=>{goto(v);$('dPage').close()};
