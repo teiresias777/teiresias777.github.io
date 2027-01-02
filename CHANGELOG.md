@@ -1,5 +1,8 @@
 # Changelog
 
+## Absinthe Typewriter 1.16
+- 2027-01-02 — Our own typeface is now called Maria Andreas Elite. Build 20270102.1807.
+
 ## Absinthe Typewriter 1.15
 - 2027-01-02 — New 1985 setting: grey electric typewriter with a running print head and motor hum, a clock radio that shows the real time, a cassette player that turns with your own mp3 files, a rainy neon city. New typeface Andreas Elite, drawn by us after a page typed on a Greek typewriter (Greek, European Latin, figures). The mood menu is gone; kinds of music and countries combine without clearing each other. Build 20270102.1803.
 
