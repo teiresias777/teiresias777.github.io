@@ -1,4 +1,4 @@
-/* Poise 1.03 · brand, calibre, vph, lift angle, power reserve h, models, type a|m, chrono, era m|v, country, family. Built from data/calibres.json, where each row has its sources. */
+/* Poise 1.04 · brand, calibre, vph, lift angle, power reserve h, models, type a|m, chrono, era m|v, country, family. Built from data/calibres.json, where each row has its sources. */
 window.CALIBRES=[
 ["A. Lange & Söhne","L021.1",21600,null,50,["Lange 1 Daymatic 320.032"],"a",0,"m","DE",""],
 ["A. Lange & Söhne","L086.1",21600,null,72,["Saxonia Automatic 380.027","380.033"],"a",0,"m","DE","L086"],

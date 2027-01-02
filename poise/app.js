@@ -1,4 +1,4 @@
-/* Poise 1.03 · interface. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
+/* Poise 1.04 · build 20270102.1455 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
 (() => {
   'use strict';
   const $ = i => document.getElementById(i), TAU = Math.PI * 2;
@@ -49,7 +49,7 @@
     $('uR').textContent = t('uR'); $('uB').textContent = t('uB'); $('uA').textContent = t('uA'); $('q').placeholder = t('find'); $('q').setAttribute('aria-label', t('find'));
     $('bph').innerHTML = `<option value="0">${t('auto')}</option>` + Chrono.BPH.map(b => `<option value="${b}">${b.toLocaleString(S.lang)}</option>`).join(''); $('bph').value = S.bph;
     $('micT').textContent = t(mode === 'mic' ? 'stop' : 'start'); $('mic').classList.toggle('on', mode === 'mic'); $('demo').textContent = t(mode === 'demo' ? 'demoOff' : 'demo'); $('calV').textContent = (S.cal > 0 ? '+' : S.cal < 0 ? '−' : '') + Math.abs(S.cal).toFixed(1); $('liftV').textContent = S.lift + '°';
-    const w = S.w; $('pN').textContent = w ? w[0] + ' ' + w[1] : t('none'); $('pD').textContent = w ? [w[5] && w[5][0], w[2] && w[2].toLocaleString(S.lang) + ' ' + t('vph'), w[3] ? 'lift ' + w[3] + '°' : t('as52')].filter(Boolean).join(' · ') : t('noneS'); status(...st);
+    const w = S.w; $('pN').textContent = w ? w[0] + ' ' + w[1] : t('none'); $('pD').textContent = w ? [w[5] && w[5][0], w[2] && w[2].toLocaleString(S.lang) + ' ' + t('vph'), w[3] ? 'lift ' + w[3] + '°' : t('as52')].filter(Boolean).join(' · ') : t('noneS'); status(...st); words2();
   }
 
   /* ---------- sound in ---------- */
@@ -71,8 +71,8 @@
     } catch (e) { stop(); status('nomic'); }
   }
   function stop() { mode = null; clearInterval(timer); if (stream) stream.getTracks().forEach(x => { x.onended = null; x.stop(); }); if (ctx) { ctx.onstatechange = null; ctx.close().catch(() => { }); } if (lock) lock.release().catch(() => { }); stream = ctx = node = lock = demo = null; lvl = 0; if (!R || !R.ok) status('idle'); words(); clear(); }
-  function startDemo() { const fs = 24000, x = Chrono.synth(fs, 70, { bph: 28800, rate: 4.6, beat: .3, amp: 284, lift: S.lift, noise: .006 }); begin('demo', fs); demo = { x, fs, i: 0 }; }
-  function pump() { if (!demo) return; const want = Math.min(demo.x.length, Math.floor((performance.now() - t0) / 1000 * demo.fs)); if (want - demo.i >= 1200) { feed(demo.x.subarray(demo.i, want)); demo.i = want; } if (demo.i >= demo.x.length) stop(); }
+  function startDemo(v) { const fs = 24000, x = Chrono.synth(fs, 70, Object.assign({ bph: 28800, rate: 4.6, beat: .3, amp: 284, lift: S.lift, noise: .006 }, v, { lift: S.lift })); begin('demo', fs); demo = { x, fs, i: 0 }; }
+  function pump() { if (!demo) return; const want = Math.min(demo.x.length, Math.floor((performance.now() - t0) / 1000 * demo.fs * (window.Poise && Poise.speed > 1 ? Math.min(8, Poise.speed) : 1))); if (want - demo.i >= 1200) { feed(demo.x.subarray(demo.i, want)); demo.i = want; } if (demo.i >= demo.x.length) stop(); }
 
   /* ---------- analysis loop: last 30 s, medians over the latest readings so the hands stay calm ---------- */
   let clar = 0, peak = 0, lvlMax = 0;
@@ -85,7 +85,7 @@
     hist.push(r); while (hist.length > 6) hist.shift(); const g = hist.filter(h => h && h.bph === r.bph), am = g.filter(h => h.amp).map(h => h.amp.deg);
     if (g.length < 2 && r.q < .3) return;
     R = Object.assign({}, r, { rate: r.rate + S.cal, amp: am.length > g.length / 2 ? med(am) : null });
-    const ready = r.err < 1 && r.dur > 12; if (S.w && S.w[2] && S.w[2] !== r.bph && !(S.bph)) status('mism', S.w[2]); else status(ready ? 'good' : 'hear', r.bph); paint();
+    const ready = r.err < 1 && r.dur > 12, mis = S.w && S.w[2] && S.w[2] !== r.bph && !(S.bph); if (mis) status('mism', S.w[2]); else status(ready ? 'good' : 'hear', r.bph); paint(); steady(ready && !mis);
   }
   const num = (v, d) => { const a = Math.abs(v).toFixed(d); return (+a === 0 ? '' : v > 0 ? '+' : '−') + a; };
   function paint() {
@@ -130,6 +130,173 @@
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lift = Math.max(30, Math.min(65, S.lift + +b.dataset.l)); hist.length = 0; save(); words(); });
   document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.cal = Math.max(-30, Math.min(30, S.cal + +b.dataset.c)); save(); words(); });
   $('bph').onchange = e => { S.bph = +e.target.value; hist.length = 0; save(); }; $('lang').onclick = () => { S.lang = S.lang === 'el' ? 'en' : 'el'; save(); words(); paint(); };
-  $('mic').onclick = () => { if (mode === 'mic') return stop(); if (mode) stop(); startMic(); }; $('demo').onclick = () => { if (mode === 'demo') return stop(); if (mode) stop(); startDemo(); };
-  new ResizeObserver(tape).observe($('tape')); words(); paint(); window.Poise = { state: () => ({ R, mode, st }) };
+  $('mic').onclick = () => { if (mode === 'mic') return stop(); if (mode) stop(); startMic(); }; $('demo').onclick = () => { if (mode === 'demo') return stop(); if (mode) stop(); startDemo(Pz.on ? PDEMO[Pz.i] : null); };
+
+  /* ---------- 1.04 · positions test and Timing Report ---------- */
+  Object.assign(T.en, { iR: 'Rate, beat, amplitude', iC: n => `${n} calibres, lift angles`, iP: 'Positions test', iT: 'Timing Report for a sale', iX: 'Hide',
+    pos: 'Measure in positions', posS: 'One steady reading in each position. The difference between positions shows how evenly the watch runs.', n4: '4 positions', n6: '6 positions', posGo: 'Start the test', posDemo: 'Sample sound',
+    DU: 'Dial up', DD: 'Dial down', CU: 'Crown up', CD: 'Crown down', CL: 'Crown left', CR: 'Crown right', of: (i, n) => `${i} of ${n}`,
+    place: 'Hold the watch in this position against the microphone and press Listen. The reading is kept as soon as it is steady.', posWait: 'Waiting for a steady reading…', posGot: k => `${T.en[k]}: recorded`,
+    skip: 'Skip', end: 'End the test', redo: 'Redo', again: 'New test', res: 'Results', colP: 'Position', colR: 'Rate', colB: 'Beat', colA: 'Ampl.', mean: 'Mean', delta: 'Delta', meanR: 'Mean rate', meanA: 'Mean amplitude', single: 'Single reading', sd: 's/day',
+    rep: 'Timing Report', repS: 'An image or an A4 page with the readings, for selling or servicing a watch.', repGo: 'Create the report', repNeed: 'Take a steady reading or a positions test first.', repFrom: n => `From the positions test (${n})`, repOne: 'From the last steady reading',
+    fB: 'Brand', fM: 'Model', fC: 'Calibre', fS: 'Serial number', fO: 'Owner or seller', opt: 'optional', fP: 'Photo of the watch', fPS: 'The photo stays on this device.', fPX: 'Remove the photo',
+    png: 'Save image', share: 'Share', print: 'Print or save as PDF', measured: 'Measured', liftU: 'Lift angle', bphU: 'Beats per hour', calU: 'Calibration', trace: 'Timing trace',
+    disc: 'Measured with a phone microphone by the Poise app. Indicative only; not a certified timegrapher or a watchmaker’s inspection.', sub: '' });
+  Object.assign(T.el, { iR: 'Ρυθμός, beat, amplitude', iC: n => `${n.toLocaleString('el')} μηχανισμοί`, iP: 'Μέτρηση σε θέσεις', iT: 'Timing Report για πώληση', iX: 'Απόκρυψη',
+    pos: 'Μέτρηση σε θέσεις', posS: 'Μία σταθερή μέτρηση σε κάθε θέση. Η διαφορά ανάμεσα στις θέσεις δείχνει πόσο ομοιόμορφα δουλεύει το ρολόι.', n4: '4 θέσεις', n6: '6 θέσεις', posGo: 'Έναρξη', posDemo: 'Ήχος-δείγμα',
+    DU: 'Καντράν πάνω', DD: 'Καντράν κάτω', CU: 'Κορώνα πάνω', CD: 'Κορώνα κάτω', CL: 'Κορώνα αριστερά', CR: 'Κορώνα δεξιά', of: (i, n) => `${i} από ${n}`,
+    place: 'Κράτα το ρολόι σε αυτή τη θέση πάνω στο μικρόφωνο και πάτα «Άκουσε». Η μέτρηση κρατιέται μόλις σταθεροποιηθεί.', posWait: 'Περιμένω σταθερή μέτρηση…', posGot: k => `${T.el[k]}: καταγράφηκε`,
+    skip: 'Παράλειψη', end: 'Τέλος μέτρησης', redo: 'Ξανά', again: 'Νέα μέτρηση', res: 'Αποτελέσματα', colP: 'Θέση', colR: 'Ρυθμός', colB: 'Beat', colA: 'Ampl.', mean: 'Μέσος όρος', delta: 'Διαφορά', meanR: 'Μέσος ρυθμός', meanA: 'Μέσο amplitude', single: 'Μία μέτρηση', sd: 'δ./μέρα',
+    rep: 'Timing Report', repS: 'Εικόνα ή σελίδα A4 με τις μετρήσεις, για πώληση ή σέρβις ρολογιού.', repGo: 'Δημιουργία αναφοράς', repNeed: 'Κάνε πρώτα μια σταθερή μέτρηση ή μέτρηση σε θέσεις.', repFrom: n => `Από τη μέτρηση σε θέσεις (${n})`, repOne: 'Από την τελευταία σταθερή μέτρηση',
+    fB: 'Μάρκα', fM: 'Μοντέλο', fC: 'Μηχανισμός', fS: 'Αριθμός σειράς', fO: 'Ιδιοκτήτης ή πωλητής', opt: 'προαιρετικό', fP: 'Φωτογραφία του ρολογιού', fPS: 'Η φωτογραφία μένει σε αυτή τη συσκευή.', fPX: 'Αφαίρεση φωτογραφίας',
+    png: 'Αποθήκευση εικόνας', share: 'Κοινοποίηση', print: 'Εκτύπωση ή αποθήκευση PDF', measured: 'Μέτρηση', liftU: 'Lift angle', bphU: 'Χτύποι ανά ώρα', calU: 'Βαθμονόμηση', trace: 'Ίχνος χρονισμού',
+    disc: 'Μέτρηση με το μικρόφωνο κινητού μέσω της εφαρμογής Poise. Ενδεικτική· δεν αντικαθιστά πιστοποιημένο timegrapher ή έλεγχο ωρολογοποιού.', sub: 'Αναφορά χρονισμού' });
+  const POS = ['DU', 'DD', 'CU', 'CD', 'CL', 'CR'], FOOT = 'Poise · by Lambros Kazan · teiresias777.github.io/poise';
+  /* sample sound per position, so the demo shows a believable spread */
+  const PDEMO = [{ rate: 4.6, beat: .3, amp: 284 }, { rate: 3.1, beat: .3, amp: 279, seed: 11 }, { rate: -1.8, beat: .5, amp: 258, seed: 13 }, { rate: .9, beat: .4, amp: 262, seed: 17 }, { rate: -3.2, beat: .6, amp: 255, seed: 19 }, { rate: 2.2, beat: .4, amp: 260, seed: 23 }];
+  const ld = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  let Pz = ld('poise-pos'); if (!Pz || !Array.isArray(Pz.res)) Pz = { on: false, n: 4, i: 0, res: [] }; Pz.k = 0;
+  let lastGood = ld('poise-last'), photo = null, photoURL = '', paper = new Image(); paper.src = 'paper.jpg';
+  const savePz = () => sv('poise-pos', Object.assign({}, Pz, { k: 0 }));
+  const snap = r => ({ r: +r.rate.toFixed(2), b: +r.beat.toFixed(2), a: r.amp ? Math.round(r.amp) : null, e: +r.err.toFixed(2), bph: r.bph, lift: S.lift, cal: S.cal, w: S.w ? S.w[0] + ' ' + S.w[1] : '', t: Date.now(), pts: (r.pts || []).map(p => [+p.t.toFixed(2), +p.y.toFixed(3), p.odd ? 1 : 0]) });
+  let lastSave = 0;
+  function steady(ok) {
+    if (!ok || !R) { Pz.k = 0; return; }
+    lastGood = snap(R); if (Date.now() - lastSave > 3000) { sv('poise-last', lastGood); lastSave = Date.now(); }
+    if (Pz.on && Pz.i >= 0 && mode && ++Pz.k >= 3) capture();
+  }
+  function capture() {
+    const k = POS[Pz.i]; Pz.res[Pz.i] = lastGood; sv('poise-last', lastGood); Pz.k = 0;
+    let j = -1; for (let s = 1; s <= Pz.n; s++) { const x = (Pz.i + s) % Pz.n; if (!Pz.res[x]) { j = x; break; } }
+    Pz.i = j; if (j < 0) Pz.t = Date.now(); savePz(); try { navigator.vibrate && navigator.vibrate(60); } catch (e) { } stop(); status('posGot', k); words2();
+  }
+  const got = () => Pz.res.slice(0, Pz.n).map((x, i) => x ? Object.assign({ k: POS[i] }, x) : null).filter(Boolean);
+  function stats(rows) {
+    if (!rows.length) return null; const r = rows.map(x => x.r), a = rows.map(x => x.a).filter(v => v), avg = v => v.reduce((s, x) => s + x, 0) / v.length;
+    return { mean: avg(r), delta: Math.max(...r) - Math.min(...r), mb: avg(rows.map(x => x.b)), ma: a.length ? avg(a) : null, n: rows.length };
+  }
+  const f1 = v => num(v, 1) || '0.0', fD = v => Math.abs(v).toFixed(1), fA = v => v ? Math.round(v) + '°' : '—';
+  const up = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().normalize('NFC'), cut = (g, s, w) => { if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+
+  /* position pictures: the watch seen from above, crown where it points, ground line for the upright positions */
+  function posIcon(k, sz) {
+    const a = { DU: 90, DD: 270, CU: 0, CD: 180, CL: 270, CR: 90 }[k] * Math.PI / 180, [cx, cy] = pt(a, 14).split(' '), up = k[0] === 'C';
+    let h = `<svg viewBox="-20 -20 40 40" width="${sz}" height="${sz}" aria-hidden="true"><circle r="12" fill="#fbf6ea" stroke="#221b12" stroke-width="1.6"/><rect x="-2" y="-2.6" width="4" height="5.2" rx="1" fill="#221b12" transform="translate(${cx} ${cy}) rotate(${a * 57.2958})"/>`;
+    h += k === 'DD' ? '<circle r="7.5" fill="none" stroke="#221b12" stroke-width="1"/><circle r="3" fill="none" stroke="#221b12" stroke-width="1"/>' : '<path d="M0 0V-8M0 0L5 3" stroke="#221b12" stroke-width="1.6" stroke-linecap="round"/><circle r="1.4" fill="#c95f3e"/>';
+    if (up) h += '<path d="M-15 18.5H15" stroke="#c95f3e" stroke-width="1.8" stroke-linecap="round"/>'; return h + '</svg>';
+  }
+  const ICON = { R: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.2-5.2"/><circle cx="12" cy="16" r="1.2"/>', C: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.4"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<path d="M${(12 + 6.5 * Math.sin(a)).toFixed(1)} ${(12 - 6.5 * Math.cos(a)).toFixed(1)}L${(12 + 9 * Math.sin(a)).toFixed(1)} ${(12 - 9 * Math.cos(a)).toFixed(1)}"/>`; }).join(''),
+    P: '<circle cx="12" cy="12" r="5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>', T: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>' };
+  function words2() {
+    const I = $('intro'); I.hidden = S.intro === 0;
+    if (!I.hidden) I.innerHTML = [['R', 'a href="help.html#en"', 'iR'], ['C', 'button type="button" data-go="pick"', 'iC'], ['P', 'button type="button" data-go="posP"', 'iP'], ['T', 'button type="button" data-go="repP"', 'iT']].map(([k, tag, s]) => `<${tag} class="it"><i><svg viewBox="0 0 24 24">${ICON[k]}</svg></i><span>${k === 'C' ? t(s)(CALIBRES.length) : t(s)}</span></${tag.split(' ')[0]}>`).join('') + `<button type="button" id="ix" aria-label="${t('iX')}">✕</button>`;
+    renderPos(); renderRep();
+  }
+  $('intro').onclick = e => { if (e.target.closest('#ix')) { S.intro = 0; save(); return words2(); } const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+  function table(rows, st, redo) {
+    const all = redo ? POS.slice(0, Pz.n).map((k, i) => Pz.res[i] ? Object.assign({ k }, Pz.res[i]) : { k, none: 1 }) : rows;
+    return `<table class="tb"><thead><tr><th>${t('colP')}</th><th>${t('colR')}<small>${t('sd')}</small></th><th>${t('colB')}<small>ms</small></th><th>${t('colA')}</th>${redo ? '<th></th>' : ''}</tr></thead><tbody>` +
+      all.map((x, i) => `<tr><td>${redo ? posIcon(x.k, 22) : ''}${t(x.k) || t('single')}</td>${x.none ? '<td>—</td><td>—</td><td>—</td>' : `<td>${f1(x.r)}</td><td>${x.b.toFixed(1)}</td><td>${fA(x.a)}</td>`}${redo ? `<td><button type="button" class="rd" data-redo="${i}" aria-label="${t('redo')} ${t(x.k)}">↻</button></td>` : ''}</tr>`).join('') +
+      (st && st.n > 1 ? `</tbody><tfoot><tr><td>${t('mean')}</td><td>${f1(st.mean)}</td><td>${st.mb.toFixed(1)}</td><td>${fA(st.ma)}</td>${redo ? '<td></td>' : ''}</tr><tr><td>${t('delta')}</td><td>${fD(st.delta)}</td><td></td><td></td>${redo ? '<td></td>' : ''}</tr></tfoot></table>` : '</tbody></table>');
+  }
+  function renderPos() {
+    const B = $('posB'), rows = got(), st = stats(rows);
+    if (!Pz.on) { B.innerHTML = `<p class="cap" style="margin-top:0">${t('posS')}</p><div class="chips" role="group" style="margin:10px 0 4px"><button type="button" class="chip${Pz.n === 4 ? ' on' : ''}" data-n="4">${t('n4')}</button><button type="button" class="chip${Pz.n === 6 ? ' on' : ''}" data-n="6">${t('n6')}</button></div><div class="row"><button type="button" class="btn" id="posGo">${t('posGo')}</button></div>`; return; }
+    const dots = `<div class="ps">${POS.slice(0, Pz.n).map((k, i) => `<button type="button" class="r${i === Pz.i ? ' cur' : ''}${Pz.res[i] ? ' done' : ''}" data-j="${i}" aria-label="${t(k)}">${posIcon(k, 34)}</button>`).join('')}</div>`;
+    if (Pz.i >= 0) {
+      const k = POS[Pz.i];
+      B.innerHTML = dots + `<div class="step"><div class="big">${posIcon(k, 64)}</div><div><small>${t('of')(Pz.i + 1, Pz.n)}</small><b>${t(k)}</b></div></div><p class="cap">${mode ? t('posWait') : t('place')}</p>` +
+        `<div class="row"><button type="button" class="btn" id="posL">${t(mode === 'mic' ? 'stop' : 'start')}</button><button type="button" class="btn alt" id="posD">${t(mode === 'demo' ? 'demoOff' : 'posDemo')}</button></div><div class="row" style="margin-top:6px"><button type="button" class="txt" id="posSk">${t('skip')}</button><button type="button" class="txt" id="posEnd">${t('end')}</button></div>` + (rows.length ? table(rows, st, true) : '');
+    } else B.innerHTML = dots + `<h2 style="font-size:19px;margin:12px 0 4px">${t('res')}</h2>` + table(rows, st, true) + `<div class="row"><button type="button" class="btn alt" id="posNew">${t('again')}</button></div>`;
+  }
+  $('posB').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { Pz.n = +b.dataset.n; savePz(); return renderPos(); }
+    if (b.id === 'posGo' || b.id === 'posNew') { if (mode) stop(); Pz = { on: true, n: Pz.n || 4, i: 0, res: [], k: 0 }; savePz(); status('idle'); return words2(); }
+    if (b.id === 'posL') return $('mic').click();
+    if (b.id === 'posD') return $('demo').click();
+    if (b.dataset.j != null || b.dataset.redo != null) { if (mode) stop(); Pz.i = +(b.dataset.j ?? b.dataset.redo); if (b.dataset.redo != null) Pz.res[Pz.i] = null; Pz.t = 0; savePz(); words2(); return $('posP').scrollIntoView({ block: 'start' }); }
+    if (b.id === 'posSk') { if (mode) stop(); let j = -1; for (let s = 1; s < Pz.n; s++) { const x = (Pz.i + s) % Pz.n; if (!Pz.res[x]) { j = x; break; } } if (j < 0 && !got().length) j = Pz.i; Pz.i = j; if (j < 0) Pz.t = Date.now(); savePz(); return words2(); }
+    if (b.id === 'posEnd') { if (mode) stop(); if (got().length) { Pz.i = -1; Pz.t = Pz.t || Date.now(); } else Pz.on = false; savePz(); return words2(); }
+  };
+
+  /* ---------- the report ---------- */
+  function repData() {
+    const rows = got(); if (rows.length) { const f = rows[0]; return { rows, st: stats(rows), pos: 1, t: Pz.t || rows[rows.length - 1].t, lift: f.lift, bph: f.bph, cal: f.cal, w: f.w, pts: f.pts, ptsK: f.k }; }
+    if (lastGood) return { rows: [Object.assign({ k: '' }, lastGood)], st: null, pos: 0, t: lastGood.t, lift: lastGood.lift, bph: lastGood.bph, cal: lastGood.cal, w: lastGood.w, pts: lastGood.pts, ptsK: '' };
+    return null;
+  }
+  function renderRep() { const D = repData(); $('repS').textContent = t('repS') + ' ' + (D ? (D.pos ? t('repFrom')(D.rows.length) : t('repOne')) + '.' : t('repNeed')); $('repGo').textContent = t('repGo'); $('repGo').disabled = !D; }
+  let RF = Object.assign({ b: '', m: '', c: '', s: '', o: '' }, ld('poise-rep') || {});
+  const FIELDS = [['b', 'fB', 0], ['m', 'fM', 0], ['c', 'fC', 0], ['s', 'fS', 1], ['o', 'fO', 1]];
+  function repForm() {
+    const D = repData(); if (!RF.c || RF.cAuto) { RF.c = D && D.w || (S.w ? S.w[0] + ' ' + S.w[1] : RF.c); RF.cAuto = 1; }
+    $('repF').innerHTML = FIELDS.map(([k, l, o]) => `<label class="fld"><span>${t(l)}${o ? ' <small>· ' + t('opt') + '</small>' : ''}</span><input data-f="${k}" value="${esc(RF[k] || '')}" autocomplete="off" maxlength="60"></label>`).join('') +
+      `<label class="fld"><span>${t('fP')} <small>· ${t('opt')}</small></span><input type="file" id="repPh" accept="image/*"><small>${t('fPS')}</small></label>${photo ? `<button type="button" class="txt" id="repPX">${t('fPX')}</button>` : ''}`;
+    $('repT').textContent = t('rep'); $('repPng').textContent = t('png'); $('repSh').textContent = t('share'); $('repPr').textContent = t('print');
+  }
+  let rt = 0;
+  $('repF').oninput = e => { const k = e.target.dataset.f; if (!k) return; RF[k] = e.target.value; if (k === 'c') RF.cAuto = 0; sv('poise-rep', RF); clearTimeout(rt); rt = setTimeout(preview, 250); };
+  $('repF').onchange = e => { if (e.target.id !== 'repPh' || !e.target.files[0]) return; const u = URL.createObjectURL(e.target.files[0]), im = new Image(); im.onload = () => { const s = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); photo = c; photoURL = c.toDataURL('image/jpeg', .9); repForm(); preview(); }; im.onerror = () => URL.revokeObjectURL(u); im.src = u; };
+  $('repF').onclick = e => { if (e.target.id === 'repPX') { photo = null; photoURL = ''; repForm(); preview(); } };
+  const fmtDate = ms => new Date(ms).toLocaleString(S.lang === 'el' ? 'el-GR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const facts = D => [...FIELDS.filter(([k]) => RF[k] && RF[k].trim()).map(([k, l]) => [t(l), RF[k].trim()]), [t('bphU'), D.bph ? D.bph.toLocaleString(S.lang) : '—'], [t('liftU'), D.lift + '°'], ...(D.cal ? [[t('calU'), f1(D.cal) + ' ' + t('sd')]] : [])];
+  const meds = D => D.st && D.st.n > 1 ? [[t('meanR'), f1(D.st.mean), t('sd')], [t('delta'), fD(D.st.delta), t('sd')], [t('meanA'), D.st.ma ? Math.round(D.st.ma) + '°' : '—', '']] : [[t('rate'), f1(D.rows[0].r), t('sd')], [t('beat'), D.rows[0].b.toFixed(1), 'ms'], [t('amp'), fA(D.rows[0].a), '']];
+  function drawTrace(g, x, y, w, h, P, light) {
+    g.save(); g.beginPath(); rr(g, x, y, w, h, 14); g.clip();
+    if (paper.complete && paper.naturalWidth) g.drawImage(paper, x, y, w, h); else { g.fillStyle = '#efe6d0'; g.fillRect(x, y, w, h); } if (light) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x, y, w, h); }
+    const span = P && P.length ? Math.max(10, Math.ceil(Math.max(...P.map(p => p[0])) / 5) * 5) : 30, l = x + 64, b = 40, H = h - b, mid = P && P.length ? med(P.map(p => p[1])) : 0; let m = 4; if (P && P.length) { const sp = Math.max(...P.map(p => Math.abs(p[1] - mid))); while (m < sp * 1.1) m *= 2; }
+    g.font = `22px "EB Garamond",Georgia,serif`; g.fillStyle = '#4b3b25'; g.textAlign = 'right'; g.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++) { const yy = y + H / 2 - i * H / 4.6; g.strokeStyle = i ? 'rgba(90,65,30,.22)' : 'rgba(90,65,30,.55)'; g.beginPath(); g.moveTo(l, yy); g.lineTo(x + w, yy); g.stroke(); g.fillText((i > 0 ? '+' : i < 0 ? '−' : '') + Math.abs(i * m / 2), l - 8, yy + 7); }
+    g.textAlign = 'center'; const st = span > 20 ? 10 : 5; for (let s = 0; s <= span; s += st) g.fillText(s ? s + ' s' : 'ms', l + 14 + s / span * (x + w - l - 40), y + h - 10);
+    if (P) for (const p of P) { g.fillStyle = p[2] ? '#b8482a' : '#1f3a86'; g.beginPath(); g.arc(l + 14 + p[0] / span * (x + w - l - 40), y + H / 2 - (p[1] - mid) / m * 2 * H / 4.6, 3.6, 0, TAU); g.fill(); }
+    g.restore();
+  }
+  function rr(g, x, y, w, h, r) { g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function wrap(g, s, x, y, w, lh) { const words = s.split(' '); let line = ''; for (const wd of words) { const tl = line ? line + ' ' + wd : wd; if (g.measureText(tl).width > w && line) { g.fillText(line, x, y); y += lh; line = wd; } else line = tl; } if (line) g.fillText(line, x, y); return y + lh; }
+  function repCanvas() {
+    const D = repData(); if (!D) return null;
+    const W = 1240, X = 110, CW = W - 2 * X, FH = '"EB Garamond",Georgia,serif', FB = 'Inter,system-ui,sans-serif', gold = '#e0bd73', ink = '#f4ecdd', mut = '#cbb896';
+    const c = document.createElement('canvas'); c.width = W; c.height = 2600; const g = c.getContext('2d'); g.textBaseline = 'alphabetic';
+    let y = 160; g.textAlign = 'left'; g.fillStyle = gold; g.font = `500 68px ${FH}`; g.fillText('Poise Timing Report', X, y);
+    y += 50; g.fillStyle = mut; g.font = `400 25px ${FB}`; if (t('sub')) { g.fillText(t('sub'), X, y); y += 38; } g.fillText(cut(g, t('measured') + ' ' + fmtDate(D.t), photo ? CW - 260 : CW), X, y);
+    if (photo) { const cx = W - X - 110, cy = 190, r = 110, s = Math.max(2 * r / photo.width, 2 * r / photo.height); g.save(); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip(); g.drawImage(photo, cx - photo.width * s / 2, cy - photo.height * s / 2, photo.width * s, photo.height * s); g.restore(); g.strokeStyle = gold; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, r + 4, 0, TAU); g.stroke(); g.strokeStyle = '#5b431a'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.stroke(); }
+    y = photo ? 350 : y + 50; g.strokeStyle = 'rgba(224,189,115,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X, y); g.lineTo(W - X, y); g.stroke(); y += 56;
+    const F = facts(D), cw = CW / 3; F.forEach(([l, v], i) => { const cx = X + (i % 3) * cw, cy = y + Math.floor(i / 3) * 92; g.fillStyle = mut; g.font = `500 19px ${FB}`; g.fillText(cut(g, up(l), cw - 20), cx, cy); g.fillStyle = ink; g.font = `500 34px ${FH}`; g.fillText(cut(g, v, cw - 24), cx, cy + 42); });
+    y += Math.ceil(F.length / 3) * 92 + 20;
+    /* three round medallions, like the dial windows */
+    const M = meds(D), r = 122, cy = y + r + 10; M.forEach(([l, v, u], i) => { const cx = W / 2 + (i - 1) * 350, gr = g.createRadialGradient(cx - 30, cy - 40, 10, cx, cy, r); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(.7, '#efe6d2'); gr.addColorStop(1, '#cdbf9e'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.fill(); g.strokeStyle = '#b18c43'; g.lineWidth = 6; g.stroke(); g.strokeStyle = '#5b431a'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r + 5, 0, TAU); g.stroke();
+      g.textAlign = 'center'; g.fillStyle = '#5a4b35'; g.font = `500 21px ${FB}`; g.fillText(cut(g, l, 2 * r - 40), cx, cy - 44); g.fillStyle = '#1d1812'; g.font = `500 70px ${FH}`; g.fillText(v, cx, cy + 22); g.fillStyle = '#5a4b35'; g.font = `400 21px ${FB}`; g.fillText(u, cx, cy + 60); });
+    y = cy + r + 80; g.textAlign = 'left';
+    /* table */
+    const ex = W - X, cols = [X, X + 600, X + 800, ex]; g.font = `500 19px ${FB}`; g.fillStyle = mut; [t('colP'), t('colR') + ' · ' + t('sd'), t('colB') + ' · ms', t('amp')].forEach((s, i) => { g.textAlign = i ? 'right' : 'left'; g.fillText(up(s), cols[i], y); });
+    y += 20; const rowsT = D.rows.map(x => [t(x.k) || t('single'), f1(x.r), x.b.toFixed(1), fA(x.a)]); if (D.st && D.st.n > 1) rowsT.push([t('mean'), f1(D.st.mean), D.st.mb.toFixed(1), fA(D.st.ma), 1], [t('delta'), fD(D.st.delta), '', '', 1]);
+    rowsT.forEach(row => { g.strokeStyle = row[4] ? 'rgba(224,189,115,.6)' : 'rgba(224,189,115,.22)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X, y); g.lineTo(ex, y); g.stroke(); y += 46; row.slice(0, 4).forEach((s, i) => { g.textAlign = i ? 'right' : 'left'; g.fillStyle = row[4] ? gold : ink; g.font = `${row[4] ? 600 : 500} 32px ${FH}`; g.fillText(s, cols[i], y); }); y += 16; });
+    y += 60; g.textAlign = 'left'; g.fillStyle = mut; g.font = `500 19px ${FB}`; g.fillText(up(t('trace') + (D.ptsK ? ' · ' + t(D.ptsK) : '')), X, y); y += 18;
+    drawTrace(g, X, y, CW, 300, D.pts, 0); y += 300 + 64;
+    g.fillStyle = mut; g.font = `italic 400 27px ${FH}`; y = wrap(g, t('disc'), X, y, CW, 36) + 24;
+    g.strokeStyle = 'rgba(224,189,115,.5)'; g.beginPath(); g.moveTo(X, y - 20); g.lineTo(W - X, y - 20); g.stroke(); g.textAlign = 'center'; g.fillStyle = gold; g.font = `500 25px ${FH}`; g.fillText(FOOT, W / 2, y + 18); y += 18 + 90;
+    const H = Math.max(Math.round(W * 1.2), y), o = document.createElement('canvas'); o.width = W; o.height = H; const q = o.getContext('2d');
+    const bg = q.createRadialGradient(W * .5, H * .25, 80, W * .5, H * .5, H * .85); bg.addColorStop(0, '#2b170b'); bg.addColorStop(1, '#110803'); q.fillStyle = bg; q.fillRect(0, 0, W, H);
+    q.strokeStyle = gold; q.lineWidth = 3; q.beginPath(); rr(q, 40, 40, W - 80, H - 80, 30); q.stroke(); q.globalAlpha = .4; q.lineWidth = 1.2; q.beginPath(); rr(q, 54, 54, W - 108, H - 108, 22); q.stroke(); q.globalAlpha = 1;
+    q.drawImage(c, 0, 0, W, Math.min(c.height, H), 0, 0, W, Math.min(c.height, H)); return o;
+  }
+  let curBlob = null;
+  async function preview() { try { await document.fonts.ready; } catch (e) { } const c = repCanvas(); if (!c) return; $('repImg').src = c.toDataURL('image/png'); c.toBlob(b => { curBlob = b; const f = b && new File([b], fname(), { type: 'image/png' }); $('repSh').hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] })); }, 'image/png'); }
+  const fname = () => 'Poise-Timing-Report-' + new Date((repData() || {}).t || Date.now()).toISOString().slice(0, 10) + '.png';
+  $('repGo').onclick = () => { if (!repData()) return; repForm(); $('rep').showModal(); $('repB').scrollTop = 0; preview(); };
+  $('repX').onclick = () => $('rep').close(); $('rep').onclick = e => { if (e.target === $('rep')) $('rep').close(); };
+  $('repPng').onclick = () => { const go = b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }; if (curBlob) go(curBlob); else { const c = repCanvas(); c && c.toBlob(go, 'image/png'); } };
+  $('repSh').onclick = () => { if (!curBlob) return; const f = new File([curBlob], fname(), { type: 'image/png' }); navigator.share({ files: [f], title: 'Poise Timing Report' }).catch(() => { }); };
+  function buildPrint() {
+    const D = repData(); if (!D) return; const tc = document.createElement('canvas'); tc.width = 1600; tc.height = 380; drawTrace(tc.getContext('2d'), 0, 0, 1600, 380, D.pts, 1);
+    $('print').innerHTML = `<div class="pr"><header><div><h1>Poise Timing Report</h1><p>${t('sub') ? esc(t('sub')) + '<br>' : ''}${esc(t('measured') + ' ' + fmtDate(D.t))}</p></div>${photoURL ? `<img class="ph" src="${photoURL}" alt="">` : ''}</header>` +
+      `<dl>${facts(D).map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="md">${meds(D).map(([l, v, u]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(u)}</span></div>`).join('')}</div>` +
+      table(D.rows, D.st, false) + `<h3>${esc(t('trace') + (D.ptsK ? ' · ' + t(D.ptsK) : ''))}</h3><img class="tr" src="${tc.toDataURL('image/png')}" alt=""><p class="ds">${esc(t('disc'))}</p><footer>${FOOT}</footer></div>`;
+  }
+  $('repPr').onclick = () => { buildPrint(); setTimeout(() => window.print(), 60); };
+  window.addEventListener('beforeprint', () => { if (repData()) buildPrint(); });
+  window.Poise = Object.assign(window.Poise || {}, { buildPrint });
+
+  new ResizeObserver(tape).observe($('tape')); words(); paint(); window.Poise = Object.assign(window.Poise || {}, { state: () => ({ R, mode, st, pos: Pz, last: lastGood }), report: () => repCanvas() });
 })();

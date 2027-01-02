@@ -46,11 +46,37 @@ dialog[open]{display:flex;flex-direction:column}
 .find{padding:12px 16px 6px;flex:none}#flt{flex:none;padding:0 16px}.chips{display:flex;gap:6px;overflow-x:auto;padding:3px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid #a9853f66;background:#0b0604;color:var(--ink);font-size:14px;white-space:nowrap}.chip.on{background:#a9853f;border-color:#a9853f;color:#170c07;font-weight:600}#cnt{flex:none;margin:4px 16px 2px;font-size:13px;color:var(--mut)}.find input{width:100%;min-height:50px;border-radius:999px;border:1.5px solid #a9853f;background:#0b0604;padding:0 20px;font-size:17px}
 #list{overflow-y:auto;flex:1;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 #list button{display:flex;width:100%;text-align:start;gap:12px;align-items:center;padding:11px 0;min-height:56px;border-bottom:1px solid #c9a55a33}#list b{font:500 18px/1.25 var(--fh);display:block}#list span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35}#list em{margin-inline-start:auto;flex:none;font-style:normal;font-size:13.5px;color:var(--gold);text-align:end;line-height:1.35}
+.intro{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:10px 0 0;padding:7px 20px 6px 2px;border-radius:18px;background:rgba(16,9,6,.62);box-shadow:0 0 0 1px #c9a55a44}
+.intro[hidden]{display:none}.it{display:grid;justify-items:center;align-content:start;gap:3px;font-size:11.5px;line-height:1.2;color:var(--ink);text-align:center;text-decoration:none;padding:0 2px}
+.it i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0b0604;box-shadow:0 0 0 1.5px #a9853f}.it svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round}
+#ix{position:absolute;top:2px;right:2px;width:30px;height:30px;border-radius:50%;color:var(--mut);font-size:13px}
+.btn{min-height:48px;padding:0 20px;border-radius:999px;background:linear-gradient(#fffaf0,#e6dbc3);color:var(--dark);font:600 17px/1.1 var(--fh);box-shadow:0 0 0 2px #b18c43,0 4px 8px -2px #000}.btn.alt{background:#0b0604;color:var(--ink);box-shadow:0 0 0 1.5px #a9853f}.btn:disabled{opacity:.45;cursor:default}
+.ps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 12px}.ps .r{width:46px;height:46px;position:relative}.ps .r.cur{box-shadow:0 0 0 3px var(--acc),0 0 14px #D97757aa}.ps .r.done::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:#3f8f5a;color:#fff;font:600 11px/18px var(--fb)}
+.step{display:flex;align-items:center;gap:14px}.step .big{width:76px;height:76px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 40% 28%,#fffaf0,#e9dfc8 60%,#c9ba98);box-shadow:0 0 0 2px #b18c43,0 0 0 3px #5b431a,0 5px 9px -2px #000c}.step small{display:block;color:var(--mut);font-size:13px}.step b{font:500 26px/1.15 var(--fh)}
+.tb{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:lining-nums tabular-nums}.tb th{font:500 12px/1.2 var(--fb);color:var(--mut);text-align:end;padding:4px 4px 6px;vertical-align:bottom}.tb th small{display:block;font-size:11px}.tb th:first-child,.tb td:first-child{text-align:start}
+.tb td{font:500 17px/1.2 var(--fh);text-align:end;padding:6px 4px;border-top:1px solid #c9a55a33}.tb td:first-child{font-size:15.5px}.tb td svg{vertical-align:-6px;margin-inline-end:6px}.tb tfoot td{color:var(--gold);font-weight:600;border-top-color:#c9a55a88}
+.rd{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.2px #a9853f;color:var(--gold);font-size:17px}
+#repB{overflow-y:auto;flex:1;padding:14px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.fld{display:block;margin:0 0 10px}.fld>span{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}.fld>span small{font-size:12.5px}.fld input{width:100%;min-height:46px;border-radius:14px;border:1.5px solid #a9853f;background:#0b0604;padding:0 14px;font-size:16px}.fld input[type=file]{padding:10px 12px;font-size:14px}.fld>small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
+#repImg{display:block;width:100%;border-radius:12px;margin:12px 0;box-shadow:0 0 0 1px #c9a55a55,0 8px 18px -6px #000}
+#print{display:none}
+@media print{
+@page{size:A4;margin:12mm}
+html,body{background:#fff!important;color:#1d1812}body>*:not(#print){display:none!important}#print{display:block}
+.pr{font:10.5pt/1.35 var(--fb);color:#1d1812;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1.5pt solid #b18c43;border-radius:6mm;padding:7mm 9mm;break-inside:avoid}
+.pr header{display:flex;align-items:center;gap:8mm;border-bottom:.8pt solid #b18c43;padding-bottom:4mm}.pr header div{flex:1}.pr h1{font:500 28pt/1.05 var(--fh);color:#7a5a1c;margin:0;text-shadow:none}.pr header p{margin:2mm 0 0;color:#5a4b35;font-size:10pt}
+.pr .ph{width:30mm;height:30mm;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.2mm #c9a55a,0 0 0 1.6mm #5b431a}
+.pr dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm 6mm;margin:4mm 0}.pr dt{font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#6b5a40}.pr dd{margin:0;font:500 14pt/1.2 var(--fh)}
+.pr .md{display:flex;justify-content:center;gap:12mm;margin:3mm 0 3mm}.pr .md div{width:31mm;height:31mm;border-radius:50%;display:grid;align-content:center;justify-items:center;background:radial-gradient(circle at 40% 30%,#fffdf7,#f1e8d4 70%,#ddd0b2);box-shadow:0 0 0 .8mm #b18c43,0 0 0 1.1mm #5b431a}.pr .md span{font-size:8pt;color:#5a4b35}.pr .md b{font:500 20pt/1.1 var(--fh)}
+.pr .tb th{color:#6b5a40;font-size:8pt}.pr .tb{margin-top:2mm}.pr .tb td{font-size:12pt;border-top:.5pt solid #c9a55a88;padding:1.1mm 1mm}.pr .tb tfoot td{color:#7a5a1c}
+.pr h3{font:500 8pt var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#6b5a40;margin:4mm 0 2mm}.pr .tr{display:block;width:100%;height:40mm;border-radius:3mm}
+.pr .ds{font:italic 10.5pt/1.35 var(--fh);color:#4b3b25;margin:4mm 0 3mm}.pr footer{border-top:.8pt solid #b18c43;padding-top:3mm;text-align:center;font:500 11pt var(--fh);color:#7a5a1c;margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body><div class="w">
 <header><h1>Poise<small>by Lambros Kazan</small></h1><button class="r" id="lang" aria-label="Language">ΕΛ</button><a class="r" href="help.html" aria-label="Help">?</a></header>
+<nav class="intro" id="intro" aria-label="Poise"></nav>
 <svg id="watch" viewBox="-130 -130 260 260" role="img" aria-label="Chronograph dial"></svg>
 <p class="status" id="status" aria-live="polite"></p>
 <div class="lvl" aria-hidden="true"><i id="lvl"></i></div><p id="clar"></p>
@@ -59,12 +85,16 @@ dialog[open]{display:flex;flex-direction:column}
 <section class="pn"><h2 data-t="yours"></h2><button class="pick" id="pick"><span style="flex:1"><b id="pN"></b><span id="pD"></span></span><i>›</i></button>
 <div class="row"><span><span data-t="lift"></span><small data-t="liftS"></small></span><div class="st"><button class="r" data-l="-1" aria-label="−1°">−</button><b id="liftV">52°</b><button class="r" data-l="1" aria-label="+1°">+</button></div></div></section>
 <section class="pn"><h2 data-t="tape"></h2><canvas id="tape"></canvas><p class="cap" data-t="tapeS"></p></section>
+<section class="pn" id="posP"><h2 data-t="pos"></h2><div id="posB"></div></section>
+<section class="pn" id="repP"><h2 data-t="rep"></h2><p class="cap" id="repS" style="margin:0 0 12px"></p><button class="btn" id="repGo"></button></section>
 <section class="pn"><h2 data-t="set"></h2>
 <div class="row" style="margin-top:0"><label for="bph" data-t="bph"></label><select id="bph"></select></div>
 <div class="row"><span><span data-t="cal"></span><small data-t="calS"></small></span><div class="st"><button class="r" data-c="-.5" aria-label="−0.5">−</button><b id="calV">0.0</b><button class="r" data-c=".5" aria-label="+0.5">+</button></div></div>
 <button class="txt" id="demo" style="margin-top:10px"></button></section>
-<footer>Poise v1.03 · build 20270102.1400 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
+<footer>Poise v1.04 · build 20270102.1455 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
 </div>
 <dialog id="dlg"><div class="hero"><h2 data-t="choose"></h2><button class="r" id="x" aria-label="Close">✕</button></div><div class="find"><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><div id="flt"></div><p id="cnt"></p><div id="list"></div></dialog>
-<script src="dsp.js?v=103"></script><script src="db.js?v=103"></script><script src="app.js?v=103"></script>
+<dialog id="rep"><div class="hero"><h2 id="repT"></h2><button class="r" id="repX" aria-label="Close">✕</button></div><div id="repB"><div id="repF"></div><img id="repImg" alt="Poise Timing Report"><div class="row" style="margin-top:4px"><button class="btn" id="repPng"></button><button class="btn alt" id="repSh" hidden></button></div><div class="row"><button class="btn alt" id="repPr"></button></div></div></dialog>
+<div id="print"></div>
+<script src="dsp.js?v=104"></script><script src="db.js?v=104"></script><script src="app.js?v=104"></script>
 </body></html>
