@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.02
+- 2027-01-02 — Fixes: header and keys fit small phones and landscape, readable Stop button, automatic typing no longer loses text when the margin lock is on, copied text keeps letters typed in the left margin, backspace to the previous line returns to where it ended. Build 20270102.0601.
+
 ## Typewriter 1.01
 - 2027-01-02 — New app: photorealistic vintage typewriter for Greek and English. Uneven ink, moving carriage, typebars, margin bell, three ribbon colours with wear, four papers, automatic typing of a pasted text, A4 pages, PDF, PNG and text export, EN/EL. Build 20270102.0556.
 

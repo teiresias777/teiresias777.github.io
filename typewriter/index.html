@@ -23,11 +23,14 @@ button{cursor:pointer}
 header{display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));position:relative;z-index:9}
 header div{flex:1;line-height:1.15}
 h1{font-size:20px;margin:0;font-weight:700}
-small{font-size:13px;color:var(--dim);display:block}
+small{white-space:nowrap;font-size:13px;color:var(--dim);display:block}
 .b{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:#ffffff1c;font-weight:600;white-space:nowrap}
 .b:hover{background:#ffffff30}.b.main{background:var(--or);color:#21100a}
 .b.c{width:44px;padding:0;display:grid;place-items:center}
-@media(max-width:480px){h1{font-size:17px}header .b{font-size:15px}header .b:not(.c){padding:0 13px}}
+@media(max-width:480px){h1{font-size:17px}header{gap:4px;padding-inline:12px 8px}}
+@media(max-width:480px){header .b{font-size:15px}header .b:not(.c){padding:0 13px}}
+@media(max-width:430px){h1{font-size:14.5px}header .b{font-size:14px}header .b:not(.c){padding:0 10px}header small{font-size:12px}header .b.c{width:40px;min-width:40px}}
+
 </style>
 <header>
 <div><h1>Γραφομηχανή</h1><small>by Lambros Kazan</small></div>
@@ -57,7 +60,7 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 #say{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#06191cdd;padding:8px 16px;border-radius:20px;width:max-content;max-width:92%;text-align:center;z-index:5;transition:opacity .3s;opacity:0;pointer-events:none}
 #say.on{opacity:1}
 #run{position:absolute;right:12px;top:10px;display:flex;gap:8px;z-index:6}
-#run .b{background:#06191ce6}
+#run .b:not(.main){background:#06191ce6}
 </style>
 <main id="desk">
 <div id="car"><div id="platen"><button id="lever" aria-label="Μοχλός: επόμενη γραμμή"></button></div><div id="clip"><div id="sheet" class="p1"><canvas id="cv" role="img" aria-label="Το φύλλο που γράφεις"></canvas></div></div></div>
@@ -81,7 +84,7 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 .k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
 .k.w,.k.bar{border-radius:99px;border:clamp(2px,.4vw,4px) solid;border-color:#eceeec #8b8f8c #77797a #d3d6d3;background:linear-gradient(170deg,#4b4c4d,#0c0c0c 38%,#050505)}
 .k.w{width:calc(var(--k)*1.75);font-size:14px}
-.k.bar{width:min(48vw,350px)}
+.k.bar{width:calc(var(--k)*6.2)}
 #mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#260d05;line-height:1.25;background:linear-gradient(#c0623f,#9c4f33)}
 #mach a{color:inherit}
 @media(max-height:620px){#bask{display:none}}
@@ -93,6 +96,7 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 </section>
 
 <style>
+.x{flex:none}
 dialog{border:0;padding:0;border-radius:24px;background:#0b3036;color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 20px 70px #000a}
 dialog::backdrop{background:#031416cc}
 .in{padding:20px}
@@ -131,7 +135,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <script>
 {
-const VERSION='1.01',BUILD='20270102.0556';
+const VERSION='1.02',BUILD='20270102.0601';
 const EN={"Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
@@ -198,7 +202,8 @@ const step=()=>st.set.sp+2;let quiet=false;
 const fx=(n,f)=>{if(!quiet){play(n);f&&f()}};
 function newPage(at){stillFresh();if(at===undefined){st.pages.splice(st.p+1,0,[]);st.p++}st.c=L;st.y=TOP;redraw();
   if(!quiet){play('feed');const s=$('sheet');s.classList.remove('new');void s.offsetWidth;s.classList.add('new');move(true)}save()}
-function enter(){st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
+const ends={};
+function enter(){if(st.c<R)ends[st.p+':'+st.y]=st.c;st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
   fx('ret',()=>{const l=$('lever');l.classList.add('on');setTimeout(()=>l.classList.remove('on'),200);move(true)});save()}
 function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear];page().push(s);strike(X,s);st.c++}
 function stillFresh(){st.fresh=false}
@@ -208,7 +213,7 @@ function type(ch){
   if(ch<' ')return;
   if(ch==='\u00a0')ch=' ';
   if(st.c>=R){
-    if(st.set.wrap===1){fx('lock');if(!quiet)say(t('Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.'));return}
+    if(st.set.wrap===1&&!byself){fx('lock');if(!quiet)say(t('Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.'));return}
     if(ch===' ')return enter();
     const pg=page(),y=st.y,at=c=>pg.some(s=>s[1]===y&&s[0]===c);let c=R-1;while(c>=L&&at(c))c--;
     const word=[];if(c>=L&&R-1-c<24&&c<R-1){for(let i=c+1;i<R;i++)for(const s of pg)if(s[1]===y&&s[0]===i)word.push([i-c-1,s]);
@@ -217,20 +222,20 @@ function type(ch){
   if(ch===' '){st.c++;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
   if(st.c===R-7)fx('bell');save()}
 function back(){
-  if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();const q=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=q.length?Math.max(...q):L;fx('ret',()=>move(true));save()}else fx('lock');return}
+  if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();const q=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=ends[st.p+':'+st.y]??(q.length?Math.max(...q):L);fx('ret',()=>move(true));save()}else fx('lock');return}
   st.c--;if(st.set.fix===0){const n=page().filter(s=>!(s[1]===st.y&&s[0]===st.c));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
   fx('back',move);save()}
-function text(i){const rows=new Map();for(const s of st.pages[i]){if(!rows.has(s[1]))rows.set(s[1],[]);rows.get(s[1])[s[0]-L]=s[2]}
+function text(i){const rows=new Map(),m=Math.min(L,...st.pages[i].map(s=>s[0]));for(const s of st.pages[i]){if(!rows.has(s[1]))rows.set(s[1],[]);rows.get(s[1])[s[0]-m]=s[2]}
   let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/step())));o+=Array.from(rows.get(y),c=>c||' ').join('').trimEnd();last=y}return o}
 
 /* ---------- αυτόματη γραφή ---------- */
-let q=[],qt;
+let q=[],qt,byself=false;
 function stop(){q=[];clearTimeout(qt);$('run').hidden=true}
 function tick(){if(!q.length)return stop();const ch=q.shift();if(ch==='\u0001'){newPage();qt=setTimeout(tick,800);return}
-  press(ch);type(ch);const b=[210,105,45][st.set.speed];qt=setTimeout(tick,ch==='\n'?620:b*(.6+Math.random()*.8)+(/[.,;·!]/.test(ch)?b*2:0))}
+  press(ch);byself=true;type(ch);byself=false;const b=[210,105,45][st.set.speed];qt=setTimeout(tick,ch==='\n'?620:b*(.6+Math.random()*.8)+(/[.,;·!]/.test(ch)?b*2:0))}
 function auto(t,fresh){stop();t=t.replace(/\r\n?/g,'\n').normalize('NFC');if(!t.trim())return;q=[...(fresh?'\u0001':'')+t];$('run').hidden=false;qt=setTimeout(tick,350)}
 $('rStop').onclick=()=>{stop();focus()};
-$('rEnd').onclick=()=>{const r=q;stop();quiet=true;for(const c of r)c==='\u0001'?newPage():type(c);quiet=false;move(true);play('ret');focus()};
+$('rEnd').onclick=()=>{const r=q;stop();quiet=byself=true;for(const c of r)c==='\u0001'?newPage():type(c);quiet=byself=false;move(true);play('ret');focus()};
 
 /* ---------- πλήκτρα ---------- */
 const LAY={el:[['1234567890-','!@#€%«»*()_'],[';ςερτυθιοπ',':ςΕΡΤΥΘΙΟΠ'],['ασδφγηξκλ΄',"ΑΣΔΦΓΗΞΚΛ¨"],['ζχψωβνμ,.','ΖΧΨΩΒΝΜ?·']],en:[['1234567890-','!@#$%^&*()_'],['qwertyuiop','QWERTYUIOP'],["asdfghjkl'",'ASDFGHJKL"'],['zxcvbnm,.','ZXCVBNM?;']]};
