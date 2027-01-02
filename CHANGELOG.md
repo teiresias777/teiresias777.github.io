@@ -1,5 +1,8 @@
 # Changelog
 
+## Absinthe Typewriter 1.12
+- 2027-01-02 — New name, Absinthe Typewriter. A drawer keeps many papers with titles, with backup and restore. Send a PDF, Word file or picture to other apps. Files take the title of the paper. Favourite radio stations and eight moods. French, German, Spanish and Italian menus with their own key layouts (1.11). Build 20270102.1644.
+
 ## Typewriter 1.10
 - 2027-01-02 — The round keys follow the language of your keyboard; the app language moved to the settings. More European letters and Cyrillic in the typewriter typeface. Radio: all, classical, opera, jazz, rock and 40 more kinds, combined with a country. Key letters centred on their keys. Radio buttons stay visible on narrow screens. Includes the 1.09 layout fixes. Build 20270102.1625.
 
