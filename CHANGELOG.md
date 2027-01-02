@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.01
+- 2027-01-02 — New app: photorealistic vintage typewriter for Greek and English. Uneven ink, moving carriage, typebars, margin bell, three ribbon colours with wear, four papers, automatic typing of a pasted text, A4 pages, PDF, PNG and text export, EN/EL. Build 20270102.0556.
+
 ## I Ching 1.11
 - 2027-01-02 — New typeface: GFS Didot, the look of old Greek printed books, in the app and on the share cards (SIL Open Font License, hosted with the app). Build 20270102.0414.
 

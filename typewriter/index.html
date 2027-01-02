@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8">
+<title>Typewriter · Γραφομηχανή</title>
+<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Orange machine on a petrol desk. Also called: typewriter simulator, δακτυλογράφος.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free typewriter in your browser, Greek and English: real ink, moving carriage, bell, and PDF export. By Lambros Kazan.">
+<meta name="theme-color" content="#0e3b41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&display=swap">
+<style>
+@font-face{font-family:TypeMono;src:url(typemono.woff2) format('woff2')}
+:root{--desk:#0e3b41;--deep:#072529;--ink:#f6efe2;--dim:#a9c4c3;--or:#d97757;--or2:#a94f33;--key:#f3ead8;--Z:1;--k:44px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:dark;background:radial-gradient(90% 70% at 50% 25%,#1d6068,var(--desk) 55%,var(--deep));color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd9c7;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));position:relative;z-index:9}
+header div{flex:1;line-height:1.15}
+h1{font-size:20px;margin:0;font-weight:700}
+small{font-size:13px;color:var(--dim);display:block}
+.b{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:22px;background:#ffffff1c;font-weight:600;white-space:nowrap}
+.b:hover{background:#ffffff30}.b.main{background:var(--or);color:#21100a}
+.b.c{width:44px;padding:0;display:grid;place-items:center}
+@media(max-width:480px){h1{font-size:17px}header .b{font-size:15px}header .b:not(.c){padding:0 13px}}
+</style>
+<header>
+<div><h1>Γραφομηχανή</h1><small>by Lambros Kazan</small></div>
+<button class="b" id="bAuto" data-t>Κείμενο</button>
+<button class="b c" id="bLang" aria-label="Language / Γλώσσα"></button>
+<button class="b c" id="bSet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+<button class="b main" id="bPage" data-t>Σελίδα</button>
+</header>
+
+<style>
+main{flex:1;position:relative;overflow:hidden;cursor:text}
+#car{position:absolute;left:50%;bottom:0;width:0;height:0;transition:transform 70ms linear;will-change:transform}
+#car.ret{transition:transform .42s cubic-bezier(.5,0,.3,1)}
+#platen{position:absolute;height:54px;bottom:-18px;border-radius:9px;background:linear-gradient(#55585a,#2a2c2e 22%,#141516 60%,#050606);box-shadow:0 -6px 18px #0006}
+#platen::before,#platen::after{content:"";position:absolute;top:5px;width:30px;height:44px;border-radius:7px;background:repeating-linear-gradient(#3a3a3a 0 3px,#141414 3px 6px)}
+#platen::before{left:-34px}#platen::after{right:-34px}
+#lever{position:absolute;left:-58px;top:-44px;width:22px;height:74px;border:0;padding:0;border-radius:12px 12px 6px 6px;background:linear-gradient(90deg,#8f9695,#f5f8f7 40%,#7c8382);transform:rotate(-14deg);transform-origin:50% 100%;transition:transform .15s}
+#lever.on{transform:rotate(16deg)}
+#clip{position:absolute;bottom:-14px;overflow:hidden;pointer-events:none}
+#sheet{position:absolute;left:0;top:0;width:100%;box-shadow:0 0 22px #0007;transition:top .12s}
+#sheet canvas{display:block;width:100%;height:100%}
+#sheet.new{animation:feed .7s ease-out}
+@keyframes feed{from{transform:translateY(300px)}}
+#clip::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:linear-gradient(#0000,#0004)}
+.p0{background:#fbfaf6}.p1{background:#f4e9d0}.p2{background:radial-gradient(120% 90% at 50% 45%,#ead9b2,#cfae74)}.p3{background:#dcebf2}
+#in{position:absolute;left:50%;bottom:20px;width:2px;height:20px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
+#say{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#06191cdd;padding:8px 16px;border-radius:20px;width:max-content;max-width:92%;text-align:center;z-index:5;transition:opacity .3s;opacity:0;pointer-events:none}
+#say.on{opacity:1}
+#run{position:absolute;right:12px;top:10px;display:flex;gap:8px;z-index:6}
+#run .b{background:#06191ce6}
+</style>
+<main id="desk">
+<div id="car"><div id="platen"><button id="lever" aria-label="Μοχλός: επόμενη γραμμή"></button></div><div id="clip"><div id="sheet" class="p1"><canvas id="cv" role="img" aria-label="Το φύλλο που γράφεις"></canvas></div></div></div>
+<textarea id="in" aria-label="Πληκτρολόγηση" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<div id="say" role="status"></div>
+<div id="run" hidden><button class="b" id="rEnd" data-t>Ως το τέλος</button><button class="b main" id="rStop" data-t>Στοπ</button></div>
+</main>
+
+<style>
+#mach{--mw:min(780px,100vw,max(360px,76vh));--u:calc(var(--mw)/1312);position:relative;z-index:3;width:var(--mw);margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 -6px 22px #000a)}
+#bask{position:relative;height:calc(var(--u)*390);background:url(body-top.webp) 0 0/100% 100%}
+#arm{position:absolute;left:50%;top:calc(var(--u)*88);width:calc(var(--u)*15);height:calc(var(--u)*255);margin-left:calc(var(--u)*-7.5);transform-origin:50% 0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#55554f,#f0efe8 45%,#6b6a63) 50% 0/36% 100% no-repeat}
+#arm::after{content:"";position:absolute;inset:auto -35% 0;height:13%;border-radius:2px;background:linear-gradient(100deg,#7d7b74,#f6f5ee 40%,#55534d)}
+#well{position:relative;padding:calc(var(--u)*52) calc(var(--u)*74) calc(var(--u)*46)}
+#well::before{content:"";position:absolute;inset:0;border-style:solid;border-width:calc(var(--u)*120) calc(var(--u)*200);border-image:url(body-keys.webp) 120 200 fill stretch}
+#keys{position:relative;display:grid;gap:clamp(6px,1.1vh,9px);padding-top:4px}
+.r{display:flex;justify-content:center;gap:var(--g)}
+.k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:600;font-size:clamp(14px,calc(var(--k)*.4),18px);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
+.k::before{content:"";position:absolute;inset:-5px -2px}
+.k.on,.k:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 2px #000}
+.k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
+.k.w,.k.bar{border-radius:99px;border:clamp(2px,.4vw,4px) solid;border-color:#eceeec #8b8f8c #77797a #d3d6d3;background:linear-gradient(170deg,#4b4c4d,#0c0c0c 38%,#050505)}
+.k.w{width:calc(var(--k)*1.75);font-size:14px}
+.k.bar{width:min(48vw,350px)}
+#mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#260d05;line-height:1.25;background:linear-gradient(#c0623f,#9c4f33)}
+#mach a{color:inherit}
+@media(max-height:620px){#bask{display:none}}
+</style>
+<section id="mach" aria-label="Πληκτρολόγιο γραφομηχανής">
+<div id="bask"><div id="arm"></div></div>
+<div id="well"><div id="keys"></div></div>
+<p id="ver"></p>
+</section>
+
+<style>
+dialog{border:0;padding:0;border-radius:24px;background:#0b3036;color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 20px 70px #000a}
+dialog::backdrop{background:#031416cc}
+.in{padding:20px}
+h2{margin:0 0 12px;font-size:24px;line-height:1.1}
+.top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:6px;font-weight:600;display:block}
+.o{display:flex;flex-wrap:wrap;gap:7px}
+.o button{height:44px;padding:0 15px;border-radius:22px;border:2px solid #ffffff26;background:none}
+.o button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#21100a;font-weight:600}
+#txt{width:100%;height:38vh;border-radius:14px;border:2px solid #ffffff26;background:#062125;padding:12px;resize:vertical}
+#vol{width:100%;height:44px;accent-color:var(--or)}
+#dPage{width:min(760px,calc(100vw - 24px))}
+@media(max-width:600px){#full{max-height:46dvh!important}}
+#full{display:block;max-width:100%;max-height:62dvh;margin:0 auto 14px;box-shadow:0 8px 30px #0008}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+</style>
+<dialog id="dAuto"><div class="in"><div class="top"><h2 data-t>Να το γράψει η μηχανή</h2><button class="b x" data-t>Κλείσιμο</button></div>
+<label class="lab" for="txt" data-t>Επικόλλησε το κείμενο</label><textarea id="txt"></textarea>
+<fieldset style="margin-top:12px"><legend data-t>Ταχύτητα</legend><div class="o" data-s="speed"></div></fieldset>
+<div class="row"><button class="b" id="aNew" data-t>Σε νέα σελίδα</button><button class="b main" id="aGo" data-t>Συνέχισε από εδώ</button></div></div></dialog>
+
+<dialog id="dSet"><div class="in"><div class="top"><h2 data-t>Ρυθμίσεις</h2><button class="b x" data-t>Κλείσιμο</button></div>
+<fieldset><legend data-t>Κορδέλα</legend><div class="o" data-s="ink"></div></fieldset>
+<fieldset><legend data-t>Κατάσταση κορδέλας</legend><div class="o" data-s="wear"></div></fieldset>
+<fieldset><legend data-t>Χαρτί</legend><div class="o" data-s="paper"></div></fieldset>
+<fieldset><legend data-t>Διάστιχο</legend><div class="o" data-s="sp"></div></fieldset>
+<fieldset><legend data-t>Τέλος γραμμής</legend><div class="o" data-s="wrap"></div></fieldset>
+<fieldset><legend data-t>Πλήκτρο διόρθωσης</legend><div class="o" data-s="fix"></div></fieldset>
+<label class="lab" for="vol" data-t>Ένταση ήχου</label><input type="range" id="vol" min="0" max="100"></div></dialog>
+
+<dialog id="dPage"><div class="in"><div class="top"><h2 id="pT"></h2><button class="b x" data-t>Κλείσιμο</button></div>
+<canvas id="full" role="img" aria-label="Ολόκληρη η σελίδα"></canvas>
+<div class="row"><button class="b" id="pPrev" data-t>Προηγούμενη</button><button class="b" id="pNext" data-t>Επόμενη</button><button class="b" id="pEdit" data-t>Γράψε εδώ</button><button class="b" id="pNew" data-t>Νέα σελίδα</button><button class="b" id="pDel">Σβήσιμο σελίδας</button></div>
+<div class="row" style="margin-top:12px"><button class="b main" id="ePdf" data-t>PDF, όλες οι σελίδες</button><button class="b main" id="ePng" data-t>Εικόνα PNG</button><button class="b" id="eTxt" data-t>Αντιγραφή κειμένου</button></div>
+<p id="pMsg" role="status" style="text-align:center;margin:10px 0 0;min-height:24px"></p></div></dialog>
+
+<script>
+{
+const VERSION='1.01',BUILD='20270102.0556';
+const EN={"Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
+const $=i=>document.getElementById(i),KEY='grafomixani-v1';
+/* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
+const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
+const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
+const OPT={speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
+let st={pages:[[]],p:0,c:L,y:TOP,set:{speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
+const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length)st={...st,...o,set:{...st.set,...o.set}}};
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
+
+/* ---------- μελάνι ---------- */
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const g=document.createElement('canvas');g.width=56;g.height=72;const G=g.getContext('2d',{willReadFrequently:true});
+function strike(x,s){ // s=[στήλη,ύψος,χαρακτήρας,σπόρος,χρώμα,φθορά]
+  const r=rnd(s[3]),q=rnd(s[2].codePointAt(0)*977),rgb=INK[s[4]],wear=s[5];
+  G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='source-over';G.globalAlpha=1;G.clearRect(0,0,56,72);
+  // κάθε γράμμα έχει τη δική του μόνιμη μικρή στραβομάρα, όπως σε αληθινή μηχανή
+  G.translate(28+(q()-.5)*1.6+(r()-.5)*.9,46+(q()-.5)*2+(r()-.5)*1.1);G.rotate((q()-.5)*.035+(r()-.5)*.015);
+  G.font=FS*S+'px TypeMono,"Courier New",monospace';G.textAlign='center';G.fillStyle=G.strokeStyle='rgb('+rgb+')';
+  G.lineWidth=1.7+r()*.9-wear*wear*.15;G.lineJoin='round';const gl=s[2]==='φ'?'ϕ':s[2];G.fillText(gl,0,0);G.strokeText(gl,0,0);
+  G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='destination-out';
+  const a=r()*6.28,dx=Math.cos(a)*16,dy=Math.sin(a)*20,l=G.createLinearGradient(28-dx,38-dy,28+dx,38+dy);
+  l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,'+(.06+r()*.16+wear*wear*.09)+')');G.fillStyle=l;G.fillRect(0,0,56,72);
+  G.fillStyle='#000';for(let i=0,n=8+wear*wear*16;i<n;i++){G.globalAlpha=.25+r()*.5;G.fillRect(12+r()*32,14+r()*44,.6+r()*1.5,.6+r()*1.5)}
+  x.globalAlpha=Math.min(1,1-wear*wear*.08-r()*.1);x.drawImage(g,Math.round((s[0]+.5)*CW*S-28),Math.round(s[1]*UH*S-46));x.globalAlpha=1}
+const cv=$('cv'),X=cv.getContext('2d');cv.width=W*S;cv.height=H*S;
+const page=()=>st.pages[st.p];
+function redraw(){X.clearRect(0,0,W*S,H*S);for(const s of page())strike(X,s)}
+function patch(y){const t=(y*UH-FS*1.1)*S,h=FS*1.6*S;X.save();X.beginPath();X.rect(0,t,W*S,h);X.clip();X.clearRect(0,t,W*S,h);for(const s of page())if(Math.abs(s[1]-y)<5)strike(X,s);X.restore()}
+function paperFill(x){const i=st.set.paper;if(PAPER[i])x.fillStyle=PAPER[i];else{const q=x.createRadialGradient(W,H*.9,100,W,H*.9,H*1.35);q.addColorStop(0,'#ead9b2');q.addColorStop(1,'#cfae74');x.fillStyle=q}x.fillRect(0,0,W*S,H*S)}
+function render(i,c){c.width=W*S;c.height=H*S;const x=c.getContext('2d');paperFill(x);for(const s of st.pages[i])strike(x,s);return c}
+
+/* ---------- ήχος ---------- */
+let A,out,noise;
+function audio(){if(!A){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;A=new C();out=A.createGain();out.connect(A.destination);noise=A.createBuffer(1,A.sampleRate*.5,A.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(A.state==='suspended')A.resume().catch(()=>{});out.gain.value=(st.vol/100)**1.5*1.3}
+function hit(t,f,q,v,d){const n=A.createBufferSource(),b=A.createBiquadFilter(),e=A.createGain();n.buffer=noise;b.type='bandpass';b.frequency.value=f;b.Q.value=q;e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0008,t+d);n.connect(b).connect(e).connect(out);n.start(t,Math.random()*.3,d+.02)}
+function tone(t,f,v,d,to){const o=A.createOscillator(),e=A.createGain();o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(e).connect(out);o.start(t);o.stop(t+d+.02)}
+const snd={
+ key(){const t=A.currentTime,r=()=>.85+Math.random()*.3;hit(t,2600*r(),1.1,.9*r(),.045);hit(t+.006,5200*r(),2,.35,.02);tone(t,170*r(),.5,.06,80);hit(t+.055,1500*r(),2,.16,.03)},
+ space(){const t=A.currentTime;hit(t,900,1,.5,.05);tone(t,120,.4,.06,70)},
+ back(){const t=A.currentTime;hit(t,1900,3,.5,.03);hit(t+.03,1200,2,.3,.03)},
+ lock(){const t=A.currentTime;tone(t,100,.5,.05,70)},
+ bell(){const t=A.currentTime;[[2093,.3,1.5],[4410,.12,.9],[6890,.05,.5]].forEach(a=>tone(t,...a))},
+ ret(){const t=A.currentTime;for(let i=0;i<4;i++)hit(t+i*.03,2200,4,.45,.02);for(let i=0;i<16;i++)hit(t+.13+i*.018,3200,5,.16,.015);hit(t+.43,700,1,.9,.08);tone(t+.43,110,.6,.1,60)},
+ feed(){const t=A.currentTime;for(let i=0;i<20;i++)hit(t+i*.03,2400,5,.3,.018)}};
+const play=n=>{if(A&&st.vol>0)snd[n]()};
+
+/* ---------- κίνηση ---------- */
+let Z=1;
+function size(){const w=innerWidth;Z=w>900?1.2:1;const root=document.documentElement.style;const mw=Math.min(w,780,Math.max(360,innerHeight*.76)),gp=Math.max(2,Math.min(8,w*.008));root.setProperty('--g',gp+'px');root.setProperty('--k',Math.max(22,Math.min(48,(mw*.885-gp*10)/11,innerHeight*.05))+'px');
+  const p=$('platen').style,c=$('clip').style,s=$('sheet').style;p.width=W*Z+50+'px';p.left=-25+'px';c.width=W*Z+'px';c.left=0;c.height=$('desk').clientHeight+14+'px';s.height=H*Z+'px';move()}
+function move(ret){const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+-(st.c+.5)*CW*Z+'px)';
+  // η γραμμή γραφής κάθεται 22px πάνω από το χείλος της μηχανής
+  $('sheet').style.top=$('desk').clientHeight-22-st.y*UH*Z+'px'}
+let sayT;const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),2200)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,arm=$('arm');
+function swing(ch){if(calm||!arm.animate||!arm.offsetHeight)return;const a=(ch.codePointAt(0)*37%110)-55,up=-(arm.offsetTop+24)/arm.offsetHeight;
+  arm.animate([{opacity:1,transform:`rotate(${a}deg) scaleY(1)`},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.22},{opacity:1,transform:`rotate(0deg) scaleY(${up})`,offset:.42},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.72},{opacity:1,transform:`rotate(${a}deg) scaleY(1)`,offset:.97},{opacity:0,transform:`rotate(${a}deg) scaleY(1)`}],{duration:150})}
+
+/* ---------- μηχανισμός ---------- */
+const step=()=>st.set.sp+2;let quiet=false;
+const fx=(n,f)=>{if(!quiet){play(n);f&&f()}};
+function newPage(at){stillFresh();if(at===undefined){st.pages.splice(st.p+1,0,[]);st.p++}st.c=L;st.y=TOP;redraw();
+  if(!quiet){play('feed');const s=$('sheet');s.classList.remove('new');void s.offsetWidth;s.classList.add('new');move(true)}save()}
+function enter(){st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
+  fx('ret',()=>{const l=$('lever');l.classList.add('on');setTimeout(()=>l.classList.remove('on'),200);move(true)});save()}
+function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear];page().push(s);strike(X,s);st.c++}
+function stillFresh(){st.fresh=false}
+function type(ch){
+  if(ch==='\n')return enter();
+  if(ch==='\t'){for(let i=0;i<5&&st.c<R;i++)st.c++;fx('space',move);return save()}
+  if(ch<' ')return;
+  if(ch==='\u00a0')ch=' ';
+  if(st.c>=R){
+    if(st.set.wrap===1){fx('lock');if(!quiet)say(t('Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.'));return}
+    if(ch===' ')return enter();
+    const pg=page(),y=st.y,at=c=>pg.some(s=>s[1]===y&&s[0]===c);let c=R-1;while(c>=L&&at(c))c--;
+    const word=[];if(c>=L&&R-1-c<24&&c<R-1){for(let i=c+1;i<R;i++)for(const s of pg)if(s[1]===y&&s[0]===i)word.push([i-c-1,s]);
+      st.pages[st.p]=pg.filter(s=>!(s[1]===y&&s[0]>c));patch(y)}
+    enter();let m=0;for(const[i,s]of word){s[0]=L+i;s[1]=st.y;page().push(s);strike(X,s);m=Math.max(m,i+1)}st.c=L+m}
+  if(ch===' '){st.c++;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
+  if(st.c===R-7)fx('bell');save()}
+function back(){
+  if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();const q=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=q.length?Math.max(...q):L;fx('ret',()=>move(true));save()}else fx('lock');return}
+  st.c--;if(st.set.fix===0){const n=page().filter(s=>!(s[1]===st.y&&s[0]===st.c));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
+  fx('back',move);save()}
+function text(i){const rows=new Map();for(const s of st.pages[i]){if(!rows.has(s[1]))rows.set(s[1],[]);rows.get(s[1])[s[0]-L]=s[2]}
+  let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/step())));o+=Array.from(rows.get(y),c=>c||' ').join('').trimEnd();last=y}return o}
+
+/* ---------- αυτόματη γραφή ---------- */
+let q=[],qt;
+function stop(){q=[];clearTimeout(qt);$('run').hidden=true}
+function tick(){if(!q.length)return stop();const ch=q.shift();if(ch==='\u0001'){newPage();qt=setTimeout(tick,800);return}
+  press(ch);type(ch);const b=[210,105,45][st.set.speed];qt=setTimeout(tick,ch==='\n'?620:b*(.6+Math.random()*.8)+(/[.,;·!]/.test(ch)?b*2:0))}
+function auto(t,fresh){stop();t=t.replace(/\r\n?/g,'\n').normalize('NFC');if(!t.trim())return;q=[...(fresh?'\u0001':'')+t];$('run').hidden=false;qt=setTimeout(tick,350)}
+$('rStop').onclick=()=>{stop();focus()};
+$('rEnd').onclick=()=>{const r=q;stop();quiet=true;for(const c of r)c==='\u0001'?newPage():type(c);quiet=false;move(true);play('ret');focus()};
+
+/* ---------- πλήκτρα ---------- */
+const LAY={el:[['1234567890-','!@#€%«»*()_'],[';ςερτυθιοπ',':ςΕΡΤΥΘΙΟΠ'],['ασδφγηξκλ΄',"ΑΣΔΦΓΗΞΚΛ¨"],['ζχψωβνμ,.','ΖΧΨΩΒΝΜ?·']],en:[['1234567890-','!@#$%^&*()_'],['qwertyuiop','QWERTYUIOP'],["asdfghjkl'",'ASDFGHJKL"'],['zxcvbnm,.','ZXCVBNM?;']]};
+let shift=false,dead='';
+const TON={α:'ά',ε:'έ',η:'ή',ι:'ί',ο:'ό',υ:'ύ',ω:'ώ',Α:'Ά',Ε:'Έ',Η:'Ή',Ι:'Ί',Ο:'Ό',Υ:'Ύ',Ω:'Ώ'},DIA={ι:'ϊ',υ:'ϋ',Ι:'Ϊ',Υ:'Ϋ'},BOTH={ι:'ΐ',υ:'ΰ'};
+function keys(){const l=LAY[st.lang],u=shift?1:0;
+  $('keys').innerHTML=l.map((r,i)=>'<div class="r">'+(i===3?`<button class="k f${shift?' lit':''}" data-a="shift" aria-label="Κεφαλαία">⇧</button>`:'')+[...r[u]].map((c,j)=>`<button class="k" data-i="${i},${j}"></button>`).join('')+(i===3?'<button class="k f" data-a="back" aria-label="Διόρθωση">⌫</button>':'')+'</div>').join('')+`<div class="r"><button class="k f w" data-a="lang" aria-label="Αλλαγή γλώσσας">${st.lang==='el'?'ABC':'ΑΒΓ'}</button><button class="k bar" data-a="space" aria-label="Κενό"></button><button class="k f w" data-a="enter" aria-label="Επόμενη γραμμή">↵</button></div>`;
+  document.querySelectorAll('.k[data-i]').forEach(b=>{const[i,j]=b.dataset.i.split(',');const c=[...l[i][u]][j];b.textContent=c;b.dataset.c=c;b.classList.toggle('lit',!!dead&&(c==='΄'||c==='¨'))})}
+function press(ch){const base=ch.normalize('NFD').replace(/[\u0300-\u036f\u0342\u0345]/g,'').toLowerCase();
+  const code={' ':'space','\n':'enter','\b':'back'}[ch];
+  if(!code&&/[a-z]/.test(base)&&st.lang!=='en'){st.lang='en';keys()}else if(!code&&/[α-ω]/.test(base)&&st.lang!=='el'){st.lang='el';keys()}
+  let b;if(code)b=document.querySelector(`[data-a=${code}]`);else for(const k of document.querySelectorAll('.k[data-i]')){const[i,j]=k.dataset.i.split(','),l=LAY[st.lang][i];if([...l[0]][j]===base||[...l[1]][j]===base){b=k;break}}
+  if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),90)}}
+function accent(c){if(!dead)return c;const d=dead;dead='';return(d==='΅'?BOTH:d==='¨'?DIA:TON)[c]||c}
+$('keys').addEventListener('pointerdown',e=>{const b=e.target.closest('.k');if(!b)return;e.preventDefault();act(b)});
+$('keys').addEventListener('click',e=>{const b=e.target.closest('.k');if(b&&e.detail===0)act(b)});
+let rep;const endRep=()=>clearInterval(rep);addEventListener('pointerup',endRep);addEventListener('pointercancel',endRep);
+function act(b){audio();stop();endRep();const a=b.dataset.a;
+  if(a==='shift'){shift=!shift;return keys()}
+  if(a==='lang'){st.lang=st.lang==='el'?'en':'el';dead='';save();return keys()}
+  if(a==='enter')return enter();if(a==='space')return type(' ');
+  if(a==='back'){back();let n=0;rep=setInterval(()=>{if(++n>3)back()},110);return}
+  const c=b.dataset.c;if(c==='΄'||c==='¨'){dead=dead&&dead!==c?'΅':dead===c?'':c;play('back');shift=false;return keys()}
+  const had=dead;type(accent(c));if(shift||had){shift=false;keys()}}
+$('lever').onclick=()=>{audio();stop();enter()};
+
+const inp=$('in'),touch=matchMedia('(pointer:coarse)').matches;if(touch)inp.inputMode='none';
+const focus=()=>{if(!document.querySelector('dialog[open]'))inp.focus({preventScroll:true})};
+function flush(){const v=inp.value;if(!v)return;inp.value='';audio();stop();for(const c of v.normalize('NFC')){press(c);type(c)}}
+inp.addEventListener('input',e=>{if(!e.isComposing)flush()});
+inp.addEventListener('compositionend',()=>setTimeout(flush));
+inp.addEventListener('paste',e=>{e.preventDefault();audio();auto(e.clipboardData.getData('text'))});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.isComposing||e.ctrlKey||e.metaKey)return;
+  if(e.target!==inp&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '||e.key==='Tab'))return;
+  const k=e.key;if(k==='Escape')return stop();
+  const mv={ArrowLeft:()=>st.c=Math.max(0,st.c-1),ArrowRight:()=>st.c=Math.min(R,st.c+1),ArrowUp:()=>st.y=Math.max(4,st.y-1),ArrowDown:()=>st.y=Math.min(BOT+6,st.y+1)}[k];
+  if(mv){e.preventDefault();audio();stop();mv();play('back');move();return save()}
+  if(k==='Backspace'||k==='Enter'){e.preventDefault();audio();stop();press(k==='Enter'?'\n':'\b');k==='Enter'?enter():back()}
+  else if(e.target!==inp)focus()});
+$('desk').addEventListener('click',e=>{if(!e.target.closest('button'))focus()});
+
+/* ---------- παράθυρα ---------- */
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>{d.onclose=focus;d.onclick=e=>{if(e.target===d)d.close()}});
+function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();save();opts();d.children[i].focus()})})}
+function words(){ui=st.ui;document.documentElement.lang=ui;document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.t=e.dataset.t||e.textContent;e.textContent=t(e.dataset.t)});
+  document.querySelector('h1').textContent=ui==='en'?'Typewriter':'Γραφομηχανή';$('bLang').textContent=ui==='en'?'ΕΛ':'EN';$('bSet').setAttribute('aria-label',t('Ρυθμίσεις'));
+  const B='https://teiresias777.github.io/';$('ver').innerHTML=`${t('έκδοση')} ${VERSION} · build ${BUILD}<br><a href="${B}typewriter/help.html#${ui}">${t('βοήθεια')}</a> · <a href="${B}">${t('κι άλλες δωρεάν εφαρμογές')}</a>`}
+$('bLang').onclick=()=>{st.ui=ui==='en'?'el':'en';st.lang=st.ui;keys();words();opts();save();focus()};
+function look(){$('sheet').classList.remove('p0','p1','p2','p3');$('sheet').classList.add('p'+st.set.paper)}
+$('bSet').onclick=()=>{audio();stop();opts();$('dSet').showModal()};
+$('vol').oninput=e=>{st.vol=+e.target.value;audio();save()};$('vol').onchange=()=>play('key');
+$('bAuto').onclick=()=>{audio();stop();opts();$('dAuto').showModal();$('txt').focus()};
+$('txt').oninput=e=>{st.draft=e.target.value;save()};
+$('aGo').onclick=()=>{audio();$('dAuto').close();auto($('txt').value)};$('aNew').onclick=()=>{audio();$('dAuto').close();auto($('txt').value,true)};
+let v=0,sure=false;
+function view(){sure=false;$('pDel').textContent=t('Σβήσιμο σελίδας');render(v,$('full'));$('pT').textContent=t('Σελίδα {} από {}',v+1,st.pages.length);$('pPrev').disabled=!v;$('pNext').disabled=v>=st.pages.length-1;for(const i of['pPrev','pNext'])$(i).style.opacity=$(i).disabled?.4:1;$('pMsg').textContent=''}
+function goto(i){st.p=i;const ys=page().map(s=>s[1]);st.y=ys.length?Math.max(...ys):TOP;const cs=page().filter(s=>s[1]===st.y).map(s=>s[0]+1);st.c=cs.length?Math.max(...cs):L;redraw();move(true);save()}
+$('bPage').onclick=()=>{audio();stop();v=st.p;$('dPage').showModal();view()};
+$('pPrev').onclick=()=>{v--;view()};$('pNext').onclick=()=>{v++;view()};
+$('pEdit').onclick=()=>{goto(v);$('dPage').close()};
+$('pNew').onclick=()=>{$('dPage').close();st.p=st.pages.length-1;newPage()};
+$('pDel').onclick=()=>{if(!sure){sure=true;$('pDel').textContent=t('Σίγουρα; Πάτα ξανά');return}st.pages.splice(v,1);if(!st.pages.length)st.pages=[[]];v=Math.min(v,st.pages.length-1);goto(v);view()};
+/* ---------- εξαγωγή ---------- */
+const blob=(c,t,k)=>new Promise(r=>c.toBlob(r,t,k));
+const hosted=!!window.claude?.use;let dl=null;if(hosted)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+async function give(name,data){if(hosted){if(!dl){$('pMsg').textContent=t('Η αποθήκευση δεν είναι διαθέσιμη εδώ.');return}
+    try{await dl.save({filename:name,data});$('pMsg').textContent=t('Αποθηκεύτηκε.')}catch(e){$('pMsg').textContent=t(e.code==='declined'?'Ακυρώθηκε.':'Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+async function pdf(){const E=new TextEncoder(),out=[],off=[];let n=0;const w=d=>{const b=typeof d==='string'?E.encode(d):d;out.push(b);n+=b.length},obj=(i,d)=>{off[i]=n;w(i+' 0 obj\n'+d+'\nendobj\n')};
+  w('%PDF-1.4\n');const N=st.pages.length,c=document.createElement('canvas');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${N}/Kids[${st.pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+  for(let i=0;i<N;i++){const b=new Uint8Array(await(await blob(render(i,c),'image/jpeg',.9)).arrayBuffer()),k=3+i*3,cs='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);
+    off[k+1]=n;w(`${k+1} 0 obj\n<</Type/XObject/Subtype/Image/Width ${W*S}/Height ${H*S}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n`);w(b);w('\nendstream\nendobj\n');obj(k+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`)}
+  const x=n,T=3+N*3;w(`xref\n0 ${T}\n0000000000 65535 f \n`);for(let i=1;i<T;i++)w(String(off[i]).padStart(10,'0')+' 00000 n \n');w(`trailer\n<</Size ${T}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+$('ePdf').onclick=async()=>{$('pMsg').textContent=t('Ετοιμάζω το PDF…');await give('grafomixani.pdf',await pdf())};
+$('ePng').onclick=async()=>give('grafomixani-'+(v+1)+'.png',await blob($('full'),'image/png'));
+$('eTxt').onclick=()=>{navigator.clipboard.writeText(st.pages.map((_,i)=>text(i)).join('\n\n')).then(()=>$('pMsg').textContent=t('Το κείμενο αντιγράφηκε.'),()=>$('pMsg').textContent=t('Ο browser δεν επέτρεψε την αντιγραφή.'))};
+
+/* ---------- εκκίνηση ---------- */
+function start(d){let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}load(s);if(d&&d.pages)load(d);
+  st.p=Math.min(st.p,st.pages.length-1);if(!st.ui){st.ui=/^el/i.test(navigator.language||'')?'el':'en';st.lang=st.ui}words();$('vol').value=st.vol;$('txt').value=st.draft;keys();look();opts();size();
+  const go=()=>{if(st.fresh&&!page().length){quiet=true;for(const c of ui==='en'?'Test sheet\n\nType on the keys or on your own keyboard.\n"Page" shows the whole sheet and saves it as PDF.\n\n':'Δοκιμαστικό φύλλο\n\nΓράψε από τα πλήκτρα ή από το πληκτρολόγιό σου.\nΤο «Σελίδα» δείχνει όλο το φύλλο και το βγάζει σε PDF.\n\n')type(c);quiet=false;stillFresh()}redraw();move()};
+  document.fonts.load(FS*S+'px TypeMono','Άα').then(go,go);if(!touch)focus()}
+addEventListener('resize',size);
+const h=window.claude?.hot;h?.snapshot?.(()=>st);if(h?.ready)h.ready(start);else start(h?.data??{});
+}
+</script>
+</body></html>
