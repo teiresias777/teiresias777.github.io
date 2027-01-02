@@ -1,4 +1,4 @@
-/* Poise 1.04 · build 20270102.1455 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
+/* Poise 1.06 · build 20270102.1738 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
 (() => {
   'use strict';
   const $ = i => document.getElementById(i), TAU = Math.PI * 2;
@@ -133,7 +133,7 @@
   $('mic').onclick = () => { if (mode === 'mic') return stop(); if (mode) stop(); startMic(); }; $('demo').onclick = () => { if (mode === 'demo') return stop(); if (mode) stop(); startDemo(Pz.on ? PDEMO[Pz.i] : null); };
 
   /* ---------- 1.04 · positions test and Timing Report ---------- */
-  Object.assign(T.en, { iR: 'Rate, beat, amplitude', iC: n => `${n} calibres, lift angles`, iP: 'Positions test', iT: 'Timing Report for a sale', iX: 'Hide',
+  Object.assign(T.en, { iR: 'Rate · beat ·<br>amplitude', iC: n => `${n}<br>calibres`, iP: 'Positions', iT: 'Timing<br>Report',
     pos: 'Measure in positions', posS: 'One steady reading in each position. The difference between positions shows how evenly the watch runs.', n4: '4 positions', n6: '6 positions', posGo: 'Start the test', posDemo: 'Sample sound',
     DU: 'Dial up', DD: 'Dial down', CU: 'Crown up', CD: 'Crown down', CL: 'Crown left', CR: 'Crown right', of: (i, n) => `${i} of ${n}`,
     place: 'Hold the watch in this position against the microphone and press Listen. The reading is kept as soon as it is steady.', posWait: 'Waiting for a steady reading…', posGot: k => `${T.en[k]}: recorded`,
@@ -142,7 +142,7 @@
     fB: 'Brand', fM: 'Model', fC: 'Calibre', fS: 'Serial number', fO: 'Owner or seller', opt: 'optional', fP: 'Photo of the watch', fPS: 'The photo stays on this device.', fPX: 'Remove the photo',
     png: 'Save image', share: 'Share', print: 'Print or save as PDF', measured: 'Measured', liftU: 'Lift angle', bphU: 'Beats per hour', calU: 'Calibration', trace: 'Timing trace',
     disc: 'Measured with a phone microphone by the Poise app. Indicative only; not a certified timegrapher or a watchmaker’s inspection.', sub: '' });
-  Object.assign(T.el, { iR: 'Ρυθμός, beat, amplitude', iC: n => `${n.toLocaleString('el')} μηχανισμοί`, iP: 'Μέτρηση σε θέσεις', iT: 'Timing Report για πώληση', iX: 'Απόκρυψη',
+  Object.assign(T.el, { iR: 'Ρυθμός · beat ·<br>amplitude', iC: n => `${n}<br>μηχανισμοί`, iP: 'Μέτρηση<br>σε θέσεις', iT: 'Timing<br>Report',
     pos: 'Μέτρηση σε θέσεις', posS: 'Μία σταθερή μέτρηση σε κάθε θέση. Η διαφορά ανάμεσα στις θέσεις δείχνει πόσο ομοιόμορφα δουλεύει το ρολόι.', n4: '4 θέσεις', n6: '6 θέσεις', posGo: 'Έναρξη', posDemo: 'Ήχος-δείγμα',
     DU: 'Καντράν πάνω', DD: 'Καντράν κάτω', CU: 'Κορώνα πάνω', CD: 'Κορώνα κάτω', CL: 'Κορώνα αριστερά', CR: 'Κορώνα δεξιά', of: (i, n) => `${i} από ${n}`,
     place: 'Κράτα το ρολόι σε αυτή τη θέση πάνω στο μικρόφωνο και πάτα «Άκουσε». Η μέτρηση κρατιέται μόλις σταθεροποιηθεί.', posWait: 'Περιμένω σταθερή μέτρηση…', posGot: k => `${T.el[k]}: καταγράφηκε`,
@@ -185,14 +185,62 @@
     h += k === 'DD' ? '<circle r="7.5" fill="none" stroke="#221b12" stroke-width="1"/><circle r="3" fill="none" stroke="#221b12" stroke-width="1"/>' : '<path d="M0 0V-8M0 0L5 3" stroke="#221b12" stroke-width="1.6" stroke-linecap="round"/><circle r="1.4" fill="#c95f3e"/>';
     if (up) h += '<path d="M-15 18.5H15" stroke="#c95f3e" stroke-width="1.8" stroke-linecap="round"/>'; return h + '</svg>';
   }
-  const ICON = { R: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.2-5.2"/><circle cx="12" cy="16" r="1.2"/>', C: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.4"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return `<path d="M${(12 + 6.5 * Math.sin(a)).toFixed(1)} ${(12 - 6.5 * Math.cos(a)).toFixed(1)}L${(12 + 9 * Math.sin(a)).toFixed(1)} ${(12 - 9 * Math.cos(a)).toFixed(1)}"/>`; }).join(''),
-    P: '<circle cx="12" cy="12" r="5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>', T: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>' };
+  /* 1.06 · each feature is a real miniature subdial: enamel, printed track, numerals, blued or gold hand on a jewelled cap */
+  function mini(k) {
+    const P = (a, r) => pt(a * Math.PI / 180, r), L = (a, r1, r2, w, c = '#2a2115') => `<path d="M${P(a, r1)}L${P(a, r2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`,
+      T = (a, r, s, fs = 9, w = 500, ls = 0) => { const [x, y] = P(a, r).split(' '); return `<text x="${x}" y="${(+y + fs * .35).toFixed(2)}" font-size="${fs}" font-weight="${w}" letter-spacing="${ls}">${s}</text>`; },
+      arc = (a1, a2, r, w, c, o = 1) => `<path d="M${P(a1, r)}A${r} ${r} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${P(a2, r)}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`,
+      id = s => s + k;
+    let h = `<defs><linearGradient id="${id('b')}" x1="0" x2="1"><stop offset="0" stop-color="#4a68c2"/><stop offset=".5" stop-color="#2a3f8c"/><stop offset="1" stop-color="#101a45"/></linearGradient>` +
+      `<radialGradient id="${id('c')}" cx=".34" cy=".3"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#d7aa58"/><stop offset="1" stop-color="#5e3f12"/></radialGradient>` +
+      `<radialGradient id="${id('r')}" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>` +
+      `<filter id="${id('s')}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="1.6" dy="2.4" stdDeviation="1.2" flood-opacity=".45"/></filter></defs>`;
+    /* recessed azurage (concentric guilloché) and the printed railway track */
+    h += '<g fill="none" stroke="#7a6237" stroke-width=".28" opacity=".22">' + Array.from({ length: 13 }, (_, i) => `<circle r="${(5 + i * 2.6).toFixed(1)}"/>`).join('') + '</g>';
+    h += `<circle r="38.2" fill="none" stroke="#2a2115" stroke-width=".45"/><circle r="44.6" fill="none" stroke="#2a2115" stroke-width=".55"/><circle r="47.5" fill="url(#${id('r')})"/>`;
+    const blued = (Lh, tail, w) => `<path d="M0 ${-Lh}L${w} ${-Lh * .2}L${w * .7} ${tail}H${-w * .7}L${-w} ${-Lh * .2}Z" fill="url(#${id('b')})"/><path d="M0 ${-Lh}L0 ${tail}H${-w * .7}L${-w} ${-Lh * .2}Z" fill="#fff" opacity=".2"/>`,
+      cap = (r = 4.6) => `<circle r="${r}" fill="url(#${id('c')})" stroke="#4a3310" stroke-width=".4"/><circle r="${r * .42}" fill="#8e1f2a"/><circle cx="${-r * .16}" cy="${-r * .16}" r="${r * .16}" fill="#fff" opacity=".8"/>`;
+    let hand = '', piv = '';
+    if (k === 'R') { /* rate gauge −30…+30 s/d, green zone, hand breathing near 0 */
+      const A = v => v / 30 * 132;
+      h += arc(A(-4), A(6), 41.4, 5.6, '#3f8f5a', .8);
+      for (let v = -30; v <= 30; v++) h += L(A(v), v % 10 ? v % 5 ? 41.6 : 40.2 : 37.4, 44.6, v % 10 ? v % 5 ? .45 : .8 : 1.5);
+      h += T(A(-30), 29, '−30', 9) + T(0, 29.5, '0', 10.5) + T(A(30), 29, '+30', 9) + T(A(-15), 31, '15', 6.6, 400) + T(A(15), 31, '15', 6.6, 400);
+      h += '<text y="12.5" font-size="5.8" letter-spacing="1.3" font-weight="500">RATE</text><text y="20.5" font-size="5.4" letter-spacing=".6">s/d</text>';
+      hand = blued(40, 9, 2.4);
+    } else if (k === 'C') { /* small seconds 0–60 with a hand ticking 6× a second, like a 21,600 bph balance */
+      for (let i = 0; i < 60; i++) h += L(i * 6, i % 5 ? 41.8 : 39.4, 44.6, i % 15 ? i % 5 ? .5 : 1.1 : 1.8);
+      for (let i = 0; i < 300; i++) if (i % 5) h += L(i * 1.2, 43.4, 44.6, .22);
+      h += T(0, 30.6, '60', 9.6) + T(90, 30.6, '15', 9.6) + T(180, 30.6, '30', 9.6) + T(270, 30.6, '45', 9.6);
+      h += `<text y="-12" font-size="6.2" letter-spacing=".8" font-weight="600">${CALIBRES.length}</text><text y="15.5" font-size="4.9" letter-spacing="1.1">CALIBRES</text>`;
+      hand = `<path d="M-.75 14L-.5 -41L0 -44L.5 -41L.75 14Z" fill="#b9873a"/><path d="M0 -44L0 14L-.75 14L-.5 -41Z" fill="#fff3c8" opacity=".5"/><circle cy="10.5" r="3" fill="none" stroke="#b9873a" stroke-width="1.5"/>`;
+    } else if (k === 'P') { /* positions: DU · CU · DD · CD, hand steps between them */
+      for (let i = 0; i < 48; i++) h += L(i * 7.5, i % 12 ? i % 3 ? 42.2 : 40.6 : 44.6, 44.6, i % 3 ? .45 : .9);
+      for (const a of [0, 90, 180, 270]) h += `<path d="M${P(a - 5, 44.2)}L${P(a, 36.4)}L${P(a + 5, 44.2)}Z" fill="#8a6524" stroke="#4a3310" stroke-width=".35"/>`;
+      h += T(0, 27.6, 'DU', 9.2, 600, .3) + T(90, 26.2, 'CU', 9.2, 600, .3) + T(180, 27.6, 'DD', 9.2, 600, .3) + T(270, 26.2, 'CD', 9.2, 600, .3);
+      hand = blued(34, 8, 2.6);
+    } else { /* Timing Report: a power-reserve style fan scale from 0 up to the report mark, hand pivoted low */
+      const Q = (a, r) => { const [x, y] = P(a, r).split(' '); return [x, (+y + 12).toFixed(2)]; }, Lq = (a, r1, r2, w) => `<path d="M${Q(a, r1).join(' ')}L${Q(a, r2).join(' ')}" stroke="#2a2115" stroke-width="${w}"/>`,
+        Tq = (a, r, s, fs, wt = 500) => { const [x, y] = Q(a, r); return `<text x="${x}" y="${(+y + fs * .35).toFixed(2)}" font-size="${fs}" font-weight="${wt}">${s}</text>`; };
+      h += `<path d="M${Q(-58, 36).join(' ')}A36 36 0 0 1 ${Q(58, 36).join(' ')}" fill="none" stroke="#2a2115" stroke-width=".55"/><path d="M${Q(34, 33.6).join(' ')}A33.6 33.6 0 0 1 ${Q(58, 33.6).join(' ')}" fill="none" stroke="#c95f3e" stroke-width="3.6" opacity=".85"/>`;
+      for (let i = 0; i <= 29; i++) { const a = -58 + i * 4; h += Lq(a, i % 7.25 < .01 || i % 29 === 0 ? 36 : 36, i % 29 === 0 || i === 14 ? 43.4 : i % 2 ? 38.4 : 40.2, i % 29 === 0 || i === 14 ? 1.4 : i % 2 ? .45 : .8); }
+      h += Tq(-58, 27.5, '0', 8.6) + Tq(0, 27, '½', 9) + Tq(58, 26, '★', 8.6);
+      h += '<text y="26.5" font-size="6.2" letter-spacing="1.3" font-weight="500">REPORT</text><text y="34" font-size="4.6" letter-spacing=".9">TIMING</text>';
+      piv = ' transform="translate(0 12)"';
+      hand = blued(38, 7, 2.4);
+    }
+    h += `<g${piv}><g filter="url(#${id('s')})"><g class="hd hd${k}">${hand}</g></g>${cap(k === 'C' ? 3.6 : 4.6)}</g>`;
+    return `<svg class="md" viewBox="-50 -50 100 100" aria-hidden="true">${h}</svg>`;
+  }
+  /* 1.05 · the four features sit on an arc over the top of the case, like satellites. Positions in cqw of the dial box (case radius ≈ 43.8). */
+  const SAT = [['R', -46, 'l'], ['C', -13, ''], ['P', 13, ''], ['T', 46, 'r']], RB = 54.3;
+  if ('intro' in S) { delete S.intro; save(); } /* the ✕ of 1.04 is gone */
   function words2() {
-    const I = $('intro'); I.hidden = S.intro === 0;
-    if (!I.hidden) I.innerHTML = [['R', 'a href="help.html#en"', 'iR'], ['C', 'button type="button" data-go="pick"', 'iC'], ['P', 'button type="button" data-go="posP"', 'iP'], ['T', 'button type="button" data-go="repP"', 'iT']].map(([k, tag, s]) => `<${tag} class="it"><i><svg viewBox="0 0 24 24">${ICON[k]}</svg></i><span>${k === 'C' ? t(s)(CALIBRES.length) : t(s)}</span></${tag.split(' ')[0]}>`).join('') + `<button type="button" id="ix" aria-label="${t('iX')}">✕</button>`;
+    $('intro').innerHTML = SAT.map(([k, a, side]) => { const x = (RB * Math.sin(a * Math.PI / 180)).toFixed(2), y = (RB * Math.cos(a * Math.PI / 180)).toFixed(2), lab = k === 'C' ? t('iC')(CALIBRES.length) : t('i' + k), tag = k === 'R' ? `a href="help.html#${S.lang}"` : `button type="button" data-go="${k === 'C' ? 'pick' : k === 'P' ? 'posP' : 'repP'}"`;
+      return `<${tag} class="sat ${side}" style="--x:${x};--y:${y}" aria-label="${lab.replace(/<br>/g, ' ')}"><i>${mini(k)}</i><span aria-hidden="true">${lab}</span></${tag.split(' ')[0]}>`; }).join('');
     renderPos(); renderRep();
   }
-  $('intro').onclick = e => { if (e.target.closest('#ix')) { S.intro = 0; save(); return words2(); } const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+  $('intro').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
   function table(rows, st, redo) {
     const all = redo ? POS.slice(0, Pz.n).map((k, i) => Pz.res[i] ? Object.assign({ k }, Pz.res[i]) : { k, none: 1 }) : rows;
     return `<table class="tb"><thead><tr><th>${t('colP')}</th><th>${t('colR')}<small>${t('sd')}</small></th><th>${t('colB')}<small>ms</small></th><th>${t('colA')}</th>${redo ? '<th></th>' : ''}</tr></thead><tbody>` +
