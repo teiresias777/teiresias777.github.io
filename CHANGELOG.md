@@ -1,5 +1,8 @@
 # Changelog
 
+## Absinthe Typewriter 1.14
+- 2027-01-02 — New 1965 setting: orange portable on a teak desk, a radio, and a reel-to-reel recorder whose reels turn with your own mp3 files. Rain, fireplace, sea and wind sounds. Settings with pictures, in four tabs. Two square 1970s typefaces (Tektur, Jura). A hand on the button that lifts the page. Build 20270102.1738.
+
 ## Absinthe Typewriter 1.13
 - 2027-01-02 — The music panel says how many stations there are: over 60,000. Build 20270102.1647.
 
