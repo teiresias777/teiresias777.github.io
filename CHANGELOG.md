@@ -1,5 +1,8 @@
 # Changelog
 
+## I Ching 1.08
+- 2027-01-02 — Share a reading: image card (vertical for Stories, square for posts) or a link that opens the same hexagram with the same moving lines. Also from the journal and the 64. The question stays private: never in the link, on the image only if you tick it. Link preview image. Build 20270102.0353.
+
 ## Poise 1.02
 - 2027-01-01 — Hears much fainter watches: four frequency bands with automatic choice of the clearest, longer comparison, recovers after the watch is moved. Live “Tick clarity” percentage for finding the best spot; message when no sound arrives. Keeps the last good reading, rides over jumps in the sound, and recognises quartz watches. Build 20270101.1355.
 
