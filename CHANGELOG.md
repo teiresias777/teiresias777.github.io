@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.04
+- 2027-01-02 — New machine: bordeaux 1930s with gold lines and ivory keys. Build 20270102.0609.
+
 ## Typewriter 1.03
 - 2027-01-02 — Choose the machine: black 1920s with gold lines and ivory keys (new default), green 1950s or orange 1960s. Four sounds: old cast iron, heavy office, portable, electric. Build 20270102.0605.
 

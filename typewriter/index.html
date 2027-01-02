@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8">
 <title>Typewriter · Γραφομηχανή</title>
-<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Three photorealistic machines: black, green and orange. Also called: typewriter simulator, δακτυλογράφος.">
+<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Four photorealistic machines: black, bordeaux, green and orange. Also called: typewriter simulator, δακτυλογράφος.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free typewriter in your browser, Greek and English: real ink, moving carriage, bell, and PDF export. By Lambros Kazan.">
 <meta name="theme-color" content="#0e3b41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -72,17 +72,17 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 <style>
 #mach{--mw:min(780px,100vw,max(360px,76vh));--u:calc(var(--mw)/1312);position:relative;z-index:3;width:var(--mw);margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 -6px 22px #000a)}
 #bask{position:relative;height:calc(var(--u)*390);background:url(top-0.webp) 0 0/100% 100%}
-.m1 #bask{background-image:url(top-1.webp)}.m2 #bask{background-image:url(top-2.webp)}
+.m1 #bask{background-image:url(top-1.webp)}.m2 #bask{background-image:url(top-2.webp)}.m3 #bask{background-image:url(top-3.webp)}
 #arm{position:absolute;left:50%;top:calc(var(--u)*88);width:calc(var(--u)*15);height:calc(var(--u)*255);margin-left:calc(var(--u)*-7.5);transform-origin:50% 0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#55554f,#f0efe8 45%,#6b6a63) 50% 0/36% 100% no-repeat}
 #arm::after{content:"";position:absolute;inset:auto -35% 0;height:13%;border-radius:2px;background:linear-gradient(100deg,#7d7b74,#f6f5ee 40%,#55534d)}
 #well{position:relative;padding:calc(var(--u)*52) calc(var(--u)*74) calc(var(--u)*46)}
 #well::before{content:"";position:absolute;inset:0;border-style:solid;border-width:calc(var(--u)*120) calc(var(--u)*200);border-image:url(keys-0.webp) 120 200 fill stretch}
-.m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}
+.m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}.m3 #well::before{border-image-source:url(keys-3.webp)}
 #keys{position:relative;display:grid;gap:clamp(6px,1.1vh,9px);padding-top:4px}
 .r{display:flex;justify-content:center;gap:var(--g)}
 .k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:600;font-size:clamp(14px,calc(var(--k)*.4),18px);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
-.m0 .k:not(.bar){color:#2a1d10;text-shadow:none;background:url(key-old.webp) 0 0/100% 100%}
-.m0 .k.w{background:radial-gradient(90% 160% at 40% 20%,#f3ead2,#d6bf8d)}
+:is(.m0,.m3) .k:not(.bar){color:#2a1d10;text-shadow:none;background:url(key-old.webp) 0 0/100% 100%}
+:is(.m0,.m3) .k.w{background:radial-gradient(90% 160% at 40% 20%,#f3ead2,#d6bf8d)}
 .k::before{content:"";position:absolute;inset:-5px -2px}
 .k.on,.k:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 2px #000}
 .k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
@@ -90,7 +90,7 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 .k.w{width:calc(var(--k)*1.75);font-size:14px}
 .k.bar{width:calc(var(--k)*6.2)}
 #mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.25;color:#e9dcc0;background:linear-gradient(#0a0a0a,#050505)}
-#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
+#mach.m3 p{background:linear-gradient(#290709,#1c0309)}#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
 #mach a{color:inherit}
 @media(max-height:620px){#bask{display:none}}
 </style>
@@ -142,14 +142,14 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <script>
 {
-const VERSION='1.03',BUILD='20270102.0605';
-const EN={"Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+const VERSION='1.04',BUILD='20270102.0609';
+const EN={"Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
 /* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
 const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
 const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
-const OPT={model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
+const OPT={model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
 let st={pages:[[]],p:0,c:L,y:TOP,set:{model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
 const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length)st={...st,...o,set:{...st.set,...o.set}}};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
