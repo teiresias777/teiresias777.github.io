@@ -46,10 +46,10 @@ dialog[open]{display:flex;flex-direction:column}
 .find{padding:12px 16px 6px;flex:none}#flt{flex:none;padding:0 16px}.chips{display:flex;gap:6px;overflow-x:auto;padding:3px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px solid #a9853f66;background:#0b0604;color:var(--ink);font-size:14px;white-space:nowrap}.chip.on{background:#a9853f;border-color:#a9853f;color:#170c07;font-weight:600}#cnt{flex:none;margin:4px 16px 2px;font-size:13px;color:var(--mut)}.find input{width:100%;min-height:50px;border-radius:999px;border:1.5px solid #a9853f;background:#0b0604;padding:0 20px;font-size:17px}
 #list{overflow-y:auto;flex:1;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 #list button{display:flex;width:100%;text-align:start;gap:12px;align-items:center;padding:11px 0;min-height:56px;border-bottom:1px solid #c9a55a33}#list b{font:500 18px/1.25 var(--fh);display:block}#list span{display:block;font-size:13.5px;color:var(--mut);line-height:1.35}#list em{margin-inline-start:auto;flex:none;font-style:normal;font-size:13.5px;color:var(--gold);text-align:end;line-height:1.35}
-.dw{container-type:inline-size;position:relative;width:calc(100% + 20px);margin:4px -10px 0;padding-top:calc((100% + 20px)*.23 + 10px)}
+.dw{container-type:inline-size;position:relative;width:calc(100% + 20px);margin:4px -10px 0;padding:8cqw 0 6cqw}
 #watch{width:100%;margin:0}
-.sats{position:absolute;inset:0;pointer-events:none;overflow:hidden}.sats::before{content:"";position:absolute;left:-4.3cqw;top:calc(23cqw + 10px + 50cqw - 54.3cqw);width:108.6cqw;height:108.6cqw;border-radius:50%;box-sizing:border-box;border:1.5px solid #e0bd7370;box-shadow:0 0 0 3px #0000,0 1px 0 #0006;-webkit-mask:conic-gradient(from -50deg,#000 0 100deg,#0000 0);mask:conic-gradient(from -50deg,#000 0 100deg,#0000 0)}
-.sat{--d:min(19cqw,92px);position:absolute;left:calc(50cqw + var(--x)*1cqw);top:calc(23cqw + 10px + 50cqw - var(--y)*1cqw);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;pointer-events:auto;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.sats{--d:90px;position:absolute;inset:0;pointer-events:none}
+.sat{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;pointer-events:auto;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .sat i{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;display:grid;place-items:center;border:calc(var(--d)*.075) solid transparent;
 background:radial-gradient(circle at 38% 28%,#fffdf7,#f1e8d4 48%,#dccfb0 82%,#c4b38c) padding-box,conic-gradient(from 210deg,#fff4c9,#d9b05a 12%,#7a5418 26%,#c9993f 38%,#fff0bd 50%,#b9893a 62%,#5e3e10 76%,#d6ad5b 88%,#fff4c9) border-box;
 box-shadow:0 0 0 1px #3d280c,0 0 0 2px #e6c47a55,0 10px 16px -5px #000e,0 3px 5px -1px #0009,inset 0 2px 5px #0006,inset 0 -2px 3px #fff9;transition:transform .12s,box-shadow .12s}
@@ -60,8 +60,8 @@ box-shadow:0 0 0 1px #3d280c,0 0 0 2px #e6c47a55,0 10px 16px -5px #000e,0 3px 5p
 @keyframes hR{0%,100%{rotate:4deg}22%{rotate:14deg}41%{rotate:7deg}63%{rotate:17deg}82%{rotate:2deg}}@keyframes hC{to{rotate:360deg}}@keyframes hT{0%,10%{rotate:-52deg}100%{rotate:50deg}}
 @keyframes hP{0%,19%{rotate:0deg}25%,44%{rotate:90deg}50%,69%{rotate:180deg}75%,94%{rotate:270deg}100%{rotate:360deg}19%,44%,69%,94%{animation-timing-function:cubic-bezier(.3,1.55,.45,1)}}
 @media(prefers-reduced-motion:reduce){.hd{animation:none!important}}
-.sat span{position:absolute;bottom:calc(100% + 5px);width:24cqw;left:50%;margin-left:-12cqw;text-align:center;font:500 clamp(14.5px,4cqw,17px)/1.12 var(--fh);letter-spacing:.01em;color:#f8efdc;text-shadow:0 1px 2px #000,0 0 7px #000c;text-wrap:balance}
-.sat.l span{left:0;margin:0;width:26cqw;text-align:left}.sat.r span{left:auto;right:0;margin:0;width:26cqw;text-align:right}
+.sat span{position:absolute;top:0;width:var(--lw,80px);font:500 clamp(15px,3.8cqw,18px)/1.14 var(--fh);color:#f8efdc;text-shadow:0 1px 2px #000,0 0 7px #000c;text-wrap:balance}
+.sat.l span{left:calc(100% + 7px);text-align:left}.sat.r span{right:calc(100% + 7px);text-align:right}
 .sat:hover i{box-shadow:0 0 0 1px #3d280c,0 0 0 2px #e6c47a99,0 0 18px #e0bd7355,0 10px 16px -5px #000e,0 3px 5px -1px #0009,inset 0 2px 5px #0006,inset 0 -2px 3px #fff9}
 .sat:active i{transform:translateY(2px) scale(.955);box-shadow:0 0 0 1px #3d280c,0 0 0 2px #e6c47a55,0 4px 7px -3px #000e,inset 0 3px 7px #0008,inset 0 -1px 2px #fff6}
 .sat:focus-visible{outline:0}.sat:focus-visible i{outline:3px solid var(--acc);outline-offset:3px}
@@ -105,10 +105,10 @@ html,body{background:#fff!important;color:#1d1812}body>*:not(#print){display:non
 <div class="row" style="margin-top:0"><label for="bph" data-t="bph"></label><select id="bph"></select></div>
 <div class="row"><span><span data-t="cal"></span><small data-t="calS"></small></span><div class="st"><button class="r" data-c="-.5" aria-label="−0.5">−</button><b id="calV">0.0</b><button class="r" data-c=".5" aria-label="+0.5">+</button></div></div>
 <button class="txt" id="demo" style="margin-top:10px"></button></section>
-<footer>Poise v1.06 · build 20270102.1738 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
+<footer>Poise v1.07 · build 20270102.1754 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
 </div>
 <dialog id="dlg"><div class="hero"><h2 data-t="choose"></h2><button class="r" id="x" aria-label="Close">✕</button></div><div class="find"><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><div id="flt"></div><p id="cnt"></p><div id="list"></div></dialog>
 <dialog id="rep"><div class="hero"><h2 id="repT"></h2><button class="r" id="repX" aria-label="Close">✕</button></div><div id="repB"><div id="repF"></div><img id="repImg" alt="Poise Timing Report"><div class="row" style="margin-top:4px"><button class="btn" id="repPng"></button><button class="btn alt" id="repSh" hidden></button></div><div class="row"><button class="btn alt" id="repPr"></button></div></div></dialog>
 <div id="print"></div>
-<script src="dsp.js?v=106"></script><script src="db.js?v=106"></script><script src="app.js?v=106"></script>
+<script src="dsp.js?v=107"></script><script src="db.js?v=107"></script><script src="app.js?v=107"></script>
 </body></html>

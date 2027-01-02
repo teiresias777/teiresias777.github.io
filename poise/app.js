@@ -1,4 +1,4 @@
-/* Poise 1.06 · build 20270102.1738 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
+/* Poise 1.07 · build 20270102.1754 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
 (() => {
   'use strict';
   const $ = i => document.getElementById(i), TAU = Math.PI * 2;
@@ -232,14 +232,27 @@
     h += `<g${piv}><g filter="url(#${id('s')})"><g class="hd hd${k}">${hand}</g></g>${cap(k === 'C' ? 3.6 : 4.6)}</g>`;
     return `<svg class="md" viewBox="-50 -50 100 100" aria-hidden="true">${h}</svg>`;
   }
-  /* 1.05 · the four features sit on an arc over the top of the case, like satellites. Positions in cqw of the dial box (case radius ≈ 43.8). */
-  const SAT = [['R', -46, 'l'], ['C', -13, ''], ['P', 13, ''], ['T', 46, 'r']], RB = 54.3;
+  /* 1.07 · the four features are satellites in the four corners of the big watch: Rate top-left, calibres top-right, Positions bottom-left, Report bottom-right.
+     Geometry from face.webp: case centred, radius 0.441 of the dial width; crown and pushers sit at 2–4 o'clock, clear of the corner dials. */
+  const SAT = [['R', -1, -1], ['C', 1, -1], ['P', -1, 1], ['T', 1, 1]];
   if ('intro' in S) { delete S.intro; save(); } /* the ✕ of 1.04 is gone */
   function words2() {
-    $('intro').innerHTML = SAT.map(([k, a, side]) => { const x = (RB * Math.sin(a * Math.PI / 180)).toFixed(2), y = (RB * Math.cos(a * Math.PI / 180)).toFixed(2), lab = k === 'C' ? t('iC')(CALIBRES.length) : t('i' + k), tag = k === 'R' ? `a href="help.html#${S.lang}"` : `button type="button" data-go="${k === 'C' ? 'pick' : k === 'P' ? 'posP' : 'repP'}"`;
-      return `<${tag} class="sat ${side}" style="--x:${x};--y:${y}" aria-label="${lab.replace(/<br>/g, ' ')}"><i>${mini(k)}</i><span aria-hidden="true">${lab}</span></${tag.split(' ')[0]}>`; }).join('');
+    $('intro').innerHTML = SAT.map(([k, sx, sy]) => { const lab = k === 'C' ? t('iC')(CALIBRES.length) : t('i' + k), tag = k === 'R' ? `a href="help.html#${S.lang}"` : `button type="button" data-go="${k === 'C' ? 'pick' : k === 'P' ? 'posP' : 'repP'}"`;
+      return `<${tag} class="sat ${sx < 0 ? 'l' : 'r'}" data-sx="${sx}" data-sy="${sy}" aria-label="${lab.replace(/<br>/g, ' ')}"><i>${mini(k)}</i><span aria-hidden="true">${lab}</span></${tag.split(' ')[0]}>`; }).join('');
+    place();
     renderPos(); renderRep();
   }
+  /* size and place the corner dials for the current width; labels sit beside each dial, towards 12 or 6 o'clock, always clear of the case */
+  function place() {
+    const nav = $('intro'), box = nav.parentNode, w = box.clientWidth; if (!w) return;
+    const d = Math.round(Math.max(76, Math.min(130, .483 * w - 88))), R = .441 * w, X = w / 2 - d / 2 + 2, Y = Math.sqrt(Math.max(0, (R + d / 2 + 7) ** 2 - X * X)), lw = Math.floor(X - d / 2 - 9);
+    nav.style.setProperty('--d', d + 'px'); nav.style.setProperty('--lw', lw + 'px');
+    const sats = [...nav.children], L = sats.map(el => { const h = el.lastChild.offsetHeight, sy = +el.dataset.sy; return sy < 0 ? Math.min(-Y + h / 2, -R - 5) - h : Math.max(Y - h / 2, R + 5); });
+    const up = Math.max(Y + d / 2, ...L.map((v, i) => sats[i].dataset.sy < 0 ? -v : 0)) - w / 2, dn = Math.max(Y + d / 2, ...L.map((v, i) => sats[i].dataset.sy > 0 ? v + sats[i].lastChild.offsetHeight : 0)) - w / 2;
+    const pt = Math.ceil(Math.max(0, up) + 10), c = pt + w / 2; box.style.padding = `${pt}px 0 ${Math.ceil(Math.max(0, dn) + 10)}px`;
+    sats.forEach((el, i) => { const sx = +el.dataset.sx, sy = +el.dataset.sy, x = w / 2 + sx * X - d / 2, y = c + sy * Y - d / 2; el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px'; el.lastChild.style.top = (c + L[i] - y).toFixed(1) + 'px'; });
+  }
+  new ResizeObserver(() => place()).observe($('intro').parentNode); if (document.fonts) document.fonts.ready.then(place);
   $('intro').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
   function table(rows, st, redo) {
     const all = redo ? POS.slice(0, Pz.n).map((k, i) => Pz.res[i] ? Object.assign({ k }, Pz.res[i]) : { k, none: 1 }) : rows;
