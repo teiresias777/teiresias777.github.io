@@ -1,5 +1,8 @@
 # Changelog
 
+## I Ching 1.09
+- 2027-01-02 — Compact layout: question, coins and throw button fit on one phone screen. The hexagram builds where the question was, the button stays still, and the result opens at the top. Build 20270102.0401.
+
 ## I Ching 1.08
 - 2027-01-02 — Share a reading: image card (vertical for Stories, square for posts) or a link that opens the same hexagram with the same moving lines. Also from the journal and the 64. The question stays private: never in the link, on the image only if you tick it. Link preview image. Build 20270102.0353.
 

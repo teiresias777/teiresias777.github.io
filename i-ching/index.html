@@ -112,6 +112,31 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 #shqrow{display:flex;gap:10px;align-items:center;justify-content:center;font-size:15px;line-height:1.4;margin:10px 0;min-height:32px}#shqrow[hidden]{display:none}
 #shqrow input{width:22px;height:22px;accent-color:#a3271c;flex:none}
 dialog .hint{font-size:13px;line-height:1.5;margin:12px 0 0}#shmsg{color:var(--gold);min-height:20px}
+/* compact (v1.09) */
+body{line-height:1.65}
+.wrap{padding:10px 16px 40px}
+header{padding:0 52px;min-height:44px}
+header #lang{top:2px;min-width:44px;min-height:40px}
+.brand{flex-direction:row;justify-content:center;gap:10px}
+.brand .zh{font-size:25px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #f4e9d2,inset 0 0 0 3px #a3271c;white-space:nowrap}
+.brand h1{font-size:20px;letter-spacing:.02em;line-height:1.2}
+.ver{font-size:10px;margin-top:3px!important}
+nav{gap:6px;margin:10px 0 8px}nav .pill{padding:6px 11px;font-size:14px;line-height:1.5;white-space:nowrap}
+#slot{display:grid;align-items:center;justify-items:center}#slot>*{grid-area:1/1;min-width:0}#ask{width:100%}
+.hint{margin:6px 0;line-height:1.45}#ask .hint{font-size:13.5px}
+.q{min-height:64px;padding:10px 14px;line-height:1.45;border-radius:14px;display:block}
+.methods{margin:10px 0 0}
+.hexbuild{min-height:0;gap:8px}
+.stage{gap:10px;margin-top:12px}
+.circlebtn{width:118px;height:118px;line-height:1.3}.circlebtn b{font-size:30px;margin-bottom:0}
+.coin{height:84px}.coin .in{width:60px;height:60px}.coin span{margin-top:2px}
+.card{padding:20px 20px!important;margin:14px 0!important}
+#result .card:first-of-type{padding:12px 16px!important}.pair{margin:2px 0}.pair .mini{gap:2px}
+.thumb{flex-basis:84px;width:84px;height:84px}.head{gap:14px}
+h3{margin:22px 0 6px}p{margin:0 0 12px}.mline{margin:14px 0}.you{padding:16px 18px;margin-top:20px}
+.from{margin:4px 0 0;font-size:16px}footer{margin-top:26px}
+@media (max-width:420px){.brand h1{font-size:17px;white-space:nowrap}.brand .zh{font-size:22px}}
+@media (max-height:620px){.circlebtn{width:96px;height:96px}.q{min-height:50px}}
 </style>
 </head>
 <body>
@@ -121,7 +146,7 @@ dialog .hint{font-size:13px;line-height:1.5;margin:12px 0 0}#shmsg{color:var(--g
  <div class="brand"><span class="zh seal">易經</span><h1 data-t="title"></h1></div>
  <div><button class="pill" id="lang">EN</button></div>
 </header>
-<div class="ver" style="margin-top:8px;text-align:center">v1.08 · build 20270102.0353</div>
+<div class="ver" style="margin-top:8px;text-align:center">v1.09 · build 20270102.0401</div>
 
 <nav>
  <button class="pill on" data-go="cast" data-t="navCast"></button>
@@ -131,19 +156,18 @@ dialog .hint{font-size:13px;line-height:1.5;margin:12px 0 0}#shmsg{color:var(--g
 </nav>
 
 <section class="sec on" id="cast">
- <div id="ask">
+ <div id="slot"><div id="ask">
   <p class="hint" data-t="askHint"></p>
   <textarea class="q" id="q" data-ph="askPh"></textarea>
   <div class="methods">
    <button class="pill on" data-m="coins" data-t="mCoins"></button>
    <button class="pill" data-m="yarrow" data-t="mYarrow"></button>
   </div>
-  <p class="hint" id="mhint"></p>
- </div>
+ </div><div class="hexbuild" id="build"></div></div>
  <div class="stage">
   <div id="tool" class="coins"></div>
   <button class="circlebtn" id="throw"><b id="tcount">1</b><span id="tlabel"></span></button>
-  <div class="hexbuild" id="build"></div>
+  <p class="hint" id="mhint"></p>
  </div>
  <div id="result"></div>
 </section>
@@ -251,7 +275,7 @@ function tool(v){const el=$('#tool');
 function roll(){if(M==='coins'){const c=[0,0,0].map(()=>Math.random()<.5?3:2);return{v:c[0]+c[1]+c[2],c}}
  const r=Math.random()*16;return{v:r<1?6:r<4?9:r<9?7:8}} // yarrow odds 6:1/16 9:3/16 7:5/16 8:7/16
 
-function throwLine(){if(busy||cast.length>=6)return;busy=true;$('#ask').style.display='none';const r=roll();tool(r);
+function throwLine(){if(busy||cast.length>=6)return;busy=true;const sl=$('#slot');if(!cast.length)sl.style.minHeight=Math.max(sl.offsetHeight,140)+'px';$('#ask').style.display='none';$('#mhint').style.visibility='hidden';const r=roll();tool(r);
  setTimeout(()=>{cast.push(r.v);const v=r.v,yang=v===7||v===9,mov=v===6||v===9;
   const d=document.createElement('div');d.className='ln '+(yang?'yang':'yin')+(mov?' mov':'');d.innerHTML='<div class="a"></div><div class="b"></div>'+(mov?`<small>${v===9?'○':'✕'}</small>`:'');$('#build').appendChild(d);
   $('#tcount').textContent=Math.min(cast.length+1,6);busy=false;
@@ -262,11 +286,11 @@ function finish(){const bin=cast.map(v=>v===7||v===9?'1':'0').join(''),rel=cast.
  const r={d:Date.now(),q:$('#q').value.trim(),m:M,cast,a:byBin[bin].king_wen,b:mov.length?byBin[rel].king_wen:null,mov};
  const J=store('ic_journal',[]);J.unshift(r);put('ic_journal',J.slice(0,500));window._last=r;showResult(r,$('#result'),true);journal()}
 
-function showResult(r,el,scroll){const A=D.hex[r.a-1],B=r.b?D.hex[r.b-1]:null;
+function showResult(r,el,scroll){$('#slot').style.display=$('.stage').style.display='none';const A=D.hex[r.a-1],B=r.b?D.hex[r.b-1]:null;
  let h=(r.s?`<p class="from">${t('from')}</p>`:'')+`<div class="card">${r.q?`<p class="sub" style="text-align:center;font-style:italic">«${esc(r.q)}»</p>`:''}<div class="pair"><div class="mini">${hexSVG(A.binary,r.mov,64)}<span>${r.a}</span></div>${B?`<div class="arrow">→ ${t('becomes')} →</div><div class="mini">${hexSVG(B.binary,[],64)}<span>${r.b}</span></div>`:''}</div></div>`;
  h+=hexCard(r.a,r.mov,true);if(B)h+=`<div class="arrow">${t('becomes')}</div>`+hexCard(r.b,[],false);
  h+=`<div class="row"><button class="pill main" onclick="openShare(window._last)">${t('share')}</button><button class="pill on" onclick="reset()">${t(r.s?'own':'again')}</button></div>`;
- el.innerHTML=h;if(scroll)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),100)}
+ el.innerHTML=h;if(scroll)window.scrollTo(0,0)}
 
 function hexCard(n,mov,primary){const H=D.hex[n-1],X=txt(n),G=D.legge[n]||{},EN=D.txt[n]?.en;
  const name=X?X.name:H.name_en,lo=TRI[H.lower_trigram][L==='el'?0:1],up=TRI[H.upper_trigram][L==='el'?0:1];
@@ -291,7 +315,7 @@ function confirmDel(b){if(b.dataset.arm){put('ic_journal',[]);journal();return}b
 function openJ(i){const r=store('ic_journal',[])[i];if(!r)return;go('cast');resetUI();$('#ask').style.display='none';$('#throw').style.display='none';$('#tool').style.display='none';window._last=r;
  r.cast.forEach(v=>{const yang=v===7||v===9,mov=v===6||v===9,d=document.createElement('div');d.className='ln '+(yang?'yang':'yin')+(mov?' mov':'');d.innerHTML='<div class="a"></div><div class="b"></div>';$('#build').appendChild(d)});showResult(r,$('#result'),true)}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function resetUI(){$('.stage').style.display='';$('#throw').style.display='';$('#tool').style.display='';cast=[];busy=false;$('#build').innerHTML='';$('#result').innerHTML='';$('#throw').disabled=false;$('#tcount').textContent='1';tool(null)}
+function resetUI(){const sl=$('#slot');sl.style.display=$('.stage').style.display=$('#mhint').style.visibility='';sl.style.minHeight='';$('#throw').style.display='';$('#tool').style.display='';cast=[];busy=false;$('#build').innerHTML='';$('#result').innerHTML='';$('#throw').disabled=false;$('#tcount').textContent='1';tool(null)}
 function reset(){window._last=null;if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}resetUI();$('#ask').style.display='';$('#q').value='';window.scrollTo({top:0,behavior:'smooth'})}
 function go(id){$$('.sec').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav .pill').forEach(b=>b.classList.toggle('on',b.dataset.go===id))}
 $$('nav .pill').forEach(b=>b.onclick=()=>go(b.dataset.go));
