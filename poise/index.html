@@ -74,13 +74,26 @@ box-shadow:0 0 0 1px #3d280c,0 0 0 2px #e6c47a55,0 10px 16px -5px #000e,0 3px 5p
 #repB{overflow-y:auto;flex:1;padding:14px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .fld{display:block;margin:0 0 10px}.fld>span{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}.fld>span small{font-size:12.5px}.fld input{width:100%;min-height:46px;border-radius:14px;border:1.5px solid #a9853f;background:#0b0604;padding:0 14px;font-size:16px}.fld input[type=file]{padding:10px 12px;font-size:14px}.fld>small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px}
 #repImg{display:block;width:100%;border-radius:12px;margin:12px 0;box-shadow:0 0 0 1px #c9a55a55,0 8px 18px -6px #000}
+.tag{margin:6px 0 0;font:italic 400 16px/1.3 var(--fh);color:#e7d3a8;letter-spacing:.01em;text-shadow:0 1px 2px #000c;text-wrap:balance}
+.rh{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 14px;padding:9px 18px 9px 10px;min-height:74px;border-radius:22px;text-align:start;color:var(--ink);border:2px solid transparent;-webkit-tap-highlight-color:transparent;
+background:linear-gradient(180deg,#2e1a0c,#170c06 58%,#1f1108) padding-box,conic-gradient(from 200deg,#fff4c9,#d9b05a 12%,#7a5418 26%,#c9993f 38%,#fff0bd 50%,#b9893a 62%,#5e3e10 76%,#d6ad5b 88%,#fff4c9) border-box;
+box-shadow:0 0 0 1px #3d280c,0 12px 18px -8px #000,0 3px 6px -2px #000a,inset 0 1px 0 #ffe9b455,inset 0 -8px 16px -10px #000;transition:transform .12s,box-shadow .12s}
+.rh::before{content:"";position:absolute;inset:5px;border-radius:17px;border:1px solid #e0bd7340;pointer-events:none}
+.rh::after{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(100deg,#fff0 30%,#ffe7b012 46%,#fff0 60%);pointer-events:none}
+#repIco,#repIco2{display:flex;flex:none}.rh svg{flex:none;width:64px;height:64px;filter:drop-shadow(0 4px 4px #000b)}
+.rh b{display:block;font:500 23px/1.1 var(--fh);color:#f3dfae;letter-spacing:.01em;text-shadow:0 1px 2px #000}.rh small{display:block;font:400 14px/1.3 var(--fb);color:var(--mut);margin-top:3px}
+.rh>i{margin-inline-start:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 24px/1 var(--fh);color:#2a1a08;background:radial-gradient(circle at 38% 30%,#fff2c8,#d9ae5c 55%,#8a6222);box-shadow:0 0 0 1px #5b431a,0 3px 5px -1px #000c}
+.rh:hover{box-shadow:0 0 0 1px #3d280c,0 0 20px #e0bd7333,0 12px 18px -8px #000,inset 0 1px 0 #ffe9b455}.rh:active{transform:translateY(2px) scale(.99)}
+.h2s{display:flex;align-items:center;gap:10px}.h2s svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 3px 3px #000a)}
+#repP.hi{animation:hi 1.6s ease-out}@keyframes hi{0%,30%{box-shadow:0 0 0 2px #e0bd73,0 0 26px #e0bd7366}100%{box-shadow:0 0 0 1px #c9a55a44,0 10px 20px -8px #000}}
+.gd{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:10px}.gd li{display:flex;align-items:center;gap:12px;font:500 19px/1.25 var(--fh)}.gd li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 var(--fh);font-style:normal;color:#2a1a08;background:radial-gradient(circle at 38% 30%,#fff2c8,#d9ae5c 55%,#8a6222);box-shadow:0 0 0 1px #5b431a,0 3px 5px -1px #000c}
 #print{display:none}
 @media print{
 @page{size:A4;margin:12mm}
 html,body{background:#fff!important;color:#1d1812}body>*:not(#print){display:none!important}#print{display:block}
 .pr{font:10.5pt/1.35 var(--fb);color:#1d1812;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1.5pt solid #b18c43;border-radius:6mm;padding:7mm 9mm;break-inside:avoid}
 .pr header{display:flex;align-items:center;gap:8mm;border-bottom:.8pt solid #b18c43;padding-bottom:4mm}.pr header div{flex:1}.pr h1{font:500 28pt/1.05 var(--fh);color:#7a5a1c;margin:0;text-shadow:none}.pr header p{margin:2mm 0 0;color:#5a4b35;font-size:10pt}
-.pr .ph{width:30mm;height:30mm;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.2mm #c9a55a,0 0 0 1.6mm #5b431a}
+.pr .seal{width:25mm;height:25mm;flex:none}.pr .ph{width:30mm;height:30mm;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.2mm #c9a55a,0 0 0 1.6mm #5b431a}
 .pr dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm 6mm;margin:4mm 0}.pr dt{font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#6b5a40}.pr dd{margin:0;font:500 14pt/1.2 var(--fh)}
 .pr .md{display:flex;justify-content:center;gap:12mm;margin:3mm 0 3mm}.pr .md div{width:31mm;height:31mm;border-radius:50%;display:grid;align-content:center;justify-items:center;background:radial-gradient(circle at 40% 30%,#fffdf7,#f1e8d4 70%,#ddd0b2);box-shadow:0 0 0 .8mm #b18c43,0 0 0 1.1mm #5b431a}.pr .md span{font-size:8pt;color:#5a4b35}.pr .md b{font:500 20pt/1.1 var(--fh)}
 .pr .tb th{color:#6b5a40;font-size:8pt}.pr .tb{margin-top:2mm}.pr .tb td{font-size:12pt;border-top:.5pt solid #c9a55a88;padding:1.1mm 1mm}.pr .tb tfoot td{color:#7a5a1c}
@@ -91,7 +104,9 @@ html,body{background:#fff!important;color:#1d1812}body>*:not(#print){display:non
 </head>
 <body><div class="w">
 <header><h1>Poise<small>by Lambros Kazan</small></h1><button class="r" id="lang" aria-label="Language">ΕΛ</button><a class="r" href="help.html" aria-label="Help">?</a></header>
+<p class="tag" id="tag" data-t="tag"></p>
 <div class="dw"><svg id="watch" viewBox="-130 -130 260 260" role="img" aria-label="Chronograph dial"></svg><nav class="sats" id="intro" aria-label="Poise"></nav></div>
+<button type="button" class="rh" id="repHero"><span id="repIco"></span><span><b data-t="rhT"></b><small data-t="rhS"></small></span><i aria-hidden="true">›</i></button>
 <p class="status" id="status" aria-live="polite"></p>
 <div class="lvl" aria-hidden="true"><i id="lvl"></i></div><p id="clar"></p>
 <div class="win"><div><span data-t="rate"></span><b id="vR">—</b><em id="uR"></em></div><div><span data-t="beat"></span><b id="vB">—</b><em id="uB"></em></div><div><span data-t="amp"></span><b id="vA">—</b><em id="uA"></em></div></div>
@@ -100,15 +115,15 @@ html,body{background:#fff!important;color:#1d1812}body>*:not(#print){display:non
 <div class="row"><span><span data-t="lift"></span><small data-t="liftS"></small></span><div class="st"><button class="r" data-l="-1" aria-label="−1°">−</button><b id="liftV">52°</b><button class="r" data-l="1" aria-label="+1°">+</button></div></div></section>
 <section class="pn"><h2 data-t="tape"></h2><canvas id="tape"></canvas><p class="cap" data-t="tapeS"></p></section>
 <section class="pn" id="posP"><h2 data-t="pos"></h2><div id="posB"></div></section>
-<section class="pn" id="repP"><h2 data-t="rep"></h2><p class="cap" id="repS" style="margin:0 0 12px"></p><button class="btn" id="repGo"></button></section>
+<section class="pn" id="repP"><h2 class="h2s"><span id="repIco2"></span><span data-t="rep"></span></h2><div id="repG"></div><p class="cap" id="repS" style="margin:0 0 12px"></p><button class="btn" id="repGo"></button></section>
 <section class="pn"><h2 data-t="set"></h2>
 <div class="row" style="margin-top:0"><label for="bph" data-t="bph"></label><select id="bph"></select></div>
 <div class="row"><span><span data-t="cal"></span><small data-t="calS"></small></span><div class="st"><button class="r" data-c="-.5" aria-label="−0.5">−</button><b id="calV">0.0</b><button class="r" data-c=".5" aria-label="+0.5">+</button></div></div>
 <button class="txt" id="demo" style="margin-top:10px"></button></section>
-<footer>Poise v1.07 · build 20270102.1754 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
+<footer>Poise v1.08 · build 20270102.1833 · by Lambros Kazan<br><a href="../" data-t="free"></a></footer>
 </div>
 <dialog id="dlg"><div class="hero"><h2 data-t="choose"></h2><button class="r" id="x" aria-label="Close">✕</button></div><div class="find"><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div><div id="flt"></div><p id="cnt"></p><div id="list"></div></dialog>
 <dialog id="rep"><div class="hero"><h2 id="repT"></h2><button class="r" id="repX" aria-label="Close">✕</button></div><div id="repB"><div id="repF"></div><img id="repImg" alt="Poise Timing Report"><div class="row" style="margin-top:4px"><button class="btn" id="repPng"></button><button class="btn alt" id="repSh" hidden></button></div><div class="row"><button class="btn alt" id="repPr"></button></div></div></dialog>
 <div id="print"></div>
-<script src="dsp.js?v=107"></script><script src="db.js?v=107"></script><script src="app.js?v=107"></script>
+<script src="dsp.js?v=108"></script><script src="db.js?v=108"></script><script src="app.js?v=108"></script>
 </body></html>

@@ -1,4 +1,4 @@
-/* Poise 1.07 · build 20270102.1754 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
+/* Poise 1.08 · build 20270102.1833 · interface, positions test and Timing Report. Signal analysis is in dsp.js, calibres in db.js. Sound never leaves the device. */
 (() => {
   'use strict';
   const $ = i => document.getElementById(i), TAU = Math.PI * 2;
@@ -133,7 +133,7 @@
   $('mic').onclick = () => { if (mode === 'mic') return stop(); if (mode) stop(); startMic(); }; $('demo').onclick = () => { if (mode === 'demo') return stop(); if (mode) stop(); startDemo(Pz.on ? PDEMO[Pz.i] : null); };
 
   /* ---------- 1.04 · positions test and Timing Report ---------- */
-  Object.assign(T.en, { iR: 'Rate · beat ·<br>amplitude', iC: n => `${n}<br>calibres`, iP: 'Positions', iT: 'Timing<br>Report',
+  Object.assign(T.en, { iR: 'Rate · beat ·<br>amplitude', iC: n => `${n}<br>calibres`, iP: 'Positions', iT: 'Report<br>for sale', tag: 'Time your watch. Make a report for its sale.', rhT: 'Timing Report', rhS: 'for selling your watch', g1: 'Measure in positions', g2: 'Create the report', gGo: 'Start the positions test',
     pos: 'Measure in positions', posS: 'One steady reading in each position. The difference between positions shows how evenly the watch runs.', n4: '4 positions', n6: '6 positions', posGo: 'Start the test', posDemo: 'Sample sound',
     DU: 'Dial up', DD: 'Dial down', CU: 'Crown up', CD: 'Crown down', CL: 'Crown left', CR: 'Crown right', of: (i, n) => `${i} of ${n}`,
     place: 'Hold the watch in this position against the microphone and press Listen. The reading is kept as soon as it is steady.', posWait: 'Waiting for a steady reading…', posGot: k => `${T.en[k]}: recorded`,
@@ -141,8 +141,8 @@
     rep: 'Timing Report', repS: 'An image or an A4 page with the readings, for selling or servicing a watch.', repGo: 'Create the report', repNeed: 'Take a steady reading or a positions test first.', repFrom: n => `From the positions test (${n})`, repOne: 'From the last steady reading',
     fB: 'Brand', fM: 'Model', fC: 'Calibre', fS: 'Serial number', fO: 'Owner or seller', opt: 'optional', fP: 'Photo of the watch', fPS: 'The photo stays on this device.', fPX: 'Remove the photo',
     png: 'Save image', share: 'Share', print: 'Print or save as PDF', measured: 'Measured', liftU: 'Lift angle', bphU: 'Beats per hour', calU: 'Calibration', trace: 'Timing trace',
-    disc: 'Measured with a phone microphone by the Poise app. Indicative only; not a certified timegrapher or a watchmaker’s inspection.', sub: '' });
-  Object.assign(T.el, { iR: 'Ρυθμός · beat ·<br>amplitude', iC: n => `${n}<br>μηχανισμοί`, iP: 'Μέτρηση<br>σε θέσεις', iT: 'Timing<br>Report',
+    disc: 'Measured with a phone microphone by the Poise app. Indicative only; not a professional timegrapher or a watchmaker’s inspection.', sub: '' });
+  Object.assign(T.el, { iR: 'Ρυθμός · beat ·<br>amplitude', iC: n => `${n}<br>μηχανισμοί`, iP: 'Μέτρηση<br>σε θέσεις', iT: 'Report<br>για πώληση', tag: 'Μέτρησε το ρολόι σου. Βγάλε αναφορά για την πώλησή του.', rhT: 'Timing Report', rhS: 'για πώληση ρολογιού', g1: 'Μέτρησε σε θέσεις', g2: 'Βγάλε την αναφορά', gGo: 'Έναρξη μέτρησης σε θέσεις',
     pos: 'Μέτρηση σε θέσεις', posS: 'Μία σταθερή μέτρηση σε κάθε θέση. Η διαφορά ανάμεσα στις θέσεις δείχνει πόσο ομοιόμορφα δουλεύει το ρολόι.', n4: '4 θέσεις', n6: '6 θέσεις', posGo: 'Έναρξη', posDemo: 'Ήχος-δείγμα',
     DU: 'Καντράν πάνω', DD: 'Καντράν κάτω', CU: 'Κορώνα πάνω', CD: 'Κορώνα κάτω', CL: 'Κορώνα αριστερά', CR: 'Κορώνα δεξιά', of: (i, n) => `${i} από ${n}`,
     place: 'Κράτα το ρολόι σε αυτή τη θέση πάνω στο μικρόφωνο και πάτα «Άκουσε». Η μέτρηση κρατιέται μόλις σταθεροποιηθεί.', posWait: 'Περιμένω σταθερή μέτρηση…', posGot: k => `${T.el[k]}: καταγράφηκε`,
@@ -150,7 +150,37 @@
     rep: 'Timing Report', repS: 'Εικόνα ή σελίδα A4 με τις μετρήσεις, για πώληση ή σέρβις ρολογιού.', repGo: 'Δημιουργία αναφοράς', repNeed: 'Κάνε πρώτα μια σταθερή μέτρηση ή μέτρηση σε θέσεις.', repFrom: n => `Από τη μέτρηση σε θέσεις (${n})`, repOne: 'Από την τελευταία σταθερή μέτρηση',
     fB: 'Μάρκα', fM: 'Μοντέλο', fC: 'Μηχανισμός', fS: 'Αριθμός σειράς', fO: 'Ιδιοκτήτης ή πωλητής', opt: 'προαιρετικό', fP: 'Φωτογραφία του ρολογιού', fPS: 'Η φωτογραφία μένει σε αυτή τη συσκευή.', fPX: 'Αφαίρεση φωτογραφίας',
     png: 'Αποθήκευση εικόνας', share: 'Κοινοποίηση', print: 'Εκτύπωση ή αποθήκευση PDF', measured: 'Μέτρηση', liftU: 'Lift angle', bphU: 'Χτύποι ανά ώρα', calU: 'Βαθμονόμηση', trace: 'Ίχνος χρονισμού',
-    disc: 'Μέτρηση με το μικρόφωνο κινητού μέσω της εφαρμογής Poise. Ενδεικτική· δεν αντικαθιστά πιστοποιημένο timegrapher ή έλεγχο ωρολογοποιού.', sub: 'Αναφορά χρονισμού' });
+    disc: 'Μέτρηση με το μικρόφωνο κινητού μέσω της εφαρμογής Poise. Ενδεικτική· δεν αντικαθιστά επαγγελματικό timegrapher ή έλεγχο ωρολογοποιού.', sub: 'Αναφορά χρονισμού' });
+
+  /* 1.08 · the report seal: a gold rosette with an engraved minute track and a balance wheel, on bordeaux ribbons; with doc=1 it sits on a parchment sheet */
+  function sealSVG(u, doc, big) {
+    const N = 28, P = (a, r) => pt(a, r, 0, 0), ID = s => s + u;
+    let sc = ''; for (let i = 0; i < N; i++) { const a0 = i / N * TAU, a1 = (i + .5) / N * TAU, a2 = (i + 1) / N * TAU; sc += (i ? '' : `M${P(a0, 27.4)}`) + `Q${P(a1, 32.2)} ${P(a2, 27.4)}`; }
+    let tk = ''; for (let i = 0; i < 60; i++) { const a = i / 60 * TAU; tk += `M${P(a, i % 5 ? 23.2 : 22.2)}L${P(a, 25)}`; }
+    let gu = ''; for (let i = 0; i < 6; i++) gu += `<circle r="${(3 + i * 2.6).toFixed(1)}"/>`;
+    const txt = big ? `<path id="${ID('tp')}" d="M0 -21.2A21.2 21.2 0 1 1 -.01 -21.2" fill="none"/><text font-family="Georgia,'EB Garamond',serif" font-size="4.3" letter-spacing=".62" fill="#4a300b" font-weight="700"><textPath href="#${ID('tp')}">POISE · TIMING REPORT · POISE · TIMING REPORT ·</textPath></text>` : `<path d="${tk}" stroke="#4a300b" stroke-width=".55" opacity=".85"/>`;
+    const ros = `<g filter="url(#${ID('d')})"><path d="M-3 6L-17.5 45.5L-11.2 40.6L-5.4 47.5L9.5 11Z" fill="url(#${ID('rb')})"/><path d="M3 6L17.5 45.5L11.2 40.6L5.4 47.5L-9.5 11Z" fill="url(#${ID('rb')})"/><path d="M-3 6L-17.5 45.5L-15.6 44L-1.6 8Z M3 6L17.5 45.5L15.6 44L1.6 8Z" fill="#ff9aa6" opacity=".28"/>` +
+      `<path d="${sc}Z" fill="url(#${ID('g')})" stroke="#5e3e10" stroke-width=".6"/><circle r="26.2" fill="none" stroke="#fff3c6" stroke-width=".6" opacity=".7"/><circle r="25.3" fill="url(#${ID('g2')})" stroke="#4a300b" stroke-width=".7"/>` + txt +
+      `<circle r="18.6" fill="url(#${ID('g3')})" stroke="#4a300b" stroke-width=".7"/><circle r="18.1" fill="none" stroke="#fff4cc" stroke-width=".5" opacity=".6"/><g fill="none" stroke="#6b4a16" stroke-width=".3" opacity=".45">${gu}</g>` +
+      /* balance wheel with three arms, rim screws and a ruby */
+      `<g stroke="#4a300b" fill="none"><circle r="11" stroke-width="2.2"/><circle r="11" stroke="#fff0bd" stroke-width=".6" opacity=".7" transform="translate(-.4 -.5)"/><path d="M0 0L0 -10M0 0L8.66 5M0 0L-8.66 5" stroke-width="1.6"/><path d="M0 -2.2a2.2 2.2 0 1 1 -2.2 2.2a3.6 3.6 0 0 1 3.6 -3.6a5 5 0 0 1 5 5" stroke-width=".55"/></g>` +
+      Array.from({ length: 12 }, (_, i) => { const [x, y] = P(i / 12 * TAU + .26, 12.6).split(' '); return `<circle cx="${x}" cy="${y}" r=".9" fill="#5e3e10"/>`; }).join('') +
+      `<circle r="2.5" fill="#8e1f2a" stroke="#4a300b" stroke-width=".5"/><circle cx="-.7" cy="-.8" r=".7" fill="#fff" opacity=".85"/><ellipse cx="-8" cy="-13" rx="13" ry="7" fill="#fff" opacity=".16" transform="rotate(-28)"/></g>`;
+    const defs = `<defs><radialGradient id="${ID('g')}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff5cf"/><stop offset=".3" stop-color="#ebc46e"/><stop offset=".66" stop-color="#b07e2e"/><stop offset="1" stop-color="#5e3e10"/></radialGradient>` +
+      `<linearGradient id="${ID('g2')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc98"/><stop offset=".5" stop-color="#c99a45"/><stop offset="1" stop-color="#8a6222"/></linearGradient>` +
+      `<radialGradient id="${ID('g3')}" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#fff3c8"/><stop offset=".55" stop-color="#dcb264"/><stop offset="1" stop-color="#9a6d27"/></radialGradient>` +
+      `<linearGradient id="${ID('rb')}" x1="0" x2="1"><stop offset="0" stop-color="#5a0f18"/><stop offset=".45" stop-color="#a3293a"/><stop offset="1" stop-color="#4a0b13"/></linearGradient>` +
+      `<linearGradient id="${ID('p')}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#efe4c9"/><stop offset="1" stop-color="#d8c79f"/></linearGradient>` +
+      `<filter id="${ID('d')}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx=".8" dy="1.6" stdDeviation="1.1" flood-opacity=".55"/></filter></defs>`;
+    if (!doc) return `<svg viewBox="-34 -34 68 84" width="100%" height="100%" aria-hidden="true">${defs}${ros}</svg>`;
+    /* parchment sheet with a folded corner, a printed frame, a small dial and text lines */
+    const lines = [[18, 30], [23.5, 34], [29, 26], [34.5, 30], [40, 16]].map(([y, w]) => `<path d="M9 ${y}H${9 + w * .62}" stroke="#8a7453" stroke-width="1.5" stroke-linecap="round" opacity=".75"/>`).join('');
+    return `<svg viewBox="0 0 64 64" aria-hidden="true">${defs}<g filter="url(#${ID('d')})"><path d="M4 3H35L45 13V55H4Z" fill="url(#${ID('p')})" stroke="#9a7a3c" stroke-width=".9"/><path d="M35 3V13H45" fill="#d9c9a2" stroke="#9a7a3c" stroke-width=".9" stroke-linejoin="round"/></g>` +
+      `<path d="M7 6H33.6L42 14.4V52H7Z" fill="none" stroke="#b18c43" stroke-width=".55"/><path d="M9 11.5H27" stroke="#6b4a16" stroke-width="2.3" stroke-linecap="round"/>${lines}` +
+      `<g transform="translate(45.5 38.5) scale(.52)">${ros}</g></svg>`;
+  }
+  $('repIco').innerHTML = sealSVG('a', 1); $('repIco2').innerHTML = sealSVG('b', 1);
+  const SEAL = sealSVG('c', 0, 1), sealImg = new Image(), sealOK = new Promise(r => { sealImg.onload = sealImg.onerror = r; }); sealImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SEAL.replace('width="100%" height="100%"', 'xmlns="http://www.w3.org/2000/svg" width="340" height="420"'));
   const POS = ['DU', 'DD', 'CU', 'CD', 'CL', 'CR'], FOOT = 'Poise · by Lambros Kazan · teiresias777.github.io/poise';
   /* sample sound per position, so the demo shows a believable spread */
   const PDEMO = [{ rate: 4.6, beat: .3, amp: 284 }, { rate: 3.1, beat: .3, amp: 279, seed: 11 }, { rate: -1.8, beat: .5, amp: 258, seed: 13 }, { rate: .9, beat: .4, amp: 262, seed: 17 }, { rate: -3.2, beat: .6, amp: 255, seed: 19 }, { rate: 2.2, beat: .4, amp: 260, seed: 23 }];
@@ -237,7 +267,7 @@
   const SAT = [['R', -1, -1], ['C', 1, -1], ['P', -1, 1], ['T', 1, 1]];
   if ('intro' in S) { delete S.intro; save(); } /* the ✕ of 1.04 is gone */
   function words2() {
-    $('intro').innerHTML = SAT.map(([k, sx, sy]) => { const lab = k === 'C' ? t('iC')(CALIBRES.length) : t('i' + k), tag = k === 'R' ? `a href="help.html#${S.lang}"` : `button type="button" data-go="${k === 'C' ? 'pick' : k === 'P' ? 'posP' : 'repP'}"`;
+    $('intro').innerHTML = SAT.map(([k, sx, sy]) => { const lab = k === 'C' ? t('iC')(CALIBRES.length) : t('i' + k), tag = k === 'R' ? `a href="help.html#${S.lang}"` : `button type="button" data-go="${k === 'C' ? 'pick' : k === 'P' ? 'posP' : 'rep'}"`;
       return `<${tag} class="sat ${sx < 0 ? 'l' : 'r'}" data-sx="${sx}" data-sy="${sy}" aria-label="${lab.replace(/<br>/g, ' ')}"><i>${mini(k)}</i><span aria-hidden="true">${lab}</span></${tag.split(' ')[0]}>`; }).join('');
     place();
     renderPos(); renderRep();
@@ -253,7 +283,7 @@
     sats.forEach((el, i) => { const sx = +el.dataset.sx, sy = +el.dataset.sy, x = w / 2 + sx * X - d / 2, y = c + sy * Y - d / 2; el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px'; el.lastChild.style.top = (c + L[i] - y).toFixed(1) + 'px'; });
   }
   new ResizeObserver(() => place()).observe($('intro').parentNode); if (document.fonts) document.fonts.ready.then(place);
-  $('intro').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
+  $('intro').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'pick') return $('pick').click(); if (b.dataset.go === 'rep') return openRep(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
   function table(rows, st, redo) {
     const all = redo ? POS.slice(0, Pz.n).map((k, i) => Pz.res[i] ? Object.assign({ k }, Pz.res[i]) : { k, none: 1 }) : rows;
     return `<table class="tb"><thead><tr><th>${t('colP')}</th><th>${t('colR')}<small>${t('sd')}</small></th><th>${t('colB')}<small>ms</small></th><th>${t('colA')}</th>${redo ? '<th></th>' : ''}</tr></thead><tbody>` +
@@ -287,7 +317,7 @@
     if (lastGood) return { rows: [Object.assign({ k: '' }, lastGood)], st: null, pos: 0, t: lastGood.t, lift: lastGood.lift, bph: lastGood.bph, cal: lastGood.cal, w: lastGood.w, pts: lastGood.pts, ptsK: '' };
     return null;
   }
-  function renderRep() { const D = repData(); $('repS').textContent = t('repS') + ' ' + (D ? (D.pos ? t('repFrom')(D.rows.length) : t('repOne')) + '.' : t('repNeed')); $('repGo').textContent = t('repGo'); $('repGo').disabled = !D; }
+  function renderRep() { const D = repData(); $('repG').innerHTML = D ? '' : `<ol class="gd"><li><i>1</i>${t('g1')}</li><li><i>2</i>${t('g2')}</li></ol><div class="row" style="margin:0 0 14px"><button type="button" class="btn" id="repGP">${t('gGo')}</button></div>`; $('repS').hidden = $('repGo').hidden = !D; $('repS').textContent = t('repS') + ' ' + (D ? (D.pos ? t('repFrom')(D.rows.length) : t('repOne')) + '.' : t('repNeed')); $('repGo').textContent = t('repGo'); $('repGo').disabled = !D; }
   let RF = Object.assign({ b: '', m: '', c: '', s: '', o: '' }, ld('poise-rep') || {});
   const FIELDS = [['b', 'fB', 0], ['m', 'fM', 0], ['c', 'fC', 0], ['s', 'fS', 1], ['o', 'fO', 1]];
   function repForm() {
@@ -320,7 +350,8 @@
     const W = 1240, X = 110, CW = W - 2 * X, FH = '"EB Garamond",Georgia,serif', FB = 'Inter,system-ui,sans-serif', gold = '#e0bd73', ink = '#f4ecdd', mut = '#cbb896';
     const c = document.createElement('canvas'); c.width = W; c.height = 2600; const g = c.getContext('2d'); g.textBaseline = 'alphabetic';
     let y = 160; g.textAlign = 'left'; g.fillStyle = gold; g.font = `500 68px ${FH}`; g.fillText('Poise Timing Report', X, y);
-    y += 50; g.fillStyle = mut; g.font = `400 25px ${FB}`; if (t('sub')) { g.fillText(t('sub'), X, y); y += 38; } g.fillText(cut(g, t('measured') + ' ' + fmtDate(D.t), photo ? CW - 260 : CW), X, y);
+    y += 50; g.fillStyle = mut; g.font = `400 25px ${FB}`; if (t('sub')) { g.fillText(t('sub'), X, y); y += 38; } g.fillText(cut(g, t('measured') + ' ' + fmtDate(D.t), photo ? CW - 440 : CW - 180), X, y);
+    { const sw = 150, sh = sw * 84 / 68, sx = photo ? W - X - 240 - 30 - sw : W - X - sw, sy = 58; if (sealImg.complete && sealImg.naturalWidth) g.drawImage(sealImg, sx, sy, sw, sh); }
     if (photo) { const cx = W - X - 110, cy = 190, r = 110, s = Math.max(2 * r / photo.width, 2 * r / photo.height); g.save(); g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.clip(); g.drawImage(photo, cx - photo.width * s / 2, cy - photo.height * s / 2, photo.width * s, photo.height * s); g.restore(); g.strokeStyle = gold; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, r + 4, 0, TAU); g.stroke(); g.strokeStyle = '#5b431a'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r + 8, 0, TAU); g.stroke(); }
     y = photo ? 350 : y + 50; g.strokeStyle = 'rgba(224,189,115,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X, y); g.lineTo(W - X, y); g.stroke(); y += 56;
     const F = facts(D), cw = CW / 3; F.forEach(([l, v], i) => { const cx = X + (i % 3) * cw, cy = y + Math.floor(i / 3) * 92; g.fillStyle = mut; g.font = `500 19px ${FB}`; g.fillText(cut(g, up(l), cw - 20), cx, cy); g.fillStyle = ink; g.font = `500 34px ${FH}`; g.fillText(cut(g, v, cw - 24), cx, cy + 42); });
@@ -343,15 +374,22 @@
     q.drawImage(c, 0, 0, W, Math.min(c.height, H), 0, 0, W, Math.min(c.height, H)); return o;
   }
   let curBlob = null;
-  async function preview() { try { await document.fonts.ready; } catch (e) { } const c = repCanvas(); if (!c) return; $('repImg').src = c.toDataURL('image/png'); c.toBlob(b => { curBlob = b; const f = b && new File([b], fname(), { type: 'image/png' }); $('repSh').hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] })); }, 'image/png'); }
+  async function preview() { try { await document.fonts.ready; await sealOK; } catch (e) { } const c = repCanvas(); if (!c) return; $('repImg').src = c.toDataURL('image/png'); c.toBlob(b => { curBlob = b; const f = b && new File([b], fname(), { type: 'image/png' }); $('repSh').hidden = !(f && navigator.canShare && navigator.canShare({ files: [f] })); }, 'image/png'); }
   const fname = () => 'Poise-Timing-Report-' + new Date((repData() || {}).t || Date.now()).toISOString().slice(0, 10) + '.png';
   $('repGo').onclick = () => { if (!repData()) return; repForm(); $('rep').showModal(); $('repB').scrollTop = 0; preview(); };
+  /* 1.08 · the Timing Report button under the watch: with a reading it opens the report, without one it shows the two steps */
+  function openRep() {
+    const P = $('repP'); P.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); P.classList.remove('hi'); void P.offsetWidth; P.classList.add('hi');
+    if (repData()) setTimeout(() => $('repGo').click(), calm ? 0 : 450);
+  }
+  $('repHero').onclick = openRep;
+  $('repG').onclick = e => { if (e.target.id !== 'repGP') return; if (mode) stop(); Pz = { on: true, n: Pz.n || 4, i: 0, res: [], k: 0 }; savePz(); status('idle'); words2(); $('posP').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
   $('repX').onclick = () => $('rep').close(); $('rep').onclick = e => { if (e.target === $('rep')) $('rep').close(); };
   $('repPng').onclick = () => { const go = b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }; if (curBlob) go(curBlob); else { const c = repCanvas(); c && c.toBlob(go, 'image/png'); } };
   $('repSh').onclick = () => { if (!curBlob) return; const f = new File([curBlob], fname(), { type: 'image/png' }); navigator.share({ files: [f], title: 'Poise Timing Report' }).catch(() => { }); };
   function buildPrint() {
     const D = repData(); if (!D) return; const tc = document.createElement('canvas'); tc.width = 1600; tc.height = 380; drawTrace(tc.getContext('2d'), 0, 0, 1600, 380, D.pts, 1);
-    $('print').innerHTML = `<div class="pr"><header><div><h1>Poise Timing Report</h1><p>${t('sub') ? esc(t('sub')) + '<br>' : ''}${esc(t('measured') + ' ' + fmtDate(D.t))}</p></div>${photoURL ? `<img class="ph" src="${photoURL}" alt="">` : ''}</header>` +
+    $('print').innerHTML = `<div class="pr"><header><div><h1>Poise Timing Report</h1><p>${t('sub') ? esc(t('sub')) + '<br>' : ''}${esc(t('measured') + ' ' + fmtDate(D.t))}</p></div><span class="seal">${SEAL}</span>${photoURL ? `<img class="ph" src="${photoURL}" alt="">` : ''}</header>` +
       `<dl>${facts(D).map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><div class="md">${meds(D).map(([l, v, u]) => `<div><span>${esc(l)}</span><b>${esc(v)}</b><span>${esc(u)}</span></div>`).join('')}</div>` +
       table(D.rows, D.st, false) + `<h3>${esc(t('trace') + (D.ptsK ? ' · ' + t(D.ptsK) : ''))}</h3><img class="tr" src="${tc.toDataURL('image/png')}" alt=""><p class="ds">${esc(t('disc'))}</p><footer>${FOOT}</footer></div>`;
   }
