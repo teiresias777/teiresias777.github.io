@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.08
+- 2027-01-02 — A radio on the desk plays internet stations (Greek, by country, by kind or by name; list from Radio Browser). A gramophone plays your own mp3 files from your device. Word export. Raised lettering on the keys. The read-aloud button shows a secretary. Build 20270102.1608.
+
 ## Typewriter 1.07
 - 2027-01-02 — New view: the whole machine on a library desk, seen at 45 degrees from the typist's seat, with a full-size carriage that moves behind the ribbon spools. Close-up button, larger round buttons, slimmer woman's hand. The other machines and backgrounds return in this view in a later version. Build 20270102.1545.
 

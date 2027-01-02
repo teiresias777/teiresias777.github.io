@@ -55,6 +55,27 @@ small{white-space:nowrap;font-size:13px;color:var(--dim);display:block}
 header{position:absolute!important;inset:0 0 auto}
 main{position:absolute;inset:0;overflow:hidden;cursor:text;background:#120b06}
 #bgd{position:absolute;left:0;top:0;width:1934px;height:1448px;max-width:none;transform-origin:0 0;transition:transform .95s cubic-bezier(.45,0,.2,1)}
+#bgd img{position:absolute;inset:0;width:100%;height:100%}
+#dial{position:absolute;left:274px;top:528px;width:112px;height:110px;border-radius:50%;background:radial-gradient(#0009 55%,#0000 72%);transition:opacity .6s}
+#bgd.radio #dial{background:radial-gradient(#ffd98a99,#ffab3c66 50%,#ff9a2000 72%);box-shadow:0 0 60px 14px #ff9d2e55;animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.72}}
+#disc{position:absolute;left:1343px;top:530px;width:376px;height:158px;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .5s}
+#disc b{position:absolute;left:0;top:-120px;width:376px;height:376px;border-radius:50%;background:radial-gradient(circle,#d9c9a0 0 2%,#0000 2.500%),linear-gradient(90deg,#0000 8%,#f3dfae 9% 30%,#0000 31% 69%,#f3dfae88 70% 88%,#0000 89%) 50% 50%/32% 3.500% no-repeat,conic-gradient(#fff0,#ffffff26 4%,#fff0 9% 47%,#ffffff1c 53%,#fff0 58%)}
+#bgd.gram #disc{opacity:1}#bgd.gram #disc b{animation:spin 1.15s linear infinite}
+@keyframes spin{from{transform:scaleY(.42) rotate(0)}to{transform:scaleY(.42) rotate(360deg)}}
+#bgd button{position:absolute;border:0;padding:0;background:none;cursor:pointer;border-radius:40px}#hRadio{left:30px;top:184px;width:530px;height:668px}#hGram{left:1235px;top:48px;width:658px;height:845px}
+#bgd .rb{top:742px;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;background:url(key-old.webp) 50%/104% 104%;color:#2b1c10;box-shadow:0 8px 12px #000c,0 2px 3px #000a}
+.hi .rb{top:470px!important}.rb svg{width:50px;height:50px}.rb .st{display:none}#bgd.live .pl{display:none}#bgd.live .st{display:inline}#bgd .rb:active{transform:translateY(4px);box-shadow:0 2px 4px #000c}
+#bgd button:focus-visible{outline:5px solid #ffb592}
+#dMus h3{margin:16px 0 8px;font-size:17px}#dMus input[type=search]{width:100%;min-height:46px;border-radius:23px;border:1px solid #fff4;background:#0006;color:inherit;font:inherit;font-size:16px;padding:0 18px;margin:8px 0}
+#dMus .l{display:grid;gap:4px;max-height:34vh;overflow:auto;margin-top:8px}#dMus .l button{min-height:46px;border:0;border-radius:12px;background:#ffffff12;color:inherit;font:inherit;text-align:left;padding:6px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dMus .l small{display:inline;margin-left:8px}#dMus .l button[aria-pressed=true]{background:var(--or);color:#21100a}#dMus .l button[aria-pressed=true] small{color:inherit}
+#dMus select{width:100%;min-height:46px;border-radius:23px;padding:0 16px;margin-top:10px;font:inherit;font-size:16px;background:#0006;color:inherit;border:1px solid #fff4}#dMus option{color:#111;background:#fff}
+#now{display:flex;gap:8px;align-items:center;background:#0005;border-radius:16px;padding:8px 8px 8px 14px;min-height:60px}#now span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dMus input[type=range]{width:100%;accent-color:#D97757;min-height:36px}
+#bSay::before{content:"";grid-area:1/1;width:86%;height:86%;border-radius:50%;background:url(secretary.webp) 50%/cover;box-shadow:inset 0 0 8px #0009}#bSay svg{grid-area:1/1;position:relative;color:#fff;filter:drop-shadow(0 1px 3px #000)}#bSay[aria-pressed=true]::before{filter:brightness(.6)}
+#sc{pointer-events:none}#sc button{pointer-events:auto}
+.k.acc span{font-size:58px;transform:translate(-50%,-30%) scaleY(.8)}.k.acc.on span,.k.acc:active span{transform:translate(-50%,calc(-30% + 7px)) scaleY(.8)}
 #sc{position:absolute;left:0;top:0;width:1934px;height:1448px;transform-origin:0 0}
 #sc.cam{transition:transform .95s cubic-bezier(.45,0,.2,1)}
 #sc img{position:absolute;max-width:none;pointer-events:none}
@@ -76,21 +97,24 @@ main{position:absolute;inset:0;overflow:hidden;cursor:text;background:#120b06}
 #arm{position:absolute;left:961px;top:500px;width:16px;height:190px;transform-origin:50% 100%;opacity:0;pointer-events:none;background:linear-gradient(90deg,#55554f,#e6e4da 45%,#6b6a63) 50% 0/40% 100% no-repeat}
 #arm::after{content:"";position:absolute;inset:0 -35% auto;height:13%;border-radius:3px;background:linear-gradient(100deg,#7d7b74,#f6f5ee 40%,#55534d)}
 .k{position:absolute;width:70px;height:71px;margin:-35px 0 0 -35px;border:0;padding:0;background:none;border-radius:20px;color:#2a1d10;touch-action:manipulation}
-.k span{position:absolute;left:50%;top:50%;transform:translate(-50%,-57%) scaleY(.84);font:800 35px/1 Inter,Arial,sans-serif;white-space:nowrap}
-.k.f span{font-size:30px}.k.f svg{display:block;width:40px;height:40px}
+.k span{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%) scaleY(.8);font:700 37px/1 BookCardo,Georgia,serif;white-space:nowrap;color:#33220f;-webkit-text-stroke:1.1px #33220f;text-shadow:-1.2px -1.4px .6px #fffbe6,1.4px 2px 1.2px #5a3a14b0,2.4px 3.4px 2.5px #6b481c66;opacity:.93;filter:blur(.35px)}
+.k.f span{font-size:26px}.k.f svg{display:block;width:34px;height:34px;overflow:visible;filter:drop-shadow(-1px -1.200px .3px #fffbe6) drop-shadow(1.200px 1.800px .8px #5a3a14a0)}
+.k::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:36px;margin:-20px 0 0 -24px;border-radius:50%;pointer-events:none;background:radial-gradient(60% 45% at 36% 16%,#fffdf077,#fff3 45%,#fff0 75%),radial-gradient(70% 60% at 62% 104%,#7a4f1c55,#0000 70%)}
+.k.big::after{width:56px;height:42px;margin:-23px 0 0 -28px}.k.bar::after{display:none}
 .k::before{content:"";position:absolute;left:50%;top:50%;width:62px;height:54px;margin:-25px 0 0 -31px;border-radius:50%;background:url(b45-0.webp) var(--bx) var(--by)/1934px 1448px;opacity:0}
 .k.big::before{width:72px;height:62px;margin:-28px 0 0 -36px}
 .k.bar{width:640px;height:62px;margin:-31px 0 0 -320px}.k.bar::before{width:640px;height:58px;margin:-29px 0 0 -320px;border-radius:12px}
 .k.on::before,.k:active::before{opacity:1;transform:translateY(7px);filter:brightness(.82);box-shadow:0 -7px 0 1px #0b0907}
-.k.on span,.k:active span{transform:translate(-50%,calc(-57% + 7px)) scaleY(.84)}
+.k.on span,.k:active span{transform:translate(-50%,calc(-56% + 7px)) scaleY(.8)}
+.k.on::after,.k:active::after{transform:translateY(7px)}
 .k.lit::before{opacity:1;box-shadow:0 0 0 5px #D97757}
-#tools{position:absolute;z-index:6;display:flex;flex-direction:column;gap:14px}
+#tools{position:absolute;z-index:6;display:flex;flex-direction:row;gap:12px}
 #tools button{width:72px;height:72px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:url(key-old.webp) 50%/104% 104%;color:#2b1c10;box-shadow:0 8px 14px #000b,0 2px 3px #0009;transition:transform .12s,box-shadow .12s}
 #tools svg{width:40px;height:40px}
 #tools button:active,#tools button[aria-pressed=true]{transform:translateY(3px);box-shadow:0 2px 4px #000c,0 0 0 4px #D97757}
 #tools button:focus-visible{outline:3px solid #ffb592;outline-offset:4px}
 #bSay .s{display:none}#bSay[aria-pressed=true] .s{display:block}#bSay[aria-pressed=true] .w{display:none}
-@media(max-width:700px){#tools{gap:10px}#tools button{width:60px;height:60px}#tools svg{width:34px;height:34px}}
+#tools.col{flex-direction:column}@media(max-width:820px),(max-height:560px){#tools{gap:10px}#tools button{width:60px;height:60px}#tools svg{width:34px;height:34px}}
 #ver{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--dim)}#ver a{color:inherit}
 #in{position:absolute;left:50%;top:45%;width:2px;height:20px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
 #say{position:absolute;left:50%;top:66px;transform:translateX(-50%);background:#06191cdd;padding:8px 16px;border-radius:20px;width:max-content;max-width:92%;text-align:center;z-index:5;transition:opacity .3s;opacity:0;pointer-events:none}
@@ -100,7 +124,7 @@ main{position:absolute;inset:0;overflow:hidden;cursor:text;background:#120b06}
 #dSet select{width:100%;min-height:44px;border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:#0006;color:inherit;border:1px solid #fff4;margin:0 0 8px}#dSet option{color:#111;background:#fff}
 </style>
 <main id="desk">
-<img id="bgd" src="d45-1.webp" alt="">
+<div id="bgd"><img src="d45-2.webp" alt=""><i id="dial"></i><i id="disc"><b></b></i><button id="hRadio"></button><button id="hGram"></button><button id="rNote" class="rb" style="left:256px"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 24V7.500l14-3V21"/><path d="M12 12l14-3"/><ellipse cx="8.600" cy="24" rx="3.600" ry="2.800" fill="currentColor"/><ellipse cx="22.600" cy="21" rx="3.600" ry="2.800" fill="currentColor"/></svg></button><button id="rPlay" class="rb" style="left:350px"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pl" d="M11 7l14 9-14 9z" fill="currentColor"/><g class="st"><path d="M11 8v16M21 8v16" stroke-width="5"/></g></svg></button><button id="rNext" class="rb" style="left:444px"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l11 8-11 8z" fill="currentColor"/><path d="M24 8v16" stroke-width="3.500"/></svg></button></div>
 <div id="sc"><img id="body" src="b45-0.webp" alt="" style="left:0;top:0">
 <div id="car"><img src="c45-0.webp" alt="" style="left:320px;top:290px"><div id="clip"><div id="sheet" class="p1"><canvas id="cv" role="img" aria-label="Το φύλλο που γράφεις"></canvas></div></div><img id="bail" src="v45.webp" alt=""><button id="lever" aria-label="Μοχλός: επόμενη γραμμή"></button><div id="hand"></div></div>
 <div id="arm"></div><img id="front" src="f45-0.webp" alt="">
@@ -108,7 +132,7 @@ main{position:absolute;inset:0;overflow:hidden;cursor:text;background:#120b06}
 <textarea id="in" aria-label="Πληκτρολόγηση" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
 <div id="tools">
 <button id="bLift" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19V5.500h10.500L24 10v9"/><path d="M19.500 5.500V10H24M13 13.500h7M13 17h4"/><path d="M16.500 28v-6.500M13 24.500l3.500-3.500 3.500 3.500"/></svg></button>
-<button id="bSay" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="w"><path d="M6 13v6h4.500l6 5V8l-6 5z" fill="currentColor" fill-opacity=".18"/><path d="M20.500 12.500a5 5 0 0 1 0 7M24 9.500a9.500 9.500 0 0 1 0 13"/></g><rect class="s" x="10" y="10" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+<button id="bSay" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="s" x="10" y="10" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
 <button id="bNear" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l6.500 6.500M10.500 14h7M14 10.500v7"/></svg></button>
 </div>
 <div id="say" role="status"></div>
@@ -140,6 +164,12 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 <fieldset style="margin-top:12px"><legend data-t>Ταχύτητα</legend><div class="o" data-s="speed"></div></fieldset>
 <div class="row"><button class="b" id="aNew" data-t>Σε νέα σελίδα</button><button class="b main" id="aGo" data-t>Συνέχισε από εδώ</button></div></div></dialog>
 
+<dialog id="dMus"><div class="in"><div class="top"><h2 data-t>Μουσική</h2><button class="b x" data-t>Κλείσιμο</button></div>
+<div id="now"><span id="nT"></span><button class="b" id="nNext" data-t>Επόμενο</button><button class="b main" id="nStop" data-t>Στοπ</button></div>
+<label><small data-t style="margin-top:10px">Ένταση μουσικής</small><input type="range" id="mvol" min="0" max="100"></label>
+<h3 data-t>Ραδιόφωνο</h3><div class="o" id="rKind"></div><select id="rC"></select><input type="search" id="rQ" autocomplete="off"><div class="l" id="rL"></div>
+<h3 data-t>Γραμμόφωνο με τα δικά σου αρχεία</h3><button class="b" id="gPick" data-t>Διάλεξε mp3</button><input type="file" id="gF" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden><small data-t style="white-space:normal;margin-top:8px">Τα αρχεία παίζουν από τη συσκευή σου και δεν ανεβαίνουν πουθενά. Τα διαλέγεις ξανά κάθε φορά που ανοίγεις την εφαρμογή.</small><div class="l" id="gL"></div>
+</div></dialog>
 <dialog id="dSet"><div class="in"><div class="top"><h2 data-t>Ρυθμίσεις</h2><button class="b x" data-t>Κλείσιμο</button></div>
 <fieldset hidden><legend data-t>Μηχανή</legend><div class="o" data-s="model"></div></fieldset>
 <fieldset hidden><legend data-t>Φόντο</legend><div class="o" data-s="bg"></div></fieldset>
@@ -161,20 +191,20 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 <dialog id="dPage"><div class="in"><div class="top"><h2 id="pT"></h2><button class="b x" data-t>Κλείσιμο</button></div>
 <canvas id="full" role="img" aria-label="Ολόκληρη η σελίδα"></canvas>
 <div class="row"><button class="b" id="pPrev" data-t>Προηγούμενη</button><button class="b" id="pNext" data-t>Επόμενη</button><button class="b" id="pEdit" data-t>Γράψε εδώ</button><button class="b" id="pNew" data-t>Νέα σελίδα</button><button class="b" id="pDel">Σβήσιμο σελίδας</button></div>
-<div class="row" style="margin-top:12px"><button class="b main" id="ePdf" data-t>PDF, όλες οι σελίδες</button><button class="b main" id="ePng" data-t>Εικόνα PNG</button><button class="b" id="eTxt" data-t>Αντιγραφή κειμένου</button></div>
+<div class="row" style="margin-top:12px"><button class="b main" id="ePdf" data-t>PDF, όλες οι σελίδες</button><button class="b main" id="eDoc" data-t>Word</button><button class="b main" id="ePng" data-t>Εικόνα PNG</button><button class="b" id="eTxt" data-t>Αντιγραφή κειμένου</button></div>
 <p id="pMsg" role="status" style="text-align:center;margin:10px 0 0;min-height:24px"></p></div></dialog>
 
 <script>
 {
-const VERSION='1.07',BUILD='20270102.1545';
-const EN={"Μέγεθος γραμμάτων (στιγμές)":"Letter size (points)","Γραμματοσειρά":"Typeface","Κοντινό πλάνο":"Close-up","Χέρι που σηκώνει τη σελίδα":"Hand that lifts the page","Αντρικό":"Man's","Γυναικείο":"Woman's","Φωνή που διαβάζει":"Reading voice","Ελληνικά":"Greek","Αγγλικά":"English","Διάβασέ μου τη σελίδα":"Read the page to me","Σταμάτα την ανάγνωση":"Stop reading","Αυτόματα":"Automatic","Η συσκευή σου δεν έχει ελληνική φωνή. Πρόσθεσέ την δωρεάν από τις ρυθμίσεις φωνής του κινητού ή του υπολογιστή.":"Your device has no Greek voice. You can add one free in its speech settings.","Φόντο":"Background","Πετρόλ":"Petrol","Βιβλιοθήκη":"Library","Βροχερό βράδυ":"Rainy evening","Πρωινό φως":"Morning light","Μαύρο":"Black","Γραφομηχανή":"Typewriter","Παλιό βιβλίο":"Old book","Αναγέννηση":"Renaissance","Αναγνωστικό":"School reader","Βέργα που κρατά το χαρτί":"Paper bail","Ναι":"Yes","Όχι":"No","Art deco, 1935":"Art Deco, 1935","Γραμματοσειρά και μέγεθος ισχύουν για ό,τι γράψεις από εδώ και πέρα.":"Typeface and size apply to what you type from now on.","Σήκωσε τη σελίδα":"Lift the page","Κατέβασε τη σελίδα":"Lower the page","Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+const VERSION='1.08',BUILD='20270102.1608';
+const EN={"Μέγεθος γραμμάτων (στιγμές)":"Letter size (points)","Γραμματοσειρά":"Typeface","Ετοιμάζω το Word…":"Preparing the Word file…","Διάλεξε χώρα":"Choose a country","Μουσική":"Music","Επόμενο":"Next","Επόμενος σταθμός":"Next station","Παίξε ή σταμάτα":"Play or stop","Ένταση μουσικής":"Music volume","Ραδιόφωνο":"Radio","Γραμμόφωνο":"Gramophone","Γραμμόφωνο με τα δικά σου αρχεία":"Gramophone with your own files","Διάλεξε mp3":"Choose mp3 files","Τα αρχεία παίζουν από τη συσκευή σου και δεν ανεβαίνουν πουθενά. Τα διαλέγεις ξανά κάθε φορά που ανοίγεις την εφαρμογή.":"The files play from your device and are never uploaded. Choose them again each time you open the app.","Ελληνικοί":"Greek","Τζαζ":"Jazz","Κλασική":"Classical","Παλιά":"Oldies","Όλος ο κόσμος":"World","Ψάξε σταθμό":"Search for a station","Ψάχνω σταθμούς…":"Looking for stations\u2026","Δεν βρέθηκαν σταθμοί.":"No stations found.","Οι σταθμοί δεν φορτώνουν. Έλεγξε τη σύνδεση στο ίντερνετ.":"The stations do not load. Check the internet connection.","Δεν παίζει τίποτα":"Nothing is playing","Συνδέομαι…":"Connecting\u2026","Ο σταθμός δεν απαντά. Διάλεξε άλλον.":"The station does not answer. Choose another.","Αυτό το αρχείο δεν παίζει εδώ.":"This file cannot be played here.","Κοντινό πλάνο":"Close-up","Χέρι που σηκώνει τη σελίδα":"Hand that lifts the page","Αντρικό":"Man's","Γυναικείο":"Woman's","Φωνή που διαβάζει":"Reading voice","Ελληνικά":"Greek","Αγγλικά":"English","Διάβασέ μου τη σελίδα":"Read the page to me","Σταμάτα την ανάγνωση":"Stop reading","Αυτόματα":"Automatic","Η συσκευή σου δεν έχει ελληνική φωνή. Πρόσθεσέ την δωρεάν από τις ρυθμίσεις φωνής του κινητού ή του υπολογιστή.":"Your device has no Greek voice. You can add one free in its speech settings.","Φόντο":"Background","Πετρόλ":"Petrol","Βιβλιοθήκη":"Library","Βροχερό βράδυ":"Rainy evening","Πρωινό φως":"Morning light","Μαύρο":"Black","Γραφομηχανή":"Typewriter","Παλιό βιβλίο":"Old book","Αναγέννηση":"Renaissance","Αναγνωστικό":"School reader","Βέργα που κρατά το χαρτί":"Paper bail","Ναι":"Yes","Όχι":"No","Art deco, 1935":"Art Deco, 1935","Γραμματοσειρά και μέγεθος ισχύουν για ό,τι γράψεις από εδώ και πέρα.":"Typeface and size apply to what you type from now on.","Σήκωσε τη σελίδα":"Lift the page","Κατέβασε τη σελίδα":"Lower the page","Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
 /* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
 const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
 const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
 const OPT={pts:['10','11','12','14','16','18','20','24'],font:['Γραφομηχανή','Παλιό βιβλίο','Αναγέννηση','Αναγνωστικό'],bail:['Ναι','Όχι'],rate:['Αργά','Κανονικά','Γρήγορα'],bg:['Πετρόλ','Βιβλιοθήκη','Βροχερό βράδυ','Πρωινό φως','Μαύρο'],model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930','Art deco, 1935'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],hand:['Αντρικό','Γυναικείο'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
-let st={pages:[[]],p:0,c:L,y:TOP,set:{pts:2,font:0,bail:0,rate:1,bg:1,model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,hand:0,fix:0},vol:60,voice:{},lang:'el',ui:'',draft:'',fresh:true};
+let st={pages:[[]],p:0,c:L,y:TOP,set:{pts:2,font:0,bail:0,rate:1,bg:1,model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,hand:0,fix:0},vol:60,mvol:45,st0:null,voice:{},lang:'el',ui:'',draft:'',fresh:true};
 const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length){const z=o.set?.size;st={...st,...o,set:{...st.set,...o.set}};if(z!==undefined&&o.set.pts===undefined)st.set.pts=[2,5,7][z]||2;delete st.set.size}};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
 
@@ -235,9 +265,9 @@ const CX=770/82,CY=UH*.77,PX=597,TX=969,TY=482;let V={},zoomed=false;
 function size(){if(lifted)lift(false,true);frame45()}
 function frame45(anim){const w=$('desk').clientWidth,h=$('desk').clientHeight,s=Math.min((w-8)/1016,h/(w>700?1090:1180),1.15);
   let k=s,x=w/2-TX*s,y=h-1314*s;if(zoomed){k=Math.max(s*1.75,w>700?1.15:.95);x=w/2-TX*k;y=h*(touch?.42:.62)-TY*k}
-  const b=Math.max(w/1934,h*.85/1220,h*.15/228);V={w,h,s,k,b,bx:w>1000?(w-1934*b)/2:Math.min(0,Math.max(w-1934*b,w*.2-370*b)),by:h*.15-228*b};if(h-V.by>1448*b)V.by=h-1448*b;
+  const b=Math.max(w/1934,h*.81/1110,h*.3/519);V={w,h,s,k,b,bx:w>1000?(w-1934*b)/2:0,by:h*(w>1000?.43:.33)-519*b};if(h-V.by>1448*b)V.by=h-1448*b;
   $('sc').classList.toggle('cam',!!anim);$('sc').style.transform=`translate(${x}px,${y}px) scale(${k})`;$('bgd').style.transform=`translate(${V.bx}px,${V.by}px) scale(${b})`;
-  const T=$('tools').style;if(w>820){T.left=Math.min(w-96,w/2+TX*0+560*s+18)+'px';T.right='';T.top='';T.bottom=Math.round(h*.06)+'px'}else{T.left='';T.right='10px';T.bottom='';T.top=zoomed?h*.52+'px':'66px'}
+  $('bgd').classList.toggle('hi',w<=820);const T=$('tools').style,room=w/2-511*s,col=w<=820||room<270;$('tools').classList.toggle('col',col);T.right=w>820&&!col?Math.max(10,(room-240)/2)+'px':'10px';if(w>820){T.top='';T.bottom=Math.round(h*.035)+'px'}else{T.bottom='';T.top=zoomed?h*.56+'px':'62px'}
   $('bail').hidden=st.set.bail===1;move()}
 const place=()=>frame45();
 function move(ret){if(lifted)lift(false,true);const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+carX()+'px)';$('sheet').style.top=sheetY()+'px'}
@@ -301,6 +331,36 @@ function text(i){const rows=new Map(),pg=st.pages[i],m=Math.min(L,...pg.map(s=>s
   let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){const r=[...rows.get(y).values()].sort((a,b)=>a[0]-b[0]),h=(st.set.sp+2)*(r[0][6]||1);
     if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/h)));let e=m;for(const s of r){o+=' '.repeat(Math.max(0,Math.round((s[0]-e)/width(' ',s[6]||1,s[8]||0))))+s[2];e=s[0]+wd(s)}last=y}return o}
 
+/* ---------- ραδιόφωνο και γραμμόφωνο ---------- */
+const mu=new Audio();mu.preload='none';let on='',tracks=[],ti=0,rk=0,rT,rSeq=0,note='',list=[],cc='';
+const KIND=[['Ελληνικοί','countrycode=GR'],['Τζαζ','tag=jazz'],['Κλασική','tag=classical'],['Παλιά','tag=oldies'],['Όλος ο κόσμος','']],SRV=['de1','fi1','all'];
+const lvl=()=>{mu.volume=Math.min(1,(st.mvol/100)**1.5)*(saying?.25:1)};
+function mus(){const c=$('bgd').classList;c.toggle('radio',on==='r');c.toggle('gram',on==='g');c.toggle('live',!!on);$('nT').textContent=note||t('Δεν παίζει τίποτα');$('nStop').hidden=!on;$('nNext').hidden=on!=='g'||tracks.length<2;
+  document.querySelectorAll('#rL button').forEach(b=>b.setAttribute('aria-pressed',on==='r'&&b.dataset.u===mu.dataset.u));[...$('gL').children].forEach((b,i)=>b.setAttribute('aria-pressed',on==='g'&&i===ti))}
+function quietMusic(){on='';note='';mu.dataset.u='';mu.pause();mu.removeAttribute('src');mu.load();mus()}
+function tune(u,name,kind){on=kind;mu.dataset.u=u;note=name;mu.src=u;lvl();mus();if(kind==='r'){st.st0={u,n:name};save();$('nT').textContent=name+' · '+t('Συνδέομαι…')}if(!$('dMus').open)say('♫ '+name);
+  mu.play().then(()=>{if(mu.dataset.u===u)mus()}).catch(e=>{if(mu.dataset.u!==u||e.name==='AbortError')return;quietMusic();note=t(kind==='r'?'Ο σταθμός δεν απαντά. Διάλεξε άλλον.':'Αυτό το αρχείο δεν παίζει εδώ.');mus();if(!$('dMus').open)say(note)})}
+function track(i){if(!tracks.length)return;ti=(i+tracks.length)%tracks.length;tune(tracks[ti].u,tracks[ti].n,'g')}
+mu.onended=()=>{if(on==='g')track(ti+1)};
+async function stations(){const my=++rSeq,L=$('rL'),q=$('rQ').value.trim();L.textContent=t('Ψάχνω σταθμούς…');let a=null;
+  for(const s of SRV){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),9000),r=await fetch(`https://${s}.api.radio-browser.info/json/stations/search?${q?'name='+encodeURIComponent(q):(cc?'countrycode='+cc:KIND[rk][1])}&is_https=true&hidebroken=true&order=clickcount&reverse=true&limit=80`,{signal:c.signal});clearTimeout(to);if(r.ok){a=await r.json();break}}catch(e){}if(my!==rSeq)return}
+  if(my!==rSeq)return;if(!Array.isArray(a)){L.textContent=t('Οι σταθμοί δεν φορτώνουν. Έλεγξε τη σύνδεση στο ίντερνετ.');return}
+  const seen=new Set();list=a.map(x=>({u:x.url_resolved||x.url||'',n:String(x.name||'').trim(),m:[x.countrycode,x.bitrate?x.bitrate+'k':''].filter(Boolean).join(' · '),h:x.hls})).filter(x=>{if(!/^https:/.test(x.u)||x.h||!x.n||seen.has(x.n.toLowerCase()))return false;seen.add(x.n.toLowerCase());return true});
+  L.replaceChildren(...list.map(x=>{const b=document.createElement('button'),m=document.createElement('small');b.textContent=x.n;m.textContent=x.m;b.append(m);b.dataset.u=x.u;b.onclick=()=>tune(x.u,x.n,'r');return b}));if(!list.length)L.textContent=t('Δεν βρέθηκαν σταθμοί.');mus()}
+function kinds(){$('rKind').replaceChildren(...KIND.map((k,i)=>{const b=document.createElement('button');b.textContent=t(k[0]);b.setAttribute('aria-pressed',i===rk&&!$('rQ').value&&!cc);b.onclick=()=>{rk=i;cc='';$('rC').value='';$('rQ').value='';kinds();stations()};return b}))}
+const CC='AL DZ AR AM AU AT AZ BE BA BR BG CA CL CN CO CR HR CU CY CZ DK DO EC EG EE FI FR GE DE GR HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KR LV LB LT LU MT MX MD MC ME MA NL NZ NG MK NO PK PE PH PL PT PR RO RU SA SN RS SG SK SI ZA ES LK SE CH SY TW TH TN TR UA AE GB US UY VE VN'.split(' ');
+function countries(){const d=window.Intl?.DisplayNames?new Intl.DisplayNames([ui],{type:'region'}):null,e=$('rC');e.replaceChildren(new Option(t('Διάλεξε χώρα'),''),...CC.map(c=>[d?d.of(c):c,c]).sort((a,b)=>a[0].localeCompare(b[0],ui)).map(x=>new Option(...x)));e.value=cc;e.setAttribute('aria-label',t('Διάλεξε χώρα'))}
+function music(sec){stop();countries();$('mvol').value=st.mvol;$('rQ').placeholder=t('Ψάξε σταθμό');$('rQ').setAttribute('aria-label',t('Ψάξε σταθμό'));kinds();mus();$('dMus').showModal();if(!list.length)stations();if(sec==='g')$('gPick').scrollIntoView({block:'center'});else $('dMus').scrollTop=0}
+async function nextStation(d){if(on==='g')return track(ti+d);if(!list.length){say(t('Ψάχνω σταθμούς…'));await stations()}if(!list.length)return music('r');const i=list.findIndex(x=>x.u===(mu.dataset.u||st.st0?.u)),x=list[(i+d+list.length)%list.length];tune(x.u,x.n,'r')}
+$('rC').onchange=e=>{cc=e.target.value;$('rQ').value='';kinds();stations()};
+$('rQ').oninput=()=>{clearTimeout(rT);rT=setTimeout(()=>{kinds();stations()},450)};
+$('mvol').oninput=e=>{st.mvol=+e.target.value;lvl();save()};
+$('nStop').onclick=quietMusic;$('nNext').onclick=()=>track(ti+1);$('gPick').onclick=()=>$('gF').click();
+$('gF').onchange=e=>{const f=[...e.target.files];if(!f.length)return;if(on==='g')quietMusic();tracks.forEach(x=>URL.revokeObjectURL(x.u));tracks=f.map(x=>({n:x.name.replace(/\.[^.]+$/,''),u:URL.createObjectURL(x)}));e.target.value='';
+  $('gL').replaceChildren(...tracks.map((x,i)=>{const b=document.createElement('button');b.textContent=x.n;b.onclick=()=>track(i);return b}));track(0)};
+$('hRadio').onclick=$('rNote').onclick=()=>music('r');$('hGram').onclick=()=>music('g');
+$('rPlay').onclick=()=>{if(on)quietMusic();else if(st.st0?.u)tune(st.st0.u,st.st0.n,'r');else nextStation(1)};$('rNext').onclick=()=>nextStation(1);
+
 /* ---------- ανάγνωση με φωνή ---------- */
 const SS=window.speechSynthesis;let saying=null;
 const voices=l=>(SS?SS.getVoices():[]).filter(v=>v.lang.toLowerCase().startsWith(l)&&!/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley/.test(v.name)).sort((a,b)=>/premium|enhanced|natural|βελτιωμ/i.test(b.name+b.voiceURI)-/premium|enhanced|natural|βελτιωμ/i.test(a.name+a.voiceURI));
@@ -311,10 +371,10 @@ function parts(x){const ln=x.split('\n').map(s=>s.trim());let ps=[],p='',prev=0;
   for(const q of ps)for(let s of q.match(/[^.;!?·]+[.;!?·»")]*|[.;!?·»")]+/g)||[]){s=s.trim();while(s.length>170){let k=s.lastIndexOf(',',170);if(k<60)k=s.lastIndexOf(' ',170);if(k<1)k=170;o.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim()}if(/[\p{L}\p{N}]/u.test(s))o.push(s)}
   return o}
 const lng=s=>{const g=(s.match(/[\u0370-\u03ff\u1f00-\u1fff]/g)||[]).length,e=(s.match(/[a-z]/gi)||[]).length;return g||e?(g>=e?'el':'en'):st.lang};
-function hush(){if(!saying)return;saying=null;SS.cancel();b0()}
+function hush(){if(!saying)return;saying=null;SS.cancel();lvl();b0()}
 function readOut(x){if(!SS)return;hush();const us=parts(x).map(s=>{const l=lng(s),u=new SpeechSynthesisUtterance(l==='el'&&s===s.toUpperCase()?s.toLowerCase():s),vs=voices(l),v=vs.find(v=>v.voiceURI===st.voice[l])||vs[0];
     u.lang=v?v.lang:l==='el'?'el-GR':'en-US';if(v)u.voice=v;u.rate=[.78,.95,1.2][st.set.rate];u.volume=1;return u});
-  if(!us.length)return;saying=us;const end=()=>{if(saying===us){saying=null;b0()}};us[us.length-1].onend=end;us.forEach(u=>u.onerror=end);us.forEach(u=>SS.speak(u));b0()}
+  if(!us.length)return;saying=us;const end=()=>{if(saying===us){saying=null;lvl();b0()}};us[us.length-1].onend=end;us.forEach(u=>u.onerror=end);lvl();us.forEach(u=>SS.speak(u));b0()}
 function vlist(){if(!SS){$('bSay').hidden=$('fSay').hidden=true;$('bSay').style.display='none';return}
   for(const l of['el','en']){const e=$('v'+l),vs=voices(l);e.replaceChildren(new Option(t('Αυτόματα'),''),...vs.map(v=>new Option(v.name+(/en[-_]/i.test(v.lang)?' ('+v.lang.slice(3)+')':''),v.voiceURI)));e.value=vs.some(v=>v.voiceURI===st.voice[l])?st.voice[l]:'';
     e.onchange=()=>{st.voice[l]=e.value;save();readOut(l==='el'?'Καλημέρα σας. Σας διαβάζω το γράμμα.':'Good morning. I will read you the letter.')}}
@@ -342,7 +402,7 @@ function keys(){const l=LAY[st.lang],u=shift?1:0;
     +key(576,899,'data-a="lang" aria-label="Αλλαγή γλώσσας"',st.lang==='el'?'EN':'ΕΛ','f big')+key(1345,901,'data-a="back" aria-label="Διόρθωση"',ic('<path d="M20 12H5M11 6l-6 6 6 6"/>'),'f big')
     +key(563,1118,'data-a="shift" aria-label="Κεφαλαία"',ic('<path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/>'),'f big'+(shift?' lit':''))+key(1377,1118,'data-a="enter" aria-label="Νέα γραμμή"',ic('<path d="M19 5v8H5M10 8l-5 5 5 5"/>'),'f big')
     +key(968,1199,'data-a="space" aria-label="Διάστημα"','','bar');
-  document.querySelectorAll('.k[data-i]').forEach(b=>{const[i,j]=b.dataset.i.split(',');const c=[...l[i][u]][j];b.firstChild.textContent=c;b.dataset.c=c;b.classList.toggle('lit',!!dead&&(c==='΄'||c==='¨'))})}
+  document.querySelectorAll('.k[data-i]').forEach(b=>{const[i,j]=b.dataset.i.split(',');const c=[...l[i][u]][j];b.firstChild.textContent=c;b.classList.toggle('acc','΄¨\'"'.includes(c));b.dataset.c=c;b.classList.toggle('lit',!!dead&&(c==='΄'||c==='¨'))})}
 function press(ch){const base=ch.normalize('NFD').replace(/[\u0300-\u036f\u0342\u0345]/g,'').toLowerCase();
   const code={' ':'space','\n':'enter','\b':'back'}[ch];
   if(!code&&/[a-z]/.test(base)&&st.lang!=='en'){st.lang='en';keys()}else if(!code&&/[α-ω]/.test(base)&&st.lang!=='el'){st.lang='el';keys()}
@@ -413,12 +473,35 @@ async function pdf(){const E=new TextEncoder(),out=[],off=[];let n=0;const w=d=>
     obj(k,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${k+1} 0 R>>>>/Contents ${k+2} 0 R>>`);
     off[k+1]=n;w(`${k+1} 0 obj\n<</Type/XObject/Subtype/Image/Width ${W*S}/Height ${H*S}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n`);w(b);w('\nendstream\nendobj\n');obj(k+2,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`)}
   const x=n,T=3+N*3;w(`xref\n0 ${T}\n0000000000 65535 f \n`);for(let i=1;i<T;i++)w(String(off[i]).padStart(10,'0')+' 00000 n \n');w(`trailer\n<</Size ${T}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+function zip(files){const E=new TextEncoder(),T=[];for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1;T[i]=c>>>0}
+  const crc=b=>{let c=~0>>>0;for(const x of b)c=T[(c^x)&255]^c>>>8;return ~c>>>0},out=[],dir=[];let n=0,dn=0;
+  for(const[name,txt]of files){const f=E.encode(name),d=E.encode(txt),c=crc(d),h=new DataView(new ArrayBuffer(30)),g=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,f.length,true);
+    g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x800,true);g.setUint16(14,0x21,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,f.length,true);g.setUint32(42,n,true);
+    out.push(h.buffer,f,d);dir.push(g.buffer,f);n+=30+f.length+d.length;dn+=46+f.length}
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,dn,true);e.setUint32(16,n,true);return new Blob([...out,...dir,e.buffer],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+// μία παράγραφος ανά γραμμή, στη θέση που έχει στο χαρτί (μονάδες Word: 1/20 της στιγμής)
+function word(){const X=c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]||c,F=['Courier New','GFS Didot','Cardo','GFS Neohellenic'],cx=11906/82,uy=16838/140,M0=720;let b='';
+  const P=(pr,runs)=>`<w:p><w:pPr>${pr}</w:pPr>${runs}</w:p>`;
+  st.pages.forEach((pg,i)=>{const rows=new Map();for(const s of pg){if(s[2]===' ')continue;if(!rows.has(s[1]))rows.set(s[1],new Map());rows.get(s[1]).set(s[0],s)}
+    let last=null,first=true;const ys=[...rows.keys()].sort((a,b)=>a-b);
+    for(const y of ys){const r=[...rows.get(y).values()].sort((a,b)=>a[0]-b[0]),big=Math.max(...r.map(s=>s[6]||1)),lh=Math.round(Math.min(276*big,last===null?1e4:Math.max(120,(y-last)*uy))),bf=Math.max(0,Math.round(last===null?y*uy-M0-lh*.8:(y-last)*uy-lh));
+      let runs='',k='',buf='',end=r[0][0];const flush=()=>{if(buf){const[z,f,c]=k.split('|');runs+=`<w:r><w:rPr><w:rFonts w:ascii="${F[f]}" w:hAnsi="${F[f]}" w:cs="${F[f]}"/><w:color w:val="${c}"/><w:sz w:val="${z}"/><w:szCs w:val="${z}"/></w:rPr><w:t xml:space="preserve">${buf}</w:t></w:r>`}buf=''};
+      for(const s of r){const f=s[6]||1,key=Math.round(f*24)+'|'+(s[8]||0)+'|'+(INK[s[4]]||INK[0]).split(',').map(v=>(+v).toString(16).padStart(2,'0')).join('').toUpperCase(),gap=Math.max(0,Math.round((s[0]-end)/width(' ',f,s[8]||0)));
+        if(key!==k){flush();k=key}buf+=' '.repeat(gap)+X(s[2]);end=s[0]+wd(s)}flush();
+      b+=P((first&&i?'<w:pageBreakBefore/>':'')+`<w:spacing w:before="${bf}" w:after="0" w:line="${lh}" w:lineRule="exact"/><w:ind w:left="${Math.max(0,Math.round(r[0][0]*cx-M0))}"/>`,runs);last=y;first=false}
+    if(!ys.length)b+=P(i?'<w:pageBreakBefore/>':'','')});
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',O='http://schemas.openxmlformats.org/';
+  return zip([['[Content_Types].xml',H+`<Types xmlns="${O}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
+    ['_rels/.rels',H+`<Relationships xmlns="${O}package/2006/relationships"><Relationship Id="rId1" Type="${O}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`],
+    ['word/document.xml',H+`<w:document xmlns:w="${O}wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="400" w:bottom="500" w:left="720" w:header="300" w:footer="300" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+$('eDoc').onclick=async()=>{$('pMsg').textContent=t('Ετοιμάζω το Word…');await give('grafomixani.docx',word());if(!hosted)$('pMsg').textContent=''};
 $('ePdf').onclick=async()=>{$('pMsg').textContent=t('Ετοιμάζω το PDF…');await give('grafomixani.pdf',await pdf())};
 $('ePng').onclick=async()=>give('grafomixani-'+(v+1)+'.png',await blob($('full'),'image/png'));
 $('eTxt').onclick=()=>{navigator.clipboard.writeText(st.pages.map((_,i)=>text(i)).join('\n\n')).then(()=>$('pMsg').textContent=t('Το κείμενο αντιγράφηκε.'),()=>$('pMsg').textContent=t('Ο browser δεν επέτρεψε την αντιγραφή.'))};
 
 /* ---------- εκκίνηση ---------- */
-const b0=()=>{const b=$('bLift');b.setAttribute('aria-label',t('Σήκωσε τη σελίδα'));b.title=b.getAttribute('aria-label');const c=$('bSay');c.setAttribute('aria-pressed',!!saying);c.setAttribute('aria-label',t(saying?'Σταμάτα την ανάγνωση':'Διάβασέ μου τη σελίδα'));c.title=c.getAttribute('aria-label');const n=$('bNear');n.setAttribute('aria-label',t('Κοντινό πλάνο'));n.title=t('Κοντινό πλάνο')};
+const b0=()=>{const b=$('bLift');b.setAttribute('aria-label',t('Σήκωσε τη σελίδα'));b.title=b.getAttribute('aria-label');const c=$('bSay');c.setAttribute('aria-pressed',!!saying);c.setAttribute('aria-label',t(saying?'Σταμάτα την ανάγνωση':'Διάβασέ μου τη σελίδα'));c.title=c.getAttribute('aria-label');const n=$('bNear');n.setAttribute('aria-label',t('Κοντινό πλάνο'));n.title=t('Κοντινό πλάνο');for(const[i,l]of[['rNote','Μουσική'],['rPlay','Παίξε ή σταμάτα'],['rNext','Επόμενος σταθμός'],['hRadio','Ραδιόφωνο'],['hGram','Γραμμόφωνο']]){$(i).title=t(l);$(i).setAttribute('aria-label',t(l))}};
 function start(d){let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}load(s);if(d&&d.pages)load(d);
   st.p=Math.min(st.p,st.pages.length-1);if(!st.ui){st.ui=/^el/i.test(navigator.language||'')?'el':'en';st.lang=st.ui}words();$('vol').value=st.vol;$('txt').value=st.draft;keys();look();opts();size();
   const go=()=>{if(st.fresh&&!page().length){quiet=true;for(const c of ui==='en'?'Test sheet\n\nType on the keys or on your own keyboard.\n"Page" shows the whole sheet and saves it as PDF.\n\n':'Δοκιμαστικό φύλλο\n\nΓράψε από τα πλήκτρα ή από το πληκτρολόγιό σου.\nΤο «Σελίδα» δείχνει όλο το φύλλο και το βγάζει σε PDF.\n\n')type(c);quiet=false;stillFresh()}redraw();move()};
