@@ -15,10 +15,13 @@
 <meta property="og:image" content="https://teiresias777.github.io/i-ching/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/gfs-didot-greek.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"GFS Didot";src:url(fonts/gfs-didot-greek.woff2) format("woff2");font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"GFS Didot";src:url(fonts/gfs-didot-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{color-scheme:light;--bg:#e9dcc0;--ink:#1c1712;--card:#f2e7cf;--line:#cbb68b;--gold:#a3271c;--gold2:#8c6a3f;--txt:#1c1712;--dim:#4f4030;--red:#a3271c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--txt);font:18px/1.9 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:18px/1.9 "GFS Didot","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif}
 body{min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 40%,transparent 55%,#8c6a3f33 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 0.22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.26  0 0 0 0 0.14  0 0 0 0.16 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");background-attachment:fixed}
 .seal{display:inline-flex;align-items:center;justify-content:center;background:#a3271c;color:#f4e9d2;font-family:'Songti TC','STSong','PMingLiU','Noto Serif CJK TC','Noto Serif TC',serif;font-weight:700;border-radius:6px;padding:.08em .14em;line-height:1.05;box-shadow:inset 0 0 0 2px #f4e9d2,inset 0 0 0 3.5px #a3271c;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");-webkit-mask-size:120px;mask-size:120px}
 .ln .a,.ln .b{filter:url(#brush)}
@@ -144,13 +147,13 @@ body{font-size:21px;line-height:1.6}
 .hint,#ask .hint{font-size:17px;line-height:1.4}
 .coin{height:90px}.coin span,.legend{font-size:15.5px;line-height:1.5;min-height:22px}
 .circlebtn{font-size:19px}.circlebtn b{font-size:34px;line-height:1.1}.ln small{font-size:16px}
-.num{font-size:17px}.title{font-size:28px}.sub,.tripair div,.about p,.legge{font-size:18.5px}
+.num{font-size:17px;font-family:inherit;letter-spacing:.04em}.coin{width:106px}.coins{gap:6px!important}.brand h1{font-size:21px}.mline .lab{font-family:inherit}.title{font-size:28px}.sub,.tripair div,.about p,.legge{font-size:18.5px}
 h3{font-size:16.5px;letter-spacing:.12em}.mline .lab{font-size:16px}.arrow,.pair .mini{font-size:18px}
 .from{font-size:19px;line-height:1.35}.tric span{font-size:18px}.tric small{font-size:15px}.tric b{font-size:21px}
 .jrow .qq{font-size:19px;line-height:1.4}.jrow .d{font-size:16px}
 footer{font-size:15.5px;line-height:1.6}footer .ver{margin:4px 0 8px!important}#mhint{margin:44px 0 0}.trih{margin:18px 0 0}.cell{line-height:1.1;font-size:clamp(15px,4.2vw,20px)}.cell b{font-size:clamp(13px,3.9vw,20px)}.cell svg.hx{width:30%;height:auto;flex:none}#result,.stage{overflow-anchor:none}
 dialog h2{font-size:23px}#shqrow{font-size:17.5px}dialog .hint{font-size:16px;line-height:1.4}
-@media (max-width:420px){body{font-size:20px}.brand h1{font-size:19px}.brand .zh{font-size:23px}header{padding:0 46px 0 0}
+@media (max-width:420px){body{font-size:20px}.brand h1{font-size:18px}.coin{width:102px}.brand .zh{font-size:23px}header{padding:0 46px 0 0}
  nav{gap:4px}nav .pill{font-size:15.5px;padding:6px 8px}.title{font-size:25px}.hint,#ask .hint{font-size:16px}}
 @media (max-width:420px) and (max-height:620px){.coin{height:80px}.coin .in{width:52px;height:52px}.circlebtn{width:92px;height:92px;font-size:17px}.circlebtn b{font-size:28px}}
 </style>
@@ -192,7 +195,7 @@ dialog h2{font-size:23px}#shqrow{font-size:17.5px}dialog .hint{font-size:16px;li
 <section class="sec about" id="about"><div class="card" id="abouttext"></div></section>
 
 <footer>
- <div>by Lambros Kazan</div><div class="ver">v1.10 · build 20270102.0411</div>
+ <div>by Lambros Kazan</div><div class="ver">v1.11 · build 20270102.0414</div>
  <div data-t="credit"></div>
  <a href="../" data-t="more"></a>
 </footer>
@@ -350,7 +353,7 @@ function fromLink(){const m=location.hash.match(/^#(?:c=([6-9]{6})|h=([1-9]\d?))
  go('cast');resetUI();['#ask','.stage'].forEach(k=>$(k).style.display='none');
  window._last={s:1,q:'',cast:c,a:byBin[bin].king_wen,b:mov.length?byBin[rel].king_wen:null,mov};showResult(window._last,$('#result'),false)}
 
-const SERIF='Palatino,"Palatino Linotype",Georgia,"Noto Serif",serif',HAN='"Songti TC","STSong","PMingLiU","Noto Serif CJK TC","Noto Serif TC",serif';
+const SERIF='"GFS Didot",Palatino,"Palatino Linotype",Georgia,"Noto Serif",serif',HAN='"Songti TC","STSong","PMingLiU","Noto Serif CJK TC","Noto Serif TC",serif';
 function rng(a){return()=>{a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
 function paper(c,W,H){const R=rng(7);c.fillStyle='#eadec3';c.fillRect(0,0,W,H);
  for(let i=0;i<H/2;i++){c.fillStyle=`rgba(${R()<.5?'120,85,45':'255,248,228'},${R()*.07})`;c.fillRect(R()*W-W*.3,R()*H,W*(.2+R()*.7),1+R()*2)}
@@ -394,7 +397,7 @@ function drawCard(cv,r,fmt,withQ){const st=fmt==='story',W=1080,H=st?1920:1080,c
  c.textAlign='center';c.fillStyle='#5d4a34';F(st?30:24);c.fillText('I Ching · by Lambros Kazan',cx,st?foot+2:foot-26);F(st?26:21);c.fillText('teiresias777.github.io/i-ching',cx,st?foot+40:foot+4)}
 
 let SR=null,SF='story',SB=null,SN=0;const scv=document.createElement('canvas');
-function paintShare(){const k=++SN;SB=null;$('#shgo').disabled=true;$('#shmsg').textContent='';drawCard(scv,SR,SF,$('#shq').checked);
+async function paintShare(){const k=++SN;SB=null;$('#shgo').disabled=true;$('#shmsg').textContent='';try{await Promise.race([Promise.all([document.fonts.load('40px "GFS Didot"','Αα'),document.fonts.load('40px "GFS Didot"','Aa')]),new Promise(q=>setTimeout(q,2500))])}catch(e){}if(k!==SN)return;drawCard(scv,SR,SF,$('#shq').checked);
  scv.toBlob(b=>{if(k!==SN||!b)return;SB=b;const i=$('#shimg');if(i.src)URL.revokeObjectURL(i.src);i.src=URL.createObjectURL(b);i.alt=`${SR.a} · ${hexName(SR.a)}`;$('#shgo').disabled=false},'image/jpeg',.92)}
 function openShare(r){if(!r)return;SR=r;$('#shq').checked=false;$('#shqrow').hidden=!r.q;paintShare();$('#sh').showModal()}
 $$('[data-f]').forEach(b=>b.onclick=()=>{SF=b.dataset.f;$$('[data-f]').forEach(x=>x.classList.toggle('on',x===b));paintShare()});

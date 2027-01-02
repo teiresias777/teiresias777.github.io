@@ -1,5 +1,8 @@
 # Changelog
 
+## I Ching 1.11
+- 2027-01-02 — New typeface: GFS Didot, the look of old Greek printed books, in the app and on the share cards (SIL Open Font License, hosted with the app). Build 20270102.0414.
+
 ## I Ching 1.10
 - 2027-01-02 — Larger type throughout. The question box is empty, with no suggested question. Coin notes and version moved to the bottom of the page, trigram note to the end of each card. Hexagrams fit inside their circles in The 64. Build 20270102.0411.
 
