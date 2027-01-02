@@ -1,5 +1,8 @@
 # Changelog
 
+## I Ching 1.10
+- 2027-01-02 — Larger type throughout. The question box is empty, with no suggested question. Coin notes and version moved to the bottom of the page, trigram note to the end of each card. Hexagrams fit inside their circles in The 64. Build 20270102.0411.
+
 ## I Ching 1.09
 - 2027-01-02 — Compact layout: question, coins and throw button fit on one phone screen. The hexagram builds where the question was, the button stays still, and the result opens at the top. Build 20270102.0401.
 
