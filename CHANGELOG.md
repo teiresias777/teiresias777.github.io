@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.06
+- 2027-01-02 — A hand (man's or woman's) lifts the page so all of it can be read. Reads the page aloud with the device's Greek and English voices. Four typefaces, sizes from 10 to 24 points, five backgrounds, new Art Deco 1935 machine, photographic roller, lever and paper bail. Build 20270102.1528.
+
 ## Typewriter 1.05
 - 2027-01-02 — Three letter sizes (normal, large, extra large) that can be mixed on one page and are kept in the PDF and PNG. Much larger lettering on the keys. Keys stay inside the frame on small phones. Build 20270102.0931.
 

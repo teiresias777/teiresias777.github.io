@@ -1,17 +1,28 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8">
 <title>Typewriter · Γραφομηχανή</title>
-<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Four photorealistic machines: black, bordeaux, green and orange. Also called: typewriter simulator, δακτυλογράφος.">
+<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Five photorealistic machines, four typefaces, and a hand that lifts the page to read it. Also called: typewriter simulator, δακτυλογράφος.">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <meta name="description" content="Free typewriter in your browser, Greek and English: real ink, moving carriage, bell, and PDF export. By Lambros Kazan.">
 <meta name="theme-color" content="#0e3b41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&display=swap">
 <style>
 @font-face{font-family:TypeMono;src:url(typemono.woff2) format('woff2')}
+@font-face{font-family:BookDidot;src:url(didot-greek.woff2) format('woff2');unicode-range:U+370-3FF}
+@font-face{font-family:BookDidot;src:url(didot-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:BookDidot;src:url(didot-latin.woff2) format('woff2');unicode-range:U+0-2FF,U+2000-20FF}
+@font-face{font-family:BookCardo;src:url(cardo-greek.woff2) format('woff2');unicode-range:U+370-3FF}
+@font-face{font-family:BookCardo;src:url(cardo-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:BookCardo;src:url(cardo-latin.woff2) format('woff2');unicode-range:U+0-2FF,U+2000-20FF}
+@font-face{font-family:BookNeo;src:url(neo-greek.woff2) format('woff2');unicode-range:U+370-3FF}
+@font-face{font-family:BookNeo;src:url(neo-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
+@font-face{font-family:BookNeo;src:url(neo-latin.woff2) format('woff2');unicode-range:U+0-2FF,U+2000-20FF}
 :root{--desk:#0e3b41;--deep:#072529;--ink:#f6efe2;--dim:#a9c4c3;--or:#d97757;--or2:#a94f33;--key:#f3ead8;--Z:1;--k:44px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{color-scheme:dark;background:radial-gradient(90% 70% at 50% 25%,#1d6068,var(--desk) 55%,var(--deep));color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
+body.b1{background:linear-gradient(#0004,#0002),url(bg-1.webp) 50% 40%/cover}body.b2{background:linear-gradient(#0003,#0001),url(bg-2.webp) 50% 35%/cover}body.b3{background:linear-gradient(#0005,#0002),url(bg-3.webp) 35% 40%/cover}body.b4{background:#0b0b0c}
+body{color-scheme:dark}body.b0{background:radial-gradient(90% 70% at 50% 25%,#1d6068,var(--desk) 55%,var(--deep))}
+body{color:var(--ink);font:16px/1.5 Commissioner,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;touch-action:manipulation}
 button,select,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #ffd9c7;outline-offset:2px}
@@ -20,7 +31,7 @@ button{cursor:pointer}
 </style></head><body>
 
 <style>
-header{display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));position:relative;z-index:9}
+header{background:linear-gradient(#000b,#0000);display:flex;align-items:center;gap:6px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));position:relative;z-index:9}
 header div{flex:1;line-height:1.15}
 h1{font-size:20px;margin:0;font-weight:700}
 small{white-space:nowrap;font-size:13px;color:var(--dim);display:block}
@@ -44,45 +55,58 @@ small{white-space:nowrap;font-size:13px;color:var(--dim);display:block}
 main{flex:1;position:relative;overflow:hidden;cursor:text}
 #car{position:absolute;left:50%;bottom:0;width:0;height:0;transition:transform 70ms linear;will-change:transform}
 #car.ret{transition:transform .42s cubic-bezier(.5,0,.3,1)}
-#platen{position:absolute;height:54px;bottom:-18px;border-radius:9px;background:linear-gradient(#55585a,#2a2c2e 22%,#141516 60%,#050606);box-shadow:0 -6px 18px #0006}
-#platen::before,#platen::after{content:"";position:absolute;top:5px;width:30px;height:44px;border-radius:7px;background:repeating-linear-gradient(#3a3a3a 0 3px,#141414 3px 6px)}
-#platen::before{left:-34px}#platen::after{right:-34px}
-#lever{position:absolute;left:-58px;top:-44px;width:22px;height:74px;border:0;padding:0;border-radius:12px 12px 6px 6px;background:linear-gradient(90deg,#8f9695,#f5f8f7 40%,#7c8382);transform:rotate(-14deg);transform-origin:50% 100%;transition:transform .15s}
-#lever.on{transform:rotate(16deg)}
+#platen{position:absolute;background:url(platen.webp) 0 0/100% 100%}
+#lever{position:absolute;border:0;padding:0;background:url(lever.webp) 0 0/100% 100%;transform-origin:88% 97%;transition:transform .15s}
+#lever.on{transform:rotate(24deg)}
+#cast{position:absolute;bottom:-14px;height:76px;box-shadow:0 0 16px 3px #000d}
+#bail{position:absolute;background:url(bail.webp) 0 0/100% 100%;filter:drop-shadow(0 5px 4px #0007);pointer-events:none;transition:opacity .35s}
+#car.cam #bail{opacity:0}
 #clip{position:absolute;bottom:-14px;overflow:hidden;pointer-events:none}
 #sheet{position:absolute;left:0;top:0;width:100%;box-shadow:0 0 22px #0007;transition:top .12s}
+#car.cam{transition:transform .95s cubic-bezier(.45,0,.2,1)}#mach.cam{transition:transform .95s cubic-bezier(.45,0,.2,1)}
+#sheet.pull,#hand.pull{transition:top .8s cubic-bezier(.4,0,.3,1),transform .55s cubic-bezier(.3,.1,.3,1)}
+#hand{position:absolute;background:url(hand.webp) 0 0/100% 100%;pointer-events:none;filter:drop-shadow(-7px 10px 8px #0006);visibility:hidden}
 #sheet canvas{display:block;width:100%;height:100%}
 #sheet.new{animation:feed .7s ease-out}
 @keyframes feed{from{transform:translateY(300px)}}
-#clip::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:linear-gradient(#0000,#0004)}
+#clip::after{content:"";position:absolute;inset:auto 0 0;height:92px;background:linear-gradient(#0000,#00000012 26%,#ffffff30 50%,#ffffff18 60%,#0000 68%,#00000038 82%,#000000c0)}
 .p0{background:#fbfaf6}.p1{background:#f4e9d0}.p2{background:radial-gradient(120% 90% at 50% 45%,#ead9b2,#cfae74)}.p3{background:#dcebf2}
 #in{position:absolute;left:50%;bottom:20px;width:2px;height:20px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
 #say{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#06191cdd;padding:8px 16px;border-radius:20px;width:max-content;max-width:92%;text-align:center;z-index:5;transition:opacity .3s;opacity:0;pointer-events:none}
 #say.on{opacity:1}
 #run{position:absolute;right:12px;top:10px;display:flex;gap:8px;z-index:6}
 #run .b:not(.main){background:#06191ce6}
+#bLift{position:absolute;left:12px;top:10px;z-index:6;width:52px;height:52px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--or);color:#21100a;box-shadow:0 3px 10px #0008}
+#bLift[aria-pressed=true],#bSay[aria-pressed=true]{background:#f6efe2}
+#bSay{position:absolute;left:12px;top:72px;z-index:6;width:52px;height:52px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--or);color:#21100a;box-shadow:0 3px 10px #0008}
+#bSay .s{display:none}#bSay[aria-pressed=true] .s{display:block}#bSay[aria-pressed=true] .w{display:none}
+#dSet select{width:100%;min-height:44px;border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:#0006;color:inherit;border:1px solid #fff4;margin:0 0 8px}#dSet option{color:#111;background:#fff}
 </style>
 <main id="desk">
-<div id="car"><div id="platen"><button id="lever" aria-label="Μοχλός: επόμενη γραμμή"></button></div><div id="clip"><div id="sheet" class="p1"><canvas id="cv" role="img" aria-label="Το φύλλο που γράφεις"></canvas></div></div></div>
+<div id="car"><div id="platen"></div><div id="cast"></div><div id="clip"><div id="sheet" class="p1"><canvas id="cv" role="img" aria-label="Το φύλλο που γράφεις"></canvas></div></div><div id="bail"></div><button id="lever" aria-label="Μοχλός: επόμενη γραμμή"></button><div id="hand"></div></div>
 <textarea id="in" aria-label="Πληκτρολόγηση" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+<button id="bSay" aria-pressed="false"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="w" d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/><rect class="s" x="6.500" y="6.500" width="11" height="11" rx="1.500" fill="currentColor"/></svg></button>
+<button id="bLift" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V12M17 9.5a1.5 1.5 0 0 1 3 0V15a6.5 6.5 0 0 1-6.5 6.5c-3 0-4.600-1.300-6-3.600L4.700 14a1.500 1.500 0 0 1 2.500-1.600L8 13.500"/></svg></button>
 <div id="say" role="status"></div>
 <div id="run" hidden><button class="b" id="rEnd" data-t>Ως το τέλος</button><button class="b main" id="rStop" data-t>Στοπ</button></div>
 </main>
 
 <style>
+#mach::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:16px;background:linear-gradient(#0000,#000a);pointer-events:none}
 #mach{--mw:min(780px,100vw,max(360px,76vh));--u:calc(var(--mw)/1312);position:relative;z-index:3;width:var(--mw);margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 -6px 22px #000a)}
 #bask{position:relative;height:calc(var(--u)*390);background:url(top-0.webp) 0 0/100% 100%}
-.m1 #bask{background-image:url(top-1.webp)}.m2 #bask{background-image:url(top-2.webp)}.m3 #bask{background-image:url(top-3.webp)}
+.m1 #bask{background-image:url(top-1.webp)}.m2 #bask{background-image:url(top-2.webp)}.m3 #bask{background-image:url(top-3.webp)}.m4 #bask{background-image:url(top-4.webp)}
 #arm{position:absolute;left:50%;top:calc(var(--u)*88);width:calc(var(--u)*15);height:calc(var(--u)*255);margin-left:calc(var(--u)*-7.5);transform-origin:50% 0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#55554f,#f0efe8 45%,#6b6a63) 50% 0/36% 100% no-repeat}
 #arm::after{content:"";position:absolute;inset:auto -35% 0;height:13%;border-radius:2px;background:linear-gradient(100deg,#7d7b74,#f6f5ee 40%,#55534d)}
 #well{position:relative;padding:calc(var(--u)*52) calc(var(--u)*74) calc(var(--u)*46)}
 #well::before{content:"";position:absolute;inset:0;border-style:solid;border-width:calc(var(--u)*120) calc(var(--u)*200);border-image:url(keys-0.webp) 120 200 fill stretch}
-.m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}.m3 #well::before{border-image-source:url(keys-3.webp)}
+.m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}.m3 #well::before{border-image-source:url(keys-3.webp)}.m4 #well::before{border-image-source:url(keys-4.webp)}
 #keys{position:relative;display:grid;gap:clamp(6px,1.1vh,9px);padding-top:4px}
 .r{display:flex;justify-content:center;gap:var(--g)}
 .k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:700;font-size:calc(var(--k)*.64);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
 :is(.m0,.m3) .k:not(.bar){color:#2a1d10;text-shadow:none;background:url(key-old.webp) 0 0/100% 100%}
 :is(.m0,.m3) .k.w{background:radial-gradient(90% 160% at 40% 20%,#f3ead2,#d6bf8d)}
+.m4 .k:not(.w):not(.bar){background-image:url(key-jade.webp)}.m4 .k.w,.m4 .k.bar{background:linear-gradient(170deg,#3f8b73,#124a3b 45%,#0c3a2e)}
 .k::before{content:"";position:absolute;inset:-5px -2px}
 .k.on,.k:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 2px #000}
 .k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
@@ -90,7 +114,7 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 .k.w{width:calc(var(--k)*1.75);font-size:calc(var(--k)*.52)}
 .k.bar{width:calc(var(--k)*6.2)}
 #mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.25;color:#e9dcc0;background:linear-gradient(#0a0a0a,#050505)}
-#mach.m3 p{background:linear-gradient(#290709,#1c0309)}#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
+#mach.m4 p{color:#2b261c;background:linear-gradient(#cbc2b0,#a99f8a)}#mach.m3 p{background:linear-gradient(#290709,#1c0309)}#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
 #mach a{color:inherit}
 @media(max-height:620px){#bask{display:none}}
 </style>
@@ -125,10 +149,15 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <dialog id="dSet"><div class="in"><div class="top"><h2 data-t>Ρυθμίσεις</h2><button class="b x" data-t>Κλείσιμο</button></div>
 <fieldset><legend data-t>Μηχανή</legend><div class="o" data-s="model"></div></fieldset>
-<fieldset><legend data-t>Μέγεθος γραμμάτων</legend><div class="o" data-s="size"></div><small data-t style="margin-top:6px;white-space:normal">Ισχύει για ό,τι γράψεις από εδώ και πέρα.</small></fieldset>
+<fieldset><legend data-t>Φόντο</legend><div class="o" data-s="bg"></div></fieldset>
+<fieldset><legend data-t>Γραμματοσειρά</legend><div class="o" data-s="font"></div></fieldset>
+<fieldset><legend data-t>Μέγεθος γραμμάτων (στιγμές)</legend><div class="o" data-s="pts"></div><small data-t style="margin-top:6px;white-space:normal">Γραμματοσειρά και μέγεθος ισχύουν για ό,τι γράψεις από εδώ και πέρα.</small></fieldset>
 <fieldset><legend data-t>Ήχος</legend><div class="o" data-s="snd"></div></fieldset>
+<fieldset id="fSay"><legend data-t>Φωνή που διαβάζει</legend><label><small data-t>Ελληνικά</small><select id="vel"></select></label><label><small data-t>Αγγλικά</small><select id="ven"></select></label><div class="o" data-s="rate"></div><small id="vNo" style="margin-top:6px;white-space:normal"></small></fieldset>
 <fieldset><legend data-t>Κορδέλα</legend><div class="o" data-s="ink"></div></fieldset>
 <fieldset><legend data-t>Κατάσταση κορδέλας</legend><div class="o" data-s="wear"></div></fieldset>
+<fieldset><legend data-t>Βέργα που κρατά το χαρτί</legend><div class="o" data-s="bail"></div></fieldset>
+<fieldset><legend data-t>Χέρι που σηκώνει τη σελίδα</legend><div class="o" data-s="hand"></div></fieldset>
 <fieldset><legend data-t>Χαρτί</legend><div class="o" data-s="paper"></div></fieldset>
 <fieldset><legend data-t>Διάστιχο</legend><div class="o" data-s="sp"></div></fieldset>
 <fieldset><legend data-t>Τέλος γραμμής</legend><div class="o" data-s="wrap"></div></fieldset>
@@ -143,34 +172,38 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <script>
 {
-const VERSION='1.05',BUILD='20270102.0931';
-const EN={"Μέγεθος γραμμάτων":"Letter size","Μεγάλα":"Large","Πολύ μεγάλα":"Extra large","Ισχύει για ό,τι γράψεις από εδώ και πέρα.":"Applies to what you type from now on.","Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+const VERSION='1.06',BUILD='20270102.1528';
+const EN={"Μέγεθος γραμμάτων (στιγμές)":"Letter size (points)","Γραμματοσειρά":"Typeface","Χέρι που σηκώνει τη σελίδα":"Hand that lifts the page","Αντρικό":"Man's","Γυναικείο":"Woman's","Φωνή που διαβάζει":"Reading voice","Ελληνικά":"Greek","Αγγλικά":"English","Διάβασέ μου τη σελίδα":"Read the page to me","Σταμάτα την ανάγνωση":"Stop reading","Αυτόματα":"Automatic","Η συσκευή σου δεν έχει ελληνική φωνή. Πρόσθεσέ την δωρεάν από τις ρυθμίσεις φωνής του κινητού ή του υπολογιστή.":"Your device has no Greek voice. You can add one free in its speech settings.","Φόντο":"Background","Πετρόλ":"Petrol","Βιβλιοθήκη":"Library","Βροχερό βράδυ":"Rainy evening","Πρωινό φως":"Morning light","Μαύρο":"Black","Γραφομηχανή":"Typewriter","Παλιό βιβλίο":"Old book","Αναγέννηση":"Renaissance","Αναγνωστικό":"School reader","Βέργα που κρατά το χαρτί":"Paper bail","Ναι":"Yes","Όχι":"No","Art deco, 1935":"Art Deco, 1935","Γραμματοσειρά και μέγεθος ισχύουν για ό,τι γράψεις από εδώ και πέρα.":"Typeface and size apply to what you type from now on.","Σήκωσε τη σελίδα":"Lift the page","Κατέβασε τη σελίδα":"Lower the page","Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Μπορντό, 1930":"Bordeaux, 1930s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
 /* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
 const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
 const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
-const OPT={size:['Κανονικά','Μεγάλα','Πολύ μεγάλα'],model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
-let st={pages:[[]],p:0,c:L,y:TOP,set:{size:0,model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
-const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length)st={...st,...o,set:{...st.set,...o.set}}};
+const OPT={pts:['10','11','12','14','16','18','20','24'],font:['Γραφομηχανή','Παλιό βιβλίο','Αναγέννηση','Αναγνωστικό'],bail:['Ναι','Όχι'],rate:['Αργά','Κανονικά','Γρήγορα'],bg:['Πετρόλ','Βιβλιοθήκη','Βροχερό βράδυ','Πρωινό φως','Μαύρο'],model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960','Μπορντό, 1930','Art deco, 1935'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],hand:['Αντρικό','Γυναικείο'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
+let st={pages:[[]],p:0,c:L,y:TOP,set:{pts:2,font:0,bail:0,rate:1,bg:1,model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,hand:0,fix:0},vol:60,voice:{},lang:'el',ui:'',draft:'',fresh:true};
+const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length){const z=o.set?.size;st={...st,...o,set:{...st.set,...o.set}};if(z!==undefined&&o.set.pts===undefined)st.set.pts=[2,5,7][z]||2;delete st.set.size}};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
 
 /* ---------- μελάνι ---------- */
 const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const g=document.createElement('canvas');g.width=112;g.height=144;const G=g.getContext('2d',{willReadFrequently:true});
-const wd=s=>s[6]||1; // πλάτος γράμματος σε στήλες: 1, 1,5 ή 2
-function strike(x,s){ // s=[στήλη,ύψος,χαρακτήρας,σπόρος,χρώμα,φθορά,μέγεθος]
-  const r=rnd(s[3]),q=rnd(s[2].codePointAt(0)*977),rgb=INK[s[4]],wear=s[5],f=wd(s);
+// s[6]=μέγεθος (1 = 12 στιγμές), s[7]=πλάτος σε στήλες, s[8]=γραμματοσειρά
+const FACE=['TypeMono,"Courier New",monospace','BookDidot,Didot,Georgia,serif','BookCardo,Georgia,serif','BookNeo,Optima,sans-serif'];
+const wd=s=>s[7]||s[6]||1,near=(a,b)=>Math.abs(a-b)<.002,adv={};
+const M=document.createElement('canvas').getContext('2d');
+function width(ch,f,k){if(!k)return f;const i=k+ch;if(!adv[i]){M.font='100px '+FACE[k];adv[i]=Math.max(.2,M.measureText(ch).width/100*FS/CW)}return adv[i]*f}
+function strike(x,s){ // s=[στήλη,ύψος,χαρακτήρας,σπόρος,χρώμα,φθορά,…]
+  const r=rnd(s[3]),q=rnd(s[2].codePointAt(0)*977),rgb=INK[s[4]],wear=s[5],f=s[6]||1,k=s[8]||0;
   G.setTransform(f,0,0,f,0,0);G.globalCompositeOperation='source-over';G.globalAlpha=1;G.clearRect(0,0,56,72);
   // κάθε γράμμα έχει τη δική του μόνιμη μικρή στραβομάρα, όπως σε αληθινή μηχανή
   G.translate(28+(q()-.5)*1.6+(r()-.5)*.9,46+(q()-.5)*2+(r()-.5)*1.1);G.rotate((q()-.5)*.035+(r()-.5)*.015);
-  G.font=FS*S+'px TypeMono,"Courier New",monospace';G.textAlign='center';G.fillStyle=G.strokeStyle='rgb('+rgb+')';
-  G.lineWidth=1.7+r()*.9-wear*wear*.15;G.lineJoin='round';const gl=s[2]==='φ'?'ϕ':s[2];G.fillText(gl,0,0);G.strokeText(gl,0,0);
+  G.font=FS*S+'px '+FACE[k];G.textAlign='center';G.fillStyle=G.strokeStyle='rgb('+rgb+')';
+  G.lineWidth=(1.7+r()*.9-wear*wear*.15)*(k?.5:1);G.lineJoin='round';const gl=s[2]==='φ'&&!k?'ϕ':s[2];G.fillText(gl,0,0);G.strokeText(gl,0,0);
   G.setTransform(f,0,0,f,0,0);G.globalCompositeOperation='destination-out';
   const a=r()*6.28,dx=Math.cos(a)*16,dy=Math.sin(a)*20,l=G.createLinearGradient(28-dx,38-dy,28+dx,38+dy);
   l.addColorStop(0,'rgba(0,0,0,0)');l.addColorStop(1,'rgba(0,0,0,'+(.06+r()*.16+wear*wear*.09)+')');G.fillStyle=l;G.fillRect(0,0,56,72);
   G.fillStyle='#000';for(let i=0,n=8+wear*wear*16;i<n;i++){G.globalAlpha=.25+r()*.5;G.fillRect(12+r()*32,14+r()*44,.6+r()*1.5,.6+r()*1.5)}
-  x.globalAlpha=Math.min(1,1-wear*wear*.08-r()*.1);x.drawImage(g,0,0,56*f,72*f,Math.round((s[0]+f/2)*CW*S-28*f),Math.round(s[1]*UH*S-46*f),56*f,72*f);x.globalAlpha=1}
+  x.globalAlpha=Math.min(1,1-wear*wear*.08-r()*.1);x.drawImage(g,0,0,56*f,72*f,Math.round((s[0]+wd(s)/2)*CW*S-28*f),Math.round(s[1]*UH*S-46*f),56*f,72*f);x.globalAlpha=1}
 const cv=$('cv'),X=cv.getContext('2d');cv.width=W*S;cv.height=H*S;
 const page=()=>st.pages[st.p];
 function redraw(){X.clearRect(0,0,W*S,H*S);for(const s of page())strike(X,s)}
@@ -202,15 +235,42 @@ const snd={
 const play=n=>{if(A&&st.vol>0)snd[n]()};
 
 /* ---------- κίνηση ---------- */
-let Z=1;const cz=()=>[1,1.5,2][st.set.size];
-function size(){const w=Math.min(innerWidth,document.documentElement.clientWidth,screen.width||9999);Z=w>900?1.2:1;const root=document.documentElement.style;const mw=Math.min(w,780,Math.max(360,innerHeight*.76)),gp=Math.max(2,Math.min(8,w*.008));root.setProperty('--g',gp+'px');root.setProperty('--k',Math.max(22,Math.min(48,(mw*.885-gp*10)/11,innerHeight*.05))+'px');
-  const p=$('platen').style,c=$('clip').style,s=$('sheet').style;p.width=W*Z+50+'px';p.left=-25+'px';c.width=W*Z+'px';c.left=0;c.height=$('desk').clientHeight+14+'px';s.height=H*Z+'px';move()}
-function move(ret){const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+-(st.c+cz()/2)*CW*Z+'px)';
+let Z=1;const PTS=[10,11,12,14,16,18,20,24],cz=()=>PTS[st.set.pts]/12,cw=ch=>width(ch,cz(),st.set.font);
+function size(){if(lifted)lift(false,true);const w=Math.min(innerWidth,document.documentElement.clientWidth,screen.width||9999);Z=w>900?1.2:1;const root=document.documentElement.style;const mw=Math.min(w,780,Math.max(360,innerHeight*.76)),gp=Math.max(2,Math.min(8,w*.008));root.setProperty('--g',gp+'px');root.setProperty('--k',Math.max(22,Math.min(48,(mw*.885-gp*10)/11,innerHeight*.05))+'px');
+  place();move()}
+// όλα τα εξαρτήματα του καροτσιού σε μονάδες χαρτιού. H0 = ύψος του ορατού χώρου
+let H0=0;
+function place(s=1){H0=($('desk').clientHeight+14)/s;const k=(W*Z+50)/1081,b=(W*Z+70)/1152,set=(i,o)=>{const e=$(i).style;for(const p in o)e[p]=o[p]+'px'};
+  set('platen',{width:1370*k,height:175*k,left:-25-171*k,top:-64*Z-15*k});
+  set('lever',{width:150*k,height:185*k,left:-25-171*k+5*k,top:-64*Z-15*k-155*k});
+  set('cast',{width:W*Z,left:0});set('clip',{width:W*Z,left:0,height:H0});set('sheet',{height:H*Z});
+  set('bail',{width:1185*b,height:66*b,left:-35-18*b,top:-92*Z-43*b});$('bail').hidden=st.set.bail===1}
+function move(ret){if(lifted)lift(false,true);const c=$('car');c.classList.toggle('ret',!!ret);c.style.transform='translateX('+-(st.c+(st.set.font?.35:.5)*cz())*CW*Z+'px)';
   // η γραμμή γραφής κάθεται 22px πάνω από το χείλος της μηχανής
-  $('sheet').style.top=$('desk').clientHeight-22-st.y*UH*Z+'px'}
+  $('sheet').style.top=H0-36-st.y*UH*Z+'px'}
+/* ---------- το χέρι που σηκώνει τη σελίδα ---------- */
+let lifted=false,liftT=[];const HANDS=[{x:64/701,y:.18,r:577/701,w:.8,f:'hand.webp'},{x:99/736,y:.19,r:617/736,w:.84,f:'hand-2.webp'}];let HAND=HANDS[0],pulled=0;
+function lift(on,now){if(on===lifted)return;lifted=on;stop();liftT.forEach(clearTimeout);liftT=[];
+  const d=$('desk'),m=$('mach'),c=$('car'),sh=$('sheet'),h=$('hand'),later=(f,t)=>liftT.push(setTimeout(f,t)),b=$('bLift');
+  b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',t(on?'Κατέβασε τη σελίδα':'Σήκωσε τη σελίδα'));b.title=b.getAttribute('aria-label');
+  const reset=()=>{for(const e of[c,m])e.classList.remove('cam','ret');for(const e of[sh,h])e.classList.remove('pull');h.style.visibility='hidden';m.style.transform='';d.style.marginBottom='';sh.style.transition='none';place();move();void sh.offsetWidth;sh.style.transition=''};
+  if(now)return reset();
+  const back=-(st.c+(st.set.font?.35:.5)*cz())*CW*Z;
+  if(on){const D=m.offsetHeight,vw=d.clientWidth;c.classList.remove('ret');c.style.transition='none';sh.style.transition='none';d.style.marginBottom=-D+'px';
+    const dh=d.clientHeight,s=Math.max(.3,Math.min(1,vw*(vw>700?.7:.8)/(W*Z),(dh-24)/(st.y*UH*Z+50*Z+56)));place(s);const P=pulled=Math.max(50*Z,Math.min(H0-36-st.y*UH*Z-20/s,(H-st.y*UH-46)*Z));
+    const top=H0-36-st.y*UH*Z;sh.style.top=top+'px';c.style.transform=`translate(${back}px,${-D}px)`;
+    const hw=HAND.w*W*Z,hh=hw*HAND.r,hy=-Math.min(dh*.5/s,Math.max(190*Z,(st.y*UH*Z+36)*.6))-hh*HAND.y;
+    Object.assign(h.style,{width:hw+'px',height:hh+'px',left:W*Z-hw*HAND.x+'px',top:hy+'px',transform:`translate(${hw*1.3}px,${hh*.9}px) rotate(14deg)`,visibility:'visible'});
+    void c.offsetWidth;c.style.transition='';sh.style.transition='';sh.style.transitionDuration=h.style.transitionDuration=P>300?'1.35s,.55s':'.8s,.55s';c.classList.add('cam');m.classList.add('cam');sh.classList.add('pull');h.classList.add('pull');
+    m.style.transform=`translateY(${D+20}px)`;c.style.transform=`translate(${-vw/2+Math.max((vw-W*Z*s)*.2,vw-W*Z*s*(1+HAND.w*.9))}px,0) scale(${s})`;
+    later(()=>h.style.transform='none',330);later(()=>{play('feed');if(P>300)later(()=>play('feed'),620);sh.style.top=top-P+'px';h.style.top=hy-P+'px'},930)}
+  else{const P=pulled,s=(d.clientHeight+14)/H0,D=m.offsetHeight,hh=h.offsetHeight,hw=h.offsetWidth;play('feed');sh.style.top=parseFloat(sh.style.top)+P+'px';h.style.top=parseFloat(h.style.top)+P+'px';sh.style.transitionDuration=h.style.transitionDuration='.8s,.55s';
+    later(()=>h.style.transform=`translate(${hw*1.3}px,${hh*.9}px) rotate(14deg)`,650);
+    later(()=>{m.style.transform='';c.style.transform=`translate(${back}px,${-D}px)`},800);later(()=>{reset();focus()},1800)}}
 let sayT;const say=m=>{$('say').textContent=m;$('say').classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),2200)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,arm=$('arm');
 function swing(ch){if(calm||!arm.animate||!arm.offsetHeight)return;const a=(ch.codePointAt(0)*37%110)-55,up=-(arm.offsetTop+24)/arm.offsetHeight;
+  if(st.set.model===4){arm.animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:`scaleY(${up})`,offset:.45},{opacity:0,transform:'scaleY(0)'}],{duration:130});return}
   arm.animate([{opacity:1,transform:`rotate(${a}deg) scaleY(1)`},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.22},{opacity:1,transform:`rotate(0deg) scaleY(${up})`,offset:.42},{opacity:1,transform:`rotate(${a*.4}deg) scaleY(.15)`,offset:.72},{opacity:1,transform:`rotate(${a}deg) scaleY(1)`,offset:.97},{opacity:0,transform:`rotate(${a}deg) scaleY(1)`}],{duration:150})}
 
 /* ---------- μηχανισμός ---------- */
@@ -222,34 +282,54 @@ function newPage(at){stillFresh();if(at===undefined){st.pages.splice(st.p+1,0,[]
 const ends={};
 function enter(){if(st.c+cz()<=R)ends[st.p+':'+st.y]=st.c;st.c=L;st.y+=step();if(st.y>BOT){newPage();if(!quiet)say(t('Νέα σελίδα'));return}
   fx('ret',()=>{const l=$('lever');l.classList.add('on');setTimeout(()=>l.classList.remove('on'),200);move(true)});save()}
-function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear,cz()];page().push(s);strike(X,s);st.c+=cz()}
+function put(ch){const s=[st.c,st.y,ch,Math.random()*1e9|0,st.set.ink,st.set.wear,cz(),cw(ch),st.set.font];page().push(s);strike(X,s);st.c+=wd(s)}
 function stillFresh(){st.fresh=false}
-function type(ch){
+function type(ch){if(!byself)hush();
   if(ch==='\n')return enter();
   if(ch==='\t'){for(let i=0;i<5&&st.c+cz()<=R;i++)st.c+=cz();fx('space',move);return save()}
   if(ch<' ')return;
   if(ch==='\u00a0')ch=' ';
-  const f=cz(),was=st.c;
-  if(st.c+f>R){
+  const f=cz(),w=cw(ch),was=st.c;
+  if(st.c+w>R+.002){
     if(st.set.wrap===1&&!byself){fx('lock');if(!quiet)say(t('Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.'));return}
     if(ch===' ')return enter();
     // η μισή λέξη κατεβαίνει ολόκληρη στην επόμενη γραμμή
     const row=page().filter(s=>s[1]===st.y),word=new Set();let c=st.c,hit;
-    while(c>L&&(hit=row.filter(s=>s[0]+wd(s)===c)).length){hit.forEach(s=>word.add(s));c=Math.min(...hit.map(s=>s[0]))}
+    while(c>L&&(hit=row.filter(s=>near(s[0]+wd(s),c))).length){hit.forEach(s=>word.add(s));c=Math.min(...hit.map(s=>s[0]))}
     const y=st.y,move1=c>L&&st.c-c<24&&word.size,len=st.c-c;
     if(move1){st.pages[st.p]=page().filter(s=>!word.has(s));patch(y)}
     enter();if(move1){for(const s of word){s[0]=L+s[0]-c;s[1]=st.y;page().push(s);strike(X,s)}st.c=L+len}}
   // μεγάλα γράμματα κάτω από μικρή γραμμή: κατεβαίνει λίγο το χαρτί για να μην ακουμπούν
   if(f>1&&st.c===L&&!page().some(s=>s[1]===st.y)){const up=page().map(s=>s[1]).filter(y=>y<st.y);if(up.length)st.y=Math.min(BOT,Math.max(st.y,Math.max(...up)+step()))}
-  if(ch===' '){st.c+=f;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
+  if(ch===' '){st.c+=w;fx('space',move)}else{put(ch);fx('key',()=>{swing(ch);move()})}
   if(was<R-7&&st.c>=R-7)fx('bell');save()}
 function back(){
   if(st.c<=L){if(st.set.fix===0&&st.y-step()>=TOP){st.y-=step();st.c=ends[st.p+':'+st.y]??rowEnd(st.y);fx('ret',()=>move(true));save()}else fx('lock');return}
-  const last=page().filter(s=>s[1]===st.y&&s[0]+wd(s)===st.c);st.c=last.length?Math.min(...last.map(s=>s[0])):Math.max(L,st.c-cz());if(st.set.fix===0){const n=page().filter(s=>!last.includes(s));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
+  const last=page().filter(s=>s[1]===st.y&&near(s[0]+wd(s),st.c));st.c=last.length?Math.min(...last.map(s=>s[0])):Math.max(L,st.c-cw(' '));if(st.set.fix===0){const n=page().filter(s=>!last.includes(s));if(n.length!==page().length){st.pages[st.p]=n;patch(st.y)}}
   fx('back',move);save()}
 function text(i){const rows=new Map(),pg=st.pages[i],m=Math.min(L,...pg.map(s=>s[0]));for(const s of pg){if(!rows.has(s[1]))rows.set(s[1],new Map());rows.get(s[1]).set(s[0],s)}
-  let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){const r=[...rows.get(y).values()].sort((a,b)=>a[0]-b[0]),h=(st.set.sp+2)*wd(r[0]);
-    if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/h)));let e=m;for(const s of r){o+=' '.repeat(Math.max(0,Math.round((s[0]-e)/wd(s))))+s[2];e=s[0]+wd(s)}last=y}return o}
+  let o='',last=null;for(const y of[...rows.keys()].sort((a,b)=>a-b)){const r=[...rows.get(y).values()].sort((a,b)=>a[0]-b[0]),h=(st.set.sp+2)*(r[0][6]||1);
+    if(last!==null)o+='\n'.repeat(Math.max(1,Math.round((y-last)/h)));let e=m;for(const s of r){o+=' '.repeat(Math.max(0,Math.round((s[0]-e)/width(' ',s[6]||1,s[8]||0))))+s[2];e=s[0]+wd(s)}last=y}return o}
+
+/* ---------- ανάγνωση με φωνή ---------- */
+const SS=window.speechSynthesis;let saying=null;
+const voices=l=>(SS?SS.getVoices():[]).filter(v=>v.lang.toLowerCase().startsWith(l)&&!/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley/.test(v.name)).sort((a,b)=>/premium|enhanced|natural|βελτιωμ/i.test(b.name+b.voiceURI)-/premium|enhanced|natural|βελτιωμ/i.test(a.name+a.voiceURI));
+function parts(x){const ln=x.split('\n').map(s=>s.trim());let ps=[],p='',prev=0;
+  for(const l of ln){if(!l){if(p)ps.push(p);p='';prev=0;continue}
+    if(p&&prev<42){ps.push(p);p=''}p=p?(/[^\s\d][-\u2010]$/.test(p)?p.slice(0,-1)+l:p+' '+l):l;prev=l.length}
+  if(p)ps.push(p);const o=[];
+  for(const q of ps)for(let s of q.match(/[^.;!?·]+[.;!?·»")]*|[.;!?·»")]+/g)||[]){s=s.trim();while(s.length>170){let k=s.lastIndexOf(',',170);if(k<60)k=s.lastIndexOf(' ',170);if(k<1)k=170;o.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim()}if(/[\p{L}\p{N}]/u.test(s))o.push(s)}
+  return o}
+const lng=s=>{const g=(s.match(/[\u0370-\u03ff\u1f00-\u1fff]/g)||[]).length,e=(s.match(/[a-z]/gi)||[]).length;return g||e?(g>=e?'el':'en'):st.lang};
+function hush(){if(!saying)return;saying=null;SS.cancel();b0()}
+function readOut(x){if(!SS)return;hush();const us=parts(x).map(s=>{const l=lng(s),u=new SpeechSynthesisUtterance(l==='el'&&s===s.toUpperCase()?s.toLowerCase():s),vs=voices(l),v=vs.find(v=>v.voiceURI===st.voice[l])||vs[0];
+    u.lang=v?v.lang:l==='el'?'el-GR':'en-US';if(v)u.voice=v;u.rate=[.78,.95,1.2][st.set.rate];u.volume=1;return u});
+  if(!us.length)return;saying=us;const end=()=>{if(saying===us){saying=null;b0()}};us[us.length-1].onend=end;us.forEach(u=>u.onerror=end);us.forEach(u=>SS.speak(u));b0()}
+function vlist(){if(!SS){$('bSay').hidden=$('fSay').hidden=true;$('bSay').style.display='none';return}
+  for(const l of['el','en']){const e=$('v'+l),vs=voices(l);e.replaceChildren(new Option(t('Αυτόματα'),''),...vs.map(v=>new Option(v.name+(/en[-_]/i.test(v.lang)?' ('+v.lang.slice(3)+')':''),v.voiceURI)));e.value=vs.some(v=>v.voiceURI===st.voice[l])?st.voice[l]:'';
+    e.onchange=()=>{st.voice[l]=e.value;save();readOut(l==='el'?'Καλημέρα σας. Σας διαβάζω το γράμμα.':'Good morning. I will read you the letter.')}}
+  $('vNo').textContent=SS.getVoices().length&&!voices('el').length?t('Η συσκευή σου δεν έχει ελληνική φωνή. Πρόσθεσέ την δωρεάν από τις ρυθμίσεις φωνής του κινητού ή του υπολογιστή.'):''}
+SS?.addEventListener?.('voiceschanged',()=>vlist());addEventListener('pagehide',hush);
 
 /* ---------- αυτόματη γραφή ---------- */
 let q=[],qt,byself=false;
@@ -293,22 +373,24 @@ inp.addEventListener('compositionend',()=>setTimeout(flush));
 inp.addEventListener('paste',e=>{e.preventDefault();audio();auto(e.clipboardData.getData('text'))});
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.isComposing||e.ctrlKey||e.metaKey)return;
   if(e.target!==inp&&e.target.closest('button')&&(e.key==='Enter'||e.key===' '||e.key==='Tab'))return;
-  const k=e.key;if(k==='Escape')return stop();
+  const k=e.key;if(k==='Escape')return saying?hush():lifted?lift(false):stop();
   const mv={ArrowLeft:()=>st.c=Math.max(0,st.c-cz()),ArrowRight:()=>st.c=Math.min(R,st.c+cz()),ArrowUp:()=>st.y=Math.max(4,st.y-1),ArrowDown:()=>st.y=Math.min(BOT+6,st.y+1)}[k];
   if(mv){e.preventDefault();audio();stop();mv();play('back');move();return save()}
   if(k==='Backspace'||k==='Enter'){e.preventDefault();audio();stop();press(k==='Enter'?'\n':'\b');k==='Enter'?enter():back()}
   else if(e.target!==inp)focus()});
-$('desk').addEventListener('click',e=>{if(!e.target.closest('button'))focus()});
+$('desk').addEventListener('click',e=>{if(e.target.closest('button'))return;if(lifted)lift(false);else focus()});
+$('bLift').onclick=()=>{audio();lift(!lifted)};
+$('bSay').onclick=()=>{if(saying)return hush();stop();readOut(text(st.p))};
 
 /* ---------- παράθυρα ---------- */
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>{d.onclose=focus;d.onclick=e=>{if(e.target===d)d.close()}});
-function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();move();save();opts();if(s==='snd'){audio();[0,130,250,400].forEach(d=>setTimeout(()=>play('key'),d));setTimeout(()=>play('bell'),560);setTimeout(()=>play('ret'),900)}d.children[i].focus()})})}
+function opts(){vlist();document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();place();move();save();opts();if(s==='snd'){audio();[0,130,250,400].forEach(d=>setTimeout(()=>play('key'),d));setTimeout(()=>play('bell'),560);setTimeout(()=>play('ret'),900)}d.children[i].focus()});if(s==='font')[...d.children].forEach((b,i)=>{b.style.fontFamily=FACE[i];b.style.fontSize='18px'})})}
 function words(){ui=st.ui;document.documentElement.lang=ui;document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.t=e.dataset.t||e.textContent;e.textContent=t(e.dataset.t)});
   document.querySelector('h1').textContent=ui==='en'?'Typewriter':'Γραφομηχανή';$('bLang').textContent=ui==='en'?'ΕΛ':'EN';$('bSet').setAttribute('aria-label',t('Ρυθμίσεις'));
   const B='https://teiresias777.github.io/';$('ver').innerHTML=`${t('έκδοση')} ${VERSION} · build ${BUILD}<br><a href="${B}typewriter/help.html#${ui}">${t('βοήθεια')}</a> · <a href="${B}">${t('κι άλλες δωρεάν εφαρμογές')}</a>`}
-$('bLang').onclick=()=>{st.ui=ui==='en'?'el':'en';st.lang=st.ui;keys();words();opts();save();focus()};
-function look(){$('mach').className='m'+st.set.model;$('sheet').classList.remove('p0','p1','p2','p3');$('sheet').classList.add('p'+st.set.paper)}
+$('bLang').onclick=()=>{st.ui=ui==='en'?'el':'en';st.lang=st.ui;keys();words();b0();opts();save();focus()};
+function look(){HAND=HANDS[st.set.hand]||HANDS[0];$('hand').style.backgroundImage=`url(${HAND.f})`;document.body.className='b'+st.set.bg;$('mach').className='m'+st.set.model;$('sheet').classList.remove('p0','p1','p2','p3');$('sheet').classList.add('p'+st.set.paper)}
 $('bSet').onclick=()=>{audio();stop();opts();$('dSet').showModal()};
 $('vol').oninput=e=>{st.vol=+e.target.value;audio();save()};$('vol').onchange=()=>play('key');
 $('bAuto').onclick=()=>{audio();stop();opts();$('dAuto').showModal();$('txt').focus()};
@@ -339,10 +421,11 @@ $('ePng').onclick=async()=>give('grafomixani-'+(v+1)+'.png',await blob($('full')
 $('eTxt').onclick=()=>{navigator.clipboard.writeText(st.pages.map((_,i)=>text(i)).join('\n\n')).then(()=>$('pMsg').textContent=t('Το κείμενο αντιγράφηκε.'),()=>$('pMsg').textContent=t('Ο browser δεν επέτρεψε την αντιγραφή.'))};
 
 /* ---------- εκκίνηση ---------- */
+const b0=()=>{const b=$('bLift');b.setAttribute('aria-label',t('Σήκωσε τη σελίδα'));b.title=b.getAttribute('aria-label');const c=$('bSay');c.setAttribute('aria-pressed',!!saying);c.setAttribute('aria-label',t(saying?'Σταμάτα την ανάγνωση':'Διάβασέ μου τη σελίδα'));c.title=c.getAttribute('aria-label')};
 function start(d){let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}load(s);if(d&&d.pages)load(d);
   st.p=Math.min(st.p,st.pages.length-1);if(!st.ui){st.ui=/^el/i.test(navigator.language||'')?'el':'en';st.lang=st.ui}words();$('vol').value=st.vol;$('txt').value=st.draft;keys();look();opts();size();
   const go=()=>{if(st.fresh&&!page().length){quiet=true;for(const c of ui==='en'?'Test sheet\n\nType on the keys or on your own keyboard.\n"Page" shows the whole sheet and saves it as PDF.\n\n':'Δοκιμαστικό φύλλο\n\nΓράψε από τα πλήκτρα ή από το πληκτρολόγιό σου.\nΤο «Σελίδα» δείχνει όλο το φύλλο και το βγάζει σε PDF.\n\n')type(c);quiet=false;stillFresh()}redraw();move()};
-  document.fonts.load(FS*S+'px TypeMono','Άα').then(go,go);if(!touch)focus()}
+  b0();Promise.all(FACE.map(f=>document.fonts.load('40px '+f.split(',')[0],'Άαἀa'))).then(go,go);if(!touch)focus()}
 addEventListener('resize',size);
 const h=window.claude?.hot;h?.snapshot?.(()=>st);if(h?.ready)h.ready(start);else start(h?.data??{});
 }
