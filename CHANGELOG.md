@@ -1,5 +1,8 @@
 # Changelog
 
+## Typewriter 1.10
+- 2027-01-02 — The round keys follow the language of your keyboard; the app language moved to the settings. More European letters and Cyrillic in the typewriter typeface. Radio: all, classical, opera, jazz, rock and 40 more kinds, combined with a country. Key letters centred on their keys. Radio buttons stay visible on narrow screens. Includes the 1.09 layout fixes. Build 20270102.1625.
+
 ## Typewriter 1.08
 - 2027-01-02 — A radio on the desk plays internet stations (Greek, by country, by kind or by name; list from Radio Browser). A gramophone plays your own mp3 files from your device. Word export. Raised lettering on the keys. The read-aloud button shows a secretary. Build 20270102.1608.
 
