@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="el"><head><meta charset="utf-8">
 <title>Typewriter · Γραφομηχανή</title>
-<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Orange machine on a petrol desk. Also called: typewriter simulator, δακτυλογράφος.">
+<meta name="claude:search" content="A working virtual typewriter that types Greek and Latin letters on an A4 page. Press the round keys or your keyboard: the carriage moves, typebars swing, ink lands unevenly and a bell rings near the margin. Paste a text and it types it by itself. Save pages as PDF or image. Three photorealistic machines: black, green and orange. Also called: typewriter simulator, δακτυλογράφος.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free typewriter in your browser, Greek and English: real ink, moving carriage, bell, and PDF export. By Lambros Kazan.">
 <meta name="theme-color" content="#0e3b41"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -71,25 +71,30 @@ main{flex:1;position:relative;overflow:hidden;cursor:text}
 
 <style>
 #mach{--mw:min(780px,100vw,max(360px,76vh));--u:calc(var(--mw)/1312);position:relative;z-index:3;width:var(--mw);margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 -6px 22px #000a)}
-#bask{position:relative;height:calc(var(--u)*390);background:url(body-top.webp) 0 0/100% 100%}
+#bask{position:relative;height:calc(var(--u)*390);background:url(top-0.webp) 0 0/100% 100%}
+.m1 #bask{background-image:url(top-1.webp)}.m2 #bask{background-image:url(top-2.webp)}
 #arm{position:absolute;left:50%;top:calc(var(--u)*88);width:calc(var(--u)*15);height:calc(var(--u)*255);margin-left:calc(var(--u)*-7.5);transform-origin:50% 0;opacity:0;pointer-events:none;background:linear-gradient(90deg,#55554f,#f0efe8 45%,#6b6a63) 50% 0/36% 100% no-repeat}
 #arm::after{content:"";position:absolute;inset:auto -35% 0;height:13%;border-radius:2px;background:linear-gradient(100deg,#7d7b74,#f6f5ee 40%,#55534d)}
 #well{position:relative;padding:calc(var(--u)*52) calc(var(--u)*74) calc(var(--u)*46)}
-#well::before{content:"";position:absolute;inset:0;border-style:solid;border-width:calc(var(--u)*120) calc(var(--u)*200);border-image:url(body-keys.webp) 120 200 fill stretch}
+#well::before{content:"";position:absolute;inset:0;border-style:solid;border-width:calc(var(--u)*120) calc(var(--u)*200);border-image:url(keys-0.webp) 120 200 fill stretch}
+.m1 #well::before{border-image-source:url(keys-1.webp)}.m2 #well::before{border-image-source:url(keys-2.webp)}
 #keys{position:relative;display:grid;gap:clamp(6px,1.1vh,9px);padding-top:4px}
 .r{display:flex;justify-content:center;gap:var(--g)}
 .k{width:var(--k);height:var(--k);flex:none;border-radius:50%;border:0;background:url(key.webp) 0 0/100% 100%;color:#f6ecd8;font-weight:600;font-size:clamp(14px,calc(var(--k)*.4),18px);padding:0;line-height:1;text-shadow:0 1px 1px #000;box-shadow:0 5px 5px #000c,0 2px 0 #2b2b2a;transition:transform .05s,box-shadow .05s;position:relative}
+.m0 .k:not(.bar){color:#2a1d10;text-shadow:none;background:url(key-old.webp) 0 0/100% 100%}
+.m0 .k.w{background:radial-gradient(90% 160% at 40% 20%,#f3ead2,#d6bf8d)}
 .k::before{content:"";position:absolute;inset:-5px -2px}
 .k.on,.k:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 2px #000}
 .k.lit{box-shadow:0 0 0 3px #ffb592,0 4px 6px #000c}
 .k.w,.k.bar{border-radius:99px;border:clamp(2px,.4vw,4px) solid;border-color:#eceeec #8b8f8c #77797a #d3d6d3;background:linear-gradient(170deg,#4b4c4d,#0c0c0c 38%,#050505)}
 .k.w{width:calc(var(--k)*1.75);font-size:14px}
 .k.bar{width:calc(var(--k)*6.2)}
-#mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#260d05;line-height:1.25;background:linear-gradient(#c0623f,#9c4f33)}
+#mach p{margin:0;padding:5px 8px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:13px;line-height:1.25;color:#e9dcc0;background:linear-gradient(#0a0a0a,#050505)}
+#mach.m1 p{color:#10190f;background:linear-gradient(#6f7b6a,#54674f)}#mach.m2 p{color:#260d05;background:linear-gradient(#c56847,#9c4f33)}
 #mach a{color:inherit}
 @media(max-height:620px){#bask{display:none}}
 </style>
-<section id="mach" aria-label="Πληκτρολόγιο γραφομηχανής">
+<section id="mach" class="m0" aria-label="Πληκτρολόγιο γραφομηχανής">
 <div id="bask"><div id="arm"></div></div>
 <div id="well"><div id="keys"></div></div>
 <p id="ver"></p>
@@ -119,6 +124,8 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 <div class="row"><button class="b" id="aNew" data-t>Σε νέα σελίδα</button><button class="b main" id="aGo" data-t>Συνέχισε από εδώ</button></div></div></dialog>
 
 <dialog id="dSet"><div class="in"><div class="top"><h2 data-t>Ρυθμίσεις</h2><button class="b x" data-t>Κλείσιμο</button></div>
+<fieldset><legend data-t>Μηχανή</legend><div class="o" data-s="model"></div></fieldset>
+<fieldset><legend data-t>Ήχος</legend><div class="o" data-s="snd"></div></fieldset>
 <fieldset><legend data-t>Κορδέλα</legend><div class="o" data-s="ink"></div></fieldset>
 <fieldset><legend data-t>Κατάσταση κορδέλας</legend><div class="o" data-s="wear"></div></fieldset>
 <fieldset><legend data-t>Χαρτί</legend><div class="o" data-s="paper"></div></fieldset>
@@ -135,15 +142,15 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend,.lab{padding:0;margin-bottom:
 
 <script>
 {
-const VERSION='1.02',BUILD='20270102.0601';
-const EN={"Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
+const VERSION='1.03',BUILD='20270102.0605';
+const EN={"Μηχανή":"Machine","Ήχος":"Sound","Μαύρη, 1920":"Black, 1920s","Πράσινη, 1950":"Green, 1950s","Πορτοκαλί, 1960":"Orange, 1960s","Παλιά σιδερένια":"Old cast iron","Βαριά γραφείου":"Heavy office","Φορητή":"Portable","Ηλεκτρική":"Electric","Να το γράψει η μηχανή": "Let the machine type it", "Επικόλλησε το κείμενο": "Paste your text", "Ταχύτητα": "Speed", "Ρυθμίσεις": "Settings", "Κορδέλα": "Ribbon", "Κατάσταση κορδέλας": "Ribbon wear", "Χαρτί": "Paper", "Διάστιχο": "Line spacing", "Τέλος γραμμής": "End of line", "Πλήκτρο διόρθωσης": "Backspace key", "Ένταση ήχου": "Sound volume", "Κλείσιμο": "Close", "Κείμενο": "Text", "Σελίδα": "Page", "Ως το τέλος": "Finish now", "Στοπ": "Stop", "Σε νέα σελίδα": "On a new page", "Συνέχισε από εδώ": "Continue from here", "Προηγούμενη": "Previous", "Επόμενη": "Next", "Γράψε εδώ": "Type here", "Νέα σελίδα": "New page", "PDF, όλες οι σελίδες": "PDF, all pages", "Εικόνα PNG": "PNG image", "Αντιγραφή κειμένου": "Copy text", "Σβήσιμο σελίδας": "Delete page", "Σίγουρα; Πάτα ξανά": "Sure? Press again", "Σελίδα {} από {}": "Page {} of {}", "Τέλος γραμμής. Τράβα τον μοχλό ή πάτα Enter.": "End of line. Pull the lever or press Enter.", "Ετοιμάζω το PDF…": "Preparing the PDF…", "Αποθηκεύτηκε.": "Saved.", "Ακυρώθηκε.": "Cancelled.", "Δεν αποθηκεύτηκε. Άνοιξέ το σε browser και δοκίμασε ξανά.": "Not saved. Open it in a browser and try again.", "Η αποθήκευση δεν είναι διαθέσιμη εδώ.": "Saving is not available here.", "Το κείμενο αντιγράφηκε.": "Text copied.", "Ο browser δεν επέτρεψε την αντιγραφή.": "The browser did not allow copying.", "βοήθεια": "help", "κι άλλες δωρεάν εφαρμογές": "more free apps", "έκδοση": "version", "Αργά": "Slow", "Κανονικά": "Normal", "Γρήγορα": "Fast", "Μαύρη": "Black", "Μπλε": "Blue", "Κόκκινη": "Red", "Φρέσκια": "Fresh", "Συνηθισμένη": "Used", "Φθαρμένη": "Worn", "Λευκό": "White", "Κρεμ": "Cream", "Παλιό": "Aged", "Αεροπορικό": "Airmail", "Μονό": "Single", "Ενάμισι": "One and a half", "Διπλό": "Double", "Αλλάζει μόνη της": "New line by itself", "Κλειδώνει, όπως οι παλιές": "Locks, like the old ones", "Σβήνει το γράμμα": "Erases the letter", "Μόνο πίσω, γράφεις από πάνω": "Only moves back, you type over"};
 let ui='el';const t=(k,...a)=>{let o=ui==='en'?EN[k]||k:k;for(const x of a)o=o.replace('{}',x);return o};
 const $=i=>document.getElementById(i),KEY='grafomixani-v1';
 /* Το φύλλο: Α4, 82 χαρακτήρες πλάτος (10 ανά ίντσα), μονάδα ύψους = μισή γραμμή */
 const W=860,H=1216,CW=W/82,UH=H/140,S=2,L=10,R=72,TOP=12,BOT=128,FS=CW/.6;
 const INK=['28,27,32','32,52,120','178,40,32'],PAPER=['#fbfaf6','#f4e9d0',null,'#dcebf2'];
-const OPT={speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
-let st={pages:[[]],p:0,c:L,y:TOP,set:{speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
+const OPT={model:['Μαύρη, 1920','Πράσινη, 1950','Πορτοκαλί, 1960'],snd:['Παλιά σιδερένια','Βαριά γραφείου','Φορητή','Ηλεκτρική'],speed:['Αργά','Κανονικά','Γρήγορα'],ink:['Μαύρη','Μπλε','Κόκκινη'],wear:['Φρέσκια','Συνηθισμένη','Φθαρμένη'],paper:['Λευκό','Κρεμ','Παλιό','Αεροπορικό'],sp:['Μονό','Ενάμισι','Διπλό'],wrap:['Αλλάζει μόνη της','Κλειδώνει, όπως οι παλιές'],fix:['Σβήνει το γράμμα','Μόνο πίσω, γράφεις από πάνω']};
+let st={pages:[[]],p:0,c:L,y:TOP,set:{model:0,snd:0,speed:1,ink:0,wear:1,paper:1,sp:1,wrap:0,fix:0},vol:60,lang:'el',ui:'',draft:'',fresh:true};
 const load=o=>{if(o&&Array.isArray(o.pages)&&o.pages.length)st={...st,...o,set:{...st.set,...o.set}}};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},400)};
 
@@ -175,13 +182,20 @@ function audio(){if(!A){const C=window.AudioContext||window.webkitAudioContext;i
   if(A.state==='suspended')A.resume().catch(()=>{});out.gain.value=(st.vol/100)**1.5*1.3}
 function hit(t,f,q,v,d){const n=A.createBufferSource(),b=A.createBiquadFilter(),e=A.createGain();n.buffer=noise;b.type='bandpass';b.frequency.value=f;b.Q.value=q;e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0008,t+d);n.connect(b).connect(e).connect(out);n.start(t,Math.random()*.3,d+.02)}
 function tone(t,f,v,d,to){const o=A.createOscillator(),e=A.createGain();o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);e.gain.setValueAtTime(v,t);e.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(e).connect(out);o.start(t);o.stop(t+d+.02)}
+/* f: χροιά του χτυπήματος, n: ένταση, th: [Hz, ένταση, διάρκεια] του γδούπου, ring: μεταλλική ουρά, back: επιστροφή μοχλού, bell: καμπανάκι */
+const SND=[
+ {f:1750,n:1,d:.06,th:[125,.75,.09],ring:[[3120,.05,.12],[4730,.025,.09]],back:.28,bell:1760},
+ {f:2600,n:.9,d:.045,th:[170,.5,.06],ring:[],back:.16,bell:2093},
+ {f:3700,n:.6,d:.028,th:[260,.25,.035],ring:[[5900,.012,.04]],back:.1,bell:2637},
+ {f:1500,n:.8,d:.022,th:[215,.7,.04],ring:[],back:0,bell:2349}];
 const snd={
- key(){const t=A.currentTime,r=()=>.85+Math.random()*.3;hit(t,2600*r(),1.1,.9*r(),.045);hit(t+.006,5200*r(),2,.35,.02);tone(t,170*r(),.5,.06,80);hit(t+.055,1500*r(),2,.16,.03)},
- space(){const t=A.currentTime;hit(t,900,1,.5,.05);tone(t,120,.4,.06,70)},
- back(){const t=A.currentTime;hit(t,1900,3,.5,.03);hit(t+.03,1200,2,.3,.03)},
- lock(){const t=A.currentTime;tone(t,100,.5,.05,70)},
- bell(){const t=A.currentTime;[[2093,.3,1.5],[4410,.12,.9],[6890,.05,.5]].forEach(a=>tone(t,...a))},
- ret(){const t=A.currentTime;for(let i=0;i<4;i++)hit(t+i*.03,2200,4,.45,.02);for(let i=0;i<16;i++)hit(t+.13+i*.018,3200,5,.16,.015);hit(t+.43,700,1,.9,.08);tone(t+.43,110,.6,.1,60)},
+ key(){const p=SND[st.set.snd],t=A.currentTime,r=()=>.87+Math.random()*.26;hit(t,p.f*r(),1.1,p.n*r(),p.d);hit(t+.006,p.f*2*r(),2,p.n*.4,.02);tone(t,p.th[0]*r(),p.th[1],p.th[2],p.th[0]*.5);for(const a of p.ring)tone(t+.004,a[0]*r(),a[1],a[2]);if(p.back)hit(t+.06,p.f*.6*r(),2,p.back,.035)},
+ space(){const p=SND[st.set.snd],t=A.currentTime;hit(t,p.f*.36,1,.55,.05);tone(t,p.th[0]*.75,p.th[1]*.8,.07,60)},
+ back(){const p=SND[st.set.snd],t=A.currentTime;hit(t,p.f*.75,3,.5,.03);hit(t+.03,p.f*.5,2,.3,.03)},
+ lock(){tone(A.currentTime,100,.5,.05,70)},
+ bell(){const p=SND[st.set.snd],t=A.currentTime;[[p.bell,.3,1.5],[p.bell*2.1,.12,.9],[p.bell*3.3,.05,.5]].forEach(a=>tone(t,...a))},
+ ret(){const p=SND[st.set.snd],t=A.currentTime;if(st.set.snd===3){const o=A.createOscillator(),e=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(135,t+.38);e.gain.setValueAtTime(.09,t);e.gain.setValueAtTime(.09,t+.36);e.gain.linearRampToValueAtTime(0,t+.4);o.connect(e).connect(out);o.start(t);o.stop(t+.42)}
+  else{for(let i=0;i<4;i++)hit(t+i*.03,p.f*.85,4,.45,.02);for(let i=0;i<16;i++)hit(t+.13+i*.018,p.f*1.25,5,.16,.015)}hit(t+.43,p.f*.27,1,.9,.08);tone(t+.43,110,.6,.1,60)},
  feed(){const t=A.currentTime;for(let i=0;i<20;i++)hit(t+i*.03,2400,5,.3,.018)}};
 const play=n=>{if(A&&st.vol>0)snd[n]()};
 
@@ -280,12 +294,12 @@ $('desk').addEventListener('click',e=>{if(!e.target.closest('button'))focus()});
 /* ---------- παράθυρα ---------- */
 document.querySelectorAll('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>{d.onclose=focus;d.onclick=e=>{if(e.target===d)d.close()}});
-function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();save();opts();d.children[i].focus()})})}
+function opts(){document.querySelectorAll('[data-s]').forEach(d=>{const s=d.dataset.s;d.innerHTML=OPT[s].map((o,i)=>`<button aria-pressed="${st.set[s]===i}">${t(o)}</button>`).join('');[...d.children].forEach((b,i)=>b.onclick=()=>{st.set[s]=i;look();save();opts();if(s==='snd'){audio();[0,130,250,400].forEach(d=>setTimeout(()=>play('key'),d));setTimeout(()=>play('bell'),560);setTimeout(()=>play('ret'),900)}d.children[i].focus()})})}
 function words(){ui=st.ui;document.documentElement.lang=ui;document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.t=e.dataset.t||e.textContent;e.textContent=t(e.dataset.t)});
   document.querySelector('h1').textContent=ui==='en'?'Typewriter':'Γραφομηχανή';$('bLang').textContent=ui==='en'?'ΕΛ':'EN';$('bSet').setAttribute('aria-label',t('Ρυθμίσεις'));
   const B='https://teiresias777.github.io/';$('ver').innerHTML=`${t('έκδοση')} ${VERSION} · build ${BUILD}<br><a href="${B}typewriter/help.html#${ui}">${t('βοήθεια')}</a> · <a href="${B}">${t('κι άλλες δωρεάν εφαρμογές')}</a>`}
 $('bLang').onclick=()=>{st.ui=ui==='en'?'el':'en';st.lang=st.ui;keys();words();opts();save();focus()};
-function look(){$('sheet').classList.remove('p0','p1','p2','p3');$('sheet').classList.add('p'+st.set.paper)}
+function look(){$('mach').className='m'+st.set.model;$('sheet').classList.remove('p0','p1','p2','p3');$('sheet').classList.add('p'+st.set.paper)}
 $('bSet').onclick=()=>{audio();stop();opts();$('dSet').showModal()};
 $('vol').oninput=e=>{st.vol=+e.target.value;audio();save()};$('vol').onchange=()=>play('key');
 $('bAuto').onclick=()=>{audio();stop();opts();$('dAuto').showModal();$('txt').focus()};
