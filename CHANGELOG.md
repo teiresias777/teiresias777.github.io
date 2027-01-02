@@ -1,5 +1,8 @@
 # Changelog
 
+## Absinthe Typewriter moved
+- 2027-01-02 — From 1.17 the typewriter lives at https://www.lambroskazan.com/apps/absinthe/. This address leads there; anyone with papers saved here first sees how to take them along (old.html keeps 1.16). Build 20270102.1830.
+
 ## Absinthe Typewriter 1.16
 - 2027-01-02 — Our own typeface is now called Maria Andreas Elite. Build 20270102.1807.
 
